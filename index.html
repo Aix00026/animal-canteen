@@ -2283,11 +2283,10 @@
   var SAVE_KEY = "merge-kitchen-public-v1";
   // bump GAME_VERSION + UPDATE_NOTES on every release: the settings page
   // shows it and entering the game pops the announcement once per version
-  var GAME_VERSION = "4.8";
+  var GAME_VERSION = "4.9";
   var UPDATE_NOTES = [
-    "🍽️ 伙伴站位旁新增一个盘子：把食材拖到盘子里，它才会吃，直接拖到伙伴身上不再喂食",
-    "🎨 盘子会跟着四季主题和当前皮肤变配色装饰，应景又好看",
-    "😋 盘子里有吃的时，伙伴会停下手上的活，跑到盘子旁边吃饭，吃完恢复饥饿再回去干活"
+    "🐾 伙伴站在棋盘上时不再显示名字名牌，画面更干净啦",
+    "👀 伙伴的名字和等级去顶部「伙伴」入口的伙伴页面里看"
   ];
   var STAMINA_CAP = 120;
 
@@ -2588,10 +2587,10 @@
       chain: null, baseInterval: 12, canSubmit: true,
       skill: "自动提交订单：棋盘上有能满足订单（含大胃王大单）的物品时，跑到订单面前帮你提交。",
       desc: "圆滚滚的小雪人，不合成，专门跑腿把做好的菜送到订单面前。" },
-    xiaoeyu: { id: "xiaoeyu", name: "小鳄鱼", species: "全能", emoji: "🐊", chance: 0.005,
+    xiaoeyu: { id: "xiaoeyu", name: "小鳄鱼", species: "？？？", emoji: "🐊", chance: 0.001,
       chain: "all", baseInterval: 10, canSubmit: true,
-      skill: "全能伙伴：自动合成所有链，不限物品等级、多少级都能合，还会帮你提交订单，间隔 10 秒起、比其他伙伴快 2 秒。",
-      desc: "稀有的小鳄鱼，什么链都能合，还会跑腿提交订单。" },
+      skill: "？？？",
+      desc: "？？？" },
     mianmian: { id: "mianmian", name: "绵绵", species: "备菜台", emoji: "🐑", chance: 0.01,
       chain: null, gen: "prep", baseInterval: 12, canSubmit: false,
       skill: "自动按备菜台：每隔一段时间帮你点一下备菜台产蔬菜，照常花体力；棋盘满或体力不足时乖乖等待。",
@@ -2682,6 +2681,10 @@
   function orderGemMultiplier() { return 1; }
   function partnerSkillText(id) {
     var d = partnerDef(id), lv = partnerLevel(id);
+    if (d.id === "xiaoeyu") return "？？？（当前 Lv." + lv + "，间隔 " +
+      partnerBaseIntervalSec(id, lv) + " 秒" +
+      (lv >= PARTNER_MAX_LV ? "，已满级" :
+        "，下一级间隔 " + partnerBaseIntervalSec(id, lv + 1) + " 秒") + "）";
     return d.skill + "（当前 Lv." + lv + "，间隔 " + partnerBaseIntervalSec(id, lv) + " 秒" +
       (lv >= PARTNER_MAX_LV ? "，已满级" :
         "，下一级间隔 " + partnerBaseIntervalSec(id, lv + 1) + " 秒") + "）";
@@ -4756,7 +4759,7 @@
       partnerBtn.innerHTML = (unlocked ? PARTNER.emoji : "🔒") + " 伙伴" + '<span class="db-dot"></span>';
       partnerBtn.setAttribute("aria-label", unlocked
         ? "伙伴" + PARTNER.name + "，饥饿值 " + Math.round(state.partner.hunger || 0) + "，点开伙伴页面；喂食把食材拖到它站位旁的盘子里"
-        : "伙伴未解锁，伙伴盲盒十一只各 1%、小鳄鱼 0.5%，点开看看");
+        : "伙伴未解锁，伙伴盲盒十一只各 1%、小鳄鱼 0.1%，点开看看");
     }
   }
   // partner figure at its idle spot (only rebuilt when the saved
@@ -4855,8 +4858,7 @@
     el.setAttribute("aria-label", "伙伴" + PARTNER.name + "，可以拖动它站到任意位置，点它互动；喂食把食材拖到它旁边的盘子里；进伙伴页面点顶部伙伴入口");
     el.innerHTML = '<div class="ps-hunger" id="partnerHungerBar" title="' + PARTNER.name + '的饥饿值">' +
       '<div class="ps-hunger-fill" id="partnerHungerFill"></div></div>' +
-      '<div class="ps-figure">' + partnerSVG(false) + '</div>' +
-      '<span class="ps-tag">' + PARTNER.emoji + ' ' + PARTNER.name + "</span>";
+      '<div class="ps-figure">' + partnerSVG(false) + '</div>';
     lastPaintedHunger = -1;
     paintPartnerHunger();
     if (!partnerBusy && !partnerDragging) positionPartner(false);
@@ -7176,20 +7178,42 @@
       });
     });
   }
+  var CHAIN_GEN = { veg: "prep", fruit: "fridge", bake: "oven", meat: "stove", sea: "sea" };
+  // 小鳄鱼： look at the orders (big order first), find the first
+  // still-missing wanted item whose generator is unlocked, and go
+  // press that generator to make it; merging/submitting then
+  // finishes the job on later actions.
+  function findCrocOrderNeed() {
+    if (activePartnerId() !== "xiaoeyu" || !partnerUnlocked()) return null;
+    function scan(order, oi) {
+      if (!order) return null;
+      var m = matchOrder(order);
+      for (var i = 0; i < m.items.length; i++) {
+        if (m.submitted[i]) continue;
+        var genId = CHAIN_GEN[m.items[i].chain];
+        if (genId && genUnlocked(genId))
+          return { big: oi < 0, oi: oi, slot: i, chain: m.items[i].chain, lv: m.items[i].lv, gen: genId };
+      }
+      return null;
+    }
+    return scan(state.bigOrder, -1) ||
+      (function () { for (var oi = 0; oi < state.orders.length; oi++) { var t = scan(state.orders[oi], oi); if (t) return t; } return null; })();
+  }
   function partnerGenId() {
     var d = partnerDef(activePartnerId());
+    if (d.id === "xiaoeyu") { var need = findCrocOrderNeed(); return need ? need.gen : null; }
     return d.gen || null;
   }
-  function partnerGenReady() {
-    var genId = partnerGenId();
+  function partnerGenReady(genOverride) {
+    var genId = genOverride || partnerGenId();
     if (!genId || !partnerUnlocked()) return false;
     if (!genUnlocked(genId)) return false;
     if (!emptyCells().length) return false;
     if (!state.unlimited && state.stamina < genCost()) return false;
     return true;
   }
-  function runPartnerGenTrip() {
-    var genId = partnerGenId();
+  function runPartnerGenTrip(genOverride) {
+    var genId = genOverride || partnerGenId();
     if (!genId) return;
     partnerBusy = true;
     var token = ++partnerTripToken;
@@ -7201,7 +7225,7 @@
       if (token !== partnerTripToken) return;
       // re-check quietly: produce() would toast / open the shop on
       // a full board or short stamina, which an auto-press must not
-      if (partnerGenReady()) {
+      if (partnerGenReady(genId)) {
         produce(genId);
         floater(dest.x, dest.y - 34, PARTNER.emoji + " " + PARTNER.name + "帮你按了" + GENS[genId].name + "！", "#2a9d8f");
       }
@@ -7223,7 +7247,20 @@
     if (Date.now() < partnerNextMergeAt) return;
     var submitTarget = findPartnerOrderTarget();
     var pair = submitTarget ? null : findPartnerPair();
-    var genReady = (!submitTarget && !pair) ? partnerGenReady() : false;
+    var genReady = false, genToPress = null;
+    if (!submitTarget && activePartnerId() === "xiaoeyu") {
+      // order-driven: submit ready items first (above); merge a pair
+      // that builds toward the wanted item; otherwise go press the
+      // wanted item's generator; unrelated pairs only as fallback
+      // (e.g. board full / stamina short, to free space).
+      var need = findCrocOrderNeed();
+      var pairHelps = !!(pair && need && pair.chain === need.chain && pair.lv < need.lv);
+      if (need && !pairHelps && partnerGenReady(need.gen)) { genReady = true; genToPress = need.gen; pair = null; }
+      else if (!pair && need && partnerGenReady(need.gen)) { genReady = true; genToPress = need.gen; }
+    } else if (!submitTarget && !pair) {
+      genReady = partnerGenReady();
+      if (genReady) genToPress = partnerGenId();
+    }
     if (!submitTarget && !pair && !genReady) {
       partnerNextMergeAt = Date.now() + 700; // nothing to do, recheck soon
       return;
@@ -7231,7 +7268,7 @@
     partnerNextMergeAt = Date.now() + partnerActionIntervalMs();
     if (submitTarget) runPartnerSubmitTrip(submitTarget);
     else if (pair) runPartnerTrip();
-    else runPartnerGenTrip();
+    else runPartnerGenTrip(genToPress);
   }, 300);
   /* drag the partner anywhere; a tap only interacts (bubble +
      hearts) and never opens the partner page — that opens from
@@ -7472,8 +7509,8 @@
           '<div class="p-xp">' + d.desc + '<br>' + d.skill + '</div></div></div>';
       }).join("");
       openModal('<h2>🐾 伙伴</h2>' + lockedHeroes +
-        '<div class="partner-status">🎁 <b>解锁方式</b>：去商店「伙伴盲盒」开盒，<b>小猪、小企鹅、小狗、小牛、小咪、小雪人、绵绵、咕咕、跳跳、皮皮、章章各 1%，小鳄鱼 0.5%</b>，抽中永久解锁；已拥有的伙伴不会再重复抽到（该格改为大奖钻石）。<br>' +
-        '🔀 解锁后它会站在棋盘外（可以拖动换位置、会动；点它只互动，进伙伴页面点顶部「伙伴」入口）。前五只各负责一条链自动合成，小雪人自动提交订单，小鳄鱼合成所有链不限等级、多少级都能合，还会提交订单；绵绵、咕咕、跳跳、皮皮、章章分别自动按备菜台、烤箱、冰箱、灶台、海鲜池（照常花体力，棋盘满/体力不足会等待）。<br>' +
+        '<div class="partner-status">🎁 <b>解锁方式</b>：去商店「伙伴盲盒」开盒，<b>小猪、小企鹅、小狗、小牛、小咪、小雪人、绵绵、咕咕、跳跳、皮皮、章章各 1%，小鳄鱼 0.1%</b>，抽中永久解锁；已拥有的伙伴不会再重复抽到（该格改为大奖钻石）。<br>' +
+        '🔀 解锁后它会站在棋盘外（可以拖动换位置、会动；点它只互动，进伙伴页面点顶部「伙伴」入口）。前五只各负责一条链自动合成，小雪人自动提交订单，小鳄鱼？？？；绵绵、咕咕、跳跳、皮皮、章章分别自动按备菜台、烤箱、冰箱、灶台、海鲜池（照常花体力，棋盘满/体力不足会等待）。<br>' +
         '⭐ <b>花钻石升级</b>：1-10 级，越往后越贵；间隔 12 秒（小鳄鱼 10 秒），升一级间隔 -1 秒，10 级间隔 3 秒（小鳄鱼 1 秒）并满级发光。<br>' +
         '🍖 它们有饥饿值（100，每分钟约 -5，等级越高掉越慢），饿了动作变慢，把食材拖到它站位旁的盘子里恢复饥饿（直接拖到伙伴身上不吃）；20 及以下会偷吃棋盘上的低级食材，喂一点抬回 20 以上就不偷啦。<br>' +
         '🐾 <b>宠物只能带一个</b>，解锁多只后在伙伴页面里切换带哪只。</div>' +
@@ -7486,11 +7523,10 @@
       .map(function (k) {
         var maxLv = (state.discovered && state.discovered[k]) || 0;
         var cap = partnerChainCap(k);
-        if (activePartnerId() === "xiaoeyu")
-          return CHAINS[k].name + "最高 " + maxLv + " 级 → 不限等级，多少级都能合";
+        if (activePartnerId() === "xiaoeyu") return "";
         return CHAINS[k].name + "最高 " + maxLv + " 级 → " +
           (cap >= 1 ? "自动合 ≤" + cap + " 级" : "最高等级再高一点就开始帮忙");
-      }).join("<br>");
+      }).filter(Boolean).join("<br>");
     // feedable board items grouped by chain+level, lowest first
     var groups = {}, order = [];
     state.board.forEach(function (c, idx) {
@@ -7523,7 +7559,7 @@
           '<br>下一级费用 💎' + partnerUpgradeCost() + '（越往后越贵，满级共 ' +
           PARTNER_UPGRADE_COSTS.reduce(function (a, b) { return a + b; }, 0) + ' 钻）</div>' +
           '<button type="button" class="pu-btn" id="partnerUpgradeBtn">⬆️ 升级 💎' + partnerUpgradeCost() + '</button></div>') +
-      '<div class="partner-status">🐾 <b>宠物只能带一个</b>，点上面按钮切换带哪只（没解锁的点它去开伙伴盲盒，十一只各 1%、小鳄鱼 0.5%）。<br>' +
+      '<div class="partner-status">🐾 <b>宠物只能带一个</b>，点上面按钮切换带哪只（没解锁的点它去开伙伴盲盒，十一只各 1%、小鳄鱼 0.1%）。<br>' +
       PARTNER.emoji + ' <b>' + PARTNER.name + '专属</b>：' + partnerSkillText(activePartnerId()) + '<br>' +
       '⏱️ <b>行动间隔</b>：基础每 ' + partnerBaseIntervalSec(activePartnerId()) + ' 秒一次' +
       (partnerLevel() >= PARTNER_MAX_LV ? '（已满级）' : '，下一级每 ' + partnerBaseIntervalSec(activePartnerId(), partnerLevel() + 1) + ' 秒一次') +
@@ -7581,8 +7617,8 @@
       '<div class="guide-step"><div class="g-emoji">🐰</div><div class="g-text"><b>拖动提交订单</b><br>把做好的菜品从棋盘拖到上方订单卡上松手提交，拖对了订单会收走并打勾变亮，拖错会弹回来；多件订单一样一样拖上去，全部提交完就发钻石奖励。天数越高小动物一次要的样数越多（后面最多 6 样）、等级越高、奖励越丰厚；交满当天订单数（进度条 x/所需，第 1 天 3 单、之后越来越多）进入下一天领随机奖励，大胃王大单也算 1 单；点左上角「天数」做每日任务，第 10、20、30…天还有大礼包！</div></div>' +
       '<div class="guide-step"><div class="g-emoji">💎📦</div><div class="g-text"><b>泡泡和木箱</b><br>钻石泡泡点一下领 1 颗钻石，合成偶尔也会掉 1 颗；木箱多点几次能开出奖励。不想要的物品拖到上方红色小垃圾桶🗑️，松手就能卖钻石；先点选物品再点垃圾桶也可以卖。</div></div>' +
       '<div class="guide-step"><div class="g-emoji">🔓❤️</div><div class="g-text"><b>棋盘解锁与好感</b><br>棋盘一开始只有上面 3 行能用，之后第 3、5、8、11、15 天各解锁一行，第 20 天 9 行全开，不用花钻石买格子。常给同一只小动物交单会涨好感，在「图鉴」的「好感」页签里看。合成还有 5% 概率暴击跳 2 级！</div></div>' +
-      '<div class="guide-step"><div class="g-emoji">🍖🎉</div><div class="g-text"><b>盲盒与活动</b><br>订单奖励固定，卡上写多少钻交完就给多少，不会因为交得慢变少。大胃王限时大单常驻顶栏不会动：刷新时原地亮起、不用点开接单，10 分钟内直接把食材拖到限时单横条上交齐拿奖励；做完或超时后它会变灰锁住并倒计时，2-5 分钟后刷新新单。商店分体力、皮肤盲盒、伙伴盲盒、装修四栏：<b>皮肤盲盒</b>只出皮肤（Hello Kitty、库洛米、大耳狗、帕恰狗、美乐蒂、玲娜贝儿、薄荷巧克力、薰衣草梦境、海盐汽水、焦糖拿铁、星空银河各 1%；布丁狗皮肤不在盲盒里，去游戏邮箱免费领），<b>伙伴盲盒</b>只出伙伴（小猪、小企鹅、小狗、小牛、小咪、小雪人、绵绵、咕咕、跳跳、皮皮、章章各 1%，小鳄鱼 0.5%），已拥有的不会再重复抽到。两种盲盒都是六个盒子，点哪个开哪个，开 1 个 100 钻、开 6 个 600 钻（六个全开并展示汇总）。装修页十二款皮肤上锁，十一款靠皮肤盲盒开出、布丁狗去游戏邮箱免费领，永久解锁可装备/卸下，十二款互斥、卸下恢复四季主题，换皮肤存档互通进度不变；棋盘两边的花带会跟着设置里的四季主题变样；每天点顶栏「活动」签到和做季节活动，每日任务里有 1 个高奖励挑战任务，图鉴里还有成就和称号可以领！顶栏左边小格子里是体力和钻石，体力旁边的 + 号去商店体力页。</div></div>' +
-      '<div class="guide-step"><div class="g-emoji">🐾</div><div class="g-text"><b>十二只伙伴</b><br>商店「伙伴盲盒」：小猪（备菜台）、小企鹅（冰箱）、小狗（烤箱）、小牛（灶台）、小咪（海鲜池）各负责一条链自动合成，合低于该链最高已解锁等级 3 级及以下的同级对；小雪人自动跑到订单面前提交订单；小鳄鱼合成所有链不限等级、多少级都能合，还会提交订单；绵绵自动按备菜台、咕咕自动按烤箱、跳跳自动按冰箱、皮皮自动按灶台、章章自动按海鲜池，照常花体力产食材，棋盘满或体力不足时会乖乖等待。概率十一只各 1%，小鳄鱼 0.5%，抽中永久解锁，已拥有的不会再重复抽到。<b>宠物只能带一个</b>，点顶部「伙伴」入口进伙伴页面切换、看等级技能和花钻升级；点棋盘上的伙伴只互动，不会进页面。它可以拖动换位置，位置会保存。⭐ <b>花钻石升级</b> 1-10 级，越往后越贵：间隔 12 秒（小鳄鱼 10 秒），升一级间隔 -1 秒，10 级间隔 3 秒（小鳄鱼 1 秒）并满级发光。它有饥饿值（100，头顶小条显示），饿了动作变慢，它站位旁有个盘子（跟着主题/皮肤变样），只有把食材拖到盘子里它才会吃，直接拖到伙伴身上不吃；盘子里有吃的时它会停下手上的活跑到盘子旁边吃饭，吃完按等级恢复饥饿再回去干活；低于 30 会喊饿，20 及以下会每 30 秒偷吃一个低级食材，喂一点抬回 20 以上就不偷、速度也变快。</div></div>' +
+      '<div class="guide-step"><div class="g-emoji">🍖🎉</div><div class="g-text"><b>盲盒与活动</b><br>订单奖励固定，卡上写多少钻交完就给多少，不会因为交得慢变少。大胃王限时大单常驻顶栏不会动：刷新时原地亮起、不用点开接单，10 分钟内直接把食材拖到限时单横条上交齐拿奖励；做完或超时后它会变灰锁住并倒计时，2-5 分钟后刷新新单。商店分体力、皮肤盲盒、伙伴盲盒、装修四栏：<b>皮肤盲盒</b>只出皮肤（Hello Kitty、库洛米、大耳狗、帕恰狗、美乐蒂、玲娜贝儿、薄荷巧克力、薰衣草梦境、海盐汽水、焦糖拿铁、星空银河各 1%；布丁狗皮肤不在盲盒里，去游戏邮箱免费领），<b>伙伴盲盒</b>只出伙伴（小猪、小企鹅、小狗、小牛、小咪、小雪人、绵绵、咕咕、跳跳、皮皮、章章各 1%，小鳄鱼 0.1%），已拥有的不会再重复抽到。两种盲盒都是六个盒子，点哪个开哪个，开 1 个 100 钻、开 6 个 600 钻（六个全开并展示汇总）。装修页十二款皮肤上锁，十一款靠皮肤盲盒开出、布丁狗去游戏邮箱免费领，永久解锁可装备/卸下，十二款互斥、卸下恢复四季主题，换皮肤存档互通进度不变；棋盘两边的花带会跟着设置里的四季主题变样；每天点顶栏「活动」签到和做季节活动，每日任务里有 1 个高奖励挑战任务，图鉴里还有成就和称号可以领！顶栏左边小格子里是体力和钻石，体力旁边的 + 号去商店体力页。</div></div>' +
+      '<div class="guide-step"><div class="g-emoji">🐾</div><div class="g-text"><b>十二只伙伴</b><br>商店「伙伴盲盒」：小猪（备菜台）、小企鹅（冰箱）、小狗（烤箱）、小牛（灶台）、小咪（海鲜池）各负责一条链自动合成，合低于该链最高已解锁等级 3 级及以下的同级对；小雪人自动跑到订单面前提交订单；小鳄鱼？？？；绵绵自动按备菜台、咕咕自动按烤箱、跳跳自动按冰箱、皮皮自动按灶台、章章自动按海鲜池，照常花体力产食材，棋盘满或体力不足时会乖乖等待。概率十一只各 1%，小鳄鱼 0.1%，抽中永久解锁，已拥有的不会再重复抽到。<b>宠物只能带一个</b>，点顶部「伙伴」入口进伙伴页面切换、看等级技能和花钻升级；点棋盘上的伙伴只互动，不会进页面。它可以拖动换位置，位置会保存。⭐ <b>花钻石升级</b> 1-10 级，越往后越贵：间隔 12 秒（小鳄鱼 10 秒），升一级间隔 -1 秒，10 级间隔 3 秒（小鳄鱼 1 秒）并满级发光。它有饥饿值（100，头顶小条显示），饿了动作变慢，它站位旁有个盘子（跟着主题/皮肤变样），只有把食材拖到盘子里它才会吃，直接拖到伙伴身上不吃；盘子里有吃的时它会停下手上的活跑到盘子旁边吃饭，吃完按等级恢复饥饿再回去干活；低于 30 会喊饿，20 及以下会每 30 秒偷吃一个低级食材，喂一点抬回 20 以上就不偷、速度也变快。</div></div>' +
       '<div class="close-row" style="position:sticky;bottom:-14px;padding:10px 0 14px;margin-top:8px"><button class="big-btn green" id="guideStart">开始做菜！</button></div>'
     );
     $("guideStart").addEventListener("click", function () {
@@ -7684,7 +7720,7 @@
       '🍽️ 已解锁食材 1-5 级（40%）· 💎 钻石 +1（25%）· 💎 钻石 2-6（其余）<br>' +
       '食材会落进棋盘空格，棋盘满时自动转成 1 颗钻石；每个盒子独立判定，' +
       (kind === "skin" ? "十一款皮肤各 1%，已拥有的皮肤不会再重复抽到（改为大奖钻石）；布丁狗皮肤不在盲盒里，去游戏邮箱免费领"
-                       : "十二只伙伴：十一只各 1%、小鳄鱼 0.5%，已拥有的伙伴不会再重复抽到（改为大奖钻石），宠物只能带一个，在顶部伙伴入口的伙伴页面切换") +
+                       : "十二只伙伴：十一只各 1%、小鳄鱼 0.1%，已拥有的伙伴不会再重复抽到（改为大奖钻石），宠物只能带一个，在顶部伙伴入口的伙伴页面切换") +
       '；开 6 个就是把六个盒子全开，直接展示 6 样东西汇总</div>' +
       '<div class="gacha-btns">' +
       '<button class="big-btn green" id="gachaBtn"' + (afford1 ? "" : " disabled") + '>' +
@@ -7695,7 +7731,7 @@
   // roll + apply one gacha prize from the skin or partner pool.
   // Each skin is 1% (eleven skins); partners are 1% each (eleven
   // of them) except the crocodile at
-  // 0.5%. An already-owned one never drops again (its slot pays a
+  // 0.1%. An already-owned one never drops again (its slot pays a
   // big gem prize instead), including within the same 6-pull
   // because unlocks apply immediately.
   function rollGachaPrize(kind) {
@@ -9294,7 +9330,7 @@
       state.partnerMet = true;
       save();
       setTimeout(function () {
-        toast("🐾 商店伙伴盲盒：十一只伙伴各 1%，小鳄鱼 0.5%！");
+        toast("🐾 商店伙伴盲盒：十一只伙伴各 1%，小鳄鱼 0.1%！");
       }, 2600);
     }
   }
@@ -9633,7 +9669,7 @@
       partnerBaseIntervalSec: partnerBaseIntervalSec,
       partnerActionIntervalMs: partnerActionIntervalMs,
       partnerChanceText: partnerChanceText, partnerChains: partnerChains,
-      partnerGenId: partnerGenId, partnerGenReady: partnerGenReady, SKIN_DEFS: SKIN_DEFS, equippedSkin: equippedSkin,
+      partnerGenId: partnerGenId, partnerGenReady: partnerGenReady, findCrocOrderNeed: findCrocOrderNeed, CHAIN_GEN: CHAIN_GEN, SKIN_DEFS: SKIN_DEFS, equippedSkin: equippedSkin,
       cloudStatus: function () { return cloudStatus; },
       cloudSession: function () {
         return cloudSession && { key: cloudSession.key,
