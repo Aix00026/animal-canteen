@@ -2304,9 +2304,10 @@
   var SAVE_KEY = "merge-kitchen-public-v1";
   // bump GAME_VERSION + UPDATE_NOTES on every release: the settings page
   // shows it and entering the game pops the announcement once per version
-  var GAME_VERSION = "5.3.0";
+  var GAME_VERSION = "5.3.1";
   var UPDATE_NOTES = [
-    "🎁 棋盘合成偶尔掉的奖励改啦：随机给钻石或体力，各一半机会，合成等级越高给得越多"
+    "🎁 合成奖励概率改成 5%，随机给钻石或体力，最低给 10，合成等级越高给得越多",
+    "⚡ 商店体力新增 1000 钻换 500 体力档"
   ];
   var STAMINA_CAP = 120;
 
@@ -5585,18 +5586,17 @@
     bumpTask("merge", newLv);
     checkAchievements();
     selected = toIdx;
-    // occasional merge bonus (5.3.0): 10% chance, half gems / half stamina,
-    // amount grows a little with the merged level
+    // occasional merge bonus (5.3.1): 5% chance, half gems / half stamina,
+    // minimum 10 either way, amount grows a little with the merged level
     var bonusText = null, bonusColor = "#e0459b";
-    if (Math.random() < 0.10) {
+    if (Math.random() < 0.05) {
+      var bonusAmt = 10 + Math.floor((newLv - 1) / 5) * 5; // lv1-5:+10, 6-10:+15, 11-15:+20
       if (Math.random() < 0.5) {
-        var bonusGems = 1 + Math.floor(newLv / 5); // lv1-4:+1, 5-9:+2, 10-14:+3, 15:+4
-        state.gems += bonusGems;
-        bonusText = "💎+" + bonusGems;
+        state.gems += bonusAmt;
+        bonusText = "💎+" + bonusAmt;
       } else {
-        var bonusStamina = 3 + Math.floor(newLv / 3); // lv1-2:+3 ... lv15:+8
-        state.stamina += bonusStamina;
-        bonusText = "⚡+" + bonusStamina;
+        state.stamina += bonusAmt;
+        bonusText = "⚡+" + bonusAmt;
         bonusColor = "#f59e0b";
       }
     }
@@ -7744,7 +7744,8 @@
   var SHOP = [
     { emoji: "⚡", name: "体力小补给", desc: "立刻补充 30 点体力", cost: 100, stamina: 30 },
     { emoji: "🔋", name: "体力中礼包", desc: "立刻补充 100 点体力", cost: 300, stamina: 100 },
-    { emoji: "🚀", name: "体力大礼包", desc: "立刻补充 200 点体力", cost: 500, stamina: 200 }
+    { emoji: "🚀", name: "体力大礼包", desc: "立刻补充 200 点体力", cost: 500, stamina: 200 },
+    { emoji: "🌟", name: "体力豪华礼包", desc: "立刻补充 500 点体力", cost: 1000, stamina: 500 }
   ];
   var SHOP_TABS = [
     { id: "stamina", label: "⚡ 体力" },
