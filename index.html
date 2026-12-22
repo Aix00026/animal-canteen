@@ -2183,9 +2183,11 @@
         bo.gems = Math.min(25, typeof bo.gems === "number" ? bo.gems : 25); // 4.1 cap
       }
     } else s.bigOrder = null;
-    // 3.8: pending big-order offer + refresh lock (a finished /
-    // declined / timed-out order locks the slot for a random 2-5
-    // minutes, then a new offer lights up in place; no daily cap)
+    // 4.2: no accept step / no popup. A legacy pending offer from an
+    // old save becomes the active big order immediately, deliverable
+    // straight on the permanent banner; finished / timed-out orders
+    // lock the slot for a random 2-5 minutes, then a new order lights
+    // up in place already active (no daily cap).
     if (typeof s.bigNextAt !== "number" || !(s.bigNextAt >= 0)) s.bigNextAt = 0;
     if (!s.bigOrder && !s.bigOffer && s.bigNextAt > Date.now() + 5 * 60 * 1000) {
       s.bigNextAt = Date.now() + bigRefreshWaitMs(); // old 45-min cooldown save
@@ -2194,14 +2196,15 @@
     if (typeof s.bigOfferCount !== "number" || s.bigOfferCount < 0) s.bigOfferCount = 0;
     if (s.bigOffer) {
       var bof = s.bigOffer;
-      if (!bof || !Array.isArray(bof.items) || !bof.items.length) {
-        s.bigOffer = null;
-      } else {
+      s.bigOffer = null;
+      if (!s.bigOrder && bof && Array.isArray(bof.items) && bof.items.length) {
         bof.items = normalizeOrderItems(bof);
         bof.submitted = bof.items.map(function () { return false; });
         if (!CUSTOMER_BY_ID[bof.customer]) bof.customer = pickCustomerId([]);
         bof.gems = Math.min(25, typeof bof.gems === "number" ? bof.gems : 25); // 4.1 cap
-        delete bof.expiresAt; // countdown starts on accept, not on offer
+        bof.expiresAt = Date.now() + 10 * 60 * 1000;
+        bof.day = s.day;
+        s.bigOrder = bof;
       }
     } else s.bigOffer = null;
     // decor is retired: strip it from old saves entirely
@@ -3649,13 +3652,14 @@
       submitted: items.map(function () { return false; }),
       gems: gems,
       customer: pickCustomerId(state.orders.map(function (o) { return o.customer; })),
-      day: day // expiresAt is set when the offer is accepted
+      day: day // expiresAt is set when the order spawns (active at once)
     };
   }
-  var BIG_ORDER_MS = 10 * 60 * 1000;          // 10 min to deliver once accepted
-  // 3.8: after an order is finished / declined / timed out, the slot
-  // stays grey-locked for a random 2-5 minutes, then a new offer
-  // lights up in the same place. No daily cap, no popup.
+  var BIG_ORDER_MS = 10 * 60 * 1000;          // 10 min to deliver from spawn
+  // 4.2: after an order is finished / timed out, the slot stays
+  // grey-locked for a random 2-5 minutes, then a new order lights up
+  // in the same place already active. No daily cap, never a popup:
+  // drag items straight onto the banner to deliver.
   function bigRefreshWaitMs() { return (2 + Math.random() * 3) * 60 * 1000; }
   function lockBigOrder() {
     var wait = bigRefreshWaitMs();
@@ -3673,24 +3677,21 @@
     sec = Math.max(0, sec);
     return Math.floor(sec / 60) + ":" + String(sec % 60).padStart(2, "0");
   }
-  function bigWantsHTML(order) {
-    var m = matchOrder(order);
-    return '<div class="bo-wants">' + m.items.map(function (it, ii) {
-      var info = chainItem(it.chain, it.lv);
-      return '<div class="want-item ' + (m.submitted[ii] ? "got" : "missing") + '">' +
-        '<span class="w-check">✓</span><div class="w-emoji">' + info[0] + '</div>' +
-        '<div class="w-name">' + info[1] + '</div><div class="w-lv">' + it.lv + '级</div></div>';
-    }).join("") + '</div>';
-  }
-  // 3.8: a new big order never pops up and never moves anything: the
-  // permanent topbar slot simply lights up as a fresh offer. Tapping
-  // the slot shows the detail / accept panel.
+  // 4.2: a new big order never pops up and needs no accept tap: it
+  // spawns already active in the permanent banner slot, and items can
+  // be dragged straight onto the banner (or selected, then the banner
+  // tapped) to deliver. Tapping the banner never opens a modal.
   function maybeSpawnBigOrder(force) {
     ensureFeatures(state);
     if (!currentUser) return false;
-    if (state.bigOrder || state.bigOffer) return false;
+    if (state.bigOrder) return false;
     if (!force && Date.now() < (state.bigNextAt || 0)) return false;
-    state.bigOffer = makeBigOrder();
+    var bo = makeBigOrder();
+    bo.submitted = bo.items.map(function () { return false; });
+    bo.expiresAt = Date.now() + BIG_ORDER_MS;
+    bo.day = state.day;
+    state.bigOrder = bo;
+    state.bigOffer = null;
     state.bigOrderDay = state.day;
     if (!force) {
       state.bigOfferCount = bigOffersToday() + 1;
@@ -3699,78 +3700,10 @@
     save(); renderAll();
     if (document.visibilityState !== "hidden" &&
         !$("overlay").classList.contains("show")) {
-      toast("🍖 新限时大单刷新啦！点限时单横条查看接单");
+      toast("🍖 新限时大单来啦！直接把食材拖到限时单横条上提交");
       sfx("day"); vibrate([40, 60, 40]);
     }
     return true;
-  }
-  function openBigOfferModal() {
-    var offer = state.bigOffer;
-    if (!offer) return;
-    var cust = customerOf(offer);
-    openModal(
-      '<h2>🍖 大胃王限时大单</h2>' +
-      '<div class="bo-hero"><div class="bo-avatar-lg">' + customerSVG(cust) + '</div>' +
-      '<div class="bo-cust">大胃王' + cust.name + '饿啦，想吃这些！</div></div>' +
-      bigWantsHTML(offer) +
-      '<div class="bo-reward-line">交齐奖励 💎' + offer.gems + '</div>' +
-      '<div class="bo-hint">接受后开始 10 分钟倒计时，把食材拖到限时单横条上提交。<br>' +
-      '先不要的话限时单会变灰锁住，2-5 分钟后刷新新单；点弹窗外可以稍后再决定。</div>' +
-      '<div class="close-row"><button class="big-btn ghost" id="boDecline">先不要</button>' +
-      '<button class="big-btn green" id="boAccept">接受订单</button></div>');
-    $("boAccept").addEventListener("click", acceptBigOffer);
-    $("boDecline").addEventListener("click", declineBigOffer);
-  }
-  function acceptBigOffer() {
-    var bo = state.bigOffer;
-    if (!bo) { closeModal(); return; }
-    state.bigOffer = null;
-    bo.submitted = bo.items.map(function () { return false; });
-    bo.expiresAt = Date.now() + BIG_ORDER_MS;
-    bo.day = state.day;
-    state.bigOrder = bo;
-    closeModal(); save(); renderAll();
-    toast("🍖 已接受大单！10 分钟内把食材拖到限时单横条上提交");
-    sfx("pop"); vibrate([30, 40, 30]);
-  }
-  function declineBigOffer() {
-    if (!state.bigOffer) { closeModal(); return; }
-    state.bigOffer = null;
-    var wait = lockBigOrder();
-    closeModal(); save(); renderAll();
-    toast("🔒 限时单已锁住，" + fmtBigWait(wait) + "后刷新新单");
-    sfx("click");
-  }
-  function openBigDetailModal() {
-    var bo = state.bigOrder;
-    if (!bo) return;
-    var cust = customerOf(bo);
-    var m = matchOrder(bo);
-    var sec = Math.ceil(Math.max(0, bo.expiresAt - Date.now()) / 1000);
-    var selCell = selected >= 0 ? state.board[selected] : null;
-    var selFits = !!(selCell && findWantSlot(bo, selCell) >= 0);
-    openModal(
-      '<span id="boDetailMark" hidden></span>' +
-      '<h2>🍖 大胃王' + cust.name + '</h2>' +
-      '<div class="bo-hero"><div class="bo-avatar-lg">' + customerSVG(cust) + '</div></div>' +
-      bigWantsHTML(bo) +
-      '<div class="bo-reward-line">交齐奖励 💎' + bo.gems + '</div>' +
-      '<div class="bo-hint">剩余 <b id="bigDetailTime">' + fmtBigTime(sec) + '</b> · 还差 ' +
-      (m.items.length - m.got) + ' 样<br>把食材拖到限时单横条上提交，或先选中食材再点限时单。</div>' +
-      '<div class="close-row">' +
-      (selFits ? '<button class="big-btn green" id="boSubmitSel">提交选中的' +
-        chainItem(selCell.chain, selCell.lv)[1] + '</button>' : '') +
-      '<button class="big-btn ghost" id="boDetailClose">关闭</button></div>');
-    $("boDetailClose").addEventListener("click", closeModal);
-    if (selFits) $("boSubmitSel").addEventListener("click", function () {
-      var fromBoard = selected;
-      var cell = state.board[fromBoard];
-      if (!cell || !state.bigOrder) { closeModal(); return; }
-      submitCellToBigOrder(cell, function () {
-        state.board[fromBoard] = null; selected = -1;
-      });
-      if (state.bigOrder) openBigDetailModal(); // refresh progress
-    });
   }
   function completeBigOrder(rect) {
     var bo = state.bigOrder;
@@ -3792,7 +3725,6 @@
     gainAffection(bo.customer, rect);
     state.bigOrder = null;
     var wait = lockBigOrder();
-    if ($("boDetailMark")) closeModal();
     sfx("gem"); vibrate([40, 60, 40, 60, 80]);
     if (!advanceDayIfQuotaMet(false)) {
       toast("🎉 大胃王订单完成！" + cust.name + "吃得超满足 💎+" + bo.gems +
@@ -3823,7 +3755,6 @@
       if (left <= 0) {
         state.bigOrder = null;
         var wait = lockBigOrder();
-        if ($("boDetailMark")) closeModal();
         save(); renderAll();
         toast("🍖 大胃王等太久先走啦，不扣任何东西 · 🔒 " +
           fmtBigWait(wait) + "后刷新新单");
@@ -3832,11 +3763,9 @@
       var sec = Math.ceil(left / 1000);
       var el = $("bigOrderTime");
       if (el) el.textContent = fmtBigTime(sec);
-      var det = $("bigDetailTime");
-      if (det) det.textContent = fmtBigTime(sec);
       return;
     }
-    if (state.bigOffer) return; // fresh offer lit in place, waiting for a tap
+    if (state.bigOffer) { ensureFeatures(state); renderAll(); return; } // legacy offer -> active order
     // grey-locked: count down to the next refresh, then light up in place
     var leftNext = (state.bigNextAt || 0) - Date.now();
     if (leftNext <= 0) { maybeSpawnBigOrder(false); return; }
@@ -4116,18 +4045,7 @@
   function renderBigOrder() {
     var el = $("bigOrder");
     if (!el) return;
-    var bo = state.bigOrder, offer = state.bigOffer;
-    if (!bo && offer) {
-      var oc = customerOf(offer);
-      el.className = "big-order show offer";
-      el.setAttribute("aria-label", "有新的大胃王限时大单，点开查看并决定接不接");
-      el.innerHTML = '<span class="bo-avatar">' + customerSVG(oc) + '</span>' +
-        '<span class="bo-main"><span class="bo-name">大胃王' + oc.name + '</span>' +
-        '<span class="bo-sub">🍖 新限时单 · 点开接单</span></span>' +
-        bigBarWantsHTML(offer) +
-        '<span class="bo-reward">💎' + offer.gems + '</span>';
-      return;
-    }
+    var bo = state.bigOrder;
     if (bo) {
       var cust = customerOf(bo);
       var m = matchOrder(bo);
@@ -4135,7 +4053,7 @@
       el.className = "big-order show";
       el.setAttribute("aria-label", "大胃王" + cust.name + "的限时订单，还差 " +
         (m.items.length - m.got) + " 样，剩余 " + fmtBigTime(sec) +
-        "，奖励 " + bo.gems + " 钻石，把物品拖到这里提交，点开看详情");
+        "，奖励 " + bo.gems + " 钻石，把物品拖到这里直接提交");
       el.innerHTML = '<span class="bo-avatar">' + customerSVG(cust) + '</span>' +
         '<span class="bo-main"><span class="bo-name">大胃王' + cust.name + '</span>' +
         '<span class="bo-sub">⏰ <span id="bigOrderTime">' + fmtBigTime(sec) + '</span></span></span>' +
@@ -4323,8 +4241,7 @@
     if (!s || !Array.isArray(s.orders)) return;
     var day = s.day || 1;
     var needsFix = s.orders.some(function (o) { return orderNeedsLockedChain(o, day); }) ||
-      (s.bigOrder && orderNeedsLockedChain(s.bigOrder, day)) ||
-      (s.bigOffer && orderNeedsLockedChain(s.bigOffer, day));
+      (s.bigOrder && orderNeedsLockedChain(s.bigOrder, day));
     if (!needsFix) return;
     // makeOrder/makeBigOrder read the global state; point it at the
     // save being loaded (load()'s caller assigns the same object).
@@ -4345,13 +4262,6 @@
       freshBig.expiresAt = oldBig.expiresAt; // keep the original deadline
       freshBig.submitted = oldBig.submitted;
       s.bigOrder = freshBig;
-    }
-    if (s.bigOffer && orderNeedsLockedChain(s.bigOffer, day)) {
-      var oldOffer = s.bigOffer;
-      var freshOffer = makeBigOrder();
-      freshOffer.customer = oldOffer.customer;
-      freshOffer.gems = oldOffer.gems;
-      s.bigOffer = freshOffer;
     }
   }
   /* ---------- drag ghost helpers ---------- */
@@ -5077,7 +4987,6 @@
 
   $("bigOrder").addEventListener("click", function () {
     lastInteract = Date.now();
-    if (!state.bigOrder && state.bigOffer) { openBigOfferModal(); sfx("click"); return; }
     if (!state.bigOrder) {
       var leftNext = Math.max(0, (state.bigNextAt || 0) - Date.now());
       toast(leftNext > 0
@@ -5094,7 +5003,11 @@
       });
       return;
     }
-    openBigDetailModal();
+    // no popup: the banner itself is the delivery target
+    var bm = matchOrder(state.bigOrder);
+    toast(cell
+      ? "🍖 大单不需要这个哦，还差 " + (bm.items.length - bm.got) + " 样"
+      : "🍖 把食材拖到限时单横条上直接提交，还差 " + (bm.items.length - bm.got) + " 样");
     sfx("click");
   });
 
@@ -6157,7 +6070,7 @@
       '<div class="guide-step"><div class="g-emoji">🐰</div><div class="g-text"><b>拖动提交订单</b><br>把做好的菜品从棋盘拖到上方订单卡上松手提交，拖对了订单会收走并打勾变亮，拖错会弹回来；多件订单一样一样拖上去，全部提交完就发钻石奖励。天数越高小动物一次要的样数越多（后面最多 6 样）、等级越高、奖励越丰厚；交满当天订单数（进度条 x/所需，第 1 天 3 单、之后越来越多）进入下一天领随机奖励，大胃王大单也算 1 单；点左上角「天数」做每日任务，第 10、20、30…天还有大礼包！</div></div>' +
       '<div class="guide-step"><div class="g-emoji">💎📦</div><div class="g-text"><b>泡泡和木箱</b><br>钻石泡泡点一下领 1 颗钻石，合成偶尔也会掉 1 颗；木箱多点几次能开出奖励。不想要的物品拖到上方红色小垃圾桶🗑️，松手就能卖钻石；先点选物品再点垃圾桶也可以卖。</div></div>' +
       '<div class="guide-step"><div class="g-emoji">🔓❤️</div><div class="g-text"><b>棋盘解锁与好感</b><br>棋盘一开始只有上面 3 行能用，之后第 3、5、8、11、15 天各解锁一行，第 20 天 9 行全开，不用花钻石买格子。常给同一只小动物交单会涨好感，在「图鉴」的「好感」页签里看。合成还有 5% 概率暴击跳 2 级！</div></div>' +
-      '<div class="guide-step"><div class="g-emoji">🍖🎉</div><div class="g-text"><b>盲盒与活动</b><br>订单奖励固定（每单最多 10 钻），卡上写多少钻交完就给多少，不会因为交得慢变少。大胃王限时大单常驻顶栏不会动：刷新时原地亮起「新限时单」，点开接单后 10 分钟内把食材拖到限时单上交齐拿奖励（最多 25 钻）；做完、放弃或超时后它会变灰锁住并倒计时，2-5 分钟后刷新新单。商店分体力、盲盒、装修、充值四栏，盲盒有六个印着动物食堂的盒子，点哪个开哪个，开 1 个 100 钻、开 10 个 900 钻，装修页 Hello Kitty 皮肤、库洛米皮肤和大耳狗皮肤都上锁，只能靠开盲盒（每个各 5%），开出永久解锁可装备/卸下，三款皮肤互斥、卸下恢复四季主题，换皮肤存档互通进度不变；开 10 个直接展示 10 样东西汇总；棋盘两边的花带会跟着设置里的四季主题变样；每天点顶栏「活动」签到和做季节活动，每日任务里有 1 个高奖励挑战任务，图鉴里还有成就和称号可以领！顶栏左边小格子里是体力和钻石，点 + 号去商店对应页。</div></div>' +
+      '<div class="guide-step"><div class="g-emoji">🍖🎉</div><div class="g-text"><b>盲盒与活动</b><br>订单奖励固定（每单最多 10 钻），卡上写多少钻交完就给多少，不会因为交得慢变少。大胃王限时大单常驻顶栏不会动：刷新时原地亮起、不用点开接单，10 分钟内直接把食材拖到限时单横条上交齐拿奖励（最多 25 钻）；做完或超时后它会变灰锁住并倒计时，2-5 分钟后刷新新单。商店分体力、盲盒、装修、充值四栏，盲盒有六个印着动物食堂的盒子，点哪个开哪个，开 1 个 100 钻、开 10 个 900 钻，装修页 Hello Kitty 皮肤、库洛米皮肤和大耳狗皮肤都上锁，只能靠开盲盒（每个各 5%），开出永久解锁可装备/卸下，三款皮肤互斥、卸下恢复四季主题，换皮肤存档互通进度不变；开 10 个直接展示 10 样东西汇总；棋盘两边的花带会跟着设置里的四季主题变样；每天点顶栏「活动」签到和做季节活动，每日任务里有 1 个高奖励挑战任务，图鉴里还有成就和称号可以领！顶栏左边小格子里是体力和钻石，点 + 号去商店对应页。</div></div>' +
       '<div class="guide-step"><div class="g-emoji">🐾</div><div class="g-text"><b>伙伴红豆与小咪</b><br>商店「盲盒」有 3% 概率开出小熊猫伙伴红豆、1% 概率开出小猫咪伙伴小咪，抽中永久解锁，已拥有的伙伴和皮肤不会再重复抽到。宠物只能带一个，在伙伴面板切换。它站在棋盘外（可以拖动换位置），自动把一对低 2 级的同级食材合成升级，速度随饥饿值变：51-100 每 2 秒一对、31-50 每 4 秒、21-30 每 6 秒、20 及以下每 8 秒；小咪还会把能满足订单的物品自动帮你上交。它有饥饿值（100，每分钟 -5，头顶小条显示），拖食材喂它（拖到它身上或「伙伴」按钮上）按等级恢复饥饿；低于 30 会喊饿，20 及以下会每 30 秒偷吃一个低级食材，喂一点抬回 20 以上就不偷、速度也变快。</div></div>' +
       '<div class="close-row" style="position:sticky;bottom:-14px;padding:10px 0 14px;margin-top:8px"><button class="big-btn green" id="guideStart">开始做菜！</button></div>'
     );
@@ -8099,8 +8012,6 @@
       spawnBigOrder: function () { return maybeSpawnBigOrder(true); },
       bigRefreshWaitMs: bigRefreshWaitMs, lockBigOrder: lockBigOrder,
       renderBigOrder: renderBigOrder,
-      acceptBigOffer: acceptBigOffer, declineBigOffer: declineBigOffer,
-      openBigOfferModal: openBigOfferModal, openBigDetailModal: openBigDetailModal,
       openSignin: openSignin, openActivity: openActivity, openAffection: openAffection,
       openShop: openShop, openAtlas: openAtlas, openRecharge: openRecharge, openTasks: openTasks,
       cellUnlocked: cellUnlocked, rowUnlockDay: rowUnlockDay, nextRowUnlockDay: nextRowUnlockDay,
