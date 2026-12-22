@@ -2304,9 +2304,9 @@
   var SAVE_KEY = "merge-kitchen-public-v1";
   // bump GAME_VERSION + UPDATE_NOTES on every release: the settings page
   // shows it and entering the game pops the announcement once per version
-  var GAME_VERSION = "5.2.4";
+  var GAME_VERSION = "5.2.5";
   var UPDATE_NOTES = [
-    "📈 第15天起普通订单奖励最高 💎25，限时订单最高 💎100"
+    "🎁 7天新人领取奖励大升级：第1天 💎1000、第2天 💎2000、第3天 💎3000、第4天 💎4000、第5天 💎5000、第6天 💎6000、第7天 💎7000"
   ];
   var STAMINA_CAP = 120;
 
@@ -2954,14 +2954,14 @@
     { lv: 10, gems: 30, title: "炉火纯青" },
     { lv: 15, gems: 80, title: "传说主厨" }
   ];
-  var SIGNIN_REWARDS = [ // 4.1: stamina days pay 1 gem instead
-    [{ type: "gems", amt: 1 }],
-    [{ type: "gems", amt: 10 }],
-    [{ type: "gems", amt: 1 }],
-    [{ type: "gems", amt: 20 }],
-    [{ type: "item", lv: 5 }],
-    [{ type: "gems", amt: 31 }],
-    [{ type: "gems", amt: 61 }, { type: "item", lv: 7 }]
+  var SIGNIN_REWARDS = [ // 5.2.5: 7-day newcomer rewards, gems only
+    [{ type: "gems", amt: 1000 }],
+    [{ type: "gems", amt: 2000 }],
+    [{ type: "gems", amt: 3000 }],
+    [{ type: "gems", amt: 4000 }],
+    [{ type: "gems", amt: 5000 }],
+    [{ type: "gems", amt: 6000 }],
+    [{ type: "gems", amt: 7000 }]
   ];
   var LOTTERY_PRIZES = [ // 5.2.2 daily wheel, weights sum to 100
     { type: "gems", amt: 5, weight: 22, label: "💎5" },
@@ -6695,7 +6695,7 @@
     return '<div class="activity-signin-title">🎁 每日签到</div>' +
       '<div class="sub" style="margin-bottom:8px">' +
       (pending
-        ? '今天是连签第 ' + (todayIdx + 1) + ' 天，点下面按钮领取；连签 7 天有大礼包，断签从第 1 天重新算'
+        ? '今天是连签第 ' + (todayIdx + 1) + ' 天，点下面按钮领取；7天新人奖励一天比一天多，断签从第 1 天重新算'
         : '今天已经签到啦，明天再来领第 ' + ((todayIdx + 1) % 7 + 1) + ' 天奖励') +
       '</div><div class="signin-grid">' + cells + '</div>';
   }
