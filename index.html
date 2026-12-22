@@ -464,14 +464,15 @@
   }
   /* The board is ALWAYS sized from the height actually available
      (7 cols x 9 rows, square cells) so it fills the width without
-     ever going flat. 4.2: cells enlarged — side gutters slimmed to
-     4px a side and only a slim strip reserved at the bottom for the
+     ever going flat. 5.0: side flower bands restored and filled —
+     21px gutters a side hold dense skin/season flowers; only a slim
+     strip reserved at the bottom for the
      seasonal scene band (rows above the board compressed too).
      This must not be gated on aspect ratio: in the public link the
      muse.ai header shortens the viewport and an aspect gate would
      let the board stretch. */
   .board {
-    width: min(calc(100% - 8px), calc(max(0px, 100cqh - 42px) * 7 / 9));
+    width: min(calc(100% - 42px), calc(max(0px, 100cqh - 42px) * 7 / 9));
     height: auto; aspect-ratio: 7 / 9; margin: 0 auto;
     display: grid; gap: 1.5px;
     grid-template-columns: repeat(7, minmax(0, 1fr)); grid-template-rows: repeat(9, minmax(0, 1fr));
@@ -788,16 +789,16 @@
   .board-frame{position:relative;z-index:1}
   #flowerBands{position:absolute;inset:0;pointer-events:none;z-index:3;overflow:hidden}
   .flower-band{position:absolute;top:0;bottom:0}
-  .flower-band .vine{position:absolute;left:50%;top:6px;bottom:6px;width:3px;margin-left:-1.5px;border-radius:3px;opacity:.55}
+  .flower-band .vine{position:absolute;left:50%;top:4px;bottom:4px;width:4px;margin-left:-2px;border-radius:4px;opacity:.7}
   body[data-theme="spring"] .flower-band .vine{background:linear-gradient(180deg,#7ecb6f,#4da653)}
   body[data-theme="summer"] .flower-band .vine{background:linear-gradient(180deg,#3fbfae,#1f8a7a)}
   body[data-theme="autumn"] .flower-band .vine{background:linear-gradient(180deg,#d98a3d,#a85b1f)}
   body[data-theme="winter"] .flower-band .vine{background:linear-gradient(180deg,#7fb8d9,#4a7fa5)}
-  .fb-flower{position:absolute;left:50%;line-height:1;transform:translate(-50%,-50%);
-    filter:drop-shadow(0 2px 2px rgba(90,50,10,.35));animation:fbSway 3.2s ease-in-out infinite alternate}
+  .fb-flower{position:absolute;left:50%;line-height:1;transform:translate(calc(-50% + var(--fx,0px)),-50%);
+    filter:drop-shadow(0 2px 3px rgba(90,50,10,.4));animation:fbSway 3.2s ease-in-out infinite alternate}
   body[data-theme="autumn"] .fb-flower{filter:sepia(.35) saturate(1.5) hue-rotate(-12deg) drop-shadow(0 2px 2px rgba(90,50,10,.35))}
   body[data-theme="winter"] .fb-flower{filter:brightness(1.12) saturate(.75) drop-shadow(0 2px 2px rgba(60,90,120,.4))}
-  @keyframes fbSway{from{transform:translate(calc(-50% - 2px),-50%) rotate(-7deg)}to{transform:translate(calc(-50% + 2px),-50%) rotate(7deg)}}
+  @keyframes fbSway{from{transform:translate(calc(-50% + var(--fx,0px) - 2px),-50%) rotate(-8deg)}to{transform:translate(calc(-50% + var(--fx,0px) + 2px),-50%) rotate(8deg)}}
   @media (prefers-reduced-motion:reduce){.fb-flower,.gacha-egg.shaking{animation:none}}
   /* ---- 2.6: gacha / achievements / season event ---- */
   .order .reward{padding:1px 4px;font-size:10.5px}
@@ -1768,6 +1769,164 @@
   body.skin-kuromi .farm-coop{background:rgba(59,29,82,.92);border-color:#c084fc}
   body.skin-kuromi .farm-coop .coop-name{color:#f3e8ff}
   body.skin-kuromi .farm-coop .coop-desc{color:#d8b4fe}
+
+  /* ---- 5.0: wheel / dorm / furniture / farm delivery / level drag+deco ---- */
+  #mainNav button{font-size:12.5px;padding:4px 1px 5px}
+  .wheel-box{text-align:center;background:rgba(255,255,255,.75);border:2.5px solid #f0cf9c;border-radius:20px;
+    padding:14px 10px 12px;margin:12px 0;box-shadow:inset 0 2px 3px #fff,0 5px 12px rgba(200,150,30,.25)}
+  .wheel-title{font-family:"ZCOOL KuaiLe",sans-serif;font-size:21px;color:#b05e0e}
+  .wheel-desc{font-size:12.5px;font-weight:800;color:#a06a28;line-height:1.55;margin:2px 0 10px}
+  .wheel-wrap{position:relative;width:216px;height:216px;margin:0 auto}
+  .wheel-pointer{position:absolute;left:50%;top:-7px;transform:translateX(-50%);z-index:3;font-size:26px;
+    filter:drop-shadow(0 3px 3px rgba(160,90,20,.5))}
+  .wheel-disc{position:absolute;inset:0;border-radius:50%;border:7px solid #fff3d6;
+    box-shadow:0 10px 22px rgba(180,110,40,.4),inset 0 0 0 3px #f0bd76;
+    background:conic-gradient(#ffd93d 0 45deg,#ff9eb8 45deg 90deg,#8ce99a 90deg 135deg,#74c0fc 135deg 180deg,
+      #ffa94d 180deg 225deg,#e599f7 225deg 270deg,#63e6be 270deg 315deg,#ffc9c9 315deg 360deg);
+    transition:transform 4.2s cubic-bezier(.12,.8,.08,1)}
+  .wheel-disc .w-label{position:absolute;left:50%;top:50%;width:64px;margin-left:-32px;text-align:center;
+    font-size:14px;font-weight:900;color:#6b3f1d;text-shadow:0 1px 0 rgba(255,255,255,.85);line-height:1.25}
+  .wheel-hub{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;width:52px;height:52px;
+    border-radius:50%;background:linear-gradient(180deg,#fffdf4,#ffe9c4);border:3px solid #f0bd76;
+    display:grid;place-items:center;font-size:24px;box-shadow:0 4px 10px rgba(180,110,40,.4)}
+  .wheel-btn{margin-top:12px;border:2px solid #fff;cursor:pointer;border-radius:999px;padding:11px 30px;
+    font-family:inherit;font-size:16px;font-weight:900;color:#fff;
+    background:linear-gradient(180deg,#ffb254,#f5821f);box-shadow:0 4px 0 rgba(180,90,20,.6);
+    text-shadow:0 1px 2px rgba(140,60,0,.5)}
+  .wheel-btn:active{transform:translateY(3px);box-shadow:none}
+  .wheel-btn:disabled{opacity:.55;cursor:default}
+  @media (prefers-reduced-motion:reduce){.wheel-disc{transition-duration:.01s}}
+  body.skin-kuromi .wheel-box{background:rgba(59,29,82,.92);border-color:#c084fc}
+  body.skin-kuromi .wheel-title{color:#f3e8ff}
+  body.skin-kuromi .wheel-desc{color:#d8b4fe}
+
+  .dorm-rent-bar{display:flex;align-items:center;gap:9px;background:rgba(255,255,255,.88);
+    border:2.5px solid #ffd93d;border-radius:18px;padding:10px 13px;margin:0 0 12px;
+    box-shadow:inset 0 2px 3px #fff,0 5px 12px rgba(200,150,30,.3)}
+  .dorm-rent-bar .dr-info{flex:1;min-width:0;font-size:13px;font-weight:900;color:#7a4512;line-height:1.5}
+  .dorm-rooms{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 12px}
+  .dorm-room-card{position:relative;border:2.5px solid #f0cf9c;cursor:pointer;border-radius:16px;
+    padding:8px 4px 7px;font-family:inherit;background:rgba(255,255,255,.88);color:#8a5520;text-align:center;
+    box-shadow:inset 0 2px 3px #fff,0 3px 0 rgba(190,120,50,.4)}
+  .dorm-room-card.sel{border-color:#51cf66;background:linear-gradient(180deg,#f0fff2,#d8f7dc);
+    box-shadow:0 0 0 2px rgba(81,207,102,.55),0 3px 0 rgba(47,158,68,.5)}
+  .dorm-room-card.locked{opacity:.82;background:rgba(240,235,225,.9)}
+  .dorm-room-card .dr-ava{width:44px;height:44px;margin:0 auto}
+  .dorm-room-card .dr-ava svg{width:100%;height:100%}
+  .dorm-room-card .dr-name{font-size:12px;font-weight:900;line-height:1.3}
+  .dorm-room-card .dr-meta{font-size:10.5px;font-weight:800;opacity:.9;line-height:1.35}
+  .dorm-room-card .dr-rent{position:absolute;top:-7px;right:-4px;font-size:10px;font-weight:900;color:#fff;
+    background:linear-gradient(180deg,#69db7c,#2f9e44);border:2px solid #fff;border-radius:999px;
+    padding:0 7px;line-height:1.6;box-shadow:0 2px 5px rgba(30,130,55,.5)}
+  .dorm-scene{position:relative;border-radius:20px;padding:12px 10px 10px;margin:0 0 12px;overflow:hidden;
+    border:3px solid rgba(255,255,255,.9);
+    background:linear-gradient(180deg,#ffeef6 0 62%,#f7c98b 62% 100%);
+    box-shadow:0 10px 24px rgba(180,110,40,.3),inset 0 3px 6px rgba(255,255,255,.85)}
+  body[data-theme="spring"] .dorm-scene{background:linear-gradient(180deg,#eefbe0 0 62%,#cdeea6 62% 100%)}
+  body[data-theme="summer"] .dorm-scene{background:linear-gradient(180deg,#dff7f2 0 62%,#a8e6dd 62% 100%)}
+  body[data-theme="autumn"] .dorm-scene{background:linear-gradient(180deg,#fff0d9 0 62%,#f2c184 62% 100%)}
+  body[data-theme="winter"] .dorm-scene{background:linear-gradient(180deg,#eaf6ff 0 62%,#cfeaff 62% 100%)}
+  body.skin-kitty .dorm-scene{background:linear-gradient(180deg,#fff0f6 0 62%,#ffb7cd 62% 100%)}
+  body.skin-kuromi .dorm-scene{background:linear-gradient(180deg,#4b2566 0 62%,#2a1638 62% 100%)}
+  body.skin-cinnamoroll .dorm-scene{background:linear-gradient(180deg,#eef8ff 0 62%,#bfe6ff 62% 100%)}
+  .dorm-scene-head{display:flex;align-items:center;gap:9px;margin-bottom:9px}
+  .dorm-scene-head .ds-ava{width:52px;height:52px;flex:0 0 auto;filter:drop-shadow(0 4px 5px rgba(120,70,20,.35))}
+  .dorm-scene-head .ds-ava svg{width:100%;height:100%}
+  .dorm-scene-head .ds-info{flex:1;min-width:0;font-size:13px;font-weight:900;color:#7a4512;line-height:1.5}
+  body.skin-kuromi .dorm-scene-head .ds-info{color:#f3e8ff}
+  .dorm-slots{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+  .dorm-slot{border:2px dashed rgba(190,140,70,.55);cursor:pointer;border-radius:14px;padding:7px 2px 5px;
+    font-family:inherit;background:rgba(255,255,255,.55);color:#8a5520;text-align:center;min-height:76px}
+  .dorm-slot.filled{border-style:solid;border-color:#fff;background:rgba(255,255,255,.92);
+    box-shadow:0 4px 9px rgba(160,100,30,.25),inset 0 2px 3px #fff}
+  .dorm-slot.sel{box-shadow:0 0 0 3px rgba(81,207,102,.75)}
+  .dorm-slot .ds-emoji{display:block;font-size:31px;line-height:1.25;filter:drop-shadow(0 3px 3px rgba(120,70,20,.3))}
+  .dorm-slot.empty .ds-emoji{opacity:.32;filter:grayscale(.6)}
+  .dorm-slot .ds-name{display:block;font-size:10.5px;font-weight:900;line-height:1.3}
+  .dorm-slot .ds-cat{display:block;font-size:9.5px;font-weight:800;opacity:.75;line-height:1.3}
+  .furn-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+  .furn-tab{border:2px solid #f0cf9c;cursor:pointer;border-radius:999px;padding:6px 12px;font-family:inherit;
+    font-size:13px;font-weight:900;color:#8a5520;background:rgba(255,255,255,.88);
+    box-shadow:0 3px 0 rgba(190,120,50,.4)}
+  .furn-tab.active{color:#fff;border-color:#fff;background:linear-gradient(180deg,#ffb254,#f5821f);
+    box-shadow:0 3px 0 rgba(180,90,20,.6);text-shadow:0 1px 2px rgba(140,60,0,.5)}
+  .furn-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .furn-card{border:2.5px solid #f0cf9c;cursor:pointer;border-radius:16px;padding:9px 4px 8px;
+    font-family:inherit;color:#8a5520;text-align:center;position:relative;
+    box-shadow:inset 0 2px 3px #fff,0 3px 0 rgba(190,120,50,.4)}
+  .furn-card:active{transform:scale(.96)}
+  .furn-card .f-emoji{display:block;font-size:36px;line-height:1.3;filter:drop-shadow(0 4px 4px rgba(120,70,20,.3))}
+  .furn-card .f-name{display:block;font-size:12px;font-weight:900;line-height:1.3}
+  .furn-card .f-meta{display:block;font-size:10.5px;font-weight:800;opacity:.9;line-height:1.4}
+  .furn-card .f-state{display:inline-block;margin-top:3px;font-size:11px;font-weight:900;color:#fff;
+    border-radius:999px;padding:1px 10px;background:linear-gradient(180deg,#ffb254,#f5821f)}
+  .furn-card.owned .f-state{background:linear-gradient(180deg,#69db7c,#2f9e44)}
+  .furn-card.placed{border-color:#51cf66;box-shadow:0 0 0 2px rgba(81,207,102,.6),0 3px 0 rgba(47,158,68,.5)}
+  .furn-card .f-rarity{position:absolute;top:5px;left:7px;font-size:10px;font-weight:900}
+  body.skin-kuromi .dorm-rent-bar,body.skin-kuromi .dorm-room-card{background:rgba(59,29,82,.92);border-color:#c084fc;color:#f3e8ff}
+  body.skin-kuromi .dorm-rent-bar .dr-info{color:#f3e8ff}
+
+  .farm-store{background:rgba(255,255,255,.88);border:2.5px solid #a9e34b;border-radius:18px;
+    padding:11px 13px;margin:12px 0 0;box-shadow:inset 0 2px 3px #fff,0 5px 12px rgba(90,140,30,.28)}
+  .farm-store .fs-title{font-size:16px;font-weight:900;color:#3f6212}
+  .farm-store .fs-desc{font-size:12px;font-weight:800;color:#5b7a2a;line-height:1.55;margin:2px 0 8px}
+  .farm-store-row{display:flex;align-items:center;gap:9px;padding:6px 0;border-top:1.5px dashed #d3e8a8}
+  .farm-store-row .fs-emoji{font-size:27px;line-height:1.2}
+  .farm-store-row .fs-info{flex:1;min-width:0;font-size:13px;font-weight:900;color:#3f6212;line-height:1.45}
+  .farm-car-track{position:relative;height:44px;overflow:hidden;border-radius:12px;margin-top:9px;
+    background:linear-gradient(180deg,#dff3ff,#bfe6ff 65%,#8a8f98 65%,#6f747c)}
+  .farm-car{position:absolute;left:-70px;bottom:3px;font-size:34px;line-height:1;white-space:nowrap}
+  .farm-car.drive{animation:farmDrive 1.5s ease-in-out forwards}
+  @keyframes farmDrive{0%{left:-70px}55%{left:42%}100%{left:104%}}
+  @media (prefers-reduced-motion:reduce){.farm-car.drive{animation-duration:.01s}}
+  body.skin-kuromi .farm-store{background:rgba(59,29,82,.92);border-color:#c084fc}
+  body.skin-kuromi .farm-store .fs-title,body.skin-kuromi .farm-store-row .fs-info{color:#f3e8ff}
+  body.skin-kuromi .farm-store .fs-desc{color:#d8b4fe}
+
+  /* level map scenery + play drag */
+  .lv-map-wrap{position:relative}
+  .lv-deco{position:absolute;z-index:0;pointer-events:none;line-height:1;
+    filter:drop-shadow(0 3px 4px rgba(120,80,20,.25))}
+  .lv-path{position:relative;z-index:1}
+  .lv-chapter{position:relative;z-index:1}
+  .lv-mini-btns{display:flex;gap:6px;flex:0 0 auto}
+  .lv-mini-btn{border:2px solid #f0cf9c;cursor:pointer;border-radius:999px;padding:5px 11px;
+    font-family:inherit;font-size:12.5px;font-weight:900;color:#8a5520;white-space:nowrap;
+    background:linear-gradient(180deg,#fffdf4,#ffeecb);box-shadow:0 3px 0 rgba(190,120,50,.45)}
+  .lv-mini-btn:active{transform:translateY(2px);box-shadow:none}
+  body.skin-kuromi .lv-mini-btn{background:linear-gradient(180deg,#4b2566,#3b1d52);color:#f3e8ff;border-color:#c084fc}
+  .lv-cell{touch-action:none}
+  .lv-cell .item{pointer-events:none}
+  .lv-target.drop-ok{border-color:#51cf66;box-shadow:0 0 0 3px rgba(81,207,102,.75),0 0 18px 4px rgba(81,207,102,.65);transform:scale(1.05)}
+  .lv-cell.drop-ok{box-shadow:inset 0 0 0 3.5px #51cf66,0 0 14px 3px rgba(81,207,102,.8)}
+  .lv-drag-ghost{position:fixed;z-index:300;pointer-events:none;font-size:46px;line-height:1;
+    transform:translate(-50%,-60%) scale(1.12);filter:drop-shadow(0 10px 12px rgba(120,70,20,.45))}
+  .lv-result-pop{position:fixed;inset:0;z-index:240;display:grid;place-items:center;padding:20px;
+    background:rgba(80,45,10,.45);backdrop-filter:blur(2px)}
+  .lv-result-pop .lv-result{margin:0;width:min(380px,100%);animation:lvPop .35s cubic-bezier(.34,1.56,.64,1)}
+  @keyframes lvPop{from{transform:scale(.7);opacity:0}to{transform:scale(1);opacity:1}}
+  @media (prefers-reduced-motion:reduce){.lv-result-pop .lv-result{animation:none}}
+
+  /* 5.0 bottom decor restored: scene band taller + bigger corner decor,
+     bottom entry bar transparent so buttons float on the decor */
+  #seasonDecor .scene-band{height:calc(96px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  #seasonDecor .d-bl{left:-14px;bottom:0;transform:scale(.9)}
+  #seasonDecor .d-br{right:-14px;bottom:0;transform:scale(.9)}
+  #seasonDecor .d-umbrella{right:26px;bottom:0;transform:scale(.9)}
+  #mainNav{background:transparent;border-top:none;box-shadow:none;backdrop-filter:none}
+  body.skin-kitty #mainNav,body.skin-kuromi #mainNav,body.skin-cinnamoroll #mainNav{background:transparent;border-top:none}
+  #mainNav button{background:rgba(255,255,255,.38);border:2px solid rgba(255,255,255,.65);
+    backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);
+    text-shadow:0 1px 3px rgba(255,255,255,.9),0 0 6px rgba(255,255,255,.7)}
+  #mainNav button.active{background:linear-gradient(180deg,rgba(255,178,84,.92),rgba(245,130,31,.92));
+    border-color:rgba(255,255,255,.9);text-shadow:0 1px 2px rgba(140,60,0,.55)}
+  body.skin-kitty #mainNav button{background:rgba(255,240,246,.45)}
+  body.skin-kitty #mainNav button.active{background:linear-gradient(180deg,rgba(255,143,171,.92),rgba(224,69,155,.92))}
+  body.skin-kuromi #mainNav button{background:rgba(59,29,82,.45);border-color:rgba(192,132,252,.6);
+    text-shadow:0 1px 3px rgba(20,8,35,.9)}
+  body.skin-kuromi #mainNav button.active{background:linear-gradient(180deg,rgba(124,58,237,.92),rgba(59,29,82,.92))}
+  body.skin-cinnamoroll #mainNav button{background:rgba(242,250,255,.45)}
+  body.skin-cinnamoroll #mainNav button.active{background:linear-gradient(180deg,rgba(93,185,245,.92),rgba(27,127,193,.92))}
 </style>
 </head>
 <body>
@@ -1851,11 +2010,13 @@
 <div id="levelPage" class="sub-page" aria-hidden="true"><div class="lv-inner" id="levelInner"></div></div>
 <div id="farmPage" class="sub-page" aria-hidden="true"><div class="lv-inner" id="farmInner"></div></div>
 <div id="fishPage" class="sub-page" aria-hidden="true"><div class="lv-inner" id="fishInner"></div></div>
+<div id="dormPage" class="sub-page" aria-hidden="true"><div class="lv-inner" id="dormInner"></div></div>
 <nav id="mainNav" aria-label="主入口">
   <button type="button" data-nav="home" class="active" aria-label="食堂主页面">🍳<span>食堂</span><small></small></button>
   <button type="button" data-nav="farm" aria-label="农场，第15天解锁">🌾<span>农场</span><small id="navFarmSub"></small></button>
   <button type="button" data-nav="fish" aria-label="钓鱼，第20天解锁">🎣<span>钓鱼</span><small id="navFishSub"></small></button>
   <button type="button" data-nav="level" aria-label="打开闯关地图">🗺️<span>闯关</span><small id="levelEntrySub"></small></button>
+  <button type="button" data-nav="dorm" aria-label="打开动物宿舍，收租装修摆家具">🏠<span>宿舍</span><small id="navDormSub"></small></button>
 </nav>
 <div class="overlay" id="overlay"><div class="modal" id="modal" role="dialog" aria-modal="true"></div></div>
 
@@ -2201,6 +2362,66 @@
   ];
   var CRIT_CHANCE = 0.05;
   var critForce = false; // test hook only (?test=1)
+
+  /* ===== 5.0 家具：12 大类 × 6 皮肤，钻石购买 / 盲盒开出，摆进动物宿舍 ===== */
+  var FURN_CATS = [
+    { id: "bed",    name: "床",   emoji: "🛏️", factor: 1.6, skins: ["小木床","云朵床","粉梦床","城堡床","月亮床","龙宫大床"] },
+    { id: "sofa",   name: "沙发", emoji: "🛋️", factor: 1.4, skins: ["布艺沙发","云朵沙发","粉绒沙发","猫爪沙发","皇家沙发","云端沙发"] },
+    { id: "tv",     name: "电视", emoji: "📺", factor: 1.4, skins: ["小电视","复古电视","大屏电视","影院电视","全息电视","星空影院"] },
+    { id: "lamp",   name: "台灯", emoji: "💡", factor: 0.8, skins: ["小台灯","月亮灯","花朵灯","水晶灯","星星灯","极光灯"] },
+    { id: "table",  name: "桌子", emoji: "🍽️", factor: 1.1, skins: ["原木桌","奶油圆桌","花园茶桌","水晶桌","黄金餐桌","星河宴会桌"] },
+    { id: "chair",  name: "椅子", emoji: "🪑", factor: 0.8, skins: ["原木椅","奶油椅","粉蝴蝶结椅","云朵椅","皇冠椅","星空王座"] },
+    { id: "plant",  name: "绿植", emoji: "🪴", factor: 0.7, skins: ["小绿植","多肉盆栽","樱花盆栽","发财树","彩虹花","千年灵芝"] },
+    { id: "decor",  name: "摆件", emoji: "🧸", factor: 0.9, skins: ["小熊玩偶","招财猫","水晶球","音乐盒","金色奖杯","钻石雕像"],
+      emojis: ["🧸","🐱","🔮","🎵","🏆","💎"] },
+    { id: "toilet", name: "马桶", emoji: "🚽", factor: 1.0, skins: ["白瓷马桶","奶油马桶","粉心马桶","云朵马桶","黄金马桶","王座马桶"] },
+    { id: "shower", name: "淋浴", emoji: "🚿", factor: 1.1, skins: ["清爽淋浴","雨林淋浴","泡泡淋浴","瀑布淋浴","彩虹淋浴","星空淋浴"] },
+    { id: "bath",   name: "浴缸", emoji: "🛁", factor: 1.3, skins: ["小浴缸","泡泡浴缸","花瓣浴缸","温泉浴缸","黄金浴缸","龙宫浴缸"] },
+    { id: "mirror", name: "镜子", emoji: "🪞", factor: 0.8, skins: ["小圆镜","花边镜","云朵镜","水晶镜","黄金镜","魔法镜"] }
+  ];
+  var FURN_RARITY = [
+    { name: "普通", color: "#8a9a5b", bg: "linear-gradient(180deg,#f4fbe9,#e2f2c8)", price: 25,  comfort: 2 },
+    { name: "精致", color: "#2f9e44", bg: "linear-gradient(180deg,#eafff0,#c8f2d4)", price: 45,  comfort: 3 },
+    { name: "稀有", color: "#1971c2", bg: "linear-gradient(180deg,#e8f6ff,#c2e4fb)", price: 85,  comfort: 5 },
+    { name: "史诗", color: "#862e9c", bg: "linear-gradient(180deg,#f8ecff,#e5c8fb)", price: 160, comfort: 8 },
+    { name: "传说", color: "#e67700", bg: "linear-gradient(180deg,#fff4e0,#ffd9a0)", price: 300, comfort: 13 },
+    { name: "神话", color: "#d6336c", bg: "linear-gradient(180deg,#ffeef6,#ffc2d9)", price: 520, comfort: 21 }
+  ];
+  var FURNITURE = [], FURN_BY_ID = {}, FURN_CAT_BY_ID = {};
+  FURN_CATS.forEach(function (cat) {
+    FURN_CAT_BY_ID[cat.id] = cat;
+    cat.skins.forEach(function (skinName, i) {
+      var r = FURN_RARITY[i];
+      var f = { id: cat.id + "_" + i, cat: cat.id, catName: cat.name, tier: i,
+        name: skinName, emoji: (cat.emojis && cat.emojis[i]) || cat.emoji,
+        rarity: r.name, color: r.color, bg: r.bg, comfort: r.comfort,
+        price: Math.round(r.price * cat.factor / 5) * 5 };
+      FURNITURE.push(f); FURN_BY_ID[f.id] = f;
+    });
+  });
+  // 动物宿舍：6 间房，钻石解锁，住户交租，家具越豪华租金越高
+  var DORM_ROOMS = [
+    { name: "1号房", tenant: "rabbit",  unlock: 0 },
+    { name: "2号房", tenant: "panda",   unlock: 100 },
+    { name: "3号房", tenant: "cat",     unlock: 220 },
+    { name: "4号房", tenant: "fox",     unlock: 400 },
+    { name: "5号房", tenant: "penguin", unlock: 650 },
+    { name: "6号房", tenant: "bear",    unlock: 1000 }
+  ];
+  function freshDorm() {
+    return {
+      owned: { bed_0: true, chair_0: true },
+      rooms: DORM_ROOMS.map(function (r, i) {
+        return { unlocked: i === 0, placed: i === 0 ? { bed: "bed_0", chair: "chair_0" } : {},
+          rentBank: 0, lastRentAt: Date.now() };
+      })
+    };
+  }
+  // 5.0 农场：成熟缩短（10-30 分钟），菜进农场仓库不进棋盘，小汽车送货卖钻石
+  var FARM_SEC = { 3: 600, 4: 900, 5: 1200, 6: 1500, 7: 1800 };
+  var FARM_SEED_COST = { 3: 5, 4: 7, 5: 9, 6: 12, 7: 15 };
+  var FARM_SELL = { 3: 12, 4: 18, 5: 25, 6: 34, 7: 45 };
+  var FARM_EGG_SELL = 10;
   function ensureFeatures(s) {
     // in-game mailbox (3.3): read/claimed mail ids live in the save
     // (and therefore in cloud save_data) so a reward can never be
@@ -2252,10 +2473,19 @@
     // 4.2 farm （第15天） + fishing （第20天） progress
     if (!s.farm || typeof s.farm !== "object" || !Array.isArray(s.farm.plots)) s.farm = { plots: [] };
     s.farm.plots = s.farm.plots.slice(0, 6).map(function (pl) {
-      return pl && typeof pl.lv === "number" && typeof pl.at === "number" && typeof pl.sec === "number"
-        ? { lv: Math.max(3, Math.min(7, Math.floor(pl.lv))), at: pl.at, sec: 1800 } : null;
+      if (!pl || typeof pl.lv !== "number" || typeof pl.at !== "number") return null;
+      var plv = Math.max(3, Math.min(7, Math.floor(pl.lv)));
+      return { lv: plv, at: pl.at, sec: FARM_SEC[plv] }; // 5.0 shorter grow times
     });
     while (s.farm.plots.length < 6) s.farm.plots.push(null);
+    // 5.0 farm warehouse: harvested crops + eggs live here (never on the
+    // board) until the delivery car sells them for gems
+    if (!s.farm.storage || typeof s.farm.storage !== "object" || Array.isArray(s.farm.storage)) s.farm.storage = {};
+    Object.keys(s.farm.storage).forEach(function (k) {
+      var v = Math.max(0, Math.floor(s.farm.storage[k]) || 0);
+      if (([3,4,5,6,7].indexOf(+k) < 0 && k !== "egg") || !v) delete s.farm.storage[k];
+      else s.farm.storage[k] = v;
+    });
     if (!s.farm.chicken || typeof s.farm.chicken !== "object") s.farm.chicken = { owned: false, nextEggAt: 0 };
     s.farm.chicken.owned = !!s.farm.chicken.owned;
     s.farm.chicken.nextEggAt = typeof s.farm.chicken.nextEggAt === "number" ? s.farm.chicken.nextEggAt : 0;
@@ -2266,6 +2496,33 @@
       var v = Math.max(0, Math.floor(s.fish.caught[k]) || 0);
       if ([1,2,3,4,5,6,7,8,9,13,14].indexOf(+k) < 0 || !v) delete s.fish.caught[k];
       else s.fish.caught[k] = v;
+    });
+    // 5.0 每日转盘 (in 活动， free once a day)
+    if (!s.wheel || typeof s.wheel !== "object") s.wheel = { lastDate: "" };
+    if (typeof s.wheel.lastDate !== "string") s.wheel.lastDate = "";
+    // 5.0 动物宿舍 + 家具收藏
+    if (!s.dorm || typeof s.dorm !== "object" || !Array.isArray(s.dorm.rooms)) s.dorm = freshDorm();
+    if (!s.dorm.owned || typeof s.dorm.owned !== "object" || Array.isArray(s.dorm.owned)) s.dorm.owned = {};
+    Object.keys(s.dorm.owned).forEach(function (k) {
+      if (!FURN_BY_ID[k] || !s.dorm.owned[k]) delete s.dorm.owned[k]; else s.dorm.owned[k] = true;
+    });
+    var dormNow = Date.now(), dormPlacedSeen = {};
+    s.dorm.rooms = DORM_ROOMS.map(function (def, i) {
+      var room = (s.dorm.rooms[i] && typeof s.dorm.rooms[i] === "object") ? s.dorm.rooms[i] : {};
+      var placed = {};
+      if (room.placed && typeof room.placed === "object") {
+        FURN_CATS.forEach(function (cat) {
+          var fid = room.placed[cat.id];
+          if (fid && FURN_BY_ID[fid] && FURN_BY_ID[fid].cat === cat.id &&
+              s.dorm.owned[fid] && !dormPlacedSeen[fid]) {
+            placed[cat.id] = fid; dormPlacedSeen[fid] = true;
+          }
+        });
+      }
+      return { unlocked: i === 0 || !!room.unlocked, placed: placed,
+        rentBank: Math.max(0, typeof room.rentBank === "number" ? room.rentBank : 0),
+        lastRentAt: (typeof room.lastRentAt === "number" && room.lastRentAt > 0 && room.lastRentAt <= dormNow)
+          ? room.lastRentAt : dormNow };
     });
     // warehouse UI is retired: s.warehouse is now only a hidden stash
     // for items from old saves that do not fit on the board yet.
@@ -2433,7 +2690,7 @@
       stats: { merges: 0, gemsEarned: 0, gacha: 0, bigOrders: 0 },
       achievementsClaimed: [], achToasted: [],
       partner: { unlocked: false, fx: 0.5, fy: 0.95, fed: 0, stolen: 0, hunger: 100, hungerAt: Date.now(), stealAt: 0 }, partnerMet: false,
-      seasonEvent: { id: currentSeason(), progress: 0, claimed: [] }, levels: { unlocked: 1, stars: {} }, farm: { plots: [null, null, null, null, null, null], chicken: { owned: false, nextEggAt: 0 } }, fish: { casts: 0, caught: {} }, lastSeen: Date.now()
+      seasonEvent: { id: currentSeason(), progress: 0, claimed: [] }, levels: { unlocked: 1, stars: {} }, farm: { plots: [null, null, null, null, null, null], chicken: { owned: false, nextEggAt: 0 }, storage: {} }, fish: { casts: 0, caught: {} }, wheel: { lastDate: "" }, dorm: freshDorm(), lastSeen: Date.now()
     };
   }
 
@@ -3956,7 +4213,7 @@
       achievementClaimable().length > 0); // 4.2: atlas rewards deleted
     var activityBtn = $("activityBtn");
     if (activityBtn) activityBtn.classList.toggle("has-claim",
-      signinPending() || seasonClaimableTiers().length > 0);
+      signinPending() || seasonClaimableTiers().length > 0 || wheelPending());
     var mailBtn = $("mailBtn");
     if (mailBtn) {
       var unread = mailUnreadCount();
@@ -4264,13 +4521,13 @@
      the actual margin next to the board (measured from the board
      rect), so a flower can never cover a cell or a button. */
   var FLOWER_SETS = {
-    spring: ["🌸", "🌷", "🌸", "🌼", "🌸", "🌷", "🌸", "🌺", "🌸"],
-    summer: ["🪷", "🌿", "💧", "🪷", "🌿", "🪷", "💧", "🌿", "🪷"],
-    autumn: ["🍁", "🍂", "🍁", "🌼", "🍁", "🍂", "🍁", "🍂", "🍁"],
-    winter: ["🌲", "❄️", "🌲", "❄️", "🌲", "❄️", "🌲", "❄️", "🌲"],
-    kitty: ["🎀", "🌸", "🎀", "💗", "🎀", "🌸", "🎀", "💗", "🎀"],
-    kuromi: ["🖤", "💜", "💗", "🖤", "⭐", "💜", "🖤", "💗", "💜"],
-    cinnamoroll: ["☁️", "💙", "⭐", "☁️", "💙", "☁️", "⭐", "💙", "☁️"]
+    spring: ["🌸", "🌷", "🌼", "🦋", "🌿", "🌺", "🐝", "🍀"],
+    summer: ["🪷", "🌿", "💧", "🌻", "🐸", "🍉", "🦩", "🌺"],
+    autumn: ["🍁", "🍂", "🌰", "🍄", "🌼", "🦊", "🌾", "🎃"],
+    winter: ["❄️", "🌲", "⛄", "⭐", "🧣", "🦌", "☃️", "🎄"],
+    kitty: ["🎀", "🌸", "💗", "🍓", "🧁", "🌷", "💖", "🍰"],
+    kuromi: ["🖤", "💜", "💗", "⭐", "🌙", "🦇", "🔮", "✨"],
+    cinnamoroll: ["☁️", "💙", "⭐", "🫧", "🎈", "🌈", "🍬", "💎"]
   };
   function renderFlowerBands() {
     var el = $("flowerBands");
@@ -4278,25 +4535,30 @@
     var frame = boardEl.parentElement;
     if (!frame || !frame.getBoundingClientRect) return;
     var fr = frame.getBoundingClientRect(), br = boardEl.getBoundingClientRect();
+    if (br.height < 80 || fr.width < 120) { el.style.display = "none"; el.dataset.key = ""; return; }
     var marginL = br.left - fr.left, marginR = fr.right - br.right;
-    var width = Math.floor(Math.min(marginL, marginR)) - 2;
-    if (width < 12 || br.height < 80) { el.style.display = "none"; el.dataset.key = ""; return; }
+    // 5.0: bands always show and fill both sides, whatever the gutter
+    var width = Math.max(22, Math.min(38, Math.floor(Math.min(marginL, marginR)) + 8));
     var theme = equippedSkin() || ((state && state.theme) || document.body.dataset.theme || "spring");
     var key = theme + "|" + width + "|" + Math.round(marginL) + "|" + Math.round(marginR) + "|" + Math.round(br.height);
     el.style.display = "block";
     if (el.dataset.key === key) return; // keep sway animations running
     el.dataset.key = key;
     var flowers = FLOWER_SETS[theme] || FLOWER_SETS.spring;
-    var fs = Math.max(11, Math.min(14, width - 1));
+    var COUNT = 18; // dense column, top to bottom, both sides
     function band(side, margin) {
       var left = side === "left"
         ? Math.max(0, (margin - width) / 2)
-        : fr.width - margin + Math.max(0, (margin - width) / 2);
-      var spans = flowers.map(function (f, i) {
-        var top = 3 + i * (94 / (flowers.length - 1));
-        return '<span class="fb-flower" style="top:' + top.toFixed(1) + '%;font-size:' + fs +
-          'px;animation-delay:' + (i * 0.23).toFixed(2) + 's">' + f + '</span>';
-      }).join("");
+        : Math.min(fr.width - width, fr.width - margin + Math.max(0, (margin - width) / 2));
+      var spans = "";
+      for (var i = 0; i < COUNT; i++) {
+        var f = flowers[(i + (side === "right" ? 3 : 0)) % flowers.length];
+        var top = 2.5 + i * (95 / (COUNT - 1));
+        var fs = i % 3 === 0 ? 23 : i % 3 === 1 ? 18 : 20;
+        var fx = i % 2 === 0 ? -4 : 4;
+        spans += '<span class="fb-flower" style="top:' + top.toFixed(1) + '%;font-size:' + fs +
+          'px;--fx:' + fx + 'px;animation-delay:' + (i * 0.17).toFixed(2) + 's">' + f + '</span>';
+      }
       return '<div class="flower-band ' + side + '" style="left:' + left.toFixed(1) +
         'px;width:' + width + 'px"><span class="vine"></span>' + spans + '</div>';
     }
@@ -5401,10 +5663,20 @@
   }
   function skinSectionHTML() {
     ensureFeatures(state);
-    return skinCardHTML("kitty") + skinCardHTML("kuromi") + skinCardHTML("cinnamoroll") +
+    var dormReady = dormRentReady();
+    return '<div class="shop-item" style="margin-bottom:12px"><div class="s-emoji">🏠</div>' +
+      '<div class="s-info"><div class="s-name">动物宿舍 · 家具装修</div>' +
+      '<div class="s-desc">椅子、床、桌子、马桶、淋浴等 12 大类家具，钻石购买或盲盒开出，摆进房间涨租金' +
+      (dormReady > 0 ? '；待收租金 💎' + dormReady : '') + '</div></div>' +
+      '<button class="buy-btn" id="goDormBtn">去宿舍</button></div>' +
+      skinCardHTML("kitty") + skinCardHTML("kuromi") + skinCardHTML("cinnamoroll") +
       '<div class="sub" style="margin-top:12px">三款皮肤互斥装备，卸下恢复四季主题；换皮肤不换存档，进度、订单、棋盘全部互通 🎨</div>';
   }
   function bindSkinCard() {
+    var goDorm = $("goDormBtn");
+    if (goDorm) goDorm.addEventListener("click", function () {
+      sfx("click"); closeModal(); openDorm();
+    });
     [["kitty", "skinKitty"], ["kuromi", "skinKuromi"], ["cinnamoroll", "skinCinnamoroll"]].forEach(function (pair) {
       var kind = pair[0], card = $(pair[1] + "Card");
       if (!card) return;
@@ -5522,14 +5794,331 @@
     sfx("gem"); vibrate([30, 50, 30]);
     openActivity(false);
   }
+
+  /* ===== 5.0 每日转盘：活动里每天免费转 1 次 ===== */
+  var WHEEL_PRIZES = [
+    { label: "💎5", gems: 5 }, { label: "💎10", gems: 10 },
+    { label: "🪑家具", furniture: true }, { label: "💎20", gems: 20 },
+    { label: "💎2", gems: 2 }, { label: "💎50", gems: 50 },
+    { label: "💎10", gems: 10 }, { label: "💎3", gems: 3 }
+  ];
+  var WHEEL_WEIGHTS = [22, 16, 14, 8, 22, 2, 10, 6];
+  var wheelSpinning = false, wheelRotation = 0;
+  function wheelPending() {
+    ensureFeatures(state);
+    return state.wheel.lastDate !== todayStr();
+  }
+  function grantFurniture(f) {
+    ensureFeatures(state);
+    if (state.dorm.owned[f.id]) return false;
+    state.dorm.owned[f.id] = true;
+    return true;
+  }
+  // random furniture, rarity-weighted; prefers one the player lacks
+  function randomFurniture() {
+    ensureFeatures(state);
+    var tierW = [38, 27, 17, 10, 5, 3], total = 100;
+    for (var tries = 0; tries < 12; tries++) {
+      var r = Math.random() * total, tier = 0;
+      while (tier < 5 && r >= tierW[tier]) { r -= tierW[tier]; tier++; }
+      var cat = FURN_CATS[Math.floor(Math.random() * FURN_CATS.length)];
+      var f = FURN_BY_ID[cat.id + "_" + tier];
+      if (!state.dorm.owned[f.id] || tries === 11) return f;
+    }
+    return FURNITURE[0];
+  }
+  function wheelSectionHTML() {
+    ensureFeatures(state);
+    var pending = wheelPending();
+    var labels = WHEEL_PRIZES.map(function (p, i) {
+      var a = i * 45;
+      return '<span class="w-label" style="transform:rotate(' + a + 'deg) translateY(-76px) rotate(' + (-a) + 'deg)">' +
+        p.label + '</span>';
+    }).join("");
+    return '<div class="wheel-box"><div class="wheel-title">🎡 每日转盘</div>' +
+      '<div class="wheel-desc">' + (pending
+        ? '每天免费转 1 次，钻石和家具都有机会转到！'
+        : '今天已经转过啦，明天再来免费转一次') + '</div>' +
+      '<div class="wheel-wrap"><div class="wheel-pointer">🔻</div>' +
+      '<div class="wheel-disc" id="wheelDisc" style="transform:rotate(' + wheelRotation + 'deg)">' + labels + '</div>' +
+      '<div class="wheel-hub">🐾</div></div>' +
+      '<button type="button" class="wheel-btn" id="wheelSpinBtn"' +
+      (pending && !wheelSpinning ? '' : ' disabled') + '>' +
+      (wheelSpinning ? '转盘转动中…' : pending ? '🎡 免费转一次' : '明天再来') + '</button></div>';
+  }
+  function spinWheel() {
+    ensureFeatures(state);
+    if (wheelSpinning || !wheelPending()) return;
+    wheelSpinning = true;
+    state.wheel.lastDate = todayStr(); // claim today's spin up front
+    save(); renderResources();
+    var total = WHEEL_WEIGHTS.reduce(function (a, b) { return a + b; }, 0);
+    var r = Math.random() * total, idx = 0;
+    while (idx < WHEEL_PRIZES.length - 1 && r >= WHEEL_WEIGHTS[idx]) { r -= WHEEL_WEIGHTS[idx]; idx++; }
+    var prize = WHEEL_PRIZES[idx];
+    var jitter = Math.round((Math.random() - 0.5) * 26);
+    var base = Math.ceil(wheelRotation / 360) * 360;
+    wheelRotation = base + 360 * 5 - idx * 45 + jitter;
+    var disc = $("wheelDisc"), btn = $("wheelSpinBtn");
+    if (disc) disc.style.transform = "rotate(" + wheelRotation + "deg)";
+    if (btn) { btn.disabled = true; btn.textContent = "转盘转动中…"; }
+    sfx("produce"); vibrate([20, 40, 20, 40, 20]);
+    setTimeout(function () {
+      wheelSpinning = false;
+      var msg;
+      if (prize.furniture) {
+        var f = randomFurniture();
+        if (grantFurniture(f)) {
+          msg = "🎡 转盘转到家具：" + f.emoji + " " + f.name + "（" + f.rarity + "），去宿舍摆上吧！";
+        } else {
+          state.gems += 30; state.stats.gemsEarned += 30;
+          msg = "🎡 转到重复家具 " + f.emoji + f.name + "，折成 💎+30";
+        }
+      } else {
+        state.gems += prize.gems; state.stats.gemsEarned += prize.gems;
+        msg = "🎡 转盘奖励 💎+" + prize.gems + " 到账！";
+      }
+      save(); renderAll();
+      particles(innerWidth / 2, innerHeight * 0.35);
+      flyGems(innerWidth / 2, innerHeight * 0.4);
+      toast(msg); sfx("gem"); vibrate([30, 50, 30]);
+      if ($("wheelSpinBtn")) openActivity(false); // refresh the panel in place
+    }, 4400);
+  }
+
+  /* ===== 5.0 动物宿舍：解锁房间收租，自己装修摆家具 ===== */
+  var dormSelRoom = 0, dormSelCat = "bed", dormTick = null;
+  function dormComfort(room) {
+    var sum = 0;
+    FURN_CATS.forEach(function (cat) {
+      var f = room.placed[cat.id] && FURN_BY_ID[room.placed[cat.id]];
+      if (f) sum += f.comfort;
+    });
+    return sum;
+  }
+  function dormRentRate(idx) {
+    var room = state.dorm.rooms[idx]; // caller ensures features first
+    if (!room.unlocked) return 0;
+    return 2 + idx + Math.floor(dormComfort(room) / 6); // gems per hour
+  }
+  function dormAccrue(now) {
+    ensureFeatures(state);
+    now = now || Date.now();
+    state.dorm.rooms.forEach(function (room, idx) {
+      if (!room.unlocked) { room.lastRentAt = now; return; }
+      var rate = dormRentRate(idx);
+      var hours = Math.max(0, (now - room.lastRentAt) / 3600000);
+      room.rentBank = Math.min(rate * 24, room.rentBank + rate * hours); // cap: 24h of rent
+      room.lastRentAt = now;
+    });
+  }
+  function dormRentReady() {
+    dormAccrue();
+    return state.dorm.rooms.reduce(function (sum, room) {
+      return sum + Math.floor(room.rentBank);
+    }, 0);
+  }
+  function dormCollect(idx) {
+    dormAccrue();
+    var total = 0;
+    state.dorm.rooms.forEach(function (room, i) {
+      if (idx >= 0 && i !== idx) return;
+      var amt = Math.floor(room.rentBank);
+      if (amt > 0) { total += amt; room.rentBank -= amt; }
+    });
+    if (total <= 0) { toast("🏠 租金还没攒够，住户们正在努力赚钱…"); sfx("click"); return; }
+    state.gems += total; state.stats.gemsEarned += total;
+    save(); renderAll(); renderDorm();
+    particles(innerWidth / 2, innerHeight * 0.35);
+    flyGems(innerWidth / 2, innerHeight * 0.4);
+    toast("🏠 收租成功 💎+" + total + "！");
+    sfx("gem"); vibrate([30, 50, 30]);
+  }
+  function openDorm() {
+    ensureFeatures(state);
+    stopFarmTick(); stopFishTimers(); lvPlay = null;
+    dormAccrue(); save();
+    showSubPage("dormPage");
+    renderDorm();
+    $("dormPage").scrollTop = 0;
+    stopDormTick();
+    dormTick = setInterval(function () {
+      if ($("dormPage").classList.contains("show")) renderDorm(true);
+    }, 20000);
+  }
+  function stopDormTick() { if (dormTick) { clearInterval(dormTick); dormTick = null; } }
+  function renderDorm(keepScroll) {
+    if (!$("dormPage").classList.contains("show")) return;
+    ensureFeatures(state);
+    dormAccrue();
+    var page = $("dormPage"), scroll = keepScroll ? page.scrollTop : 0;
+    if (dormSelRoom < 0 || dormSelRoom >= DORM_ROOMS.length) dormSelRoom = 0;
+    var ready = dormRentReady();
+    var ownedCount = Object.keys(state.dorm.owned).length;
+    var html = '<div class="lv-head"><button class="lv-back" id="dormBack">← 食堂</button>' +
+      '<div class="lv-title">🏠 动物宿舍</div>' +
+      '<div class="lv-gems">💎 ' + (state.unlimited ? "∞" : state.gems) + '</div></div>' +
+      '<div class="lv-sub">小动物住进来交租金，家具越豪华租金越高（最多攒 24 小时）<br>' +
+      '已收集家具 ' + ownedCount + ' / ' + FURNITURE.length + ' 件 · 盲盒也能开出家具</div>' +
+      '<div class="dorm-rent-bar"><span style="font-size:30px">🧧</span>' +
+      '<div class="dr-info">待收租金 💎 ' + ready + '<br><span style="opacity:.8">离线也会继续收租</span></div>' +
+      '<button type="button" class="coop-btn" id="dormCollectAll">一键收租</button></div>' +
+      '<div class="dorm-rooms">' + DORM_ROOMS.map(function (def, i) {
+        var room = state.dorm.rooms[i], tenant = CUSTOMER_BY_ID[def.tenant];
+        var bank = Math.floor(room.rentBank);
+        return '<button type="button" class="dorm-room-card' + (i === dormSelRoom ? " sel" : "") +
+          (room.unlocked ? "" : " locked") + '" data-dorm-room="' + i + '" aria-label="' + def.name +
+          (room.unlocked ? "，住户" + tenant.name : "，未解锁，解锁要" + def.unlock + "钻石") + '">' +
+          (room.unlocked && bank > 0 ? '<span class="dr-rent">💎' + bank + '</span>' : '') +
+          '<div class="dr-ava">' + customerSVG(tenant) + '</div>' +
+          '<div class="dr-name">' + def.name + ' · ' + tenant.name + '</div>' +
+          '<div class="dr-meta">' + (room.unlocked
+            ? '舒适度 ' + dormComfort(room) + ' · 💎' + dormRentRate(i) + '/小时'
+            : '🔒 💎' + def.unlock + ' 解锁') + '</div></button>';
+      }).join("") + '</div>';
+    var def = DORM_ROOMS[dormSelRoom], room = state.dorm.rooms[dormSelRoom];
+    var tenant = CUSTOMER_BY_ID[def.tenant];
+    if (!room.unlocked) {
+      html += '<div class="sub-lock"><div class="lock-emoji">🏠🔒</div>' +
+        '<div class="lock-title">' + def.name + '还没解锁</div>' +
+        '<div class="lock-desc">' + tenant.species + tenant.name + '想住进来！<br>' +
+        '解锁后它每小时交租金，摆家具装修还能涨租金</div>' +
+        '<div class="lv-actions"><button type="button" class="big-btn green" id="dormUnlock">' +
+        '💎 ' + def.unlock + ' 解锁' + def.name + '</button></div></div>';
+    } else {
+      var comfort = dormComfort(room);
+      var mood = comfort >= 60 ? "住得像在天堂，租金交得超爽快！" :
+        comfort >= 30 ? "房间好舒服，住得很开心！" :
+        comfort >= 12 ? "房间还不错，再添点家具就更好啦" : "房间空空的，快给我摆点家具吧";
+      html += '<div class="dorm-scene"><div class="dorm-scene-head">' +
+        '<div class="ds-ava">' + customerSVG(tenant) + '</div>' +
+        '<div class="ds-info">' + def.name + ' · ' + tenant.name + '（' + tenant.species + '）<br>' +
+        '舒适度 ' + comfort + ' · 租金 💎' + dormRentRate(dormSelRoom) + '/小时 · 待收 💎' +
+        Math.floor(room.rentBank) + '<br><span style="opacity:.85">“' + mood + '”</span></div>' +
+        '<button type="button" class="coop-btn" id="dormCollectOne">收租</button></div>' +
+        '<div class="dorm-slots">' + FURN_CATS.map(function (cat) {
+          var f = room.placed[cat.id] && FURN_BY_ID[room.placed[cat.id]];
+          return '<button type="button" class="dorm-slot ' + (f ? "filled" : "empty") +
+            (cat.id === dormSelCat ? " sel" : "") + '" data-dorm-slot="' + cat.id +
+            '" aria-label="' + cat.name + '位置' + (f ? "，已摆" + f.name : "，空着，点这里挑家具") + '">' +
+            '<span class="ds-emoji">' + (f ? f.emoji : cat.emoji) + '</span>' +
+            '<span class="ds-name">' + (f ? f.name : "空") + '</span>' +
+            '<span class="ds-cat">' + cat.name + (f ? " · 舒适+" + f.comfort : "") + '</span></button>';
+        }).join("") + '</div></div>' +
+        '<div class="lv-sub" style="text-align:left;margin-bottom:8px">🛋️ 家具商店：点分类挑皮肤，钻石购买后自动摆进' +
+        def.name + '；已拥有的点一下就能摆上/收起</div>' +
+        '<div class="furn-tabs" id="furnTabs">' + FURN_CATS.map(function (cat) {
+          return '<button type="button" class="furn-tab' + (cat.id === dormSelCat ? " active" : "") +
+            '" data-furn-cat="' + cat.id + '">' + cat.emoji + ' ' + cat.name + '</button>';
+        }).join("") + '</div>' +
+        '<div class="furn-grid">' + FURNITURE.filter(function (f) { return f.cat === dormSelCat; })
+          .map(function (f) {
+            var owned = !!state.dorm.owned[f.id];
+            var placedHere = room.placed[f.cat] === f.id;
+            var placedElse = !placedHere && state.dorm.rooms.some(function (rm) {
+              return rm.placed[f.cat] === f.id;
+            });
+            var stateText = placedHere ? "已摆放 · 点收起" :
+              owned ? (placedElse ? "已拥有 · 搬过来" : "已拥有 · 点摆上") : "💎 " + f.price + " 购买";
+            return '<button type="button" class="furn-card' + (owned ? " owned" : "") +
+              (placedHere ? " placed" : "") + '" data-furn="' + f.id + '" style="background:' + f.bg +
+              '" aria-label="' + f.name + '，' + f.rarity + '，舒适度加' + f.comfort + '，' + stateText + '">' +
+              '<span class="f-rarity" style="color:' + f.color + '">' + f.rarity + '</span>' +
+              '<span class="f-emoji">' + f.emoji + '</span>' +
+              '<span class="f-name">' + f.name + '</span>' +
+              '<span class="f-meta">舒适度 +' + f.comfort + '</span>' +
+              '<span class="f-state">' + stateText + '</span></button>';
+          }).join("") + '</div>';
+    }
+    $("dormInner").innerHTML = html;
+    page.scrollTop = scroll;
+    $("dormBack").addEventListener("click", function () { sfx("click"); closeSubPages(); });
+    $("dormCollectAll").addEventListener("click", function () { dormCollect(-1); });
+    $("dormInner").querySelectorAll("[data-dorm-room]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        dormSelRoom = +btn.dataset.dormRoom; sfx("click"); renderDorm(true);
+      });
+    });
+    var unlockBtn = $("dormUnlock");
+    if (unlockBtn) unlockBtn.addEventListener("click", dormUnlockRoom);
+    var collectOne = $("dormCollectOne");
+    if (collectOne) collectOne.addEventListener("click", function () { dormCollect(dormSelRoom); });
+    $("dormInner").querySelectorAll("[data-dorm-slot]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        dormSelCat = btn.dataset.dormSlot; sfx("click"); renderDorm(true);
+        var tabs = $("furnTabs");
+        if (tabs) tabs.scrollIntoView({ block: "center", behavior: "smooth" });
+      });
+    });
+    $("dormInner").querySelectorAll("[data-furn-cat]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        dormSelCat = btn.dataset.furnCat; sfx("click"); renderDorm(true);
+      });
+    });
+    $("dormInner").querySelectorAll("[data-furn]").forEach(function (btn) {
+      btn.addEventListener("click", function () { dormTapFurniture(btn.dataset.furn); });
+    });
+  }
+  function dormUnlockRoom() {
+    ensureFeatures(state);
+    var def = DORM_ROOMS[dormSelRoom], room = state.dorm.rooms[dormSelRoom];
+    if (room.unlocked) return;
+    if (!state.unlimited && state.gems < def.unlock) {
+      toast("💎 钻石不够啦，解锁" + def.name + "要 " + def.unlock + " 钻");
+      sfx("error"); vibrate(50); return;
+    }
+    if (!state.unlimited) state.gems -= def.unlock;
+    room.unlocked = true; room.lastRentAt = Date.now(); room.rentBank = 0;
+    save(); renderAll(); renderDorm(true);
+    particles(innerWidth / 2, innerHeight * 0.35);
+    toast("🏠 " + def.name + "解锁啦！" + CUSTOMER_BY_ID[def.tenant].name + "搬进来啦，记得摆家具涨租金");
+    sfx("day"); vibrate([40, 50, 40]);
+  }
+  function dormTapFurniture(fid) {
+    ensureFeatures(state);
+    var f = FURN_BY_ID[fid];
+    if (!f) return;
+    var room = state.dorm.rooms[dormSelRoom];
+    if (!room.unlocked) return;
+    if (!state.dorm.owned[fid]) {
+      if (!state.unlimited && state.gems < f.price) {
+        toast("💎 钻石不够啦，" + f.name + "要 " + f.price + " 钻");
+        sfx("error"); vibrate(50); return;
+      }
+      if (!state.unlimited) state.gems -= f.price;
+      state.dorm.owned[fid] = true;
+      room.placed[f.cat] = fid;
+      save(); renderAll(); renderDorm(true);
+      particles(innerWidth / 2, innerHeight * 0.4);
+      toast("🛋️ 买下" + f.emoji + " " + f.name + "，已摆进" + DORM_ROOMS[dormSelRoom].name + "！");
+      sfx("gem"); vibrate([30, 40, 30]);
+      return;
+    }
+    if (room.placed[f.cat] === fid) {
+      delete room.placed[f.cat];
+      save(); renderAll(); renderDorm(true);
+      toast("已把" + f.name + "收起来啦");
+      sfx("click");
+      return;
+    }
+    // move it here from whichever room it was in
+    state.dorm.rooms.forEach(function (rm) {
+      if (rm.placed[f.cat] === fid) delete rm.placed[f.cat];
+    });
+    room.placed[f.cat] = fid;
+    save(); renderAll(); renderDorm(true);
+    toast("🛋️ " + f.emoji + " " + f.name + "摆好啦，舒适度 +" + f.comfort);
+    sfx("pop"); vibrate(25);
+  }
   function openActivity(auto) {
     ensureFeatures(state);
     var pending = signinPending();
     var todayIdx = signinNextDay() - 1;
     var locked = !!(auto && pending);
     openModal(
-      '<h2>🎉 活动</h2><div class="sub">每日签到、季节活动、每日任务都在这里</div>' +
+      '<h2>🎉 活动</h2><div class="sub">每日签到、每日转盘、季节活动、每日任务都在这里</div>' +
       signinSectionHTML() +
+      (locked ? "" : wheelSectionHTML()) +
       (locked ? "" : seasonSectionHTML()) +
       (locked ? "" :
         '<div class="shop-item" style="margin-top:12px"><div class="s-emoji">📋</div><div class="s-info">' +
@@ -5548,6 +6137,7 @@
       $("activityClose").addEventListener("click", closeModal);
     }
     if ($("activityTasks")) $("activityTasks").addEventListener("click", function () { sfx("click"); openTasks(); });
+    if ($("wheelSpinBtn")) $("wheelSpinBtn").addEventListener("click", spinWheel);
     modal.querySelectorAll("[data-season-claim]").forEach(function (btn) {
       btn.addEventListener("click", function () { claimSeasonTier(+btn.dataset.seasonClaim); });
     });
@@ -6098,10 +6688,10 @@
       '<div class="guide-step"><div class="g-emoji">🐰</div><div class="g-text"><b>拖动提交订单</b><br>把做好的菜品从棋盘拖到上方订单卡上松手提交，拖对了订单会收走并打勾变亮，拖错会弹回来；多件订单一样一样拖上去，全部提交完就发钻石奖励。天数越高小动物一次要的样数越多（后面最多 6 样）、等级越高、奖励越丰厚；交满当天订单数（进度条 x/所需，第 1 天 3 单、之后越来越多）进入下一天领随机奖励，大胃王大单也算 1 单；点左上角「天数」做每日任务，第 10、20、30…天还有大礼包！</div></div>' +
       '<div class="guide-step"><div class="g-emoji">💎📦</div><div class="g-text"><b>钻石和木箱</b><br>合成偶尔会掉 1 颗钻石；木箱多点几次能开出奖励。不想要的物品拖到上方红色小垃圾桶🗑️，松手就能卖钻石；先点选物品再点垃圾桶也可以卖。</div></div>' +
       '<div class="guide-step"><div class="g-emoji">🔓❤️</div><div class="g-text"><b>棋盘解锁与好感</b><br>棋盘一开始只有上面 3 行能用，之后第 3、5、8、11、15 天各解锁一行，第 20 天 9 行全开，不用花钻石买格子。常给同一只小动物交单会涨好感，在「图鉴」的「好感」页签里看。合成还有 5% 概率暴击跳 2 级！</div></div>' +
-      '<div class="guide-step"><div class="g-emoji">🍖🎉</div><div class="g-text"><b>盲盒与活动</b><br>订单奖励固定（每单最多 10 钻），卡上写多少钻交完就给多少，不会因为交得慢变少。大胃王限时大单常驻顶栏不会动：刷新时原地亮起「新限时单」，点开接单后 10 分钟内把食材拖到限时单上交齐拿奖励（最多 25 钻）；做完、放弃或超时后它会变灰锁住并倒计时，2-5 分钟后刷新新单。商店分体力、盲盒、装修、充值四栏，盲盒有六个印着动物食堂的盒子，点哪个开哪个，开 1 个 100 钻、开 10 个 900 钻，装修页 Hello Kitty 皮肤、库洛米皮肤和大耳狗皮肤都上锁，只能靠开盲盒（每个各 5%），开出永久解锁可装备/卸下，三款皮肤互斥、卸下恢复四季主题，换皮肤存档互通进度不变；开 10 个直接展示 10 样东西汇总；棋盘两边的花带会跟着设置里的四季主题变样；每天点顶栏「活动」签到和做季节活动，每日任务里有 1 个高奖励挑战任务，图鉴里还有成就可以领！顶栏左边小格子里是体力和钻石，点 + 号去商店对应页。</div></div>' +
+      '<div class="guide-step"><div class="g-emoji">🍖🎉</div><div class="g-text"><b>盲盒与活动</b><br>订单奖励固定（每单最多 10 钻），卡上写多少钻交完就给多少，不会因为交得慢变少。大胃王限时大单常驻顶栏不会动：刷新时原地亮起「新限时单」，点开接单后 10 分钟内把食材拖到限时单上交齐拿奖励（最多 25 钻）；做完、放弃或超时后它会变灰锁住并倒计时，2-5 分钟后刷新新单。商店分体力、盲盒、装修、充值四栏，盲盒有六个印着动物食堂的盒子，点哪个开哪个，开 1 个 100 钻、开 10 个 900 钻，盲盒里没有菜啦，开出的是家具（椅子、床、桌子、马桶、淋浴等 12 大类很多皮肤），重复家具折钻石；底部「🏠 宿舍」是动物宿舍：钻石解锁房间，小动物住进来每小时交租金，自己买家具装修摆房间，舒适度越高租金越高，离线也收租，记得一键收租；每天点「活动」还能免费转一次每日转盘，钻石家具都有，装修页 Hello Kitty 皮肤、库洛米皮肤和大耳狗皮肤都上锁，只能靠开盲盒（每个各 5%），开出永久解锁可装备/卸下，三款皮肤互斥、卸下恢复四季主题，换皮肤存档互通进度不变；开 10 个直接展示 10 样东西汇总；棋盘两边的花带会跟着设置里的四季主题变样；每天点顶栏「活动」签到、转转盘和做季节活动，每日任务里有 1 个高奖励挑战任务，图鉴里还有成就可以领！顶栏左边小格子里是体力和钻石，点 + 号去商店对应页。</div></div>' +
       '<div class="guide-step"><div class="g-emoji">🐾</div><div class="g-text"><b>小熊猫伙伴</b><br>商店「盲盒」有 1%（百分之一）概率开出小熊猫伙伴红豆，抽中永久解锁。它站在棋盘外（可以拖动换位置），自动把一对低 2 级的同级食材合成升级，速度随饥饿值变：51-100 每 2 秒一对、31-50 每 4 秒、21-30 每 6 秒、20 及以下每 8 秒。它有饥饿值（100，每分钟 -5，头顶小条显示），拖食材喂它（拖到它身上或「伙伴」按钮上）按等级恢复饥饿；低于 30 会喊饿，20 及以下会每 30 秒偷吃一个低级食材，喂一点抬回 20 以上就不偷、速度也变快。</div></div>' +
-      '<div class="guide-step"><div class="g-emoji">🗺️</div><div class="g-text"><b>闯关</b><br>点底部「🗺️ 闯关」进关卡地图，一共 30 关。每关步数有限：点生成器产食材花 1 步（不花体力），两个相同食材点选合成，合出目标食材后点发光的它交单；全部交齐过关，剩的步数越多星级越高（最高 3 星），星级奖励钻石，重复挑战提升星级会补发差额。</div></div>' +
-      '<div class="guide-step"><div class="g-emoji">🌾🎣</div><div class="g-text"><b>农场与钓鱼</b><br>底部四个入口：🍳食堂、🌾农场（第 15 天解锁）、🎣钓鱼（第 20 天解锁，和海鲜池同一天）、🗺️闯关，皮肤和四季主题四个页面通用。农场用钻石买种子种下（10钻起，等级越高越贵），30分钟成熟收获，蔬菜直接进棋盘；农场还能50钻买鸡，每30分钟下1个鸡蛋进棋盘，喂蔬菜加速；钓鱼抛竿花体力，鱼上钩时点「收竿」钓起海鲜生鲜（小虾到蓝鲸，做熟的寿司饭团钓不到），钓到的也直接进棋盘。</div></div>' +
+      '<div class="guide-step"><div class="g-emoji">🗺️</div><div class="g-text"><b>闯关</b><br>点底部「🗺️ 闯关」进关卡地图，一共 30 关。每关步数有限：点生成器产食材花 1 步（不花体力），物品可以拖动：拖到相同物品上合成、拖到空格移动、合出目标食材后直接拖到上方目标卡上交单（点选合成、点发光物品交单也可以）；全部交齐自动结算，显示星级（剩步越多星越多，最高 3 星），点「下一关」继续或「返回」回地图，星级奖励钻石，重复挑战提升星级会补发差额。丢弃和重玩是页面上方的小按钮。</div></div>' +
+      '<div class="guide-step"><div class="g-emoji">🌾🎣</div><div class="g-text"><b>农场与钓鱼</b><br>底部五个入口：🍳食堂、🌾农场（第 15 天解锁）、🎣钓鱼（第 20 天解锁，和海鲜池同一天）、🗺️闯关、🏠宿舍，皮肤和四季主题每个页面通用。农场用钻石买种子种下（5钻起，等级越高越贵），10-30分钟成熟（等级越高越久），点生长中的菜可以加速，1钻加速30分钟；收获的菜进农场仓库、不进棋盘，点「小汽车送货」直接卖掉换钻石（送货过程跳过，马上到账）；农场还能50钻买鸡，每30分钟下1个鸡蛋进仓库一起卖，喂仓库里的蔬菜加速下蛋；钓鱼抛竿花体力，鱼上钩时点「收竿」钓起海鲜生鲜（小虾到蓝鲸，做熟的寿司饭团钓不到），钓到的也直接进棋盘。</div></div>' +
       '<div class="close-row" style="position:sticky;bottom:-14px;padding:10px 0 14px;margin-top:8px"><button class="big-btn green" id="guideStart">开始做菜！</button></div>'
     );
     $("guideStart").addEventListener("click", function () {
@@ -6256,25 +6846,19 @@
       return { emoji: "💎", idx: -1, kind: "gems", amt: 1,
         short: "💎+1 大奖", text: "5% 大奖！💎 钻石 +1 到账" };
     }
-    if (r < 0.56) { // +40% food (special slots now total 16%)
-      var pool = unlockedChains(state.day);
-      var chain = pool[Math.floor(Math.random() * pool.length)];
-      var lvRoll = Math.random();
-      var lv = lvRoll < 0.35 ? 1 : lvRoll < 0.70 ? 2 : lvRoll < 0.90 ? 3 : lvRoll < 0.98 ? 4 : 5;
-      var info = chainItem(chain, lv);
-      var empties = emptyCells();
-      if (!empties.length) {
-        state.gems += 1; state.stats.gemsEarned += 1;
-        return { emoji: info[0], idx: -1, kind: "gems", amt: 1,
-          short: info[0] + info[1] + lv + "级→💎+1",
-          text: info[0] + " " + info[1] + "（" + lv + "级）棋盘满啦，转成 💎+1" };
+    if (r < 0.56) { // 5.0: +40% furniture (blind-box food is gone)
+      var f = randomFurniture();
+      if (grantFurniture(f)) {
+        return { emoji: f.emoji, idx: -1, kind: "furniture", furniture: f,
+          short: f.emoji + f.name + "·" + f.rarity,
+          text: "开出家具 " + f.emoji + " " + f.name + "（" + f.catName + " · " + f.rarity +
+            "），去动物宿舍摆上吧" };
       }
-      var spot = empties[Math.floor(Math.random() * empties.length)];
-      state.board[spot] = item(chain, lv);
-      noteDiscovered(chain, lv);
-      return { emoji: info[0], idx: spot, kind: "food", amt: lv,
-        short: info[0] + info[1] + " " + lv + "级",
-        text: info[0] + " " + info[1] + "（" + CHAINS[chain].name + " " + lv + "级）落进棋盘啦" };
+      var dupGems = Math.max(5, Math.round(f.price / 4));
+      state.gems += dupGems; state.stats.gemsEarned += dupGems;
+      return { emoji: f.emoji, idx: -1, kind: "gems", amt: dupGems,
+        short: f.emoji + f.name + "重复→💎+" + dupGems,
+        text: "开出重复家具 " + f.emoji + " " + f.name + "，折成 💎+" + dupGems };
     }
     if (r < 0.81) { // +25% single gem (4.1: was stamina), rest gems (~19%)
       state.gems += 1; state.stats.gemsEarned += 1;
@@ -6384,18 +6968,18 @@
         var summary = $("gachaSummary");
         if (summary) {
           summary.innerHTML = results.map(function (x, j) {
-            return '<span class="gacha-chip' + (x.partner ? " partner" : x.kitty ? " kitty" : x.kuromi ? " kuromi" : x.cinnamoroll ? " cinnamoroll" : "") + '">' +
+            return '<span class="gacha-chip' + (x.partner ? " partner" : x.kitty ? " kitty" : x.kuromi ? " kuromi" : x.cinnamoroll ? " cinnamoroll" : x.kind === "furniture" ? " kitty" : "") + '">' +
               (j + 1) + ". " + x.short + '</span>';
           }).join("");
         }
-        var food = results.filter(function (x) { return x.kind === "food"; }).length;
+        var food = results.filter(function (x) { return x.kind === "furniture"; }).length;
         var gems = results.reduce(function (sum, x) { return sum + (x.kind === "gems" ? x.amt : 0); }, 0);
         var totals = "开 10 个完成！" +
           (gotKitty ? "🎀 开出 Hello Kitty 皮肤！" : "") +
           (gotKuromi ? "🖤 开出库洛米皮肤！" : "") +
           (gotCinnamoroll ? "☁️ 开出大耳狗皮肤！" : "") +
           (gotPartner ? "🐾 开出小熊猫" + PARTNER.name + "！" : "") +
-          (food ? " 食材×" + food : "") +
+          (food ? " 家具×" + food : "") +
           (gems ? " 💎+" + gems : "");
         var result = $("gachaResult");
         if (result) result.textContent = "🎉 " + totals;
@@ -7168,7 +7752,7 @@
         '</div>' +
       '<div class="set-section"><button type="button" class="restart-btn" id="settingsRestart">↺ 重新开始</button></div>' +
       '<div class="close-row"><button class="big-btn ghost" id="settingsClose">关 闭</button></div>' +
-      '<div class="settings-version">版本 4.2</div>'
+      '<div class="settings-version">版本 5.0</div>'
     );
     $("settingsClose").addEventListener("click", closeModal);
     $("settingsRestart").addEventListener("click", function () { sfx("click"); openRestart(); });
@@ -8027,15 +8611,21 @@
     if (farmSub) farmSub.textContent = state.day >= 15 ? "" : "🔒第15天";
     var fishSub = $("navFishSub");
     if (fishSub) fishSub.textContent = state.day >= 20 ? "" : "🔒第20天";
+    var dormSub = $("navDormSub");
+    if (dormSub) {
+      var rentReady = dormRentReady();
+      dormSub.textContent = rentReady > 0 ? "💎" + rentReady + "可收租" : "收租装修";
+    }
     var active = $("levelPage").classList.contains("show") ? "level"
       : $("farmPage").classList.contains("show") ? "farm"
-      : $("fishPage").classList.contains("show") ? "fish" : "home";
+      : $("fishPage").classList.contains("show") ? "fish"
+      : $("dormPage").classList.contains("show") ? "dorm" : "home";
     document.querySelectorAll("#mainNav [data-nav]").forEach(function (btn) {
       btn.classList.toggle("active", btn.dataset.nav === active);
     });
   }
   function showSubPage(id) {
-    ["levelPage", "farmPage", "fishPage"].forEach(function (pid) {
+    ["levelPage", "farmPage", "fishPage", "dormPage"].forEach(function (pid) {
       var el = $(pid);
       el.classList.toggle("show", pid === id);
       el.setAttribute("aria-hidden", pid === id ? "false" : "true");
@@ -8043,7 +8633,7 @@
     renderNav();
   }
   function closeSubPages() {
-    stopFarmTick(); stopFishTimers();
+    stopFarmTick(); stopFishTimers(); stopDormTick();
     showSubPage(null);
     lvPlay = null;
     renderAll();
@@ -8054,21 +8644,59 @@
     for (var i = 1; i <= 3; i++) h += i <= stars ? "★" : '<span class="off">★</span>';
     return h;
   }
+  function levelDecoSet() {
+    ensureFeatures(state);
+    if (state.kittySkin.equipped) return ["🎀","🌸","🍓","🧁","💗","🍰","🌷","⭐"];
+    if (state.kuromiSkin.equipped) return ["🖤","💜","🌙","⭐","🦇","💗","🔮","✨"];
+    if (state.cinnamorollSkin.equipped) return ["☁️","💙","⭐","🫧","🎈","🌈","✨","🍬"];
+    return {
+      spring: ["🌸","🌿","🦋","🌷","🐝","🍀","🌼","🍓"],
+      summer: ["🪷","☀️","🍉","🌻","🐸","💧","🦩","🍦"],
+      autumn: ["🍁","🍂","🌰","🍄","🦊","🌾","🎃","🍎"],
+      winter: ["⛄","❄️","🧣","🎄","⭐","🦌","☃️","🍲"]
+    }[state.theme] || ["🌸","🌿","🦋","🌷","🐝","🍀","🌼","🍓"];
+  }
   function openLevelMap() {
     ensureFeatures(state);
-    stopFarmTick(); stopFishTimers();
+    stopFarmTick(); stopFishTimers(); stopDormTick();
     lvPlay = null;
     var page = $("levelPage");
     showSubPage("levelPage");
     var offsets = [-72, -26, 26, 72, 26, -26];
+    var deco = levelDecoSet();
     var html = '<div class="lv-head"><button class="lv-back" id="lvBack">← 食堂</button>' +
       '<div class="lv-title">🗺️ 闯关地图</div>' +
       '<div class="lv-gems">💎 ' + (state.unlimited ? "∞" : state.gems) + '</div></div>' +
-      '<div class="lv-sub">共 30 关 · 限步合成交单，剩步越多星级越高<br>⭐ 总星数 ' +
-      levelStarsTotal() + ' / 90 · 星级奖励钻石，提升星级补发差额</div><div class="lv-path">';
+      '<div class="lv-sub">共 30 关 · 限步合成，拖动物品合成、拖到目标卡交单<br>⭐ 总星数 ' +
+      levelStarsTotal() + ' / 90 · 剩步越多星级越高，星级奖励钻石</div>' +
+      '<div class="lv-map-wrap">';
+    // scenery: skin/season decorations + animal friends + stepping dots
+    // scattered down both sides so the map page is full, not empty
+    for (var d = 0; d < LEVEL_COUNT; d++) {
+      var topPct = (d + 0.5) / LEVEL_COUNT * 100;
+      var leftSide = d % 2 === 0;
+      var e1 = deco[d % deco.length], e2 = deco[(d + 3) % deco.length];
+      var size1 = 30 + (d % 3) * 7, rot = (d % 5 - 2) * 9;
+      html += '<span class="lv-deco" style="top:' + topPct + '%;' +
+        (leftSide ? 'left:1%' : 'right:1%') + ';font-size:' + size1 + 'px;transform:rotate(' + rot + 'deg)">' + e1 + '</span>';
+      html += '<span class="lv-deco" style="top:' + (topPct + 1.1) + '%;' +
+        (leftSide ? 'right:4%' : 'left:4%') + ';font-size:' + (20 + (d % 4) * 4) + 'px;opacity:.85;transform:rotate(' + (-rot) + 'deg)">' + e2 + '</span>';
+      html += '<span class="lv-deco" style="top:' + topPct + '%;left:50%;transform:translateX(-50%);' +
+        'font-size:13px;opacity:.4">●</span>';
+      if (d % 5 === 2) {
+        var friend = CUSTOMERS[(d * 3 + 1) % CUSTOMERS.length];
+        html += '<span class="lv-deco" style="top:' + (topPct - 0.6) + '%;' +
+          (leftSide ? 'right:0' : 'left:0') + ';width:56px;height:56px">' + customerSVG(friend) + '</span>';
+      }
+    }
+    html += '<div class="lv-path">';
     for (var n = 1; n <= LEVEL_COUNT; n++) {
       LEVEL_CHAPTERS.forEach(function (ch) {
-        if (ch[0] === n) html += '<div class="lv-chapter"><span>' + ch[1] + '</span></div>';
+        if (ch[0] === n) {
+          html += '<div class="lv-chapter"><span>' + ch[1] + '</span></div>' +
+            '<div style="font-size:25px;letter-spacing:7px;margin:1px 0 2px" aria-hidden="true">' +
+            deco.slice(0, 5).join("") + '</div>';
+        }
       });
       var stars = state.levels.stars[n] || 0;
       var locked = n > state.levels.unlocked;
@@ -8083,7 +8711,7 @@
         '<span class="lv-num">' + (locked ? "🔒" : n) + '</span>' +
         '<span class="lv-stars">' + lvStarsHTML(stars) + '</span></button>';
     }
-    html += '</div>';
+    html += '</div></div>';
     $("levelInner").innerHTML = html;
     page.scrollTop = 0;
     $("lvBack").addEventListener("click", closeLevelPage);
@@ -8122,10 +8750,15 @@
       '<div class="lv-gems">💎 ' + (state.unlimited ? "∞" : state.gems) + '</div></div>' +
       '<div class="lv-steps"><span class="lv-steps-num' + (lvPlay.stepsLeft <= 5 ? " low" : "") +
       '">👣 剩余 ' + lvPlay.stepsLeft + ' / ' + cfg.steps + ' 步</span>' +
-      '<div class="lv-steps-track"><div class="lv-steps-fill" style="width:' + pct + '%"></div></div></div>' +
-      '<div class="lv-targets">' + lvPlay.targets.map(function (t) {
+      '<div class="lv-steps-track"><div class="lv-steps-fill" style="width:' + pct + '%"></div></div>' +
+      '<span class="lv-mini-btns">' +
+      '<button type="button" class="lv-mini-btn" id="lvTrash" aria-label="丢弃选中的食材">🗑️ 丢弃</button>' +
+      '<button type="button" class="lv-mini-btn" id="lvRestart" aria-label="重玩本关">↻ 重玩</button></span></div>' +
+      '<div class="lv-targets">' + lvPlay.targets.map(function (t, ti) {
         var info = chainItem(t.chain, t.lv);
-        return '<div class="lv-target' + (t.done ? " done" : lvTargetReady(t) ? " ready" : "") + '">' +
+        return '<div class="lv-target' + (t.done ? " done" : lvTargetReady(t) ? " ready" : "") +
+          '" data-tidx="' + ti + '" aria-label="目标' + info[1] + ' ' + t.lv + '级' +
+          (t.done ? "，已交单" : "，把做好的它拖到这里交单") + '">' +
           '<span class="t-check">✓</span><div class="t-emoji">' + info[0] + '</div>' +
           '<div class="t-name">' + info[1] + '</div><span class="t-lv">' + t.lv + ' 级</span></div>';
       }).join("") + '</div>' +
@@ -8143,31 +8776,32 @@
       });
       html += '<div class="lv-cell' + (idx === lvPlay.selected ? " selected" : ready ? " ready" : "") +
         '" data-lvcell="' + idx + '" role="button" aria-label="' +
-        (c ? chainItem(c.chain, c.lv)[1] + " " + c.lv + "级" + (ready ? "，点它交单" : "") : "空格") + '">' +
+        (c ? chainItem(c.chain, c.lv)[1] + " " + c.lv + "级" + (ready ? "，拖到目标卡交单" : "，可以拖动") : "空格") + '">' +
         (ready ? '<span class="lv-deliver">交单</span>' : "") +
         (c ? '<div class="item ' + CHAINS[c.chain].cls + ' t' + tierOf(c.lv) + '">' +
           chainItem(c.chain, c.lv)[0] + '<span class="lv">' + c.lv + '</span></div>' : "") +
         '</div>';
     });
-    html += '</div>' +
-      '<div class="lv-hint">点生成器产食材花 1 步（不花体力）· 先后点两个相同食材合成<br>合出目标食材后，点发光的它交单 · 剩步越多星级越高</div>' +
-      '<div class="lv-actions"><button class="big-btn ghost" id="lvTrash">🗑️ 丢弃选中</button>' +
-      '<button class="big-btn ghost" id="lvRestart">↻ 重玩本关</button></div>';
+    html += '</div>';
+    // auto settlement popup as soon as the level ends: stars + 返回 + 下一关
     if (lvPlay.over === "win" && lvPlay.result) {
       var r = lvPlay.result;
-      html += '<div class="lv-result"><div class="r-stars">' + lvStarsHTML(r.stars) + '</div>' +
-        '<div class="r-title">🎉 过关啦！</div><div class="r-desc">剩余 ' + lvPlay.stepsLeft + ' 步 · ' +
+      html += '<div class="lv-result-pop" role="dialog" aria-modal="true" aria-label="过关结算">' +
+        '<div class="lv-result"><div class="r-stars">' + lvStarsHTML(r.stars) + '</div>' +
+        '<div class="r-title">🎉 过关啦！' + r.stars + ' 颗星</div>' +
+        '<div class="r-desc">第 ' + lvPlay.n + ' 关 · 剩余 ' + lvPlay.stepsLeft + ' 步<br>' +
         (r.delta > 0 ? "星级奖励 💎 +" + r.delta + " 已到账" : "星级没提升，这次不发钻石") + '</div>' +
-        '<div class="lv-actions"><button class="big-btn ghost" data-lvact="map">返回地图</button>' +
+        '<div class="lv-actions"><button class="big-btn ghost" data-lvact="map">返回</button>' +
         (lvPlay.n < LEVEL_COUNT
           ? '<button class="big-btn green" data-lvact="next">下一关 →</button>'
           : '<button class="big-btn green" data-lvact="map">🏆 全部通关</button>') +
-        '</div></div>';
+        '</div></div></div>';
     } else if (lvPlay.over === "fail") {
-      html += '<div class="lv-result fail"><div class="r-title">😢 步数不够啦</div>' +
+      html += '<div class="lv-result-pop" role="dialog" aria-modal="true" aria-label="闯关失败">' +
+        '<div class="lv-result fail"><div class="r-title">😢 步数不够啦</div>' +
         '<div class="r-desc">还差目标没交齐，再试一次吧<br>小窍门：只产目标需要的链，少产无关食材</div>' +
-        '<div class="lv-actions"><button class="big-btn ghost" data-lvact="map">返回地图</button>' +
-        '<button class="big-btn green" data-lvact="retry">↻ 再试一次</button></div></div>';
+        '<div class="lv-actions"><button class="big-btn ghost" data-lvact="map">返回</button>' +
+        '<button class="big-btn green" data-lvact="retry">↻ 再试一次</button></div></div></div>';
     }
     $("levelInner").innerHTML = html;
     $("lvToMap").addEventListener("click", function () { sfx("click"); openLevelMap(); });
@@ -8185,6 +8819,119 @@
         if (btn.dataset.lvact === "next") startLevel(lvPlay.n + 1);
         else if (btn.dataset.lvact === "retry") startLevel(lvPlay.n);
         else openLevelMap();
+      });
+    });
+    bindLevelDrag();
+  }
+  // drag items on the level board: onto a twin to merge, onto an empty
+  // cell to move, onto another item to swap, onto a target card to
+  // deliver (auto settlement pops up when every target is in)
+  var lvDragSuppressUntil = 0;
+  function deliverLevelItem(idx) {
+    if (!lvPlay || lvPlay.over) return false;
+    var c = lvPlay.board[idx];
+    if (!c) return false;
+    var ti = -1;
+    lvPlay.targets.forEach(function (t, i) {
+      if (ti < 0 && !t.done && t.chain === c.chain && t.lv === c.lv) ti = i;
+    });
+    if (ti < 0) return false;
+    lvPlay.targets[ti].done = true;
+    lvPlay.board[idx] = null;
+    lvPlay.selected = -1;
+    sfx("gem"); vibrate([30, 40, 30]);
+    toast("✅ 交单成功：" + chainItem(c.chain, c.lv)[1] + "！");
+    renderLevelPlay();
+    levelCheckEnd();
+    return true;
+  }
+  function bindLevelDrag() {
+    if (!lvPlay || lvPlay.over) return;
+    $("levelInner").querySelectorAll("[data-lvcell]").forEach(function (cell) {
+      cell.addEventListener("pointerdown", function (e) {
+        if (!lvPlay || lvPlay.over) return;
+        var idx = +cell.dataset.lvcell;
+        var c = lvPlay.board[idx];
+        if (!c) return;
+        var startX = e.clientX, startY = e.clientY, dragging = false, ghost = null;
+        function clearHi() {
+          document.querySelectorAll(".lv-target.drop-ok,.lv-cell.drop-ok")
+            .forEach(function (el) { el.classList.remove("drop-ok"); });
+        }
+        function move(ev) {
+          if (!dragging && Math.hypot(ev.clientX - startX, ev.clientY - startY) > 9) {
+            dragging = true;
+            lvPlay.selected = idx;
+            ghost = document.createElement("div");
+            ghost.className = "lv-drag-ghost";
+            ghost.textContent = chainItem(c.chain, c.lv)[0];
+            document.body.appendChild(ghost);
+            sfx("click"); vibrate(15);
+          }
+          if (!dragging) return;
+          ev.preventDefault();
+          ghost.style.left = ev.clientX + "px";
+          ghost.style.top = ev.clientY + "px";
+          clearHi();
+          var el = document.elementFromPoint(ev.clientX, ev.clientY);
+          if (!el || !el.closest) return;
+          var tEl = el.closest("[data-tidx]");
+          if (tEl) {
+            var t = lvPlay.targets[+tEl.dataset.tidx];
+            if (t && !t.done && t.chain === c.chain && t.lv === c.lv) tEl.classList.add("drop-ok");
+            return;
+          }
+          var cEl = el.closest("[data-lvcell]");
+          if (cEl && +cEl.dataset.lvcell !== idx) cEl.classList.add("drop-ok");
+        }
+        function up(ev) {
+          window.removeEventListener("pointermove", move);
+          window.removeEventListener("pointerup", up);
+          window.removeEventListener("pointercancel", up);
+          clearHi();
+          if (ghost) ghost.remove();
+          if (!dragging || !lvPlay || lvPlay.over) return;
+          lvDragSuppressUntil = Date.now() + 400;
+          var el = document.elementFromPoint(ev.clientX, ev.clientY);
+          if (el && el.closest) {
+            if (el.closest("[data-tidx]")) {
+              if (!deliverLevelItem(idx)) {
+                toast("🙈 这个不是目标要的，再合成一下吧");
+                sfx("error"); vibrate(40); renderLevelPlay();
+              }
+              return;
+            }
+            if (el.closest("#lvTrash")) {
+              lvPlay.board[idx] = null; lvPlay.selected = -1;
+              sfx("click"); renderLevelPlay(); levelCheckEnd();
+              return;
+            }
+            var cEl = el.closest("[data-lvcell]");
+            if (cEl) {
+              var j = +cEl.dataset.lvcell;
+              if (j === idx) { renderLevelPlay(); return; }
+              var a = lvPlay.board[idx], b = lvPlay.board[j];
+              if (!a) return;
+              if (!b) {
+                lvPlay.board[j] = a; lvPlay.board[idx] = null;
+                lvPlay.selected = j; sfx("click");
+              } else if (a.chain === b.chain && a.lv === b.lv) {
+                lvPlay.board[idx] = null;
+                lvPlay.board[j] = item(b.chain, Math.min(MAX_LV, b.lv + 1));
+                lvPlay.selected = j; sfx("merge"); vibrate(35);
+              } else {
+                lvPlay.board[j] = a; lvPlay.board[idx] = b;
+                lvPlay.selected = j; sfx("click");
+              }
+              renderLevelPlay(); levelCheckEnd();
+              return;
+            }
+          }
+          renderLevelPlay(); // dropped nowhere: bounce back
+        }
+        window.addEventListener("pointermove", move, { passive: false });
+        window.addEventListener("pointerup", up);
+        window.addEventListener("pointercancel", up);
       });
     });
   }
@@ -8207,6 +8954,7 @@
   }
   function levelTapCell(idx) {
     if (!lvPlay || lvPlay.over) return;
+    if (Date.now() < lvDragSuppressUntil) return; // the tap that ended a drag
     var c = lvPlay.board[idx];
     // glowing exact-match item: tap to deliver
     if (c) {
@@ -8320,13 +9068,13 @@
 
   /* ===== 4.2 农场 (day 15) + 钓鱼 (day 20): harvest/catch goes
      straight into the main board; skins/themes apply via .sub-page ===== */
-  // seeds bought with gems (10起缓涨）, every crop matures in 30 minutes
-  var FARM_CROPS = [
-    { lv: 3, sec: 1800, cost: 10 }, { lv: 4, sec: 1800, cost: 14 },
-    { lv: 5, sec: 1800, cost: 18 }, { lv: 6, sec: 1800, cost: 22 },
-    { lv: 7, sec: 1800, cost: 26 }
-  ];
-  var farmSelLv = 3, farmTick = null;
+  // 5.0 seeds bought with gems (5起缓涨）, crops mature in 10-30 minutes,
+  // harvest goes to the farm warehouse (never the board) and the little
+  // delivery car sells it for gems, delivery process skipped
+  var FARM_CROPS = [3, 4, 5, 6, 7].map(function (lv) {
+    return { lv: lv, sec: FARM_SEC[lv], cost: FARM_SEED_COST[lv], sell: FARM_SELL[lv] };
+  });
+  var farmSelLv = 3, farmTick = null, farmSelling = false;
   function farmCrop(lv) {
     return FARM_CROPS.filter(function (c) { return c.lv === lv; })[0] || FARM_CROPS[0];
   }
@@ -8336,7 +9084,7 @@
   }
   function openFarm() {
     ensureFeatures(state);
-    stopFishTimers(); lvPlay = null;
+    stopFishTimers(); stopDormTick(); lvPlay = null;
     showSubPage("farmPage");
     renderFarm();
     $("farmPage").scrollTop = 0;
@@ -8344,8 +9092,18 @@
     if (state.day >= 15) farmTick = setInterval(renderFarm, 1000);
   }
   function stopFarmTick() { if (farmTick) { clearInterval(farmTick); farmTick = null; } }
+  function farmStorageTotal() {
+    ensureFeatures(state);
+    var total = 0, count = 0;
+    Object.keys(state.farm.storage).forEach(function (k) {
+      var n = state.farm.storage[k];
+      count += n;
+      total += n * (k === "egg" ? FARM_EGG_SELL : FARM_SELL[k]);
+    });
+    return { gems: total, count: count };
+  }
   function renderFarm() {
-    if (!$("farmPage").classList.contains("show")) return;
+    if (!$("farmPage").classList.contains("show") || farmSelling) return;
     ensureFeatures(state);
     var head = '<div class="lv-head"><button class="lv-back" id="farmBack">← 食堂</button>' +
       '<div class="lv-title">🌾 农场</div>' +
@@ -8355,7 +9113,7 @@
         '<div class="sub-lock"><div class="lock-emoji">🌾🔒</div>' +
         '<div class="lock-title">农场第 15 天解锁</div>' +
         '<div class="lock-desc">现在是第 ' + state.day + ' 天，还差 ' + (15 - state.day) + ' 天<br>' +
-        '解锁后种胡萝卜、番茄、玉米、黄瓜、茄子<br>长大收获直接进棋盘！</div></div>';
+        '解锁后种胡萝卜、番茄、玉米、黄瓜、茄子<br>收获进农场仓库，小汽车送货卖钻石！</div></div>';
       $("farmBack").addEventListener("click", function () { sfx("click"); closeSubPages(); });
       return;
     }
@@ -8366,23 +9124,25 @@
     var coop = '<div class="farm-coop"><span class="coop-emoji">' + (ch.owned ? "🐔" : "🐣") + '</span>' +
       '<div class="coop-info"><div class="coop-name">农场鸡' + (ch.owned ? "" : " · 还没买") + '</div>' +
       '<div class="coop-desc">' + (!ch.owned
-        ? "50钻买一只，每30分钟下1个鸡蛋🥚直接进棋盘<br>喂棋盘上的蔬菜能加速下蛋"
+        ? "50钻买一只，每30分钟下1个鸡蛋🥚进农场仓库<br>鸡蛋和菜一起小汽车送货卖钻石"
         : eggRemain <= 0
-          ? "🥚 鸡蛋下好啦，棋盘满了放不下<br>腾个空格，鸡蛋会自动进棋盘"
-          : "🥚 下一个鸡蛋还剩 " + fmtRemain(eggRemain) + "<br>喂蔬菜加速：每级蔬菜快3分钟") +
+          ? "🥚 鸡蛋下好啦，已经进农场仓库"
+          : "🥚 下一个鸡蛋还剩 " + fmtRemain(eggRemain) + "<br>喂仓库里的蔬菜加速：每级蔬菜快3分钟") +
       '</div></div><div class="coop-btns">' +
       (!ch.owned
         ? '<button type="button" class="coop-btn" id="buyChicken">💎50 买鸡</button>'
         : '<button type="button" class="coop-btn feed" id="feedChicken">🥬 喂菜加速</button>') +
       '</div></div>';
     var html = head + coop +
-      '<div class="lv-sub">选种子 → 点空地种下（钻石买种子，10钻起）→ 30分钟成熟点它收获进棋盘<br>离线也会继续长，等级越高的种子越贵</div>' +
+      '<div class="lv-sub">选种子 → 点空地种下（钻石买种子，5钻起）→ 10-30分钟成熟<br>' +
+      '点生长中的菜加速：1钻加速30分钟 · 收获进仓库，不进棋盘</div>' +
       '<div class="farm-crops">' + FARM_CROPS.map(function (c) {
         var info = chainItem("veg", c.lv);
         return '<button type="button" class="farm-crop' + (c.lv === farmSelLv ? " sel" : "") +
-          '" data-crop="' + c.lv + '" aria-label="选' + info[1] + '种子，' + c.lv + '级，' + c.cost + '钻石，30分钟成熟">' +
+          '" data-crop="' + c.lv + '" aria-label="选' + info[1] + '种子，' + c.lv + '级，' + c.cost +
+          '钻石，' + (c.sec / 60) + '分钟成熟，卖' + c.sell + '钻石">' +
           '<span class="c-emoji">' + info[0] + '</span><span class="c-name">' + info[1] + ' ' + c.lv + '级</span>' +
-          '<span class="c-meta">💎' + c.cost + ' · 30分钟</span></button>';
+          '<span class="c-meta">💎' + c.cost + ' · ' + (c.sec / 60) + '分钟 · 卖💎' + c.sell + '</span></button>';
       }).join("") + '</div><div class="farm-plots">';
     state.farm.plots.forEach(function (pl, idx) {
       if (!pl) {
@@ -8397,20 +9157,45 @@
       var remain = pl.sec - (now - pl.at) / 1000;
       if (remain <= 0) {
         html += '<button type="button" class="farm-plot mature" data-plot="' + idx +
-          '" aria-label="' + info[1] + '成熟了，点这里收获进棋盘">' +
+          '" aria-label="' + info[1] + '成熟了，点这里收获进农场仓库">' +
           '<span class="p-emoji">' + info[0] + '</span><span class="p-name">' + info[1] + ' ' + pl.lv + '级</span>' +
           '<span class="p-meta">✨ 成熟啦，点我收获</span></button>';
       } else {
         var pct = Math.min(100, Math.round((1 - remain / pl.sec) * 100));
+        var speedCost = Math.max(1, Math.ceil(remain / 1800)); // 1 gem = 30 min
         html += '<button type="button" class="farm-plot" data-plot="' + idx +
-          '" aria-label="' + info[1] + '生长中，还剩' + fmtRemain(remain) + '">' +
+          '" aria-label="' + info[1] + '生长中，还剩' + fmtRemain(remain) +
+          '，点这里花' + speedCost + '钻石加速">' +
           '<span class="p-emoji">' + (pct < 50 ? "🌱" : "🌿") + '</span>' +
           '<span class="p-name">' + info[1] + ' ' + pl.lv + '级</span>' +
-          '<span class="p-meta">还剩 ' + fmtRemain(remain) + '</span>' +
+          '<span class="p-meta">还剩 ' + fmtRemain(remain) + ' · 点我加速💎' + speedCost + '</span>' +
           '<span class="p-track"><span class="p-fill" style="display:block;width:' + pct + '%"></span></span></button>';
       }
     });
-    html += '</div><div class="lv-hint">收获的蔬菜直接落进食堂棋盘空格，棋盘满了就先腾格子再收</div>';
+    html += '</div>';
+    // warehouse + delivery car
+    var store = farmStorageTotal();
+    var rows = [3, 4, 5, 6, 7].filter(function (lv) { return state.farm.storage[lv] > 0; })
+      .map(function (lv) {
+        var info = chainItem("veg", lv), n = state.farm.storage[lv];
+        return '<div class="farm-store-row"><span class="fs-emoji">' + info[0] + '</span>' +
+          '<div class="fs-info">' + info[1] + ' ' + lv + '级 × ' + n + '<br>卖 💎' + (FARM_SELL[lv] * n) + '</div>' +
+          '<button type="button" class="coop-btn" data-farm-sell="' + lv + '">🚚 卖掉</button></div>';
+      }).join("");
+    if (state.farm.storage.egg > 0) {
+      rows += '<div class="farm-store-row"><span class="fs-emoji">🥚</span>' +
+        '<div class="fs-info">鸡蛋 × ' + state.farm.storage.egg + '<br>卖 💎' +
+        (FARM_EGG_SELL * state.farm.storage.egg) + '</div>' +
+        '<button type="button" class="coop-btn" data-farm-sell="egg">🚚 卖掉</button></div>';
+    }
+    html += '<div class="farm-store"><div class="fs-title">📦 农场仓库</div>' +
+      '<div class="fs-desc">农场的菜和鸡蛋都在这里，不和食堂棋盘互通<br>' +
+      '小汽车长途送货卖掉换钻石，送货过程跳过、马上到账</div>' +
+      (rows || '<div class="fs-desc">仓库空空的，先种点菜收获吧 🌱</div>') +
+      '<div class="farm-car-track" aria-hidden="true"><span class="farm-car" id="farmCar">🚚💨</span></div>' +
+      '<div class="lv-actions"><button type="button" class="big-btn green" id="farmSellAll"' +
+      (store.count ? '' : ' disabled') + '>🚚 小汽车送货 · 卖全部' +
+      (store.count ? '（💎' + store.gems + '）' : '') + '</button></div></div>';
     $("farmInner").innerHTML = html;
     $("farmBack").addEventListener("click", function () { sfx("click"); closeSubPages(); });
     $("farmInner").querySelectorAll("[data-crop]").forEach(function (btn) {
@@ -8419,10 +9204,41 @@
     $("farmInner").querySelectorAll("[data-plot]").forEach(function (btn) {
       btn.addEventListener("click", function () { farmTapPlot(+btn.dataset.plot); });
     });
+    $("farmInner").querySelectorAll("[data-farm-sell]").forEach(function (btn) {
+      btn.addEventListener("click", function () { farmSell(btn.dataset.farmSell); });
+    });
+    var sellAll = $("farmSellAll");
+    if (sellAll) sellAll.addEventListener("click", function () { farmSell("all"); });
     var buyBtn = $("buyChicken");
     if (buyBtn) buyBtn.addEventListener("click", buyChicken);
     var feedBtn = $("feedChicken");
     if (feedBtn) feedBtn.addEventListener("click", feedChicken);
+  }
+  function farmSell(key) {
+    ensureFeatures(state);
+    if (farmSelling) return;
+    var total = 0, count = 0;
+    Object.keys(state.farm.storage).forEach(function (k) {
+      if (key !== "all" && k !== String(key)) return;
+      var n = state.farm.storage[k];
+      count += n;
+      total += n * (k === "egg" ? FARM_EGG_SELL : FARM_SELL[k]);
+      delete state.farm.storage[k];
+    });
+    if (!count || total <= 0) { toast("📦 仓库里没有可卖的啦"); sfx("click"); return; }
+    state.gems += total; state.stats.gemsEarned += total;
+    farmSelling = true;
+    save(); renderAll();
+    var car = $("farmCar");
+    if (car) car.classList.add("drive");
+    sfx("day"); vibrate([30, 40, 30]);
+    toast("🚚 小汽车送货出发！卖掉 " + count + " 样，💎+" + total + " 已到账（送货过程跳过）");
+    setTimeout(function () {
+      farmSelling = false;
+      renderFarm();
+      particles(innerWidth / 2, innerHeight * 0.4);
+      flyGems(innerWidth / 2, innerHeight * 0.45);
+    }, 1550);
   }
   function farmTapPlot(idx) {
     ensureFeatures(state);
@@ -8437,38 +9253,43 @@
       state.farm.plots[idx] = { lv: crop.lv, at: Date.now(), sec: crop.sec };
       save(); renderAll(); renderFarm();
       sfx("produce"); vibrate(25);
-      toast("🌱 种下" + chainItem("veg", crop.lv)[1] + "啦，30分钟后收获");
+      toast("🌱 种下" + chainItem("veg", crop.lv)[1] + "啦，" + (crop.sec / 60) + "分钟后成熟");
       return;
     }
     var remain = pl.sec - (Date.now() - pl.at) / 1000;
     if (remain > 0) {
-      toast("🌿 " + chainItem("veg", pl.lv)[1] + "还在长，还剩 " + fmtRemain(remain));
-      sfx("click"); return;
+      // accelerate: 1 gem = 30 minutes
+      var cost = Math.max(1, Math.ceil(remain / 1800));
+      if (!state.unlimited && state.gems < cost) {
+        toast("💎 钻石不够啦，加速要 " + cost + " 钻（1钻加速30分钟）");
+        sfx("error"); return;
+      }
+      if (!state.unlimited) state.gems -= cost;
+      pl.at -= cost * 1800 * 1000;
+      var nowRemain = pl.sec - (Date.now() - pl.at) / 1000;
+      save(); renderAll(); renderFarm();
+      sfx("pop"); vibrate(25);
+      toast(nowRemain <= 0
+        ? "⚡ 加速成功，" + chainItem("veg", pl.lv)[1] + "成熟啦，点它收获！"
+        : "⚡ 加速 " + (cost * 30) + " 分钟，还剩 " + fmtRemain(nowRemain));
+      return;
     }
-    var empties = emptyCells();
-    if (!empties.length) {
-      toast("棋盘满啦！先回食堂合成或出售腾格子，再来收获");
-      sfx("error"); vibrate(50); return;
-    }
-    var spot = empties[Math.floor(Math.random() * empties.length)];
-    state.board[spot] = item("veg", pl.lv);
-    noteDiscovered("veg", pl.lv);
+    // harvest into the farm warehouse (never the board)
+    state.farm.storage[pl.lv] = (state.farm.storage[pl.lv] || 0) + 1;
     state.farm.plots[idx] = null;
-    save(); renderAll(spot); renderFarm();
+    save(); renderAll(); renderFarm();
     sfx("gem"); vibrate([30, 40, 30]);
-    toast("🎉 收获" + chainItem("veg", pl.lv)[0] + chainItem("veg", pl.lv)[1] + "（" + pl.lv + "级），已进棋盘！");
+    toast("🎉 收获" + chainItem("veg", pl.lv)[0] + chainItem("veg", pl.lv)[1] +
+      "（" + pl.lv + "级），已进农场仓库，小汽车送货能卖 💎" + FARM_SELL[pl.lv]);
   }
   function farmChickenTick(now) {
     var ch = state.farm && state.farm.chicken;
     if (!ch || !ch.owned || !ch.nextEggAt || now < ch.nextEggAt) return;
-    var empties = emptyCells();
-    if (!empties.length) return; // egg waits until a cell frees up
-    var spot = empties[Math.floor(Math.random() * empties.length)];
-    state.board[spot] = item("meat", 1); // 鸡蛋
-    noteDiscovered("meat", 1);
+    if (!state.farm.storage) state.farm.storage = {};
+    state.farm.storage.egg = (state.farm.storage.egg || 0) + 1;
     ch.nextEggAt = now + 30 * 60 * 1000;
-    save(); renderAll(spot);
-    toast("🐔 农场鸡下蛋啦！🥚 鸡蛋已进棋盘");
+    save(); renderAll();
+    toast("🐔 农场鸡下蛋啦！🥚 鸡蛋已进农场仓库");
     sfx("gem");
   }
   function buyChicken() {
@@ -8483,29 +9304,29 @@
     state.farm.chicken.nextEggAt = Date.now() + 30 * 60 * 1000;
     save(); renderAll(); renderFarm();
     sfx("day"); vibrate([40, 50, 40]);
-    toast("🐔 农场鸡买好啦！30分钟后下第一个鸡蛋");
+    toast("🐔 农场鸡买好啦！30分钟后下第一个鸡蛋进仓库");
   }
   function feedChicken() {
     ensureFeatures(state);
     var ch = state.farm.chicken;
     if (!ch.owned) return;
-    // feed the lowest-level veg item sitting on the main board
-    var best = -1;
-    state.board.forEach(function (c, idx) {
-      if (c && c.t === "item" && c.chain === "veg" &&
-          (best < 0 || c.lv < state.board[best].lv)) best = idx;
+    // feed the lowest-level veg from the farm warehouse (farm produce
+    // no longer mixes with the board)
+    var bestLv = 0;
+    [3, 4, 5, 6, 7].forEach(function (lv) {
+      if (!bestLv && state.farm.storage[lv] > 0) bestLv = lv;
     });
-    if (best < 0) {
-      toast("棋盘上没有蔬菜啦，先种菜或产一点蔬菜再喂鸡");
+    if (!bestLv) {
+      toast("农场仓库里没有蔬菜啦，先种菜收获一点再喂鸡");
       sfx("error"); return;
     }
-    var fed = state.board[best];
-    state.board[best] = null;
-    var cutMin = fed.lv * 3;
+    state.farm.storage[bestLv]--;
+    if (state.farm.storage[bestLv] <= 0) delete state.farm.storage[bestLv];
+    var cutMin = bestLv * 3;
     ch.nextEggAt = Math.max(Date.now() + 5000, ch.nextEggAt - cutMin * 60 * 1000);
     save(); renderAll(); renderFarm();
     sfx("pop"); vibrate(30);
-    toast("🐔 鸡吃了" + chainItem("veg", fed.lv)[1] + "（" + fed.lv + "级），下蛋快了 " + cutMin + " 分钟！");
+    toast("🐔 鸡吃了仓库里的" + chainItem("veg", bestLv)[1] + "（" + bestLv + "级），下蛋快了 " + cutMin + " 分钟！");
   }
   // fishing: raw sea-chain catch only （小虾..蓝鲸； no 寿司/饭团/鱼板/盛宴）
   var FISH_LVS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 13, 14];
@@ -8527,7 +9348,7 @@
   }
   function openFish() {
     ensureFeatures(state);
-    stopFarmTick(); lvPlay = null;
+    stopFarmTick(); stopDormTick(); lvPlay = null;
     showSubPage("fishPage");
     renderFish();
     $("fishPage").scrollTop = 0;
@@ -8654,6 +9475,7 @@
       if (nav === "home") closeSubPages();
       else if (nav === "farm") openFarm();
       else if (nav === "fish") openFish();
+      else if (nav === "dorm") openDorm();
       else openLevelMap();
     });
   });
@@ -8677,6 +9499,9 @@
       openShop: openShop, openAtlas: openAtlas, openRecharge: openRecharge, openTasks: openTasks,
       openLevelMap: openLevelMap, startLevel: startLevel, levelConfig: levelConfig,
       openFarm: openFarm, openFish: openFish, rollFishLv: rollFishLv,
+      openDorm: openDorm, dormRentReady: dormRentReady, dormCollect: dormCollect,
+      wheelPending: wheelPending, spinWheel: spinWheel, farmSell: farmSell,
+      farmStorageTotal: farmStorageTotal, furnitureCount: FURNITURE.length,
       getLvPlay: function () { return lvPlay; },
       cellUnlocked: cellUnlocked, rowUnlockDay: rowUnlockDay, nextRowUnlockDay: nextRowUnlockDay,
       unlockedCellCount: unlockedCellCount, emptyCells: emptyCells,
