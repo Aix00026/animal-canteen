@@ -2304,12 +2304,9 @@
   var SAVE_KEY = "merge-kitchen-public-v1";
   // bump GAME_VERSION + UPDATE_NOTES on every release: the settings page
   // shows it and entering the game pops the announcement once per version
-  var GAME_VERSION = "5.2.6";
+  var GAME_VERSION = "5.2.7";
   var UPDATE_NOTES = [
-    "🎡 每日抽奖奖励 x10，转盘只剩钻石和体力",
-    "🎁 每日签到除了钻石还给体力：第1天 ⚡100，逐天增加到第7天 ⚡700",
-    "🎁 盲盒开到钻石最高 💎30，抽到重复皮肤/伙伴换 💎+50",
-    "🎨 商店装修挪到设置里，改名「皮肤」"
+    "🐾 伙伴改名：猪猪侠、牛来、嘟嘟、小白、蹦蹦、章鱼哥、图图"
   ];
   var STAMINA_CAP = 120;
 
@@ -2586,30 +2583,30 @@
   var PARTNER_GACHA_IDS = PARTNER_IDS.slice(); // all twelve are in the box
   function partnerVisibleInPanel(id) { return PARTNER_IDS.indexOf(id) >= 0; }
   var PARTNER_DEFS = {
-    xiaozhu: { id: "xiaozhu", name: "小猪", species: "备菜台", emoji: "🐷", chance: 0.01,
+    xiaozhu: { id: "xiaozhu", name: "猪猪侠", species: "备菜台", emoji: "🐷", chance: 0.01,
       chain: "veg", baseInterval: 12, canSubmit: false,
       skill: "自动合成备菜台（蔬菜链）：合低于蔬菜链最高已解锁等级 3 级及以下的同级对。",
-      desc: "粉粉嫩嫩的小猪，守着备菜台，蔬菜一对一对帮你合好。" },
-    xiaoqie: { id: "xiaoqie", name: "小企鹅", species: "冰箱", emoji: "🐧", chance: 0.01,
+      desc: "粉粉嫩嫩的猪猪侠，守着备菜台，蔬菜一对一对帮你合好。" },
+    xiaoqie: { id: "xiaoqie", name: "嘟嘟", species: "冰箱", emoji: "🐧", chance: 0.01,
       chain: "fruit", baseInterval: 12, canSubmit: false,
       skill: "自动合成冰箱（果饮链）：合低于果饮链最高已解锁等级 3 级及以下的同级对。",
-      desc: "围着围巾的小企鹅，守着冰箱，水果饮品帮你合好。" },
+      desc: "围着围巾的嘟嘟，守着冰箱，水果饮品帮你合好。" },
     xiaogou: { id: "xiaogou", name: "小狗", species: "烤箱", emoji: "🐶", chance: 0.01,
       chain: "bake", baseInterval: 12, canSubmit: false,
       skill: "自动合成烤箱（烘焙链）：合低于烘焙链最高已解锁等级 3 级及以下的同级对。",
       desc: "摇着尾巴的小狗，守着烤箱，面包蛋糕帮你合好。" },
-    xiaoniu: { id: "xiaoniu", name: "小牛", species: "灶台", emoji: "🐮", chance: 0.01,
+    xiaoniu: { id: "xiaoniu", name: "牛来", species: "灶台", emoji: "🐮", chance: 0.01,
       chain: "meat", baseInterval: 12, canSubmit: false,
       skill: "自动合成灶台（肉食链）：合低于肉食链最高已解锁等级 3 级及以下的同级对。",
-      desc: "憨憨的小牛，守着灶台，肉食一对一对帮你合好。" },
+      desc: "憨憨的牛来，守着灶台，肉食一对一对帮你合好。" },
     xiaomi: { id: "xiaomi", name: "小咪", species: "海鲜池", emoji: "🐱", chance: 0.01,
       chain: "sea", baseInterval: 12, canSubmit: false,
       skill: "自动合成海鲜池（海鲜链）：合低于海鲜链最高已解锁等级 3 级及以下的同级对。",
       desc: "可爱的小猫咪，守着海鲜池，海鲜一对一对帮你合好。" },
-    xiaoxueren: { id: "xiaoxueren", name: "小雪人", species: "订单", emoji: "⛄", chance: 0.01,
+    xiaoxueren: { id: "xiaoxueren", name: "小白", species: "订单", emoji: "⛄", chance: 0.01,
       chain: null, baseInterval: 12, canSubmit: true,
       skill: "自动提交订单：棋盘上有能满足订单（含大胃王大单）的物品时，跑到订单面前帮你提交。",
-      desc: "圆滚滚的小雪人，不合成，专门跑腿把做好的菜送到订单面前。" },
+      desc: "圆滚滚的小白，不合成，专门跑腿把做好的菜送到订单面前。" },
     xiaoeyu: { id: "xiaoeyu", name: "小鳄鱼", species: "？？？", emoji: "🐊", chance: 0.001,
       chain: "all", baseInterval: 9, canSubmit: true,
       skill: "？？？",
@@ -2618,22 +2615,22 @@
       chain: null, gen: "prep", baseInterval: 12, canSubmit: false,
       skill: "自动按备菜台：每隔一段时间帮你点一下备菜台产蔬菜，照常花体力；棋盘满或体力不足时乖乖等待。",
       desc: "软乎乎的小羊绵绵，顶着一头卷毛，守在备菜台边帮你备菜。" },
-    gugu: { id: "gugu", name: "咕咕", species: "烤箱", emoji: "🦉", chance: 0.01,
+    gugu: { id: "gugu", name: "图图", species: "烤箱", emoji: "🦉", chance: 0.01,
       chain: null, gen: "oven", baseInterval: 12, canSubmit: false,
       skill: "自动按烤箱：每隔一段时间帮你点一下烤箱产烘焙食材，照常花体力；棋盘满或体力不足时乖乖等待。",
-      desc: "圆眼睛的小猫头鹰咕咕，戴着隔热手套，守着烤箱等面包出炉。" },
+      desc: "圆眼睛的小猫头鹰图图，戴着隔热手套，守着烤箱等面包出炉。" },
     tiaotiao: { id: "tiaotiao", name: "跳跳", species: "冰箱", emoji: "🐸", chance: 0.01,
       chain: null, gen: "fridge", baseInterval: 12, canSubmit: false,
       skill: "自动按冰箱：每隔一段时间帮你点一下冰箱产水果，照常花体力；棋盘满或体力不足时乖乖等待。",
       desc: "蹦蹦跳跳的小青蛙跳跳，最爱冰箱里的冰冰凉凉。" },
-    pipi: { id: "pipi", name: "皮皮", species: "灶台", emoji: "🐵", chance: 0.01,
+    pipi: { id: "pipi", name: "蹦蹦", species: "灶台", emoji: "🐵", chance: 0.01,
       chain: null, gen: "stove", baseInterval: 12, canSubmit: false,
       skill: "自动按灶台：每隔一段时间帮你点一下灶台产肉食食材，照常花体力；棋盘满或体力不足时乖乖等待。",
-      desc: "机灵的小猴子皮皮，尾巴卷着香蕉，守着灶台火候正好。" },
-    zhangzhang: { id: "zhangzhang", name: "章章", species: "海鲜池", emoji: "🐙", chance: 0.01,
+      desc: "机灵的小猴子蹦蹦，尾巴卷着香蕉，守着灶台火候正好。" },
+    zhangzhang: { id: "zhangzhang", name: "章鱼哥", species: "海鲜池", emoji: "🐙", chance: 0.01,
       chain: null, gen: "sea", baseInterval: 12, canSubmit: false,
       skill: "自动按海鲜池：每隔一段时间帮你点一下海鲜池捞海鲜，照常花体力；棋盘满或体力不足时乖乖等待。",
-      desc: "粉粉的小章鱼章章，触手多、动作快，海鲜池交给它准没错。" }
+      desc: "粉粉的小章鱼章鱼哥，触手多、动作快，海鲜池交给它准没错。" }
   };
   var PARTNER_MAX_LV = 10;
   // gems to go from Lv.n to Lv.n+1 (index n-1); later levels cost more
@@ -2641,7 +2638,7 @@
   // PARTNER always mirrors the one pet currently brought out （只能带一个）;
   // every partner system (drag / hunger / steal / action) therefore
   // works unchanged for whichever pet is active.
-  var PARTNER = { id: "xiaozhu", name: "小猪", species: "备菜台", emoji: "🐷",
+  var PARTNER = { id: "xiaozhu", name: "猪猪侠", species: "备菜台", emoji: "🐷",
     desc: PARTNER_DEFS.xiaozhu.desc, skill: PARTNER_DEFS.xiaozhu.skill };
   function partnerDef(id) { return PARTNER_DEFS[id] || PARTNER_DEFS.xiaozhu; }
   function activePartnerId() {
@@ -2752,17 +2749,17 @@
   // hand-drawn SVG for the other six partners (same 72x76 canvas)
   function newPartnerSVG(id, withBg) {
     var conf = {
-      xiaozhu: { bg: "#ffe3ec", halo: "#fff0f5", label: "小猪" },
-      xiaoqie: { bg: "#dff3ff", halo: "#f2faff", label: "小企鹅" },
+      xiaozhu: { bg: "#ffe3ec", halo: "#fff0f5", label: "猪猪侠" },
+      xiaoqie: { bg: "#dff3ff", halo: "#f2faff", label: "嘟嘟" },
       xiaogou: { bg: "#fff0d6", halo: "#fff8ea", label: "小狗" },
-      xiaoniu: { bg: "#e9f5dc", halo: "#f6fbef", label: "小牛" },
-      xiaoxueren: { bg: "#e6f4ff", halo: "#ffffff", label: "小雪人" },
+      xiaoniu: { bg: "#e9f5dc", halo: "#f6fbef", label: "牛来" },
+      xiaoxueren: { bg: "#e6f4ff", halo: "#ffffff", label: "小白" },
       xiaoeyu: { bg: "#e3f7e3", halo: "#f2fff2", label: "小鳄鱼" },
       mianmian: { bg: "#eef7e6", halo: "#ffffff", label: "小羊绵绵" },
-      gugu: { bg: "#f3e8d8", halo: "#fff8ea", label: "小猫头鹰咕咕" },
+      gugu: { bg: "#f3e8d8", halo: "#fff8ea", label: "小猫头鹰图图" },
       tiaotiao: { bg: "#e2f7e9", halo: "#f2fff5", label: "小青蛙跳跳" },
-      pipi: { bg: "#fff0d6", halo: "#fff8ea", label: "小猴子皮皮" },
-      zhangzhang: { bg: "#ffe8f2", halo: "#fff5fa", label: "小章鱼章章" }
+      pipi: { bg: "#fff0d6", halo: "#fff8ea", label: "小猴子蹦蹦" },
+      zhangzhang: { bg: "#ffe8f2", halo: "#fff5fa", label: "小章鱼章鱼哥" }
     }[id] || { bg: "#ffe8d9", halo: "#fff3e2", label: "伙伴" };
     var body = "", head = "", extra = "";
     var feet = function (c) {
@@ -7151,8 +7148,8 @@
      game's own 15 cap); the snowman submits order-ready items;
      the crocodile does
      both (submit first); the five 4.6 partners auto-press their
-     generator (绵绵 prep / 咕咕 oven / 跳跳 fridge / 皮皮 stove /
-     章章 sea), paying stamina as usual and waiting quietly while
+     generator (绵绵 prep / 图图 oven / 跳跳 fridge / 蹦蹦 stove /
+     章鱼哥 sea), paying stamina as usual and waiting quietly while
      the board is full, stamina is short, or the generator is
      still locked. Pauses while the player drags, a panel is
      open, or the tab is hidden. */
@@ -7236,7 +7233,7 @@
       setTimeout(function () { partnerNextAction(token); }, 320);
     });
   }
-  /* submit ability （小雪人 / 小鳄鱼）: when a board item can fill a
+  /* submit ability （小白 / 小鳄鱼）: when a board item can fill a
      still-missing order slot (big order first, it is timed), it
      runs to the item, then to the order card, and submits it. */
   function findPartnerOrderTarget() {
@@ -7616,7 +7613,7 @@
       }).join("");
       openModal('<h2>🐾 伙伴</h2>' + lockedHeroes +
         '<div class="partner-status">🎁 <b>解锁方式</b>：去商店「伙伴盲盒」开盒，抽中永久解锁；抽到已拥有的伙伴自动换成 💎+50。<br>' +
-        '🔀 解锁后它会站在棋盘外（可以拖动换位置、会动；点它只互动，进伙伴页面点顶部「伙伴」入口）。前五只各负责一条链自动合成，小雪人自动提交订单，小鳄鱼？？？；绵绵、咕咕、跳跳、皮皮、章章分别自动按备菜台、烤箱、冰箱、灶台、海鲜池（照常花体力，棋盘满/体力不足会等待）。<br>' +
+        '🔀 解锁后它会站在棋盘外（可以拖动换位置、会动；点它只互动，进伙伴页面点顶部「伙伴」入口）。前五只各负责一条链自动合成，小白自动提交订单，小鳄鱼？？？；绵绵、图图、跳跳、蹦蹦、章鱼哥分别自动按备菜台、烤箱、冰箱、灶台、海鲜池（照常花体力，棋盘满/体力不足会等待）。<br>' +
         '⭐ <b>花钻石升级</b>：1-10 级，越往后越贵；间隔 12 秒（小鳄鱼 9 秒），升一级间隔 -1 秒，10 级间隔 3 秒（小鳄鱼 1 秒）并满级发光。<br>' +
         '🍖 它们有饥饿值（100，每分钟约 -5，等级越高掉越慢），饿了动作变慢，把食材拖到棋盘下方中间的盘子里恢复饥饿（直接拖到伙伴身上不吃）；20 及以下会偷吃棋盘上的低级食材，喂一点抬回 20 以上就不偷啦。<br>' +
         '🐾 <b>宠物只能带一个</b>，解锁多只后在伙伴页面里切换带哪只。</div>' +
@@ -7724,7 +7721,7 @@
       '<div class="guide-step"><div class="g-emoji">💎📦</div><div class="g-text"><b>泡泡和木箱</b><br>钻石泡泡点一下领 1 颗钻石，合成偶尔也会掉 1 颗；木箱多点几次能开出奖励。不想要的物品拖到上方红色小垃圾桶🗑️，松手就能卖钻石；先点选物品再点垃圾桶也可以卖。</div></div>' +
       '<div class="guide-step"><div class="g-emoji">🔓❤️</div><div class="g-text"><b>棋盘解锁与好感</b><br>棋盘一开始只有上面 3 行能用，之后第 3、5、8、11、15 天各解锁一行，第 20 天 9 行全开，不用花钻石买格子。常给同一只小动物交单会涨好感，在「图鉴」的「好感」页签里看。合成还有 5% 概率暴击跳 2 级！</div></div>' +
       '<div class="guide-step"><div class="g-emoji">🍖🎉</div><div class="g-text"><b>盲盒与活动</b><br>订单奖励固定，卡上写多少钻交完就给多少，不会因为交得慢变少。大胃王限时大单常驻顶栏不会动：刷新时原地亮起、不用点开接单，10 分钟内直接把食材拖到限时单横条上交齐拿奖励；做完或超时后它会变灰锁住并倒计时，2-5 分钟后刷新新单。商店分体力、皮肤盲盒、伙伴盲盒三栏：<b>皮肤盲盒</b>只出皮肤（布丁狗皮肤不在盲盒里，去游戏邮箱免费领），<b>伙伴盲盒</b>只出伙伴，抽到重复的自动换成 💎+50。两种盲盒都是六个盒子，点哪个开哪个，开 1 个 100 钻、开 6 个 600 钻（六个全开并展示汇总）。皮肤在设置「皮肤」里装备/卸下，十二款互斥、卸下恢复四季主题，换皮肤存档互通进度不变；棋盘两边的花带会跟着设置里的四季主题变样；每天点顶栏「活动」签到、转每日抽奖大转盘和做季节活动，每日任务里有 1 个高奖励挑战任务，图鉴里还有成就和称号可以领！顶栏左边小格子里是体力和钻石，体力旁边的 + 号去商店体力页。</div></div>' +
-      '<div class="guide-step"><div class="g-emoji">🐾</div><div class="g-text"><b>十二只伙伴</b><br>商店「伙伴盲盒」：小猪（备菜台）、小企鹅（冰箱）、小狗（烤箱）、小牛（灶台）、小咪（海鲜池）各负责一条链自动合成，合低于该链最高已解锁等级 3 级及以下的同级对；小雪人自动跑到订单面前提交订单；小鳄鱼？？？；绵绵自动按备菜台、咕咕自动按烤箱、跳跳自动按冰箱、皮皮自动按灶台、章章自动按海鲜池，照常花体力产食材，棋盘满或体力不足时会乖乖等待。抽中永久解锁，抽到重复的自动换成 💎+50。<b>宠物只能带一个</b>，点顶部「伙伴」入口进伙伴页面切换、看等级技能和花钻升级；点棋盘上的伙伴只互动，不会进页面。它可以拖动换位置，位置会保存。⭐ <b>花钻石升级</b> 1-10 级，越往后越贵：间隔 12 秒（小鳄鱼 9 秒），升一级间隔 -1 秒，10 级间隔 3 秒（小鳄鱼 1 秒）并满级发光。它有饥饿值（100，头顶小条显示），饿了动作变慢，棋盘下方空地中间有个盘子（跟着主题/皮肤变样），只有把食材拖到盘子里它才会吃，直接拖到伙伴身上不吃；盘子里有吃的时它会停下手上的活跑到盘子旁边吃饭，吃完按等级恢复饥饿再回去干活；低于 30 会喊饿，20 及以下会每 30 秒偷吃一个低级食材，喂一点抬回 20 以上就不偷、速度也变快。</div></div>' +
+      '<div class="guide-step"><div class="g-emoji">🐾</div><div class="g-text"><b>十二只伙伴</b><br>商店「伙伴盲盒」：猪猪侠（备菜台）、嘟嘟（冰箱）、小狗（烤箱）、牛来（灶台）、小咪（海鲜池）各负责一条链自动合成，合低于该链最高已解锁等级 3 级及以下的同级对；小白自动跑到订单面前提交订单；小鳄鱼？？？；绵绵自动按备菜台、图图自动按烤箱、跳跳自动按冰箱、蹦蹦自动按灶台、章鱼哥自动按海鲜池，照常花体力产食材，棋盘满或体力不足时会乖乖等待。抽中永久解锁，抽到重复的自动换成 💎+50。<b>宠物只能带一个</b>，点顶部「伙伴」入口进伙伴页面切换、看等级技能和花钻升级；点棋盘上的伙伴只互动，不会进页面。它可以拖动换位置，位置会保存。⭐ <b>花钻石升级</b> 1-10 级，越往后越贵：间隔 12 秒（小鳄鱼 9 秒），升一级间隔 -1 秒，10 级间隔 3 秒（小鳄鱼 1 秒）并满级发光。它有饥饿值（100，头顶小条显示），饿了动作变慢，棋盘下方空地中间有个盘子（跟着主题/皮肤变样），只有把食材拖到盘子里它才会吃，直接拖到伙伴身上不吃；盘子里有吃的时它会停下手上的活跑到盘子旁边吃饭，吃完按等级恢复饥饿再回去干活；低于 30 会喊饿，20 及以下会每 30 秒偷吃一个低级食材，喂一点抬回 20 以上就不偷、速度也变快。</div></div>' +
       '<div class="close-row" style="position:sticky;bottom:-14px;padding:10px 0 14px;margin-top:8px"><button class="big-btn green" id="guideStart">开始做菜！</button></div>'
     );
     $("guideStart").addEventListener("click", function () {
