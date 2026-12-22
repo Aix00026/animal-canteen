@@ -57,7 +57,7 @@
     background-color: #ffdfc4;
     background: #ffdfc4;
   }
-  /* 3.7: no top haze at all — solid page colour behind the status bar
+  /* 3.9: no top haze at all — solid page colour behind the status bar
      and topbar, no gradient mask / glow / blur layer over the top UI.
      Seasonal particles are clipped to the board area in seasonResize(). */
   .app {
@@ -74,7 +74,12 @@
     font-variant-numeric: tabular-nums; letter-spacing: 0;
   }
   /* ---- top resource bar ---- */
-  .topbar { display: flex; align-items: stretch; gap: 3px; flex: 0 0 38px; height: 38px; }
+  .topbar { display: flex; align-items: stretch; gap: 3px; flex: 0 0 38px; height: 38px; position: relative; z-index: 10; }
+  /* 3.9: nothing may haze the topbar — no blur/backdrop/filter on it or
+     anything inside it, and it paints above the particle canvas (z3)
+     and season decor (z2) so leaves/snow can never cover it. */
+  .topbar, .topbar *, .orders, .orders *, .big-order, .big-order * { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+  .topbar *, .big-order, .big-order * { filter: none !important; }
   .day-plaque {
     position: relative; cursor: pointer; font-family: inherit;
     flex: 0 0 auto; width: 34px; border-radius: 12px; text-align: center;
@@ -166,7 +171,7 @@
   .auth-note { margin-top: 10px; font-size: 11.5px; font-weight: 700; color: #b98a4e; text-align: center; line-height: 1.5; }
   .auth-submit:disabled { opacity: .65; }
   /* ---- orders ---- */
-  .orders { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; flex: 0 0 66px; height: 66px; }
+  .orders { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; flex: 0 0 66px; height: 66px; position: relative; z-index: 10; }
   .order {
     position: relative; border-radius: 14px; padding: 4px 6px 5px; cursor: pointer;
     background: linear-gradient(180deg, #fffdf2, #ffefcf);
@@ -691,28 +696,65 @@
   .particle { position: fixed; z-index: 74; pointer-events: none; transform: translate(-50%, -50%); line-height: 1; }
   .fly-gem { position: fixed; z-index: 76; pointer-events: none; font-size: 24px; transform: translate(-50%, -50%); filter: drop-shadow(0 3px 4px rgba(160,100,0,.5)); }
 
-  /* ---- 3.8 big (timed) order: permanent topbar slot, never moves ----
-     The badge is ALWAYS in the topbar at a fixed 60x38 size: a fresh
-     offer lights it up in place (no popup), an accepted order counts
-     down in it, and finishing / declining / timing out turns it grey
-     and locked with the countdown to the next refresh (2-5 min).
-     Nothing else in the topbar or board ever shifts for it. */
-  .big-order{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;flex:0 0 60px;width:60px;height:38px;border-radius:14px;padding:1px 2px;cursor:pointer;
-    font-family:inherit;font-weight:900;color:#8a4d08;white-space:nowrap;line-height:1.12;
-    background:linear-gradient(180deg,#fff3d6,#ffd9a8);border:2px solid #ff9f1c;
-    box-shadow:0 3px 0 rgba(200,120,0,.55),inset 0 2px 3px #fff}
+  /* ---- 3.9 big (timed) order: permanent full-width bar under the
+     order cards (never in the topbar, never a popup, never disappears).
+     The row is always reserved at a fixed 48px so the board never moves:
+     a fresh offer lights it up in place, an accepted order counts down
+     in it (avatar + name + time + wanted items + gem reward), and
+     finishing / declining / timing out turns the whole bar grey and
+     locked with the countdown to the next refresh (2-5 min).
+     Grey is plain solid colour — no filter/blur ever touches the bar. */
+  .big-order{position:relative;z-index:10;display:flex;align-items:center;gap:7px;
+    flex:0 0 48px;height:48px;width:100%;border-radius:16px;padding:4px 8px;cursor:pointer;
+    font-family:inherit;font-weight:900;color:#7a3c05;text-align:left;
+    background:linear-gradient(180deg,#fff3d6,#ffd9a8);border:2.5px solid #f76707;
+    box-shadow:0 3px 0 rgba(200,100,0,.55),inset 0 2px 3px #fff}
   .big-order.show{display:flex}
-  .big-order:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(200,120,0,.55)}
-  .big-order .bo-label{font-size:10px}
-  .big-order .bo-sub{font-size:10.5px;font-variant-numeric:tabular-nums}
-  .big-order .bo-time{color:#c92a2a;font-variant-numeric:tabular-nums}
-  .big-order.locked{color:#7a7263;background:linear-gradient(180deg,#e9e5dc,#cfc9ba);border-color:#a89f8d;
-    box-shadow:0 3px 0 rgba(120,110,90,.45),inset 0 2px 3px rgba(255,255,255,.7);filter:grayscale(.55)}
+  .big-order:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(200,100,0,.55)}
+  .big-order .bo-avatar{flex:0 0 auto;width:36px;height:36px;border-radius:50%;overflow:hidden;
+    border:2px solid #fff;box-shadow:0 2px 5px rgba(160,90,30,.35);line-height:0;background:#fff}
+  .big-order .bo-avatar svg{width:100%;height:100%;display:block}
+  .big-order .bo-avatar.lock-ava{display:grid;place-items:center;font-size:16px;
+    background:linear-gradient(180deg,#d8d2c4,#b0a892)}
+  .big-order .bo-main{flex:0 0 auto;display:flex;flex-direction:column;justify-content:center;
+    line-height:1.18;min-width:76px}
+  .big-order .bo-name{font-size:13.5px;color:#b23a6d;white-space:nowrap}
+  .big-order .bo-sub{font-size:12.5px;color:#c92a2a;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .big-order .bo-wants-bar{flex:1 1 0;min-width:0;display:flex;gap:5px;justify-content:center}
+  .big-order .bo-chip{position:relative;flex:1 1 0;max-width:64px;height:34px;
+    display:flex;align-items:center;justify-content:center;
+    background:rgba(255,255,255,.6);border:1.5px solid rgba(238,189,127,.9);border-radius:10px}
+  .big-order .bo-chip .w-emoji{font-size:21px;line-height:1}
+  .big-order .bo-chip .w-lv{position:absolute;top:-5px;left:-4px;min-width:14px;height:14px;
+    font-size:9px;font-weight:900;color:#fff;text-align:center;line-height:12px;padding:0 2px;
+    background:linear-gradient(180deg,#ffb254,#f5821f);border:1.5px solid #fff;border-radius:999px}
+  .big-order .bo-chip .w-check{position:absolute;top:-6px;right:-4px;width:16px;height:16px;
+    border-radius:50%;background:linear-gradient(180deg,#69db7c,#2f9e44);color:#fff;
+    border:2px solid #fff;font-size:10px;font-weight:900;line-height:13px;text-align:center;display:none}
+  .big-order .bo-chip.got{background:#e6f9e9;border-color:#51cf66}
+  .big-order .bo-chip.got .w-check{display:block}
+  .big-order .bo-chip.missing .w-emoji{opacity:.72}
+  .big-order .bo-lock-note{flex:1 1 0;min-width:0;text-align:center;font-size:12.5px;
+    color:#6f6653;white-space:nowrap;overflow:hidden}
+  .big-order .bo-reward{flex:0 0 auto;font-size:15px;color:#b06a12;white-space:nowrap;
+    background:rgba(255,255,255,.85);border:1.5px solid rgba(238,189,127,.95);
+    border-radius:999px;padding:3px 9px}
+  .big-order.offer{border-color:#e03131;background:linear-gradient(180deg,#fff3bf,#ffd43b);
+    box-shadow:0 3px 0 rgba(200,60,20,.6),0 0 0 3px rgba(255,90,60,.55),inset 0 2px 3px #fff;
+    animation:boOfferPulse .9s ease-in-out infinite}
+  @keyframes boOfferPulse{0%,100%{box-shadow:0 3px 0 rgba(200,60,20,.6),0 0 0 2px rgba(255,90,60,.45),inset 0 2px 3px #fff}
+    50%{box-shadow:0 3px 0 rgba(200,60,20,.6),0 0 0 5px rgba(255,90,60,.75),inset 0 2px 3px #fff}}
+  @media (prefers-reduced-motion:reduce){.big-order.offer{animation:none}}
+  .big-order.locked{color:#4f4636;background:linear-gradient(180deg,#e9e5dc,#c9c2b2);border-color:#8f8672;
+    box-shadow:0 3px 0 rgba(120,110,90,.5),inset 0 2px 3px rgba(255,255,255,.7)}
+  .big-order.locked .bo-name{color:#5f5748}
+  .big-order.locked .bo-sub{color:#b3541e}
+  .big-order.locked .bo-reward{color:#8a7a5c;border-color:#b8b0a0}
   .big-order.locked:active{box-shadow:0 1px 0 rgba(120,110,90,.45)}
-  body.skin-kitty .big-order.locked,body.skin-kuromi .big-order.locked{color:#7a7263;background:linear-gradient(180deg,#e9e5dc,#cfc9ba);border-color:#a89f8d}
+  body.skin-kitty .big-order.locked,body.skin-kuromi .big-order.locked{color:#4f4636;background:linear-gradient(180deg,#e9e5dc,#c9c2b2);border-color:#8f8672}
   .big-order.drag-want{border-color:#51cf66;box-shadow:0 0 0 3px rgba(81,207,102,.7),0 0 18px 4px rgba(81,207,102,.55)}
-  .big-order.drag-over-want{border-color:#2f9e44;transform:scale(1.12);box-shadow:0 0 0 3.5px rgba(47,158,68,.9),0 0 24px 7px rgba(81,207,102,.8)}
-  .big-order.drag-dim{opacity:.55;filter:grayscale(.4)}
+  .big-order.drag-over-want{border-color:#2f9e44;transform:scale(1.02);box-shadow:0 0 0 3.5px rgba(47,158,68,.9),0 0 24px 7px rgba(81,207,102,.8)}
+  .big-order.drag-dim{opacity:.55}
   .big-order.drag-over-no{border-color:#ff8787;opacity:.8}
   /* offer / detail modal */
   .bo-hero{text-align:center}
@@ -740,7 +782,7 @@
   .speech-bubble::after{content:"";position:absolute;left:50%;bottom:-9px;transform:translateX(-50%);border:9px solid transparent;border-top-color:#ffb7cd;border-bottom:none}
   .speech-bubble .sb-name{color:#e0459b}
   /* ---- side flower bands: follow the season theme, left/right only ---- */
-  .board-frame{position:relative}
+  .board-frame{position:relative;z-index:1}
   #flowerBands{position:absolute;inset:0;pointer-events:none;z-index:3;overflow:hidden}
   .flower-band{position:absolute;top:0;bottom:0}
   .flower-band .vine{position:absolute;left:50%;top:6px;bottom:6px;width:3px;margin-left:-1.5px;border-radius:3px;opacity:.55}
@@ -1089,7 +1131,7 @@
   }
 
   /* ===== season themes ===== */
-  #seasonCanvas{position:fixed;inset:0;height:100dvh;height:100lvh;z-index:30;pointer-events:none}
+  #seasonCanvas{position:fixed;inset:0;height:100dvh;height:100lvh;z-index:3;pointer-events:none;clip-path:inset(230px 0 0 0)}
   #seasonDecor{position:fixed;inset:0;height:100dvh;height:100lvh;z-index:2;pointer-events:none;overflow:hidden}
   #seasonDecor .decor{position:absolute;line-height:0;filter:drop-shadow(0 4px 6px rgba(90,50,10,.25))}
   #seasonDecor .decor svg{display:block}
@@ -1466,7 +1508,6 @@
       <div class="res-row stamina"><span class="res-ico">⚡</span><span class="res-val num" id="staminaVal">100</span><button class="res-plus" id="staminaPlus" aria-label="补充体力，去商店体力页">+</button></div>
       <div class="res-row gems" id="gemPill"><span class="res-ico">💎</span><span class="res-val num" id="gemVal">0</span><button class="res-plus" id="gemPlus" aria-label="钻石，去商店充值页">+</button></div>
     </div>
-    <button type="button" class="big-order show locked" id="bigOrder" aria-label="大胃王限时订单"><span class="bo-label">🔒限时单</span><span class="bo-sub" id="bigOrderTime">--:--后刷新</span></button>
     <button type="button" class="cloud-pill cloud-idle" id="cloudPill" aria-label="云同步：未登录" title="云同步（点一下立即同步）"><span class="cloud-ico">☁️</span><span class="cloud-label">未登录</span></button>
     <button class="activity-pill" id="activityBtn" aria-label="活动，每日签到在这里">🎉 活动<span class="db-dot"></span></button>
     <button class="shop-pill" id="shopBtn" aria-label="打开商店">🏪 商店</button>
@@ -1475,6 +1516,8 @@
   </header>
 
   <section class="orders" id="orders" aria-label="顾客订单"></section>
+
+  <button type="button" class="big-order show locked" id="bigOrder" aria-label="大胃王限时订单"><span class="bo-avatar lock-ava">🔒</span><span class="bo-main"><span class="bo-name">限时单</span><span class="bo-sub" id="bigOrderTime">马上刷新</span></span><span class="bo-lock-note">🍖 大胃王限时单常驻这里</span><span class="bo-reward">💎--</span></button>
 
   <div class="progress-row">
     <div class="progress-wrap">
@@ -3456,7 +3499,7 @@
     save(); renderAll();
     if (document.visibilityState !== "hidden" &&
         !$("overlay").classList.contains("show")) {
-      toast("🍖 新限时大单刷新啦！点顶栏限时单查看接单");
+      toast("🍖 新限时大单刷新啦！点限时单横条查看接单");
       sfx("day"); vibrate([40, 60, 40]);
     }
     return true;
@@ -3471,7 +3514,7 @@
       '<div class="bo-cust">大胃王' + cust.name + '饿啦，想吃这些！</div></div>' +
       bigWantsHTML(offer) +
       '<div class="bo-reward-line">交齐奖励 💎' + offer.gems + '</div>' +
-      '<div class="bo-hint">接受后开始 10 分钟倒计时，把食材拖到顶栏限时单上提交。<br>' +
+      '<div class="bo-hint">接受后开始 10 分钟倒计时，把食材拖到限时单横条上提交。<br>' +
       '先不要的话限时单会变灰锁住，2-5 分钟后刷新新单；点弹窗外可以稍后再决定。</div>' +
       '<div class="close-row"><button class="big-btn ghost" id="boDecline">先不要</button>' +
       '<button class="big-btn green" id="boAccept">接受订单</button></div>');
@@ -3487,7 +3530,7 @@
     bo.day = state.day;
     state.bigOrder = bo;
     closeModal(); save(); renderAll();
-    toast("🍖 已接受大单！10 分钟内把食材拖到顶栏限时单上提交");
+    toast("🍖 已接受大单！10 分钟内把食材拖到限时单横条上提交");
     sfx("pop"); vibrate([30, 40, 30]);
   }
   function declineBigOffer() {
@@ -3513,7 +3556,7 @@
       bigWantsHTML(bo) +
       '<div class="bo-reward-line">交齐奖励 💎' + bo.gems + '</div>' +
       '<div class="bo-hint">剩余 <b id="bigDetailTime">' + fmtBigTime(sec) + '</b> · 还差 ' +
-      (m.items.length - m.got) + ' 样<br>把食材拖到顶栏限时单上提交，或先选中食材再点限时单。</div>' +
+      (m.items.length - m.got) + ' 样<br>把食材拖到限时单横条上提交，或先选中食材再点限时单。</div>' +
       '<div class="close-row">' +
       (selFits ? '<button class="big-btn green" id="boSubmitSel">提交选中的' +
         chainItem(selCell.chain, selCell.lv)[1] + '</button>' : '') +
@@ -3860,15 +3903,28 @@
     $("genRow").innerHTML = html;
   }
 
+  function bigBarWantsHTML(order) {
+    var m = matchOrder(order);
+    return '<span class="bo-wants-bar">' + m.items.map(function (it, ii) {
+      var info = chainItem(it.chain, it.lv);
+      return '<span class="bo-chip ' + (m.submitted[ii] ? "got" : "missing") + '">' +
+        '<span class="w-lv">' + it.lv + '</span><span class="w-check">✓</span>' +
+        '<span class="w-emoji">' + info[0] + '</span></span>';
+    }).join("") + '</span>';
+  }
   function renderBigOrder() {
     var el = $("bigOrder");
     if (!el) return;
     var bo = state.bigOrder, offer = state.bigOffer;
     if (!bo && offer) {
+      var oc = customerOf(offer);
       el.className = "big-order show offer";
       el.setAttribute("aria-label", "有新的大胃王限时大单，点开查看并决定接不接");
-      el.innerHTML = '<span class="bo-label">🍖新限时单</span>' +
-        '<span class="bo-sub">点开接单</span>';
+      el.innerHTML = '<span class="bo-avatar">' + customerSVG(oc) + '</span>' +
+        '<span class="bo-main"><span class="bo-name">大胃王' + oc.name + '</span>' +
+        '<span class="bo-sub">🍖 新限时单 · 点开接单</span></span>' +
+        bigBarWantsHTML(offer) +
+        '<span class="bo-reward">💎' + offer.gems + '</span>';
       return;
     }
     if (bo) {
@@ -3879,20 +3935,27 @@
       el.setAttribute("aria-label", "大胃王" + cust.name + "的限时订单，还差 " +
         (m.items.length - m.got) + " 样，剩余 " + fmtBigTime(sec) +
         "，奖励 " + bo.gems + " 钻石，把物品拖到这里提交，点开看详情");
-      el.innerHTML = '<span class="bo-label">🍖限时单</span>' +
-        '<span class="bo-sub bo-time" id="bigOrderTime">' + fmtBigTime(sec) + '</span>';
+      el.innerHTML = '<span class="bo-avatar">' + customerSVG(cust) + '</span>' +
+        '<span class="bo-main"><span class="bo-name">大胃王' + cust.name + '</span>' +
+        '<span class="bo-sub">⏰ <span id="bigOrderTime">' + fmtBigTime(sec) + '</span></span></span>' +
+        bigBarWantsHTML(bo) +
+        '<span class="bo-reward">💎' + bo.gems + '</span>';
       return;
     }
-    // grey-locked until the next refresh (2-5 min after the last order)
+    // grey-locked until the next refresh (2-5 min after the last order);
+    // the bar itself never disappears
     var leftNext = Math.max(0, (state.bigNextAt || 0) - Date.now());
     var lockSec = Math.ceil(leftNext / 1000);
     el.className = "big-order show locked";
     el.setAttribute("aria-label", lockSec > 0
       ? "限时订单已锁定，下次刷新还有 " + fmtBigWait(leftNext)
       : "限时订单马上刷新");
-    el.innerHTML = '<span class="bo-label">🔒限时单</span>' +
+    el.innerHTML = '<span class="bo-avatar lock-ava">🔒</span>' +
+      '<span class="bo-main"><span class="bo-name">限时单已锁定</span>' +
       '<span class="bo-sub" id="bigOrderTime">' +
-      (lockSec > 0 ? fmtBigTime(lockSec) + "后刷新" : "马上刷新") + '</span>';
+      (lockSec > 0 ? fmtBigTime(lockSec) + "后刷新" : "马上刷新") + '</span></span>' +
+      '<span class="bo-lock-note">🍖 下一单 2-5 分钟刷新</span>' +
+      '<span class="bo-reward">💎--</span>';
   }
   // move hidden-stash items (from a retired warehouse in an old save)
   // back onto unlocked empty board cells; whatever still does not fit
@@ -6783,7 +6846,7 @@
         '</div>' +
       '<div class="set-section"><button type="button" class="restart-btn" id="settingsRestart">↺ 重新开始</button></div>' +
       '<div class="close-row"><button class="big-btn ghost" id="settingsClose">关 闭</button></div>' +
-      '<div class="settings-version">版本 3.8</div>'
+      '<div class="settings-version">版本 3.9</div>'
     );
     $("settingsClose").addEventListener("click", closeModal);
     $("settingsRestart").addEventListener("click", function () { sfx("click"); openRestart(); });
@@ -6991,7 +7054,7 @@
     }
     el.innerHTML = html;
   }
-  var season = { theme: "spring", parts: [], ripples: [], raf: 0, last: 0, w: 0, h: 0 };
+  var season = { theme: "spring", parts: [], ripples: [], raf: 0, last: 0, w: 0, h: 0, clipTop: 230, clipCheck: 0 };
   function seasonResize() {
     var cv = $("seasonCanvas");
     if (!cv) return;
@@ -7002,7 +7065,8 @@
     // 3.7: particles never drift over the status bar / topbar / orders /
     // generators — clip the canvas to the board frame and below
     var bf = document.querySelector(".board-frame");
-    if (bf) cv.style.clipPath = "inset(" + Math.max(0, Math.round(bf.getBoundingClientRect().top)) + "px 0 0 0)";
+    season.clipTop = bf ? Math.max(0, Math.round(bf.getBoundingClientRect().top)) : 230;
+    cv.style.clipPath = "inset(" + season.clipTop + "px 0 0 0)";
     cv.width = Math.round(season.w * dpr); cv.height = Math.round(season.h * dpr);
     cv.style.width = season.w + "px"; cv.style.height = season.h + "px";
     season.cv = cv;
@@ -7069,6 +7133,17 @@
     var dt = Math.min(0.05, (now - (season.last || now)) / 1000 || 0.016);
     season.last = now;
     ctx.clearRect(0, 0, season.w, season.h);
+    // 3.9: hard-clip every frame to the board area so a stale clip can
+    // never let particles drift over the topbar/orders; re-measure 1x/s
+    if (now - season.clipCheck > 1000) {
+      season.clipCheck = now;
+      var bf2 = document.querySelector(".board-frame");
+      if (bf2) season.clipTop = Math.max(0, Math.round(bf2.getBoundingClientRect().top));
+    }
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(0, season.clipTop, season.w, Math.max(0, season.h - season.clipTop));
+    ctx.clip();
     var theme = season.skin || season.theme, t = now / 1000;
     for (var i = 0; i < season.parts.length; i++) {
       var p = season.parts[i];
@@ -7105,6 +7180,7 @@
         ctx.beginPath(); ctx.ellipse(r.x, r.y, r.r, r.r * 0.34, 0, 0, Math.PI * 2); ctx.stroke();
       }
     }
+    ctx.restore();
   }
   function applyTheme(theme) {
     if (["spring", "summer", "autumn", "winter"].indexOf(theme) < 0) theme = "spring";
