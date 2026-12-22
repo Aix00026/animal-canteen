@@ -1594,8 +1594,6 @@
   /* ===== 4.2 fix: flowers / bottom scene / modal / skin-following UI ===== */
   #flowerBands{z-index:4}
   .board{position:relative;z-index:1}
-  .modal button[id$="Close"]{background:linear-gradient(180deg,#5db9f5,#2f8fe0)!important;color:#fff!important;box-shadow:0 4px 0 rgba(20,103,158,.55),inset 0 2px 3px rgba(255,255,255,.65)!important;text-shadow:0 1px 2px rgba(10,70,120,.5)!important}
-  .modal button[id$="Close"]:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(20,103,158,.55)!important}
   body[data-theme="spring"] .big-order{background:linear-gradient(180deg,#fdfff4,#e2f7c9);border-color:#9bd97c}
   body[data-theme="spring"] .big-order .bo-name{color:#3d6b1e}
   body[data-theme="summer"] .big-order{background:linear-gradient(180deg,#f4feff,#dcf5f2);border-color:#7fc9c9}
@@ -5063,7 +5061,7 @@
     overlay.classList.remove("show");
     document.body.classList.remove("modal-open");
   }
-  overlay.addEventListener("click", function (e) { if (e.target === overlay && !modalLocked) closeModal(); });
+  overlay.addEventListener("click", function (e) { if (e.target === overlay) closeModal(); }); // no close buttons: tap outside to close
 
 
   /* ---------- feature modals ---------- */
@@ -5364,17 +5362,13 @@
         '<div class="shop-item" style="margin-top:12px"><div class="s-emoji">📋</div><div class="s-info">' +
         '<div class="s-name">每日任务</div><div class="s-desc">完成任务领钻石，点左上角天数也能看</div></div>' +
         '<button class="buy-btn" id="activityTasks">去看看</button></div>') +
-      '<div class="close-row">' +
       (pending
-        ? '<button class="big-btn green" id="signinClaim">🎁 领取第 ' + (todayIdx + 1) + ' 天奖励</button>'
-        : '<button class="big-btn ghost" id="activityClose">关 闭</button>') +
-      '</div>'
+        ? '<div class="close-row"><button class="big-btn green" id="signinClaim">🎁 领取第 ' + (todayIdx + 1) + ' 天奖励</button></div>'
+        : '')
     );
     modalLocked = locked;
     if (pending) {
       $("signinClaim").addEventListener("click", function () { claimSignin(auto); });
-    } else {
-      $("activityClose").addEventListener("click", closeModal);
     }
     if ($("activityTasks")) $("activityTasks").addEventListener("click", function () { sfx("click"); openTasks(); });
     modal.querySelectorAll("[data-season-claim]").forEach(function (btn) {
@@ -5932,12 +5926,15 @@
     heartBurst(innerWidth / 2, innerHeight * 0.4);
     particles(innerWidth / 2, innerHeight * 0.35);
     sfx("day"); vibrate([40, 60, 40, 60, 80, 60, 120]);
-    $("partnerCelebrationBtn").addEventListener("click", function () {
+    var dismissCelebration = function () {
       el.classList.remove("show");
       el.innerHTML = "";
+      el.onclick = null;
       sfx("click");
       toast(def.emoji + " " + def.name + "站在棋盘下面啦，可以拖动它换位置");
-    });
+    };
+    $("partnerCelebrationBtn").addEventListener("click", dismissCelebration);
+    el.onclick = function (e) { if (!e.target.closest(".pc-inner")) dismissCelebration(); };
   }
   function partnerSwitchHTML() {
     return '<div class="partner-switch">' + ["hongdou", "xiaomi"].map(function (id) {
@@ -5975,9 +5972,7 @@
         '🔀 解锁后它会站在棋盘外（可以拖动换位置、会动），自动把一对低 2 级的同级食材合成升级，速度随饥饿值变（51-100 每 2 秒一对，31-50 每 4 秒，21-30 每 6 秒，20 及以下每 8 秒）；小咪还会自动上交能满足订单的物品。<br>' +
         '🍖 它们有饥饿值（100，每分钟 -5），要喂食材恢复饥饿；20 及以下会偷吃棋盘上的低级食材，喂一点抬回 20 以上就不偷啦。<br>' +
         '🐾 <b>宠物只能带一个</b>，两只都解锁后在伙伴面板里切换带哪只。</div>' +
-        '<div class="close-row"><button class="big-btn green" id="partnerGoGacha">🎁 去开盲盒</button>' +
-        '<button class="big-btn ghost" id="partnerClose">关 闭</button></div>');
-      $("partnerClose").addEventListener("click", closeModal);
+        '<div class="close-row"><button class="big-btn green" id="partnerGoGacha">🎁 去开盲盒</button></div>');
       $("partnerGoGacha").addEventListener("click", function () { sfx("click"); openShop("gacha"); });
       return;
     }
@@ -6041,12 +6036,10 @@
       '<span class="sk-lv">' + state.partner.fed + ' 次</span></div>' +
       '<div class="skill-row"><div class="sk-ico">😋</div><div class="sk-info">' +
       '<div class="sk-name">累计偷吃</div><div class="sk-desc">饿坏时偷吃掉的棋盘食材，喂饱就不偷啦</div></div>' +
-      '<span class="sk-lv">' + state.partner.stolen + ' 次</span></div>' +
-      '<div class="close-row"><button class="big-btn ghost" id="partnerClose">关 闭</button></div>');
+      '<span class="sk-lv">' + state.partner.stolen + ' 次</span></div>');
     modal.scrollTop = scroll;
     lastPaintedHunger = -1;
     paintPartnerHunger();
-    $("partnerClose").addEventListener("click", closeModal);
     bindPartnerSwitch();
     modal.querySelectorAll("[data-feed-idx]").forEach(function (btn) {
       btn.addEventListener("click", function () {
@@ -6444,10 +6437,8 @@
     }
     openModal(
       '<h2>🏪 商店</h2><div class="sub" id="shopRes">⚡ ' + (state.unlimited ? '∞' : state.stamina) + '　💎 ' + (state.unlimited ? '∞' : state.gems) + '</div>' +
-      tabs + body +
-      '<div class="close-row"><button class="big-btn ghost" id="shopClose">关 闭</button></div>'
+      tabs + body
     );
-    $("shopClose").addEventListener("click", closeModal);
     modal.querySelectorAll("[data-shop-tab]").forEach(function (btn) {
       btn.addEventListener("click", function () { sfx("click"); openShop(btn.dataset.shopTab); });
     });
@@ -6524,9 +6515,7 @@
       '<button type="button" class="shop-tab' + (tab === "achievements" ? " active" : "") + '" data-atlas-tab="achievements">🏆 成就' + (claimable ? " (" + claimable + ")" : "") + '</button></div>';
     if (tab === "affection" || tab === "achievements") {
       openModal('<h2>📖 图鉴</h2>' + tabs +
-        (tab === "affection" ? affectionSectionHTML(focusId) : achievementSectionHTML()) +
-        '<div class="close-row"><button class="big-btn" id="atlasClose">关 闭</button></div>');
-      $("atlasClose").addEventListener("click", closeModal);
+        (tab === "affection" ? affectionSectionHTML(focusId) : achievementSectionHTML()));
       modal.querySelectorAll("[data-atlas-tab]").forEach(function (btn) {
         btn.addEventListener("click", function () { sfx("click"); openAtlas(btn.dataset.atlasTab); });
       });
@@ -6568,9 +6557,7 @@
       });
       html += "</div>";
     });
-    html += '<div class="close-row"><button class="big-btn" id="atlasClose">关 闭</button></div>';
     openModal(html);
-    $("atlasClose").addEventListener("click", closeModal);
     modal.querySelectorAll("[data-atlas-tab]").forEach(function (btn) {
       btn.addEventListener("click", function () { sfx("click"); openAtlas(btn.dataset.atlasTab); });
     });
@@ -6858,10 +6845,8 @@
       '<h2>📋 每日任务</h2><div class="sub">第 ' + state.day + ' 天的任务：2 个普通任务 + 1 个挑战任务，完成领钻石（每个最多 5 颗）；进入下一天会换新任务，没领的作废哦</div>' +
       '<div class="milestone-hint">🏆 距第 ' + nextMilestone + ' 天大礼包还差 ' + (nextMilestone - state.day) + ' 天</div>' +
       '<div class="milestone-hint">🍽️ 难度：' + difficultyText(state.day) + '</div>' +
-      pendingBtn + rows +
-      '<div class="close-row"><button class="big-btn ghost" id="tasksClose">关 闭</button></div>'
+      pendingBtn + rows
     );
-    $("tasksClose").addEventListener("click", closeModal);
     if ($("tasksPending")) $("tasksPending").addEventListener("click", showNextPendingReward);
     modal.querySelectorAll("[data-task]").forEach(function (btn) {
       btn.addEventListener("click", function () {
@@ -7076,7 +7061,7 @@
         '</span>' + tag + '</button>';
     }).join("");
     openModal(
-      '<h2>📬 游戏邮箱</h2><div class="sub">公告和奖励邮件都在这里，奖励记得领取</div>' +
+      '<h2 data-mail-list="1">📬 游戏邮箱</h2><div class="sub">公告和奖励邮件都在这里，奖励记得领取</div>' +
       (!mailLoaded
         ? '<div class="mail-empty"><div class="me-big">📬</div><div class="me-title">正在收取邮件…</div></div>'
         : mailCache.length
@@ -7085,10 +7070,8 @@
               ? '<div class="close-row" style="margin-top:12px"><button class="big-btn green" id="mailClaimAll">🎁 全部领取（' + unclaimed.length + ' 封）</button></div>'
               : "")
           : '<div class="mail-empty"><div class="me-big">📭</div><div class="me-title">暂无邮件</div>' +
-            '<div class="me-hint">管理员发公告或补发奖励时，邮件会出现在这里。</div></div>') +
-      '<div class="close-row"><button class="big-btn ghost" id="mailClose">关 闭</button></div>'
+            '<div class="me-hint">管理员发公告或补发奖励时，邮件会出现在这里。</div></div>')
     );
-    $("mailClose").addEventListener("click", closeModal);
     modal.querySelectorAll("[data-mail-open]").forEach(function (btn) {
       btn.addEventListener("click", function () {
         var m = mailCache.filter(function (x) { return x.id === btn.dataset.mailOpen; })[0];
@@ -7112,7 +7095,7 @@
     // refresh in the background; re-render only if the list is still open
     if (Date.now() - mailFetchedAt > 15000) {
       fetchMails(true).then(function () {
-        if (overlay.classList.contains("show") && $("mailClose")) openMailbox();
+        if (overlay.classList.contains("show") && modal.querySelector("[data-mail-list]")) openMailbox();
       });
     }
   }
@@ -7199,10 +7182,8 @@
         '<div class="redeem-error" id="redeemError"></div>' +
         '</div>' +
       '<div class="set-section"><button type="button" class="restart-btn" id="settingsRestart">↺ 重新开始</button></div>' +
-      '<div class="close-row"><button class="big-btn ghost" id="settingsClose">关 闭</button></div>' +
       '<div class="settings-version">版本 4.2</div>'
     );
-    $("settingsClose").addEventListener("click", closeModal);
     $("settingsRestart").addEventListener("click", function () { sfx("click"); openRestart(); });
     $("logoutBtn").addEventListener("click", function () { sfx("click"); logout(); });
     var slider = $("volumeSlider");
