@@ -2295,7 +2295,7 @@
   var SAVE_KEY = "merge-kitchen-public-v1";
   // bump GAME_VERSION + UPDATE_NOTES on every release: the settings page
   // shows it and entering the game pops the announcement once per version
-  var GAME_VERSION = "5.2";
+  var GAME_VERSION = "5.2.1";
   var UPDATE_NOTES = [
     "🛠️ 修复已知bug"
   ];
@@ -7194,30 +7194,10 @@
       });
     });
   }
-  var CHAIN_GEN = { veg: "prep", fruit: "fridge", bake: "oven", meat: "stove", sea: "sea" };
-  // 小鳄鱼： look at the orders (big order first), find the first
-  // still-missing wanted item whose generator is unlocked, and go
-  // press that generator to make it; merging/submitting then
-  // finishes the job on later actions.
-  function findCrocOrderNeed() {
-    if (activePartnerId() !== "xiaoeyu" || !partnerUnlocked()) return null;
-    function scan(order, oi) {
-      if (!order) return null;
-      var m = matchOrder(order);
-      for (var i = 0; i < m.items.length; i++) {
-        if (m.submitted[i]) continue;
-        var genId = CHAIN_GEN[m.items[i].chain];
-        if (genId && genUnlocked(genId))
-          return { big: oi < 0, oi: oi, slot: i, chain: m.items[i].chain, lv: m.items[i].lv, gen: genId };
-      }
-      return null;
-    }
-    return scan(state.bigOrder, -1) ||
-      (function () { for (var oi = 0; oi < state.orders.length; oi++) { var t = scan(state.orders[oi], oi); if (t) return t; } return null; })();
-  }
   function partnerGenId() {
+    // only the five generator partners press a generator; the
+    // crocodile has no gen, so it never auto-presses one
     var d = partnerDef(activePartnerId());
-    if (d.id === "xiaoeyu") { var need = findCrocOrderNeed(); return need ? need.gen : null; }
     return d.gen || null;
   }
   function partnerGenReady(genOverride) {
@@ -7264,16 +7244,9 @@
     var submitTarget = findPartnerOrderTarget();
     var pair = submitTarget ? null : findPartnerPair();
     var genReady = false, genToPress = null;
-    if (!submitTarget && activePartnerId() === "xiaoeyu") {
-      // order-driven: submit ready items first (above); merge a pair
-      // that builds toward the wanted item; otherwise go press the
-      // wanted item's generator; unrelated pairs only as fallback
-      // (e.g. board full / stamina short, to free space).
-      var need = findCrocOrderNeed();
-      var pairHelps = !!(pair && need && pair.chain === need.chain && pair.lv < need.lv);
-      if (need && !pairHelps && partnerGenReady(need.gen)) { genReady = true; genToPress = need.gen; pair = null; }
-      else if (!pair && need && partnerGenReady(need.gen)) { genReady = true; genToPress = need.gen; }
-    } else if (!submitTarget && !pair) {
+    if (!submitTarget && !pair) {
+      // generator partners only; merge/submit partners (incl. the
+      // crocodile) have no generator to press
       genReady = partnerGenReady();
       if (genReady) genToPress = partnerGenId();
     }
@@ -9685,7 +9658,7 @@
       partnerBaseIntervalSec: partnerBaseIntervalSec,
       partnerActionIntervalMs: partnerActionIntervalMs,
       partnerChanceText: partnerChanceText, partnerChains: partnerChains,
-      partnerGenId: partnerGenId, partnerGenReady: partnerGenReady, findCrocOrderNeed: findCrocOrderNeed, CHAIN_GEN: CHAIN_GEN, SKIN_DEFS: SKIN_DEFS, equippedSkin: equippedSkin,
+      partnerGenId: partnerGenId, partnerGenReady: partnerGenReady, SKIN_DEFS: SKIN_DEFS, equippedSkin: equippedSkin,
       cloudStatus: function () { return cloudStatus; },
       cloudSession: function () {
         return cloudSession && { key: cloudSession.key,
