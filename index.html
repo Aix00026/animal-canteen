@@ -56,22 +56,11 @@
     touch-action: manipulation;
     background-color: #a8e6c3;
     background:
-      radial-gradient(120% 60% at 50% -10%, #fff6dd 0%, rgba(255,246,221,0) 60%),
       linear-gradient(180deg, #ffe9c9 0%, #ffdfc4 26%, #cdeedd 62%, #a8e6c3 100%);
   }
   /* ---- cream kitchen backdrop layers ---- */
   .bg { position: fixed; inset: 0; height: 100dvh; height: 100lvh; overflow: hidden; pointer-events: none; }
-  .bg .shelf {
-    position: absolute; left: -6%; right: -6%; height: 92px; top: 34px;
-    background: linear-gradient(180deg, rgba(255,255,255,.0), rgba(190,120,60,.20) 78%, rgba(150,90,40,.32) 82%, rgba(255,255,255,0) 100%);
-    filter: blur(2px); opacity: .8;
-  }
-  .bg .window-light {
-    position: absolute; top: -18%; right: -22%; width: 72%; height: 62%;
-    background: radial-gradient(closest-side, rgba(255,255,235,.95), rgba(255,244,200,.35) 55%, rgba(255,244,200,0) 75%);
-    transform: rotate(14deg);
-  }
-  .bg .deco { position: absolute; filter: blur(3px); opacity: .5; line-height: 1; }
+  /* 3.6: top haze layers (window light / shelf blur / blurred deco) removed */
   .bg .counter {
     position: absolute; left: 0; right: 0; bottom: 0; height: 15%;
     background:
@@ -709,30 +698,47 @@
   .particle { position: fixed; z-index: 74; pointer-events: none; transform: translate(-50%, -50%); line-height: 1; }
   .fly-gem { position: fixed; z-index: 76; pointer-events: none; font-size: 24px; transform: translate(-50%, -50%); filter: drop-shadow(0 3px 4px rgba(160,100,0,.5)); }
 
-  /* ---- big (timed) order banner ---- */
-  .big-order{display:none;align-items:center;gap:6px;flex:0 0 46px;height:46px;border-radius:14px;padding:4px 8px;cursor:pointer;position:relative;z-index:5;
-    background:linear-gradient(120deg,#fff3d6,#ffd9a8);border:2.5px solid #ff9f1c;box-shadow:0 0 0 2px rgba(255,183,3,.55),0 4px 10px rgba(200,120,0,.35),inset 0 2px 3px #fff}
+  /* ---- 3.6 big (timed) order: popup offer + topbar badge ----
+     No in-flow banner row any more, so the board never shifts when a
+     big order appears. The badge lives inside the fixed-height topbar;
+     while it shows, the cloud pill hides and the activity/shop pills
+     slim down to make room (topbar only, board untouched). */
+  .big-order{display:none;align-items:center;justify-content:center;gap:3px;flex:0 0 auto;height:38px;border-radius:999px;padding:0 10px;cursor:pointer;
+    font-family:inherit;font-size:13px;font-weight:900;color:#8a4d08;white-space:nowrap;
+    background:linear-gradient(180deg,#fff3d6,#ffd9a8);border:2px solid #ff9f1c;
+    box-shadow:0 3px 0 rgba(200,120,0,.55),inset 0 2px 3px #fff}
   .big-order.show{display:flex}
+  .big-order:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(200,120,0,.55)}
+  .big-order .bo-time{color:#c92a2a;font-variant-numeric:tabular-nums}
+  .big-order.offer{animation:boPulse .9s ease-in-out infinite}
+  @keyframes boPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
   .big-order.drag-want{border-color:#51cf66;box-shadow:0 0 0 3px rgba(81,207,102,.7),0 0 18px 4px rgba(81,207,102,.55)}
-  .big-order.drag-over-want{border-color:#2f9e44;transform:scale(1.02);box-shadow:0 0 0 3.5px rgba(47,158,68,.9),0 0 24px 7px rgba(81,207,102,.8)}
+  .big-order.drag-over-want{border-color:#2f9e44;transform:scale(1.12);box-shadow:0 0 0 3.5px rgba(47,158,68,.9),0 0 24px 7px rgba(81,207,102,.8)}
   .big-order.drag-dim{opacity:.55;filter:grayscale(.4)}
   .big-order.drag-over-no{border-color:#ff8787;opacity:.8}
-  .big-order .bo-avatar{flex:0 0 auto;width:32px;height:32px;border-radius:50%;overflow:hidden;border:2px solid #fff;box-shadow:0 2px 5px rgba(160,90,30,.35);line-height:0}
-  .big-order .bo-avatar svg{width:100%;height:100%;display:block}
-  .big-order .bo-info{flex:0 0 auto;min-width:0;line-height:1.15}
-  .big-order .bo-title{font-size:12px;font-weight:900;color:#b23a6d;white-space:nowrap}
-  .big-order .bo-time{font-size:11px;font-weight:900;color:#c92a2a;white-space:nowrap}
-  .big-order .bo-want{flex:1;min-width:0;display:flex;gap:4px;justify-content:center}
-  .big-order .want-item{position:relative;flex:1 1 0;max-width:48px;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(255,255,255,.65);border:1.5px solid rgba(238,189,127,.9);border-radius:9px;padding:1px 2px}
-  .big-order .w-emoji{font-size:17px;line-height:1.05}
-  .big-order .w-lv{position:absolute;top:-4px;left:-4px;z-index:2;min-width:13px;height:13px;text-align:center;font-size:8.5px;font-weight:900;color:#fff;background:linear-gradient(180deg,#ffb254,#f5821f);border:1.5px solid #fff;border-radius:999px;padding:0 2px;line-height:13px}
-  .big-order .want-item.missing{opacity:.85}.big-order .want-item.missing .w-emoji{filter:grayscale(.45) opacity(.85)}
-  .big-order .want-item.got{background:linear-gradient(180deg,#f0fff2,#d8f7dc);border-color:#51cf66}
-  .big-order .want-item.got .w-lv{background:linear-gradient(180deg,#51cf66,#2f9e44)}
-  .big-order .want-item .w-check{position:absolute;top:-6px;right:-5px;width:15px;height:15px;border-radius:50%;background:linear-gradient(180deg,#69db7c,#2f9e44);color:#fff;border:2px solid #fff;font-size:9.5px;font-weight:900;line-height:12px;text-align:center;display:none}
-  .big-order .want-item.got .w-check{display:block}
-  .big-order .want-item.target{border-color:#2f9e44;background:linear-gradient(180deg,#eaffee,#b2f2bb);box-shadow:0 0 0 2px rgba(47,158,68,.75);animation:targetPulse .5s ease-in-out infinite alternate}
-  .big-order .bo-reward{flex:0 0 auto;font-size:13px;font-weight:900;color:#b06a12;background:rgba(255,255,255,.85);border:1.5px solid rgba(238,189,127,.95);border-radius:999px;padding:2px 8px;white-space:nowrap}
+  body.big-badge-on .cloud-pill{display:none}
+  body.big-badge-on .activity-pill{width:46px;font-size:12px}
+  body.big-badge-on .shop-pill{width:46px;font-size:12px}
+  /* offer / detail modal */
+  .bo-hero{text-align:center}
+  .bo-avatar-lg{width:76px;height:76px;margin:4px auto 4px;border-radius:50%;overflow:hidden;border:3px solid #fff;box-shadow:0 4px 12px rgba(160,90,30,.4);line-height:0}
+  .bo-avatar-lg svg{width:100%;height:100%;display:block}
+  .bo-cust{font-size:15px;font-weight:900;color:#b23a6d}
+  .bo-wants{display:flex;gap:7px;justify-content:center;margin:12px 0 2px}
+  .bo-wants .want-item{position:relative;flex:1 1 0;max-width:78px;display:flex;flex-direction:column;align-items:center;gap:2px;
+    background:rgba(255,255,255,.72);border:2px solid #f0bd76;border-radius:14px;padding:8px 2px 6px}
+  .bo-wants .w-emoji{font-size:30px;line-height:1.1}
+  .bo-wants .w-name{font-size:11px;font-weight:900;color:#7a4512;white-space:nowrap}
+  .bo-wants .w-lv{font-size:10.5px;font-weight:900;color:#fff;background:linear-gradient(180deg,#ffb254,#f5821f);border-radius:999px;padding:0 7px;line-height:1.55}
+  .bo-wants .want-item.missing .w-emoji{filter:grayscale(.35) opacity(.9)}
+  .bo-wants .want-item.got{background:linear-gradient(180deg,#f0fff2,#d8f7dc);border-color:#51cf66}
+  .bo-wants .want-item.got .w-lv{background:linear-gradient(180deg,#51cf66,#2f9e44)}
+  .bo-wants .w-check{position:absolute;top:-7px;right:-5px;width:18px;height:18px;border-radius:50%;background:linear-gradient(180deg,#69db7c,#2f9e44);color:#fff;border:2px solid #fff;font-size:11px;font-weight:900;line-height:15px;text-align:center;display:none}
+  .bo-wants .want-item.got .w-check{display:block}
+  .bo-reward-line{text-align:center;font-size:18px;font-weight:900;color:#b05e0e;margin-top:10px}
+  .bo-hint{text-align:center;font-size:12.5px;font-weight:700;color:#a06a28;line-height:1.6;margin-top:6px}
+  .bo-hint b{color:#c92a2a;font-variant-numeric:tabular-nums}
+  @media (prefers-reduced-motion:reduce){.big-order.offer{animation:none}}
   /* affection badge on order cards + speech bubble */
   .order .order-head{gap:3px}.order .cust-name{padding:1px 4px}.order .reward{padding:1px 4px}
   .order .aff-badge{font-size:9px;font-weight:900;color:#e0459b;background:rgba(255,240,246,.9);border:1px solid #ffc7d9;border-radius:999px;padding:0 4px;line-height:1.5;white-space:nowrap}
@@ -928,7 +934,6 @@
   .atlas-reward-btn:active{transform:translateY(2px);box-shadow:none}
   .atlas-reward-btn[disabled]{filter:grayscale(.8) brightness(1.08);cursor:default;box-shadow:none}
   .atlas-reward-btn.claimed{background:linear-gradient(180deg,#dcf7cf,#b2f2bb);border-color:#8be06e;color:#2f9e44}
-  @media (max-height:720px){.big-order{flex-basis:42px;height:42px}}
   @media (prefers-reduced-motion:reduce){.signin-cell.today,.tool-btn .db-dot{animation:none}}
 
   /* ---- modal ---- */
@@ -1102,23 +1107,23 @@
   @keyframes umbSplash{0%{transform:translateY(2px) scale(.4);opacity:0}35%{opacity:1}100%{transform:translateY(-7px) scale(1.25);opacity:0}}
   @keyframes umbRipple{0%{transform:scale(.45);opacity:.9}100%{transform:scale(1.5);opacity:0}}
   #seasonDecor .ground{position:absolute;left:0;right:0;bottom:0;height:13px;pointer-events:none}
-  body[data-theme="spring"]{background:radial-gradient(120% 60% at 50% -10%,#fffbe8 0%,rgba(255,251,232,0) 60%),linear-gradient(180deg,#fff3d1 0%,#ffe9c2 24%,#d9f3c9 62%,#a9e29a 100%)}
+  body[data-theme="spring"]{background:linear-gradient(180deg,#fff3d1 0%,#ffe9c2 24%,#d9f3c9 62%,#a9e29a 100%)}
   body[data-theme="spring"] .board-frame{background:linear-gradient(180deg,#eaf7cf,#cdeeae);border-color:#f4ffe3}
   body[data-theme="spring"] .cell{background:linear-gradient(180deg,#fffef2,#f0f9d8)}
-  body[data-theme="summer"]{background:radial-gradient(120% 60% at 50% -10%,#e8fbff 0%,rgba(232,251,255,0) 60%),linear-gradient(180deg,#cdeffd 0%,#a5e3f5 30%,#8fd8cf 66%,#5fb8ad 100%);color:#14424a}
+  body[data-theme="summer"]{background:linear-gradient(180deg,#cdeffd 0%,#a5e3f5 30%,#8fd8cf 66%,#5fb8ad 100%);color:#14424a}
   body[data-theme="summer"] .board-frame{background:linear-gradient(180deg,#c9f0f2,#93d8dd);border-color:#eaffff}
   body[data-theme="summer"] .cell{background:linear-gradient(180deg,#f4feff,#d9f4f6)}
   body[data-theme="summer"] .pill,body[data-theme="summer"] .icon-btn,body[data-theme="summer"] .tool-btn{background:linear-gradient(180deg,#f2feff,#d6f2f5);border-color:#8fd0dd;color:#14505c}
   body[data-theme="summer"] .order{background:linear-gradient(180deg,#f6feff,#dcf5f2);border-color:#7fc9c9}
   body[data-theme="summer"] .progress-wrap{background:rgba(240,253,255,.9);border-color:#8fd0dd}
   body[data-theme="summer"] .modal{background:linear-gradient(180deg,#f4feff,#dcf5f2);border-color:#7fc9c9}
-  body[data-theme="autumn"]{background:radial-gradient(120% 60% at 50% -10%,#fff0d6 0%,rgba(255,240,214,0) 60%),linear-gradient(180deg,#ffe3b3 0%,#ffcf8f 30%,#f2a65a 68%,#c96f2e 100%);color:#5f3410}
+  body[data-theme="autumn"]{background:linear-gradient(180deg,#ffe3b3 0%,#ffcf8f 30%,#f2a65a 68%,#c96f2e 100%);color:#5f3410}
   body[data-theme="autumn"] .board-frame{background:linear-gradient(180deg,#f7d9a8,#e8ae6b);border-color:#fff0d6}
   body[data-theme="autumn"] .cell{background:linear-gradient(180deg,#fff8ea,#ffe3ba)}
   body[data-theme="autumn"] .pill,body[data-theme="autumn"] .icon-btn,body[data-theme="autumn"] .tool-btn{background:linear-gradient(180deg,#fff8ea,#ffe0b3);border-color:#e0a44e;color:#7a4512}
   body[data-theme="autumn"] .order{background:linear-gradient(180deg,#fffaf0,#ffe3ba);border-color:#e0a44e}
   body[data-theme="autumn"] .modal{background:linear-gradient(180deg,#fffaf0,#ffe3ba);border-color:#e0a44e}
-  body[data-theme="winter"]{background:radial-gradient(120% 60% at 50% -10%,#ffffff 0%,rgba(255,255,255,0) 60%),linear-gradient(180deg,#eaf6ff 0%,#cfe9fb 34%,#a9d4f2 70%,#7fb6e0 100%);color:#274b63}
+  body[data-theme="winter"]{background:linear-gradient(180deg,#eaf6ff 0%,#cfe9fb 34%,#a9d4f2 70%,#7fb6e0 100%);color:#274b63}
   body[data-theme="winter"] .board-frame{background:linear-gradient(180deg,#e6f4ff,#bcdffb);border-color:#ffffff;box-shadow:0 -4px 18px rgba(70,130,180,.3),inset 0 6px 0 rgba(255,255,255,.95),inset 0 -6px 12px rgba(110,170,220,.35)}
   body[data-theme="winter"] .cell{background:linear-gradient(180deg,#ffffff,#e3f2fd);box-shadow:inset 0 3px 0 #fff,inset 0 2px 5px rgba(90,140,190,.25)}
   body[data-theme="winter"] .pill,body[data-theme="winter"] .icon-btn,body[data-theme="winter"] .tool-btn{background:linear-gradient(180deg,#ffffff,#e1f1fd);border-color:#a9d4f2;color:#2c5a7a;box-shadow:0 3px 0 rgba(110,170,220,.5),inset 0 3px 0 #fff}
@@ -1127,7 +1132,7 @@
   body[data-theme="winter"] .modal{background:linear-gradient(180deg,#ffffff,#e6f4ff);border-color:#a9d4f2}
   body[data-theme="winter"] .gen-btn{border-color:#fff;box-shadow:0 4px 0 rgba(110,170,220,.45),inset 0 5px 0 rgba(255,255,255,.95)}
   /* full-page seasonal colour: top bar / orders / buttons / generators / modal follow the theme */
-  body[data-theme="spring"]{background:radial-gradient(120% 60% at 50% -10%,#f2ffe2 0%,rgba(242,255,226,0) 60%),linear-gradient(180deg,#dcf7c0 0%,#c9f0ae 26%,#ffe3ee 58%,#a9e29a 100%);color:#3d5c1e}
+  body[data-theme="spring"]{background:linear-gradient(180deg,#dcf7c0 0%,#c9f0ae 26%,#ffe3ee 58%,#a9e29a 100%);color:#3d5c1e}
   body[data-theme="spring"] .day-plaque{background:linear-gradient(180deg,#8ede8e,#43b02a);box-shadow:0 3px 0 rgba(40,110,20,.55),0 6px 12px rgba(40,110,20,.25),inset 0 2px 3px rgba(255,255,255,.65)}
   body[data-theme="spring"] .pill,body[data-theme="spring"] .icon-btn,body[data-theme="spring"] .tool-btn{background:linear-gradient(180deg,#fbfff2,#e2f7c9);border-color:#9bd97c;color:#3d6b1e;box-shadow:inset 0 2px 3px #fff,0 3px 6px rgba(80,150,50,.22)}
   body[data-theme="spring"] .pill .val{color:#3d6b1e}
@@ -1206,7 +1211,7 @@
 
   /* ===== Hello Kitty skin (equipped from decor): pink-white bows everywhere,
      overrides whichever season theme is underneath ===== */
-  body.skin-kitty{background:radial-gradient(circle at 12% 8%,rgba(255,255,255,.95) 0 7px,transparent 8px),radial-gradient(circle at 88% 14%,rgba(255,255,255,.9) 0 6px,transparent 7px),radial-gradient(circle at 78% 46%,rgba(255,255,255,.55) 0 5px,transparent 6px),radial-gradient(120% 60% at 50% -10%,#fff5f8 0%,rgba(255,245,248,0) 60%),linear-gradient(180deg,#ffe3ec 0%,#ffd0e0 30%,#ffb7cd 66%,#ff9eb8 100%);color:#8a2a52}
+  body.skin-kitty{background:radial-gradient(circle at 12% 8%,rgba(255,255,255,.95) 0 7px,transparent 8px),radial-gradient(circle at 88% 14%,rgba(255,255,255,.9) 0 6px,transparent 7px),radial-gradient(circle at 78% 46%,rgba(255,255,255,.55) 0 5px,transparent 6px),linear-gradient(180deg,#ffe3ec 0%,#ffd0e0 30%,#ffb7cd 66%,#ff9eb8 100%);color:#8a2a52}
   body.skin-kitty .bg .counter{background:linear-gradient(180deg,rgba(255,183,205,.55),rgba(255,143,171,.75))}
   body.skin-kitty .day-plaque{background:linear-gradient(180deg,#ff8fab,#e0459b);box-shadow:0 3px 0 rgba(180,40,110,.55),0 6px 12px rgba(224,69,155,.35),inset 0 2px 3px rgba(255,255,255,.7)}
   body.skin-kitty .res-box{background:linear-gradient(180deg,rgba(255,255,255,.96),rgba(255,227,236,.96));border-color:#ff8fab;box-shadow:inset 0 2px 3px #fff,0 3px 6px rgba(224,69,155,.28)}
@@ -1251,7 +1256,7 @@
   body.skin-kitty .auth-submit{background:linear-gradient(180deg,#ff8fab,#e0459b);box-shadow:0 4px 0 rgba(180,40,110,.55)}
   /* ===== Kuromi skin (equipped from decor): black-purple-pink little-devil
      look; dark frame, light readable cards, overrides the season theme ===== */
-  body.skin-kuromi{background:radial-gradient(circle at 12% 6%,rgba(255,255,255,.9) 0 3px,transparent 4px),radial-gradient(circle at 88% 12%,rgba(255,183,205,.9) 0 3px,transparent 4px),radial-gradient(circle at 76% 42%,rgba(192,132,252,.55) 0 4px,transparent 5px),radial-gradient(circle at 20% 58%,rgba(255,255,255,.5) 0 2.5px,transparent 3.5px),radial-gradient(120% 60% at 50% -10%,#5b2a86 0%,rgba(91,42,134,0) 60%),linear-gradient(180deg,#3b1d52 0%,#2a1638 34%,#241033 68%,#170a24 100%);color:#f3e8ff}
+  body.skin-kuromi{background:radial-gradient(circle at 12% 6%,rgba(255,255,255,.9) 0 3px,transparent 4px),radial-gradient(circle at 88% 12%,rgba(255,183,205,.9) 0 3px,transparent 4px),radial-gradient(circle at 76% 42%,rgba(192,132,252,.55) 0 4px,transparent 5px),radial-gradient(circle at 20% 58%,rgba(255,255,255,.5) 0 2.5px,transparent 3.5px),linear-gradient(180deg,#3b1d52 0%,#2a1638 34%,#241033 68%,#170a24 100%);color:#f3e8ff}
   body.skin-kuromi .bg .counter{background:linear-gradient(180deg,rgba(124,58,237,.35),rgba(23,10,36,.8))}
   body.skin-kuromi .day-plaque{background:linear-gradient(180deg,#7c3aed,#3b1d52);border-color:#ff8fab;box-shadow:0 3px 0 rgba(20,8,35,.7),0 6px 12px rgba(90,40,160,.5),inset 0 2px 3px rgba(255,255,255,.45)}
   body.skin-kuromi .res-box{background:linear-gradient(180deg,rgba(255,247,250,.97),rgba(243,232,255,.97));border-color:#c084fc;box-shadow:inset 0 2px 3px #fff,0 3px 6px rgba(60,25,110,.45)}
@@ -1463,13 +1468,6 @@
 </head>
 <body>
 <div class="bg" aria-hidden="true">
-  <div class="window-light"></div>
-  <div class="shelf"></div>
-  <span class="deco" style="top:6%;left:4%;font-size:64px">🍰</span>
-  <span class="deco" style="top:3%;right:8%;font-size:54px">🧁</span>
-  <span class="deco" style="top:16%;left:12%;font-size:44px">🍓</span>
-  <span class="deco" style="top:14%;right:20%;font-size:48px">🥐</span>
-  <span class="deco" style="top:24%;right:4%;font-size:40px">🍋</span>
   <div class="counter"></div>
 </div>
 
@@ -1480,6 +1478,7 @@
       <div class="res-row stamina"><span class="res-ico">⚡</span><span class="res-val num" id="staminaVal">100</span><button class="res-plus" id="staminaPlus" aria-label="补充体力，去商店体力页">+</button></div>
       <div class="res-row gems" id="gemPill"><span class="res-ico">💎</span><span class="res-val num" id="gemVal">0</span><button class="res-plus" id="gemPlus" aria-label="钻石，去商店充值页">+</button></div>
     </div>
+    <button type="button" class="big-order" id="bigOrder" aria-label="大胃王限时订单"></button>
     <button type="button" class="cloud-pill cloud-idle" id="cloudPill" aria-label="云同步：未登录" title="云同步（点一下立即同步）"><span class="cloud-ico">☁️</span><span class="cloud-label">未登录</span></button>
     <button class="activity-pill" id="activityBtn" aria-label="活动，每日签到在这里">🎉 活动<span class="db-dot"></span></button>
     <button class="shop-pill" id="shopBtn" aria-label="打开商店">🏪 商店</button>
@@ -1488,7 +1487,6 @@
   </header>
 
   <section class="orders" id="orders" aria-label="顾客订单"></section>
-  <div class="big-order" id="bigOrder" role="button" aria-label="大胃王限时订单"></div>
 
   <div class="progress-row">
     <div class="progress-wrap">
@@ -1970,6 +1968,23 @@
         if (typeof bo.gems !== "number") bo.gems = 50;
       }
     } else s.bigOrder = null;
+    // 3.6: pending big-order offer + pacing (max 2 offers per calendar
+    // day, at least 45 minutes between offers)
+    if (typeof s.bigNextAt !== "number" || !(s.bigNextAt >= 0)) s.bigNextAt = 0;
+    if (typeof s.bigOfferDate !== "string") s.bigOfferDate = "";
+    if (typeof s.bigOfferCount !== "number" || s.bigOfferCount < 0) s.bigOfferCount = 0;
+    if (s.bigOffer) {
+      var bof = s.bigOffer;
+      if (!bof || !Array.isArray(bof.items) || !bof.items.length) {
+        s.bigOffer = null;
+      } else {
+        bof.items = normalizeOrderItems(bof);
+        bof.submitted = bof.items.map(function () { return false; });
+        if (!CUSTOMER_BY_ID[bof.customer]) bof.customer = pickCustomerId([]);
+        if (typeof bof.gems !== "number") bof.gems = 50;
+        delete bof.expiresAt; // countdown starts on accept, not on offer
+      }
+    } else s.bigOffer = null;
     // decor is retired: strip it from old saves entirely
     delete s.decorOwned; delete s.tipBank; delete s.seasonDecorOwned;
     // 2.6 features: lifetime stats / achievements / seasonal event
@@ -2017,10 +2032,11 @@
     if (Array.isArray(s.orders)) s.orders.forEach(function (o) {
       delete o.bornAt; delete o.patienceTotal;
     });
-    // a "deliver the big order" challenge is impossible once today's big
-    // order is gone (expired / missed): swap it for a merge challenge
+    // a "deliver the big order" challenge is impossible once today's 2
+    // offers are used up with none active/pending: swap for merge
     if (s.tasks && Array.isArray(s.tasks.list) && s.tasks.day === s.day &&
-        s.bigOrderDay === s.day && !s.bigOrder) {
+        !s.bigOrder && !s.bigOffer &&
+        s.bigOfferDate === todayStr() && (s.bigOfferCount || 0) >= 2) {
       s.tasks.list.forEach(function (t) {
         if (t.type === "challenge" && t.kind === "big" && !t.claimed && t.progress < t.target) {
           t.kind = "merge"; t.target = 12; t.progress = 0;
@@ -2083,7 +2099,8 @@
       affection: {}, affectionGifted: {},
       warehouse: [],
       atlasClaimed: {}, signin: { lastDate: "", streak: 0 },
-      bigOrder: null, bigOrderDay: 0, unlockedCells: unlockedCells,
+      bigOrder: null, bigOrderDay: 0, bigOffer: null, bigNextAt: 0,
+      bigOfferDate: "", bigOfferCount: 0, unlockedCells: unlockedCells,
       stats: { merges: 0, gemsEarned: 0, gacha: 0, bigOrders: 0 },
       achievementsClaimed: [], achToasted: [],
       partner: { unlocked: false, fx: 0.5, fy: 0.95, fed: 0, stolen: 0, hunger: 100, hungerAt: Date.now(), stealAt: 0 }, partnerMet: false,
@@ -3203,35 +3220,129 @@
       submitted: items.map(function () { return false; }),
       gems: gems,
       customer: pickCustomerId(state.orders.map(function (o) { return o.customer; })),
-      expiresAt: Date.now() + 10 * 60 * 1000,
-      day: day
+      day: day // expiresAt is set when the offer is accepted
     };
   }
+  var BIG_OFFER_COOLDOWN_MS = 45 * 60 * 1000; // at least 45 min between offers
+  var BIG_OFFER_MAX_PER_DAY = 2;              // and at most 2 offers a day
+  var BIG_ORDER_MS = 10 * 60 * 1000;          // 10 min to deliver once accepted
+  function bigOffersToday() {
+    return state.bigOfferDate === todayStr() ? (state.bigOfferCount || 0) : 0;
+  }
+  function fmtBigTime(sec) {
+    sec = Math.max(0, sec);
+    return Math.floor(sec / 60) + ":" + String(sec % 60).padStart(2, "0");
+  }
+  function bigWantsHTML(order) {
+    var m = matchOrder(order);
+    return '<div class="bo-wants">' + m.items.map(function (it, ii) {
+      var info = chainItem(it.chain, it.lv);
+      return '<div class="want-item ' + (m.submitted[ii] ? "got" : "missing") + '">' +
+        '<span class="w-check">✓</span><div class="w-emoji">' + info[0] + '</div>' +
+        '<div class="w-name">' + info[1] + '</div><div class="w-lv">' + it.lv + '级</div></div>';
+    }).join("") + '</div>';
+  }
+  // 3.6: the big order arrives as a popup offer. Accepting starts the
+  // 10-minute countdown and shows the topbar badge; declining (or
+  // finishing / letting it expire) starts the 45-minute cooldown.
+  // Nothing is inserted into the layout flow, so the board never moves.
+  var bigSpawnRetry = 0;
   function maybeSpawnBigOrder(force) {
     ensureFeatures(state);
-    if (state.bigOrder) return false;
-    if (!force && $("overlay").classList.contains("show")) {
-      setTimeout(function () { maybeSpawnBigOrder(false); }, 3000);
+    if (!currentUser) return false;
+    if (state.bigOrder || state.bigOffer) return false;
+    if ($("overlay").classList.contains("show") || busy || (drag && drag.active) ||
+        document.visibilityState === "hidden") {
+      // never pop over another panel / mid-drag: retry shortly
+      if (!force && !bigSpawnRetry) {
+        bigSpawnRetry = setTimeout(function () {
+          bigSpawnRetry = 0; maybeSpawnBigOrder(false);
+        }, 4000);
+      }
       return false;
     }
-    if (!force && state.bigOrderDay === state.day) return false;
-    // today's challenge asks for the big order: it always shows up
-    var challengeWantsBig = state.tasks && Array.isArray(state.tasks.list) &&
-      state.tasks.list.some(function (t) {
-        return t.type === "challenge" && t.kind === "big" && !t.claimed && t.progress < t.target;
-      });
-    if (!force && !challengeWantsBig && state.bigOrderDay !== 0 && Math.random() >= 0.75) {
-      state.bigOrderDay = state.day; // rolled and missed today
-      save();
-      return false;
+    if (!force) {
+      if (Date.now() < (state.bigNextAt || 0)) return false;
+      if (bigOffersToday() >= BIG_OFFER_MAX_PER_DAY) return false;
     }
-    state.bigOrder = makeBigOrder();
+    state.bigOffer = makeBigOrder();
     state.bigOrderDay = state.day;
+    if (!force) {
+      state.bigOfferCount = bigOffersToday() + 1;
+      state.bigOfferDate = todayStr();
+    }
     save(); renderAll();
-    var cust = customerOf(state.bigOrder);
-    toast("🍖 大胃王" + cust.name + "来啦！10 分钟内交齐大单得 💎" + state.bigOrder.gems);
+    openBigOfferModal();
     sfx("day"); vibrate([40, 60, 40]);
     return true;
+  }
+  function openBigOfferModal() {
+    var offer = state.bigOffer;
+    if (!offer) return;
+    var cust = customerOf(offer);
+    openModal(
+      '<h2>🍖 大胃王限时大单</h2>' +
+      '<div class="bo-hero"><div class="bo-avatar-lg">' + customerSVG(cust) + '</div>' +
+      '<div class="bo-cust">大胃王' + cust.name + '饿啦，想吃这些！</div></div>' +
+      bigWantsHTML(offer) +
+      '<div class="bo-reward-line">交齐奖励 💎' + offer.gems + '</div>' +
+      '<div class="bo-hint">接受后开始 10 分钟倒计时，把食材拖到顶栏 🍖 徽标上提交。<br>' +
+      '每天最多 2 次、间隔至少 45 分钟；点弹窗外可以稍后再决定，徽标会留着。</div>' +
+      '<div class="close-row"><button class="big-btn ghost" id="boDecline">先不要</button>' +
+      '<button class="big-btn green" id="boAccept">接受订单</button></div>');
+    $("boAccept").addEventListener("click", acceptBigOffer);
+    $("boDecline").addEventListener("click", declineBigOffer);
+  }
+  function acceptBigOffer() {
+    var bo = state.bigOffer;
+    if (!bo) { closeModal(); return; }
+    state.bigOffer = null;
+    bo.submitted = bo.items.map(function () { return false; });
+    bo.expiresAt = Date.now() + BIG_ORDER_MS;
+    bo.day = state.day;
+    state.bigOrder = bo;
+    closeModal(); save(); renderAll();
+    toast("🍖 已接受大单！10 分钟内把食材拖到顶栏徽标上提交");
+    sfx("pop"); vibrate([30, 40, 30]);
+  }
+  function declineBigOffer() {
+    if (!state.bigOffer) { closeModal(); return; }
+    state.bigOffer = null;
+    state.bigNextAt = Date.now() + BIG_OFFER_COOLDOWN_MS;
+    closeModal(); save(); renderAll();
+    toast("好的，下一次大单至少 45 分钟后再来");
+    sfx("click");
+  }
+  function openBigDetailModal() {
+    var bo = state.bigOrder;
+    if (!bo) return;
+    var cust = customerOf(bo);
+    var m = matchOrder(bo);
+    var sec = Math.ceil(Math.max(0, bo.expiresAt - Date.now()) / 1000);
+    var selCell = selected >= 0 ? state.board[selected] : null;
+    var selFits = !!(selCell && findWantSlot(bo, selCell) >= 0);
+    openModal(
+      '<span id="boDetailMark" hidden></span>' +
+      '<h2>🍖 大胃王' + cust.name + '</h2>' +
+      '<div class="bo-hero"><div class="bo-avatar-lg">' + customerSVG(cust) + '</div></div>' +
+      bigWantsHTML(bo) +
+      '<div class="bo-reward-line">交齐奖励 💎' + bo.gems + '</div>' +
+      '<div class="bo-hint">剩余 <b id="bigDetailTime">' + fmtBigTime(sec) + '</b> · 还差 ' +
+      (m.items.length - m.got) + ' 样<br>把食材拖到顶栏 🍖 徽标上提交，或先选中食材再点徽标。</div>' +
+      '<div class="close-row">' +
+      (selFits ? '<button class="big-btn green" id="boSubmitSel">提交选中的' +
+        chainItem(selCell.chain, selCell.lv)[1] + '</button>' : '') +
+      '<button class="big-btn ghost" id="boDetailClose">关闭</button></div>');
+    $("boDetailClose").addEventListener("click", closeModal);
+    if (selFits) $("boSubmitSel").addEventListener("click", function () {
+      var fromBoard = selected;
+      var cell = state.board[fromBoard];
+      if (!cell || !state.bigOrder) { closeModal(); return; }
+      submitCellToBigOrder(cell, function () {
+        state.board[fromBoard] = null; selected = -1;
+      });
+      if (state.bigOrder) openBigDetailModal(); // refresh progress
+    });
   }
   function completeBigOrder(rect) {
     var bo = state.bigOrder;
@@ -3252,6 +3363,8 @@
     floater(x, (rect ? rect.top : 130), "🍖大单 +💎" + bo.gems, "#e0459b");
     gainAffection(bo.customer, rect);
     state.bigOrder = null;
+    state.bigNextAt = Date.now() + BIG_OFFER_COOLDOWN_MS;
+    if ($("boDetailMark")) closeModal();
     sfx("gem"); vibrate([40, 60, 40, 60, 80]);
     if (!advanceDayIfQuotaMet(false)) {
       toast("🎉 大胃王订单完成！" + cust.name + "吃得超满足 💎+" + bo.gems);
@@ -3280,16 +3393,24 @@
     var left = state.bigOrder.expiresAt - Date.now();
     if (left <= 0) {
       state.bigOrder = null;
+      state.bigNextAt = Date.now() + BIG_OFFER_COOLDOWN_MS;
+      if ($("boDetailMark")) closeModal();
       save(); renderAll();
       toast("🍖 大胃王等太久先走啦，这次不扣任何东西");
       return;
     }
+    var sec = Math.ceil(left / 1000);
     var el = $("bigOrderTime");
-    if (el) {
-      var sec = Math.ceil(left / 1000);
-      el.textContent = "⏰ " + Math.floor(sec / 60) + ":" + String(sec % 60).padStart(2, "0");
-    }
+    if (el) el.textContent = fmtBigTime(sec);
+    var det = $("bigDetailTime");
+    if (det) det.textContent = fmtBigTime(sec);
   }, 1000);
+  // pacing check: offer the next big order once the 45-minute cooldown
+  // has passed (still capped at 2 offers per calendar day)
+  setInterval(function () {
+    if (document.visibilityState === "hidden" || !currentUser) return;
+    maybeSpawnBigOrder(false);
+  }, 30000);
 
   /* ---------- render ---------- */
   var lastShownNums = {};
@@ -3553,26 +3674,23 @@
   function renderBigOrder() {
     var el = $("bigOrder");
     if (!el) return;
-    var bo = state.bigOrder;
-    if (!bo) { el.className = "big-order"; el.innerHTML = ""; return; }
+    var bo = state.bigOrder, offer = state.bigOffer;
+    document.body.classList.toggle("big-badge-on", !!(bo || offer));
+    if (!bo && !offer) { el.className = "big-order"; el.innerHTML = ""; return; }
+    if (!bo) {
+      el.className = "big-order show offer";
+      el.setAttribute("aria-label", "有新的大胃王限时大单，点开查看并决定接不接");
+      el.innerHTML = "🍖 新大单";
+      return;
+    }
     var cust = customerOf(bo);
     var m = matchOrder(bo);
-    var left = Math.max(0, bo.expiresAt - Date.now());
-    var sec = Math.ceil(left / 1000);
-    var chips = m.items.map(function (it, ii) {
-      var info = chainItem(it.chain, it.lv);
-      return '<div class="want-item ' + (m.submitted[ii] ? "got" : "missing") + '" title="' + info[1] + ' ' + it.lv + '级">' +
-        '<span class="w-check">✓</span><div class="w-emoji">' + info[0] + '</div>' +
-        '<div class="w-lv">' + it.lv + '</div></div>';
-    }).join("");
+    var sec = Math.ceil(Math.max(0, bo.expiresAt - Date.now()) / 1000);
     el.className = "big-order show";
-    el.setAttribute("aria-label", "大胃王" + cust.name + "的限时订单，还差 " + (m.items.length - m.got) + " 样，奖励 " + bo.gems + " 钻石，把物品拖到这里提交");
-    el.innerHTML =
-      '<div class="bo-avatar">' + customerSVG(cust) + '</div>' +
-      '<div class="bo-info"><div class="bo-title">🍖 大胃王' + cust.name + '</div>' +
-      '<div class="bo-time" id="bigOrderTime">⏰ ' + Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, "0") + '</div></div>' +
-      '<div class="bo-want">' + chips + '</div>' +
-      '<div class="bo-reward">💎' + bo.gems + '</div>';
+    el.setAttribute("aria-label", "大胃王" + cust.name + "的限时订单，还差 " +
+      (m.items.length - m.got) + " 样，剩余 " + fmtBigTime(sec) +
+      "，奖励 " + bo.gems + " 钻石，把物品拖到这里提交，点开看详情");
+    el.innerHTML = '🍖 <span class="bo-time" id="bigOrderTime">' + fmtBigTime(sec) + '</span>';
   }
   // move hidden-stash items (from a retired warehouse in an old save)
   // back onto unlocked empty board cells; whatever still does not fit
@@ -3738,7 +3856,8 @@
     if (!s || !Array.isArray(s.orders)) return;
     var day = s.day || 1;
     var needsFix = s.orders.some(function (o) { return orderNeedsLockedChain(o, day); }) ||
-      (s.bigOrder && orderNeedsLockedChain(s.bigOrder, day));
+      (s.bigOrder && orderNeedsLockedChain(s.bigOrder, day)) ||
+      (s.bigOffer && orderNeedsLockedChain(s.bigOffer, day));
     if (!needsFix) return;
     // makeOrder/makeBigOrder read the global state; point it at the
     // save being loaded (load()'s caller assigns the same object).
@@ -3757,7 +3876,15 @@
       var freshBig = makeBigOrder();
       freshBig.customer = oldBig.customer;
       freshBig.expiresAt = oldBig.expiresAt; // keep the original deadline
+      freshBig.submitted = oldBig.submitted;
       s.bigOrder = freshBig;
+    }
+    if (s.bigOffer && orderNeedsLockedChain(s.bigOffer, day)) {
+      var oldOffer = s.bigOffer;
+      var freshOffer = makeBigOrder();
+      freshOffer.customer = oldOffer.customer;
+      freshOffer.gems = oldOffer.gems;
+      s.bigOffer = freshOffer;
     }
   }
   /* ---------- drag ghost helpers ---------- */
@@ -4250,8 +4377,9 @@
       }
       var overBig = false;
       if (state.bigOrder && t.big) {
-        overBig = pt.x >= t.big.left - opad && pt.x <= t.big.right + opad &&
-          pt.y >= t.big.top - opad && pt.y <= t.big.bottom + opad;
+        var bpad = 16; // badge is small: inflate its drop target
+        overBig = pt.x >= t.big.left - bpad && pt.x <= t.big.right + bpad &&
+          pt.y >= t.big.top - bpad && pt.y <= t.big.bottom + bpad;
       }
       if (overBig !== drag.overBig) {
         drag.overBig = overBig;
@@ -4487,8 +4615,9 @@
   });
 
   $("bigOrder").addEventListener("click", function () {
-    if (!state.bigOrder) return;
     lastInteract = Date.now();
+    if (!state.bigOrder && state.bigOffer) { openBigOfferModal(); sfx("click"); return; }
+    if (!state.bigOrder) return;
     var cell = selected >= 0 ? state.board[selected] : null;
     var fromBoard = selected;
     if (cell && findWantSlot(state.bigOrder, cell) >= 0) {
@@ -4497,12 +4626,7 @@
       });
       return;
     }
-    var m = matchOrder(state.bigOrder);
-    var missing = [];
-    m.items.forEach(function (it, ii) {
-      if (!m.submitted[ii]) missing.push(chainItem(it.chain, it.lv)[0] + " " + chainItem(it.chain, it.lv)[1] + "（" + it.lv + "级）");
-    });
-    toast("🍖 大胃王还差 " + missing.join("、") + "，做好后拖到这条横幅上");
+    openBigDetailModal();
     sfx("click");
   });
 
@@ -5391,7 +5515,7 @@
       '<div class="guide-step"><div class="g-emoji">🐰</div><div class="g-text"><b>拖动提交订单</b><br>把做好的菜品从棋盘拖到上方订单卡上松手提交，拖对了订单会收走并打勾变亮，拖错会弹回来；多件订单一样一样拖上去，全部提交完就发钻石奖励。天数越高小动物一次要的样数越多（后面最多 6 样）、等级越高、奖励越丰厚；交满当天订单数（进度条 x/所需，第 1 天 3 单、之后越来越多）进入下一天领随机奖励，大胃王大单也算 1 单；点左上角「天数」做每日任务，第 10、20、30…天还有大礼包！</div></div>' +
       '<div class="guide-step"><div class="g-emoji">⚡📦</div><div class="g-text"><b>泡泡和木箱</b><br>能量泡泡点一下领体力；木箱多点几次能开出奖励。不想要的物品拖到上方红色小垃圾桶🗑️，松手就能卖钻石；先点选物品再点垃圾桶也可以卖。</div></div>' +
       '<div class="guide-step"><div class="g-emoji">🔓❤️</div><div class="g-text"><b>棋盘解锁与好感</b><br>棋盘一开始只有上面 3 行能用，之后第 3、5、8、11、15 天各解锁一行，第 20 天 9 行全开，不用花钻石买格子。常给同一只小动物交单会涨好感，在「图鉴」的「好感」页签里看。合成还有 5% 概率暴击跳 2 级！</div></div>' +
-      '<div class="guide-step"><div class="g-emoji">🍖🎉</div><div class="g-text"><b>扭蛋与活动</b><br>订单奖励固定，卡上写多少钻交完就给多少，不会因为交得慢变少。偶尔会出现大胃王限时大单，10 分钟内交齐拿 50-80 钻。商店分体力、扭蛋、装修、充值四栏，扭蛋单抽 10 钻、10连抽 90 钻，装修页 Hello Kitty 皮肤和库洛米皮肤都上锁，只能靠扭蛋抽（每抽各 5%），抽中永久解锁可装备/卸下，两款皮肤互斥、卸下恢复四季主题；10连抽直接展示 10 样东西汇总；棋盘两边的花带会跟着设置里的四季主题变样；每天点顶栏「活动」签到和做季节活动，每日任务里有 1 个高奖励挑战任务，图鉴里还有成就和称号可以领！顶栏左边小格子里是体力和钻石，点 + 号去商店对应页。</div></div>' +
+      '<div class="guide-step"><div class="g-emoji">🍖🎉</div><div class="g-text"><b>扭蛋与活动</b><br>订单奖励固定，卡上写多少钻交完就给多少，不会因为交得慢变少。大胃王限时大单会弹窗出现（每天最多 2 次、间隔至少 45 分钟），接受后顶栏会出现倒计时徽标，10 分钟内把食材拖到徽标上交齐拿 50-80 钻，点徽标看详情。商店分体力、扭蛋、装修、充值四栏，扭蛋单抽 10 钻、10连抽 90 钻，装修页 Hello Kitty 皮肤和库洛米皮肤都上锁，只能靠扭蛋抽（每抽各 5%），抽中永久解锁可装备/卸下，两款皮肤互斥、卸下恢复四季主题；10连抽直接展示 10 样东西汇总；棋盘两边的花带会跟着设置里的四季主题变样；每天点顶栏「活动」签到和做季节活动，每日任务里有 1 个高奖励挑战任务，图鉴里还有成就和称号可以领！顶栏左边小格子里是体力和钻石，点 + 号去商店对应页。</div></div>' +
       '<div class="guide-step"><div class="g-emoji">🐾</div><div class="g-text"><b>小熊猫伙伴</b><br>商店「扭蛋」有 1%（百分之一）概率抽中小熊猫伙伴红豆，抽中永久解锁。它站在棋盘外（可以拖动换位置），自动把一对低 2 级的同级食材合成升级，速度随饥饿值变：51-100 每 2 秒一对、31-50 每 4 秒、21-30 每 6 秒、20 及以下每 8 秒。它有饥饿值（100，每分钟 -5，头顶小条显示），拖食材喂它（拖到它身上或「伙伴」按钮上）按等级恢复饥饿；低于 30 会喊饿，20 及以下会每 30 秒偷吃一个低级食材，喂一点抬回 20 以上就不偷、速度也变快。</div></div>' +
       '<div class="close-row" style="position:sticky;bottom:-14px;padding:10px 0 14px;margin-top:8px"><button class="big-btn green" id="guideStart">开始做菜！</button></div>'
     );
@@ -6441,7 +6565,7 @@
         '</div>' +
       '<div class="set-section"><button type="button" class="restart-btn" id="settingsRestart">↺ 重新开始</button></div>' +
       '<div class="close-row"><button class="big-btn ghost" id="settingsClose">关 闭</button></div>' +
-      '<div class="settings-version">版本 3.5</div>'
+      '<div class="settings-version">版本 3.6</div>'
     );
     $("settingsClose").addEventListener("click", closeModal);
     $("settingsRestart").addEventListener("click", function () { sfx("click"); openRestart(); });
@@ -7102,6 +7226,8 @@
       save: save, renderAll: renderAll,
       setCritForce: function (v) { critForce = !!v; },
       spawnBigOrder: function () { return maybeSpawnBigOrder(true); },
+      acceptBigOffer: acceptBigOffer, declineBigOffer: declineBigOffer,
+      openBigOfferModal: openBigOfferModal, openBigDetailModal: openBigDetailModal,
       openSignin: openSignin, openActivity: openActivity, openAffection: openAffection,
       openShop: openShop, openAtlas: openAtlas, openRecharge: openRecharge, openTasks: openTasks,
       cellUnlocked: cellUnlocked, rowUnlockDay: rowUnlockDay, nextRowUnlockDay: nextRowUnlockDay,
