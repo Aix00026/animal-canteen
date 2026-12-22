@@ -3497,10 +3497,10 @@
     return state.affection[custId];
   }
   function atlasClaimable(chain) {
-    if (chain === "veg") return []; // 4.1: veg chain atlas rewards removed
-    var max = state.discovered[chain] || 0;
-    var claimed = (state.atlasClaimed && state.atlasClaimed[chain]) || [];
-    return ATLAS_REWARDS.filter(function (r) { return max >= r.lv && claimed.indexOf(r.lv) < 0; });
+    // 4.2: atlas chain rewards were removed from the UI entirely, so
+    // nothing here is claimable anymore. Returning the old rewards
+    // left the 图鉴 red dot lit forever with nothing to claim inside.
+    return [];
   }
   function atlasTitle(chain) {
     var claimed = (state.atlasClaimed && state.atlasClaimed[chain]) || [];
@@ -3794,8 +3794,9 @@
     $("dayPlaque").classList.toggle("has-claim", !!hasClaim);
     $("dayPlaque").setAttribute("aria-label", hasClaim ? "每日任务有奖励可领取，点开领取" : "查看每日任务");
     var atlasBtn = $("atlasBtn");
+    // red dot only when something inside can actually be claimed:
+    // achievement rewards (atlas chain rewards no longer exist)
     if (atlasBtn) atlasBtn.classList.toggle("has-claim",
-      CHAIN_KEYS.some(function (k) { return atlasClaimable(k).length > 0; }) ||
       achievementClaimable().length > 0);
     var activityBtn = $("activityBtn");
     if (activityBtn) activityBtn.classList.toggle("has-claim",
