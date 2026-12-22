@@ -2243,12 +2243,10 @@
   var SAVE_KEY = "merge-kitchen-public-v1";
   // bump GAME_VERSION + UPDATE_NOTES on every release: the settings page
   // shows it and entering the game pops the announcement once per version
-  var GAME_VERSION = "4.6";
+  var GAME_VERSION = "4.7";
   var UPDATE_NOTES = [
-    "🐾 新增 5 只伙伴：绵绵自动按备菜台、咕咕自动按烤箱、跳跳自动按冰箱、皮皮自动按灶台、章章自动按海鲜池，伙伴盲盒各 1%，照常花体力，棋盘满/体力不足会乖乖等待",
-    "🎨 新增 5 款皮肤上架：薄荷巧克力、薰衣草梦境、海盐汽水、焦糖拿铁、星空银河，皮肤盲盒各 1%，已拥有的不会重复抽到",
-    "🐊 小鳄鱼加强：行动间隔 11 秒改 10 秒，升一级减少 1 秒，10 级只要 1 秒；合成不再限等级，多少级都能合",
-    "⭐ 新伙伴同样花钻升级 1-10 级（间隔 12 秒起，升一级 -1 秒）、有饥饿值、能拖拽，宠物只能带一个"
+    "🐾 棋盘上伙伴名牌不再显示等级，只留名字，界面更清爽",
+    "⭐ 伙伴等级只在伙伴页面里显示，点顶部伙伴入口就能看等级和升级"
   ];
   var STAMINA_CAP = 120;
 
@@ -4749,11 +4747,11 @@
     partnerSceneKey = key;
     el.style.display = "";
     el.classList.toggle("partner-max", partnerLevel() >= PARTNER_MAX_LV); // Lv.10 glow
-    el.setAttribute("aria-label", "伙伴" + PARTNER.name + " Lv." + partnerLevel() + "，可以拖动它站到任意位置，点它互动；进伙伴页面点顶部伙伴入口");
+    el.setAttribute("aria-label", "伙伴" + PARTNER.name + "，可以拖动它站到任意位置，点它互动；进伙伴页面点顶部伙伴入口");
     el.innerHTML = '<div class="ps-hunger" id="partnerHungerBar" title="' + PARTNER.name + '的饥饿值">' +
       '<div class="ps-hunger-fill" id="partnerHungerFill"></div></div>' +
       '<div class="ps-figure">' + partnerSVG(false) + '</div>' +
-      '<span class="ps-tag">' + PARTNER.emoji + ' ' + PARTNER.name + ' Lv.' + partnerLevel() + "</span>";
+      '<span class="ps-tag">' + PARTNER.emoji + ' ' + PARTNER.name + "</span>";
     lastPaintedHunger = -1;
     paintPartnerHunger();
     if (!partnerBusy && !partnerDragging) positionPartner(false);
@@ -7091,7 +7089,7 @@
         sfx("pop"); vibrate(15);
         var tr = el.getBoundingClientRect();
         heartBurst(tr.left + tr.width / 2, tr.top + tr.height / 2);
-        showPartnerBubble(PARTNER.emoji + " " + PARTNER.name + " Lv." + partnerLevel() +
+        showPartnerBubble(PARTNER.emoji + " " + PARTNER.name +
           " · 饥饿值 " + Math.round(state.partner.hunger || 0));
         return;
       }
