@@ -519,12 +519,12 @@
     box-shadow: inset 0 0 0 3.5px #e03131, 0 0 12px 3px rgba(224,49,49,.65);
     background: linear-gradient(180deg, #e6c9c9, #c9a3a3);
   }
-  /* shop tabs: 体力 / 盲盒 / 装修 / 充值 */
-  .shop-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin: 0 0 13px; }
+  /* shop tabs: 体力 / 皮肤盲盒 / 伙伴盲盒 / 装修 / 充值 */
+  .shop-tabs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; margin: 0 0 13px; }
   .shop-tabs.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .shop-tab {
     border: 2px solid #f0cf9c; cursor: pointer; border-radius: 13px; padding: 8px 2px;
-    font-family: inherit; font-size: 14px; font-weight: 900; color: #9a5d16; white-space: nowrap;
+    font-family: inherit; font-size: 12.5px; font-weight: 900; color: #9a5d16; white-space: nowrap;
     background: linear-gradient(180deg, #fffdf4, #ffeecb);
     box-shadow: 0 3px 0 rgba(190,120,50,.4);
   }
@@ -840,7 +840,7 @@
   .bb-c4{background:linear-gradient(165deg,#f0e6ff,#cdb2ff);--bb-lid:#9b6bff}
   .bb-c5{background:linear-gradient(165deg,#ffe8d9,#ffc59e);--bb-lid:#ff9f43}
   @media (prefers-reduced-motion:reduce){.blind-box.shaking{animation:none}}
-  /* decor shop: Hello Kitty skin card (locked; gacha 5% to unlock, then equip/unequip) */
+  /* decor shop: Hello Kitty skin card (locked; skin gacha 1% to unlock, then equip/unequip) */
   .skin-card{border:3px solid #ffb7cd;border-radius:20px;overflow:hidden;background:linear-gradient(180deg,#fff5f8,#ffe3ec);box-shadow:0 8px 20px rgba(224,69,155,.25),inset 0 2px 3px #fff;cursor:pointer}
   .skin-card:active{transform:scale(.99)}
   .skin-preview{position:relative;padding:10px 12px 12px;background:radial-gradient(circle at 18% 22%,rgba(255,255,255,.95) 0 5px,transparent 6px),radial-gradient(circle at 82% 16%,rgba(255,255,255,.9) 0 4px,transparent 5px),radial-gradient(circle at 64% 88%,rgba(255,255,255,.85) 0 5px,transparent 6px),linear-gradient(160deg,#ffd9e8,#ffb7cd 55%,#ff9eb8)}
@@ -866,7 +866,7 @@
   .skin-card.locked .skin-preview{filter:saturate(.5) brightness(.97)}
   .skin-lock{position:absolute;left:10px;bottom:10px;z-index:2;font-size:26px;line-height:1;background:rgba(255,255,255,.92);border:2.5px solid #ff8fab;border-radius:50%;width:46px;height:46px;display:grid;place-items:center;box-shadow:0 5px 12px rgba(180,40,110,.4)}
   .skin-buy.locked{color:#fff;border-color:#fff;background:linear-gradient(180deg,#b8a6b0,#8d7a86);box-shadow:0 3px 0 rgba(90,70,80,.55)}
-  /* decor shop: Kuromi skin card (locked; gacha 5% to unlock) */
+  /* decor shop: Kuromi skin card (locked; skin gacha 1% to unlock) */
   .skin-card.kuromi{border-color:#7c3aed;background:linear-gradient(180deg,#3b1d52,#241033);box-shadow:0 8px 20px rgba(60,25,110,.5),inset 0 2px 3px rgba(255,255,255,.25)}
   .skin-card.kuromi .skin-preview{background:radial-gradient(circle at 16% 18%,rgba(255,255,255,.95) 0 3px,transparent 4px),radial-gradient(circle at 84% 12%,rgba(255,183,205,.95) 0 3px,transparent 4px),radial-gradient(circle at 66% 86%,rgba(192,132,252,.9) 0 4px,transparent 5px),radial-gradient(circle at 30% 78%,rgba(255,255,255,.8) 0 2.5px,transparent 3.5px),linear-gradient(160deg,#4b2566,#2a1638 58%,#170a24)}
   .skin-card.kuromi .sp-day{background:linear-gradient(180deg,#7c3aed,#3b1d52);border-color:#ff8fab}
@@ -884,7 +884,7 @@
   .skin-card.kuromi .skin-buy{color:#5b21b6;border-color:#e9d5ff;background:linear-gradient(180deg,#fff,#f3e8ff);box-shadow:0 3px 0 rgba(124,58,237,.5)}
   .skin-card.kuromi .skin-buy.equipped{color:#e0459b;border-color:#ff8fab;background:linear-gradient(180deg,#fff,#ffd9e8)}
   .skin-card.kuromi .skin-buy.locked{color:#fff;border-color:#c084fc;background:linear-gradient(180deg,#6d5a80,#453257);box-shadow:0 3px 0 rgba(20,8,35,.6)}
-  /* decor shop: Cinnamoroll （大耳狗） skin card (locked; gacha 5% to unlock) */
+  /* decor shop: Cinnamoroll （大耳狗） skin card (locked; skin gacha 1% to unlock) */
   .skin-card.cinnamoroll{border-color:#7ec8f7;background:linear-gradient(180deg,#f2faff,#d9f1ff);box-shadow:0 8px 20px rgba(56,168,232,.35),inset 0 2px 3px #fff}
   .skin-card.cinnamoroll .skin-preview{background:radial-gradient(ellipse 46px 17px at 16% 20%,rgba(255,255,255,.98) 62%,transparent 63%),radial-gradient(ellipse 58px 20px at 84% 14%,rgba(255,255,255,.95) 62%,transparent 63%),radial-gradient(ellipse 52px 18px at 62% 90%,rgba(255,255,255,.9) 62%,transparent 63%),radial-gradient(circle at 34% 66%,rgba(255,255,255,.9) 0 3px,transparent 4px),linear-gradient(160deg,#bfe7ff,#7ec8f7 58%,#4db2f0)}
   .skin-card.cinnamoroll .sp-day{background:linear-gradient(180deg,#5db9f5,#1b7fc1);border-color:#fff}
@@ -962,12 +962,20 @@
   @keyframes partnerRun{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-6px) rotate(4deg)}}
   @media (prefers-reduced-motion:reduce){.partner-hero .p-avatar,#partnerScene .ps-figure,.db-dot{animation:none}}
   .partner-hero.locked .p-avatar svg{filter:grayscale(1) brightness(.72) contrast(.9);opacity:.75}
-  .partner-switch{display:flex;gap:8px;margin-bottom:10px}
+  .partner-switch{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-bottom:10px}
   .partner-switch button{flex:1;border:2.5px solid #8ce99a;border-radius:14px;padding:9px 4px;font-family:inherit;font-size:13.5px;font-weight:900;color:#1e6b30;background:linear-gradient(180deg,#f2fff4,#c9f2d2);cursor:pointer;box-shadow:0 3px 0 rgba(47,158,68,.4)}
   .partner-switch button.active{color:#fff;background:linear-gradient(180deg,#69db7c,#2f9e44);border-color:#fff}
   .partner-switch button.locked{color:#8a7a68;background:linear-gradient(180deg,#f3efe8,#e3dccf);border-color:#d8cfc0;box-shadow:none}
   .partner-switch button:active{transform:translateY(2px);box-shadow:none}
-  /* fullscreen celebration when the red panda is won from gacha */
+  .partner-upgrade{display:flex;gap:10px;align-items:center;background:rgba(255,248,214,.8);border:2px solid #ffd93d;border-radius:16px;padding:10px 12px;margin-bottom:10px}
+  .partner-upgrade .pu-info{flex:1;min-width:0;font-size:12.5px;font-weight:800;color:#7a5a10;line-height:1.5}
+  .partner-upgrade .pu-btn{flex:0 0 auto;border:2px solid #fff;cursor:pointer;border-radius:999px;padding:10px 14px;font-family:inherit;font-size:13.5px;font-weight:900;color:#7a4512;background:linear-gradient(180deg,#fff3b0,#ffd93d);box-shadow:0 3px 0 rgba(180,110,20,.55)}
+  .partner-upgrade .pu-btn:active{transform:translateY(2px);box-shadow:none}
+  .partner-upgrade .pu-btn[disabled]{filter:grayscale(.6);opacity:.65;cursor:default}
+  #partnerScene.partner-max .ps-figure{filter:drop-shadow(0 0 10px rgba(255,205,40,.95)) drop-shadow(0 0 22px rgba(255,170,0,.65)) drop-shadow(0 5px 7px rgba(90,50,10,.4))}
+  #partnerScene.partner-max .ps-tag{color:#7a4a00;background:linear-gradient(180deg,#fff8d6,#ffd93d);border-color:#ffb703}
+  .partner-hero .p-avatar.partner-max{box-shadow:0 0 0 3px #ffd93d,0 0 22px 6px rgba(255,190,30,.75)}
+  /* fullscreen celebration when a partner is won from gacha */
   #partnerCelebration{position:fixed;inset:0;z-index:140;display:none;place-items:center;overflow:hidden;background:radial-gradient(circle at 50% 42%,rgba(255,214,150,.96),rgba(255,150,90,.94) 55%,rgba(214,90,60,.96))}
   #partnerCelebration.show{display:grid}
   #partnerCelebration .pc-rays{position:absolute;left:50%;top:42%;width:150vmax;height:150vmax;transform:translate(-50%,-50%);background:repeating-conic-gradient(from 0deg,rgba(255,255,255,.16) 0 9deg,rgba(255,255,255,0) 9deg 18deg);animation:pcSpin 26s linear infinite}
@@ -1971,17 +1979,40 @@
      below it steals a low-level board item every 30s until fed
      back above 20. Merge cadence follows hunger (2s/4s/6s/8s).
      state.partner = { fx, fy, fed, stolen, hunger, hungerAt, stealAt } */
+  var PARTNER_IDS = ["hongdou", "xiaomi", "tuanzi", "buding", "xueqiu", "taotao"];
+  // 小咪暂时不上架：not in the partner blind box and not shown as
+  // drawable in the partner panel. Her def/skill/settings below are
+  // unchanged, and saves that already own her keep her fully usable.
+  var PARTNER_GACHA_IDS = PARTNER_IDS.filter(function (id) { return id !== "xiaomi"; });
+  function partnerVisibleInPanel(id) { return id !== "xiaomi" || partnerOwned(id); }
   var PARTNER_DEFS = {
-    hongdou: { id: "hongdou", name: "红豆", species: "小熊猫", emoji: "🐾", chance: 0.03,
-      desc: "圆滚滚的小熊猫，爱吃也爱帮忙，会自己跑去把低级食材合成好。" },
+    hongdou: { id: "hongdou", name: "红豆", species: "小熊猫", emoji: "🐾", chance: 0.01,
+      skill: "合成专家：自动合成比其他宠物快 15%，饥饿掉得更慢；3 级再快一点，5 级能合到只比最高等级低 1 级的食材。",
+      desc: "圆滚滚的小熊猫，爱吃也爱帮忙，自动合成又快又稳，饥饿掉得也慢。" },
     xiaomi: { id: "xiaomi", name: "小咪", species: "小猫咪", emoji: "🐱", chance: 0.01,
-      desc: "可爱的小猫咪，和红豆一样会跑去自动合成，还会把能满足订单的物品自动帮你上交。" }
+      skill: "自动上交：能满足订单（含大胃王大单）的物品会自动帮你上交；3/5 级上交衔接更快。",
+      desc: "可爱的小猫咪，会自动合成，还会把能满足订单的物品自动帮你上交。" },
+    tuanzi: { id: "tuanzi", name: "团子", species: "熊猫", emoji: "🐼", chance: 0.01,
+      skill: "自动备菜：每隔一段时间自动点一次已解锁的生成器产食材（照常花体力）；3/5 级间隔更短。",
+      desc: "抱着竹子的熊猫团子，会自己去点生成器帮你备菜。" },
+    buding: { id: "buding", name: "布丁", species: "小猫咪", emoji: "🍮", chance: 0.01,
+      skill: "暴击翻倍：带它时合成暴击概率翻倍（5%→10%）；3 级 12.5%，5 级 15%。",
+      desc: "头顶布丁的小猫咪，合成时更容易暴击跳 2 级。" },
+    xueqiu: { id: "xueqiu", name: "雪球", species: "小企鹅", emoji: "🐧", chance: 0.01,
+      skill: "体力恢复：带它时体力恢复加快（45 秒→30 秒 1 点）；3 级 25 秒，5 级 20 秒，10 级 15 秒。",
+      desc: "围着围巾的小企鹅雪球，陪着你体力恢复得更快。" },
+    taotao: { id: "taotao", name: "桃桃", species: "小狐狸", emoji: "🦊", chance: 0.01,
+      skill: "订单加钻：带它时普通订单和大胃王大单奖励钻石 +20%（向上取整）；3 级 +30%，5 级 +40%，10 级 +50%。",
+      desc: "抱着桃子的小狐狸桃桃，交订单时能多拿钻石。" }
   };
+  var PARTNER_MAX_LV = 10;
+  // gems to go from Lv.n to Lv.n+1 (index n-1); later levels cost more
+  var PARTNER_UPGRADE_COSTS = [100, 150, 220, 320, 450, 620, 850, 1150, 1550];
   // PARTNER always mirrors the one pet currently brought out （只能带一个）;
   // every existing partner system (drag / hunger / steal / auto-merge)
   // therefore works unchanged for whichever pet is active.
   var PARTNER = { id: "hongdou", name: "红豆", species: "小熊猫", emoji: "🐾",
-    desc: PARTNER_DEFS.hongdou.desc };
+    desc: PARTNER_DEFS.hongdou.desc, skill: PARTNER_DEFS.hongdou.skill };
   function partnerDef(id) { return PARTNER_DEFS[id] || PARTNER_DEFS.hongdou; }
   function activePartnerId() {
     return (typeof state !== "undefined" && state && PARTNER_DEFS[state.activePartner])
@@ -1990,7 +2021,7 @@
   function syncPartnerDef() {
     var d = partnerDef(activePartnerId());
     PARTNER.id = d.id; PARTNER.name = d.name; PARTNER.species = d.species;
-    PARTNER.emoji = d.emoji; PARTNER.desc = d.desc;
+    PARTNER.emoji = d.emoji; PARTNER.desc = d.desc; PARTNER.skill = d.skill;
     return PARTNER;
   }
   function partnerOwned(id) {
@@ -1998,21 +2029,67 @@
     if (state.partners && state.partners[id]) return !!state.partners[id].unlocked;
     return id === "hongdou" && !!(state.partner && state.partner.unlocked);
   }
-  function anyPartnerUnlocked() { return partnerOwned("hongdou") || partnerOwned("xiaomi"); }
+  function anyPartnerUnlocked() {
+    return PARTNER_IDS.some(function (id) { return partnerOwned(id); });
+  }
+  function partnerLevel(id) {
+    id = id || activePartnerId();
+    var rec = (typeof state !== "undefined" && state && state.partners) ? state.partners[id] : null;
+    var lv = rec && typeof rec.level === "number" ? Math.round(rec.level) : 1;
+    return Math.max(1, Math.min(PARTNER_MAX_LV, lv));
+  }
+  function partnerUpgradeCost(id) {
+    var lv = partnerLevel(id);
+    return lv >= PARTNER_MAX_LV ? null : PARTNER_UPGRADE_COSTS[lv - 1];
+  }
+  // hunger drains slower as the pet levels up; 红豆 drains slower still
+  function partnerHungerDecayMs(id) {
+    var ms = 12000 * (1 + (partnerLevel(id) - 1) * 0.08);
+    if (id === "hongdou") ms *= 1.2;
+    return ms;
+  }
+  function critChance() {
+    if (activePartnerId() === "buding" && partnerUnlocked()) {
+      var lv = partnerLevel("buding");
+      return lv >= 5 ? 0.15 : lv >= 3 ? 0.125 : 0.10; // doubled, then more
+    }
+    return CRIT_CHANCE;
+  }
+  function staminaRegenMs() {
+    if (activePartnerId() === "xueqiu" && partnerUnlocked()) {
+      var lv = partnerLevel("xueqiu");
+      return lv >= 10 ? 15000 : lv >= 5 ? 20000 : lv >= 3 ? 25000 : 30000;
+    }
+    return 45000;
+  }
+  function orderGemMultiplier() {
+    if (activePartnerId() === "taotao" && partnerUnlocked()) {
+      var lv = partnerLevel("taotao");
+      return lv >= 10 ? 1.5 : lv >= 5 ? 1.4 : lv >= 3 ? 1.3 : 1.2;
+    }
+    return 1;
+  }
+  function partnerSkillText(id) {
+    var d = partnerDef(id);
+    return d.skill + "（当前 Lv." + partnerLevel(id) + "）";
+  }
   // auto-merge cadence follows hunger: 51-100 -> 2s, 31-50 -> 4s,
   // 21-30 -> 6s, 20 and below -> 8s (and stealing starts)
   function partnerMergeIntervalMs() {
     var hunger = (state.partner && state.partner.hunger) || 0;
-    if (hunger > 50) return 2000;
-    if (hunger > 30) return 4000;
-    if (hunger > 20) return 6000;
-    return 8000;
+    var base = hunger > 50 ? 2000 : hunger > 30 ? 4000 : hunger > 20 ? 6000 : 8000;
+    // leveling up merges faster; 红豆 is the merge specialist (15% faster,
+    // another step at Lv.3)
+    var factor = 1 - (partnerLevel() - 1) * 0.06;
+    if (activePartnerId() === "hongdou") {
+      factor *= 0.85;
+      if (partnerLevel("hongdou") >= 3) factor *= 0.9;
+    }
+    return Math.max(700, Math.round(base * factor));
   }
-  var HONGDOU_GACHA_CHANCE = 0.03; // 3% per pull: 红豆 (only way to unlock)
-  var XIAOMI_GACHA_CHANCE = 0.01;  // 1% per pull: 小咪 (only way to unlock)
-  var PARTNER_GACHA_CHANCE = HONGDOU_GACHA_CHANCE; // legacy alias
+  var PARTNER_GACHA_CHANCE = 0.01; // 1% per pull for EACH partner
   var PARTNER_HUNGER_MAX = 100;
-  var PARTNER_HUNGER_DECAY_MS = 12000; // 1 point per 12s = 5 per minute
+  var PARTNER_HUNGER_DECAY_MS = 12000; // base: 1 point per 12s = 5 per minute
   var PARTNER_STEAL_MS = 30000;        // at hunger 0, steal every 30s
   function partnerFeedHunger(itemLv) { return 6 + itemLv * 4; }
   function partnerUnlocked() {
@@ -2083,8 +2160,92 @@
       '<circle cx="36" cy="54.8" r="1.3" fill="#a87800"/>' +
       '</svg>';
   }
+  // hand-drawn SVG for 团子/布丁/雪球/桃桃 (same 72x76 canvas as 红豆/小咪)
+  function newPartnerSVG(id, withBg) {
+    var conf = {
+      tuanzi: { bg: "#e3f2e1", halo: "#f2fff0", label: "熊猫团子" },
+      buding: { bg: "#fff0d6", halo: "#fff8ea", label: "小猫咪布丁" },
+      xueqiu: { bg: "#dff3ff", halo: "#f2faff", label: "小企鹅雪球" },
+      taotao: { bg: "#ffe8d9", halo: "#fff4ea", label: "小狐狸桃桃" }
+    }[id] || { bg: "#ffe8d9", halo: "#fff3e2", label: "伙伴" };
+    var head = "", body = "", extra = "";
+    if (id === "tuanzi") {
+      body = '<ellipse cx="27" cy="71" rx="7" ry="3.8" fill="#3a3a44"/><ellipse cx="45" cy="71" rx="7" ry="3.8" fill="#3a3a44"/>' +
+        '<ellipse cx="36" cy="58" rx="17" ry="14.5" fill="#ffffff"/><ellipse cx="36" cy="61.5" rx="10" ry="9.5" fill="#f4f4f8"/>' +
+        '<ellipse cx="20.5" cy="56" rx="4.8" ry="8.5" fill="#3a3a44" transform="rotate(18 20.5 56)"/>' +
+        '<ellipse cx="51.5" cy="56" rx="4.8" ry="8.5" fill="#3a3a44" transform="rotate(-18 51.5 56)"/>';
+      head = '<circle cx="20" cy="15" r="7.5" fill="#3a3a44"/><circle cx="52" cy="15" r="7.5" fill="#3a3a44"/>' +
+        '<circle cx="36" cy="30" r="19" fill="#ffffff"/>' +
+        '<ellipse cx="27" cy="29" rx="5.2" ry="6.8" fill="#3a3a44" transform="rotate(-18 27 29)"/>' +
+        '<ellipse cx="45" cy="29" rx="5.2" ry="6.8" fill="#3a3a44" transform="rotate(18 45 29)"/>' +
+        '<circle cx="28" cy="29.5" r="2.2" fill="#fff"/><circle cx="44" cy="29.5" r="2.2" fill="#fff"/>' +
+        '<ellipse cx="36" cy="36.5" rx="3.2" ry="2.4" fill="#3a3a44"/>' +
+        '<path d="M36 39 Q36 41.5 33.2 41.8 M36 39 Q36 41.5 38.8 41.8" fill="none" stroke="#3a3a44" stroke-width="1.5" stroke-linecap="round"/>' +
+        '<ellipse cx="21.5" cy="38" rx="3.4" ry="2.1" fill="#ffb3c8" opacity=".85"/><ellipse cx="50.5" cy="38" rx="3.4" ry="2.1" fill="#ffb3c8" opacity=".85"/>';
+      extra = '<g transform="rotate(24 56 58)"><rect x="53.5" y="42" width="5" height="30" rx="2.5" fill="#57c785"/>' +
+        '<path d="M53.5 50 H58.5 M53.5 59 H58.5" stroke="#2f9e44" stroke-width="1.6"/>' +
+        '<ellipse cx="50" cy="42" rx="6" ry="2.8" fill="#69db7c" transform="rotate(-28 50 42)"/>' +
+        '<ellipse cx="62" cy="40" rx="6" ry="2.8" fill="#69db7c" transform="rotate(24 62 40)"/></g>';
+    } else if (id === "buding") {
+      body = '<path d="M52 66 Q70 62 68 44 Q67 33 59 28" fill="none" stroke="#f2a65a" stroke-width="9" stroke-linecap="round"/>' +
+        '<ellipse cx="27" cy="71" rx="6.5" ry="3.6" fill="#e8893a"/><ellipse cx="45" cy="71" rx="6.5" ry="3.6" fill="#e8893a"/>' +
+        '<ellipse cx="36" cy="58" rx="16.5" ry="14.5" fill="#ffb65c"/><ellipse cx="36" cy="61.5" rx="9.5" ry="9.5" fill="#fff6ea"/>' +
+        '<ellipse cx="20.5" cy="56" rx="4.4" ry="8" fill="#f2a65a" transform="rotate(18 20.5 56)"/>' +
+        '<ellipse cx="51.5" cy="56" rx="4.4" ry="8" fill="#f2a65a" transform="rotate(-18 51.5 56)"/>';
+      head = '<path d="M18 22 L14 5 L30 11 Z" fill="#ffb65c"/><path d="M54 22 L58 5 L42 11 Z" fill="#ffb65c"/>' +
+        '<path d="M19.5 18 L17 9.5 L26 13 Z" fill="#ffd3a1"/><path d="M52.5 18 L55 9.5 L46 13 Z" fill="#ffd3a1"/>' +
+        '<circle cx="36" cy="30" r="19" fill="#ffc98a"/>' +
+        '<ellipse cx="36" cy="39" rx="10.5" ry="7.5" fill="#fff6ea"/>' +
+        '<circle cx="28" cy="29.5" r="3" fill="#3a2418"/><circle cx="44" cy="29.5" r="3" fill="#3a2418"/>' +
+        '<circle cx="29.1" cy="28.4" r="1.05" fill="#fff"/><circle cx="45.1" cy="28.4" r="1.05" fill="#fff"/>' +
+        '<path d="M33.8 35.2 Q36 33.8 38.2 35.2 Q37.6 37.4 36 37.4 Q34.4 37.4 33.8 35.2Z" fill="#f2799f"/>' +
+        '<path d="M36 37.4 Q36 40 33.4 40.3 M36 37.4 Q36 40 38.6 40.3" fill="none" stroke="#8a4a26" stroke-width="1.5" stroke-linecap="round"/>' +
+        '<ellipse cx="21" cy="38.5" rx="3.6" ry="2.2" fill="#ffb3c8" opacity=".85"/><ellipse cx="51" cy="38.5" rx="3.6" ry="2.2" fill="#ffb3c8" opacity=".85"/>';
+      extra = '<g><path d="M26 13 Q36 4 46 13 L44.5 17.5 Q36 12.5 27.5 17.5 Z" fill="#f7c948"/>' +
+        '<path d="M26 13 Q36 4 46 13 Q41 10.5 36 12.5 Q31 10.5 26 13Z" fill="#b06a12"/>' +
+        '<circle cx="36" cy="6.5" r="3" fill="#e0455a"/></g>';
+    } else if (id === "xueqiu") {
+      body = '<ellipse cx="27" cy="72" rx="7" ry="3.4" fill="#f59e0b"/><ellipse cx="45" cy="72" rx="7" ry="3.4" fill="#f59e0b"/>' +
+        '<ellipse cx="36" cy="52" rx="18" ry="21" fill="#42506b"/><ellipse cx="36" cy="58" rx="11.5" ry="14.5" fill="#ffffff"/>' +
+        '<ellipse cx="18.5" cy="52" rx="4.6" ry="10" fill="#35425a" transform="rotate(16 18.5 52)"/>' +
+        '<ellipse cx="53.5" cy="52" rx="4.6" ry="10" fill="#35425a" transform="rotate(-16 53.5 52)"/>';
+      head = '<ellipse cx="36" cy="29" rx="16.5" ry="15.5" fill="#42506b"/>' +
+        '<ellipse cx="36" cy="33" rx="12.5" ry="11" fill="#ffffff"/>' +
+        '<circle cx="29.5" cy="29" r="2.8" fill="#22304a"/><circle cx="42.5" cy="29" r="2.8" fill="#22304a"/>' +
+        '<circle cx="30.5" cy="28" r="1" fill="#fff"/><circle cx="43.5" cy="28" r="1" fill="#fff"/>' +
+        '<path d="M32.5 35 Q36 33.6 39.5 35 Q37.8 38.6 36 38.6 Q34.2 38.6 32.5 35Z" fill="#f59e0b"/>' +
+        '<ellipse cx="24" cy="36" rx="3.4" ry="2.1" fill="#ffb3c8" opacity=".9"/><ellipse cx="48" cy="36" rx="3.4" ry="2.1" fill="#ffb3c8" opacity=".9"/>';
+      extra = '<path d="M22 44 Q36 50 50 44 L50 49.5 Q36 55.5 22 49.5 Z" fill="#e0455a"/>' +
+        '<rect x="45" y="48" width="6.5" height="13" rx="3" fill="#c92a42" transform="rotate(-8 48 54)"/>' +
+        '<path d="M45.5 58.5 H51.5" stroke="#ffd9e2" stroke-width="1.8"/>';
+    } else { // taotao
+      body = '<path d="M50 68 Q72 66 70 46 Q69 34 60 29" fill="none" stroke="#e8763a" stroke-width="11" stroke-linecap="round"/>' +
+        '<path d="M65 52 Q70 50 70 44" fill="none" stroke="#fff6ea" stroke-width="6" stroke-linecap="round"/>' +
+        '<ellipse cx="27" cy="71" rx="6.5" ry="3.6" fill="#c75a24"/><ellipse cx="45" cy="71" rx="6.5" ry="3.6" fill="#c75a24"/>' +
+        '<ellipse cx="36" cy="58" rx="16.5" ry="14.5" fill="#ff9a52"/><ellipse cx="36" cy="61.5" rx="9.5" ry="9.5" fill="#fff6ea"/>' +
+        '<ellipse cx="20.5" cy="56" rx="4.4" ry="8" fill="#f28a3e" transform="rotate(18 20.5 56)"/>' +
+        '<ellipse cx="51.5" cy="56" rx="4.4" ry="8" fill="#f28a3e" transform="rotate(-18 51.5 56)"/>';
+      head = '<path d="M18 23 L12 3 L31 10 Z" fill="#e8763a"/><path d="M54 23 L60 3 L41 10 Z" fill="#e8763a"/>' +
+        '<path d="M19 18 L16 8 L27 12 Z" fill="#5a3a2a"/><path d="M53 18 L56 8 L45 12 Z" fill="#5a3a2a"/>' +
+        '<circle cx="36" cy="30" r="19" fill="#ffab66"/>' +
+        '<path d="M18 34 Q24 48 36 48 Q48 48 54 34 Q46 40 36 40 Q26 40 18 34Z" fill="#fff6ea"/>' +
+        '<circle cx="28" cy="29" r="2.9" fill="#3a2418"/><circle cx="44" cy="29" r="2.9" fill="#3a2418"/>' +
+        '<circle cx="29.1" cy="27.9" r="1.05" fill="#fff"/><circle cx="45.1" cy="27.9" r="1.05" fill="#fff"/>' +
+        '<ellipse cx="36" cy="38.5" rx="3.2" ry="2.4" fill="#4a2a1a"/>' +
+        '<path d="M36 41 Q36 43.4 33.4 43.7 M36 41 Q36 43.4 38.6 43.7" fill="none" stroke="#4a2a1a" stroke-width="1.5" stroke-linecap="round"/>' +
+        '<ellipse cx="21" cy="37" rx="3.5" ry="2.1" fill="#ffb3a0" opacity=".9"/><ellipse cx="51" cy="37" rx="3.5" ry="2.1" fill="#ffb3a0" opacity=".9"/>';
+      extra = '<g><circle cx="55" cy="62" r="7.5" fill="#ffb7a5"/><path d="M55 55 Q54 62 55 69" fill="none" stroke="#f28a7a" stroke-width="1.8"/>' +
+        '<ellipse cx="58.5" cy="53.5" rx="4.4" ry="2.2" fill="#69db7c" transform="rotate(-24 58.5 53.5)"/></g>';
+    }
+    return '<svg viewBox="0 0 72 76" ' + (withBg ? 'preserveAspectRatio="xMidYMid slice" ' : "") +
+      'role="img" aria-label="' + conf.label + '">' +
+      (withBg ? '<rect width="72" height="76" fill="' + conf.bg + '"/><circle cx="36" cy="34" r="30" fill="' + conf.halo + '"/>' : "") +
+      body + head + extra + '</svg>';
+  }
   function partnerSVGFor(id, withBg) {
-    return id === "xiaomi" ? xiaomiSVG(withBg) : hongdouSVG(withBg);
+    if (id === "xiaomi") return xiaomiSVG(withBg);
+    if (id === "hongdou") return hongdouSVG(withBg);
+    return newPartnerSVG(id, withBg);
   }
   function partnerSVG(withBg) { return partnerSVGFor(activePartnerId(), withBg); }
   var ATLAS_REWARDS = [
@@ -2223,7 +2384,7 @@
     }
     if (typeof s.seasonEvent.progress !== "number" || s.seasonEvent.progress < 0) s.seasonEvent.progress = 0;
     if (!Array.isArray(s.seasonEvent.claimed)) s.seasonEvent.claimed = [];
-    // partners 红豆/小咪: each keeps its own spot, hunger and stats in
+    // partners (six pets): each keeps its own spot, hunger, level and stats in
     // s.partners; only ONE is brought out (s.activePartner) and s.partner
     // aliases that pet so all partner systems act on the active one.
     // Old saves only have s.partner (红豆）: migrate it into partners.hongdou.
@@ -2232,15 +2393,20 @@
       ? s.partner : null;
     var wantActive = PARTNER_DEFS[s.activePartner] ? s.activePartner : "hongdou";
     var pNow = Date.now();
-    ["hongdou", "xiaomi"].forEach(function (pid) {
+    PARTNER_IDS.forEach(function (pid) {
       var src = (s.partners[pid] && typeof s.partners[pid] === "object")
         ? s.partners[pid] : (pid === "hongdou" ? legacyPartner : null) || {};
       var hunger = (typeof src.hunger === "number" && isFinite(src.hunger))
         ? Math.max(0, Math.min(PARTNER_HUNGER_MAX, src.hunger)) : PARTNER_HUNGER_MAX;
       var hungerAt = (typeof src.hungerAt === "number" && src.hungerAt > 0) ? src.hungerAt : pNow;
+      var pLevel = (typeof src.level === "number" && isFinite(src.level))
+        ? Math.max(1, Math.min(PARTNER_MAX_LV, Math.round(src.level))) : 1;
       if (src.unlocked === true && pid === wantActive && pNow > hungerAt) {
-        // only the brought-out pet gets hungry over time (incl. offline)
-        hunger = Math.max(0, hunger - (pNow - hungerAt) / PARTNER_HUNGER_DECAY_MS);
+        // only the brought-out pet gets hungry over time (incl. offline);
+        // higher level (and 红豆) drains slower
+        var decayMs = PARTNER_HUNGER_DECAY_MS * (1 + (pLevel - 1) * 0.08) *
+          (pid === "hongdou" ? 1.2 : 1);
+        hunger = Math.max(0, hunger - (pNow - hungerAt) / decayMs);
         hungerAt = pNow;
       }
       s.partners[pid] = {
@@ -2252,12 +2418,13 @@
         staminaGiven: Math.max(0, Math.floor(src.staminaGiven) || 0),
         hunger: hunger,
         hungerAt: hungerAt,
+        level: pLevel,
         stealAt: (typeof src.stealAt === "number" && src.stealAt > 0) ? src.stealAt : 0
       };
     });
     if (!s.partners[wantActive].unlocked) {
-      var otherPet = wantActive === "hongdou" ? "xiaomi" : "hongdou";
-      if (s.partners[otherPet].unlocked) wantActive = otherPet;
+      var ownedPet = PARTNER_IDS.filter(function (pid) { return s.partners[pid].unlocked; })[0];
+      if (ownedPet) wantActive = ownedPet;
     }
     s.activePartner = wantActive;
     s.partner = s.partners[wantActive];
@@ -3113,8 +3280,9 @@
       for (var adv = 0; adv < 3 && advanceDayIfQuotaMet(true); adv++) { /* carry-over may span days */ }
       if (s.ordersToday >= ordersNeededForDay(s.day)) s.ordersToday = ordersNeededForDay(s.day) - 1;
       var elapsed = Date.now() - (s.lastRegen || Date.now());
-      if (s.stamina < STAMINA_CAP && elapsed > 45000) {
-        s.stamina = Math.min(STAMINA_CAP, s.stamina + Math.floor(elapsed / 45000));
+      var regenMs = staminaRegenMs(); // 雪球 speeds this up
+      if (s.stamina < STAMINA_CAP && elapsed > regenMs) {
+        s.stamina = Math.min(STAMINA_CAP, s.stamina + Math.floor(elapsed / regenMs));
         s.lastRegen = Date.now();
       }
       return s;
@@ -3522,9 +3690,9 @@
       notifyAtlasReward(chain, lv);
     }
   }
-  // merge result with 5% crit: jump 2 levels instead of 1 (cap 15)
+  // merge result with crit (base 5%, 布丁 doubles it): jump 2 levels (cap 15)
   function mergeResultLv(lv) {
-    var crit = lv < MAX_LV && (critForce || Math.random() < CRIT_CHANCE);
+    var crit = lv < MAX_LV && (critForce || Math.random() < critChance());
     return { lv: Math.min(MAX_LV, lv + (crit ? 2 : 1)), crit: crit };
   }
   function dateStr(d) {
@@ -3549,7 +3717,11 @@
      Fixed: the card shows order.gems and completing always pays exactly
      that — no fast-delivery tip, no slow-delivery deduction. */
   function orderPaidGems(order) {
-    return Math.min(10, Math.max(1, order.gems || 0));
+    var base = Math.min(10, Math.max(1, order.gems || 0));
+    return Math.ceil(base * orderGemMultiplier()); // 桃桃: +20% and up
+  }
+  function bigOrderPaidGems(bo) {
+    return Math.ceil(Math.max(1, (bo && bo.gems) || 0) * orderGemMultiplier());
   }
   /* ---- seasonal event (in 活动) ---- */
   function currentSeason() {
@@ -3707,9 +3879,10 @@
     var bo = state.bigOrder;
     if (!bo) return;
     var cust = customerOf(bo);
-    state.gems += bo.gems;
+    var paid = bigOrderPaidGems(bo); // 桃桃加钻 applies to big orders too
+    state.gems += paid;
     ensureFeatures(state);
-    state.stats.gemsEarned += bo.gems;
+    state.stats.gemsEarned += paid;
     state.stats.bigOrders++;
     state.ordersToday++; state.ordersTotal++;
     bumpTask("deliver", null, bo);
@@ -3719,13 +3892,13 @@
     var x = rect ? rect.left + rect.width / 2 : innerWidth / 2;
     var y = rect ? rect.top + rect.height / 2 : 150;
     flyGems(x, y); particles(x, y);
-    floater(x, (rect ? rect.top : 130), "🍖大单 +💎" + bo.gems, "#e0459b");
+    floater(x, (rect ? rect.top : 130), "🍖大单 +💎" + paid, "#e0459b");
     gainAffection(bo.customer, rect);
     state.bigOrder = null;
     var wait = lockBigOrder();
     sfx("gem"); vibrate([40, 60, 40, 60, 80]);
     if (!advanceDayIfQuotaMet(false)) {
-      toast("🎉 大胃王订单完成！" + cust.name + "吃得超满足 💎+" + bo.gems +
+      toast("🎉 大胃王订单完成！" + cust.name + "吃得超满足 💎+" + paid +
         " · 🔒 " + fmtBigWait(wait) + "后刷新新单");
     }
     save(); renderAll();
@@ -3814,7 +3987,7 @@
       partnerBtn.innerHTML = (unlocked ? PARTNER.emoji : "🔒") + " 伙伴" + '<span class="db-dot"></span>';
       partnerBtn.setAttribute("aria-label", unlocked
         ? "伙伴" + PARTNER.species + PARTNER.name + "，饥饿值 " + Math.round(state.partner.hunger || 0) + "，点开喂食，或把食材拖到这里喂它"
-        : "伙伴未解锁，盲盒有 3% 概率开出小熊猫红豆、1% 概率开出小猫咪小咪，点开看看");
+        : "伙伴未解锁，伙伴盲盒每只宠物 1% 概率，点开看看");
     }
   }
   // red panda figure at its idle spot (only rebuilt when the saved
@@ -3847,15 +4020,16 @@
       }
       return;
     }
-    var key = activePartnerId() + ":" + state.partner.fx.toFixed(3) + ":" + state.partner.fy.toFixed(3);
+    var key = activePartnerId() + ":" + partnerLevel() + ":" + state.partner.fx.toFixed(3) + ":" + state.partner.fy.toFixed(3);
     if (key === partnerSceneKey) return;
     partnerSceneKey = key;
     el.style.display = "";
-    el.setAttribute("aria-label", PARTNER.species + "伙伴" + PARTNER.name + "，可以拖动它站到任意位置，点它打开伙伴面板");
+    el.classList.toggle("partner-max", partnerLevel() >= PARTNER_MAX_LV); // Lv.10 glow
+    el.setAttribute("aria-label", PARTNER.species + "伙伴" + PARTNER.name + " Lv." + partnerLevel() + "，可以拖动它站到任意位置，点它打开伙伴面板");
     el.innerHTML = '<div class="ps-hunger" id="partnerHungerBar" title="' + PARTNER.name + '的饥饿值">' +
       '<div class="ps-hunger-fill" id="partnerHungerFill"></div></div>' +
       '<div class="ps-figure">' + partnerSVG(false) + '</div>' +
-      '<span class="ps-tag">' + PARTNER.emoji + ' ' + PARTNER.name + "</span>";
+      '<span class="ps-tag">' + PARTNER.emoji + ' ' + PARTNER.name + ' Lv.' + partnerLevel() + "</span>";
     lastPaintedHunger = -1;
     paintPartnerHunger();
     if (!partnerBusy && !partnerDragging) positionPartner(false);
@@ -4052,12 +4226,12 @@
       el.className = "big-order show";
       el.setAttribute("aria-label", "大胃王" + cust.name + "的限时订单，还差 " +
         (m.items.length - m.got) + " 样，剩余 " + fmtBigTime(sec) +
-        "，奖励 " + bo.gems + " 钻石，把物品拖到这里直接提交");
+        "，奖励 " + bigOrderPaidGems(bo) + " 钻石，把物品拖到这里直接提交");
       el.innerHTML = '<span class="bo-avatar">' + customerSVG(cust) + '</span>' +
         '<span class="bo-main"><span class="bo-name">大胃王' + cust.name + '</span>' +
         '<span class="bo-sub">⏰ <span id="bigOrderTime">' + fmtBigTime(sec) + '</span></span></span>' +
         bigBarWantsHTML(bo) +
-        '<span class="bo-reward">💎' + bo.gems + '</span>';
+        '<span class="bo-reward">💎' + bigOrderPaidGems(bo) + '</span>';
       return;
     }
     // grey-locked until the next refresh (2-5 min after the last order);
@@ -5039,7 +5213,7 @@
   /* ---------- stamina regen ---------- */
   setInterval(function () {
     if (document.visibilityState === "hidden") return;
-    if (!state.unlimited && state.stamina < STAMINA_CAP && Date.now() - (state.lastRegen || 0) >= 45000) {
+    if (!state.unlimited && state.stamina < STAMINA_CAP && Date.now() - (state.lastRegen || 0) >= staminaRegenMs()) {
       state.stamina++;
       state.lastRegen = Date.now();
       save(); renderResources();
@@ -5095,7 +5269,7 @@
       '<div class="aff-grid">' + cards + '</div>';
   }
   // decor tab: Hello Kitty + Kuromi + Cinnamoroll （大耳狗， 4.0) skins are
-  // locked; only the gacha (5% per pull each) unlocks them permanently,
+  // locked; only the skin gacha (1% per pull each) unlocks them permanently,
   // then each can be equipped/unequipped here. The skins are mutually
   // exclusive: equipping one takes the others off, unequipping restores
   // the season theme. A skin is a pure reskin — board, orders and every
@@ -5174,8 +5348,8 @@
   function skinCardHTML(kind) {
     var isKitty = kind === "kitty", isCinn = kind === "cinnamoroll";
     var sk = state[SKIN_KEYS[kind]];
-    var badge = sk.equipped ? "装备中" : sk.owned ? "已拥有" : "🔒 上锁 · 盲盒5%获取";
-    var btnText = sk.equipped ? "卸下" : sk.owned ? "装备" : "🔒 去开盲盒";
+    var badge = sk.equipped ? "装备中" : sk.owned ? "已拥有" : "🔒 上锁 · 皮肤盲盒1%获取";
+    var btnText = sk.equipped ? "卸下" : sk.owned ? "装备" : "🔒 去开皮肤盲盒";
     var btnCls = "skin-buy" + (sk.equipped ? " equipped" : sk.owned ? "" : " locked");
     var name = isKitty ? "🎀 Hello Kitty 皮肤" : isCinn ? "☁️ 大耳狗皮肤" : "🖤 库洛米皮肤";
     var desc = sk.equipped
@@ -5186,9 +5360,9 @@
       ? (isKitty ? "已解锁！点「装备」换上粉白蝴蝶结全界面皮肤（与其他皮肤互斥）。"
                  : isCinn ? "已解锁！点「装备」换上天空蓝白云朵大耳狗全界面皮肤（与其他皮肤互斥，存档互通）。"
                  : "已解锁！点「装备」换上黑紫粉小恶魔全界面皮肤（与其他皮肤互斥）。")
-      : (isKitty ? "上锁中🔒 只能通过盲盒获取：每开 1 个 5% 概率开出 Hello Kitty 皮肤，抽中永久解锁，可装备/卸下（粉白蝴蝶结全界面）。"
-                 : isCinn ? "上锁中🔒 只能通过盲盒获取：每开 1 个 5% 概率开出大耳狗皮肤，抽中永久解锁，可装备/卸下（天空蓝白云朵长耳小狗全界面，存档互通）。"
-                 : "上锁中🔒 只能通过盲盒获取：每开 1 个 5% 概率开出库洛米皮肤，抽中永久解锁，可装备/卸下（黑紫粉小恶魔全界面）。");
+      : (isKitty ? "上锁中🔒 只能通过皮肤盲盒获取：每开 1 个 1% 概率开出 Hello Kitty 皮肤，抽中永久解锁，可装备/卸下（粉白蝴蝶结全界面）。"
+                 : isCinn ? "上锁中🔒 只能通过皮肤盲盒获取：每开 1 个 1% 概率开出大耳狗皮肤，抽中永久解锁，可装备/卸下（天空蓝白云朵长耳小狗全界面，存档互通）。"
+                 : "上锁中🔒 只能通过皮肤盲盒获取：每开 1 个 1% 概率开出库洛米皮肤，抽中永久解锁，可装备/卸下（黑紫粉小恶魔全界面）。");
     var cells = (isKitty
       ? ["🍓", "", "🎀", "", "🍰", "", "🌸",
          "", "🥦", "", "🎀", "", "🍒", "",
@@ -5243,10 +5417,10 @@
         ensureFeatures(state);
         var sk = state[SKIN_KEYS[kind]];
         if (!sk.owned) {
-          // locked: no free claim, send them to the gacha (5% per pull)
-          toast("🔒 " + name + " 皮肤上锁中，去开盲盒吧，每个 5% 概率！");
+          // locked: no free claim, send them to the skin gacha (1% per pull)
+          toast("🔒 " + name + " 皮肤上锁中，去开皮肤盲盒吧，每个 1% 概率！");
           sfx("click"); vibrate(15);
-          openShop("gacha");
+          openShop("skinGacha");
         } else if (!sk.equipped) {
           sk.equipped = true;
           Object.keys(SKIN_KEYS).forEach(function (k) {
@@ -5593,6 +5767,8 @@
      player drags, a panel is open, or the tab is hidden. */
   function partnerChainCap(chain) {
     var maxLv = (state.discovered && state.discovered[chain]) || 0;
+    // 红豆 Lv.5+ can merge up to one below the chain's best discovered level
+    if (activePartnerId() === "hongdou" && partnerLevel("hongdou") >= 5) return maxLv - 1;
     return maxLv - 2;
   }
   function findPartnerPair() {
@@ -5746,6 +5922,24 @@
       setTimeout(function () { partnerNextAction(token); }, 380);
     });
   }
+  var partnerNextGenAt = 0; // 团子 auto-generator timer
+  function tuanziGenIntervalMs() {
+    var lv = partnerLevel("tuanzi");
+    return lv >= 10 ? 4000 : lv >= 5 ? 6000 : lv >= 3 ? 9000 : 12000;
+  }
+  function runTuanziProduce() {
+    // 团子 taps a random unlocked generator (normal stamina cost);
+    // silently waits when the board is full or stamina is short
+    if (!emptyCells().length) return;
+    if (!state.unlimited && state.stamina < genCost()) return;
+    var pool = Object.keys(GENS).filter(function (id) { return genUnlocked(id); });
+    if (!pool.length) return;
+    var genId = pool[Math.floor(Math.random() * pool.length)];
+    produce(genId);
+    var scene = $("partnerScene");
+    var r = scene ? scene.getBoundingClientRect() : null;
+    if (r) floater(r.left + r.width / 2, r.top - 8, "🐼 团子备菜！", "#2f9e44");
+  }
   setInterval(function () {
     if (!currentUser || !partnerUnlocked()) return;
     if (document.visibilityState === "hidden") return;
@@ -5753,11 +5947,17 @@
     if (partnerBusy || partnerDragging) return;
     if (overlay.classList.contains("show")) return;
     if ((drag && drag.active) || busy) return;
+    // 团子 auto-taps generators on its own timer
+    if (activePartnerId() === "tuanzi" && Date.now() >= partnerNextGenAt) {
+      partnerNextGenAt = Date.now() + tuanziGenIntervalMs();
+      runTuanziProduce();
+    }
     // 小咪 submits order-ready items before anything else
     var submitTarget = findXiaomiOrderTarget();
     if (submitTarget) {
       if (Date.now() < partnerNextMergeAt) return;
-      partnerNextMergeAt = Date.now() + 1200;
+      var xlv = partnerLevel("xiaomi");
+      partnerNextMergeAt = Date.now() + (xlv >= 5 ? 500 : xlv >= 3 ? 800 : 1200);
       runXiaomiSubmitTrip(submitTarget);
       return;
     }
@@ -5900,6 +6100,33 @@
     sfx("pop"); vibrate(20);
     return true;
   }
+  // spend gems to level the active pet up (1-10, later levels cost more):
+  // faster auto-merge, slower hunger drain, skill boosts at 3/5, glow at 10
+  function upgradePartner(id) {
+    id = id || activePartnerId();
+    ensureFeatures(state);
+    if (!PARTNER_DEFS[id] || !state.partners[id].unlocked) return false;
+    var lv = partnerLevel(id), cost = partnerUpgradeCost(id);
+    if (cost === null) { toast("⭐ " + partnerDef(id).name + "已经满级 Lv.10 啦！"); return false; }
+    if (!state.unlimited && state.gems < cost) {
+      toast("💎 钻石不够啦，升到 Lv." + (lv + 1) + " 要 " + cost + " 钻");
+      sfx("error"); vibrate(40);
+      return false;
+    }
+    if (!state.unlimited) state.gems -= cost;
+    state.partners[id].level = lv + 1;
+    state.partners[id].hunger = Math.min(PARTNER_HUNGER_MAX, state.partners[id].hunger + 20);
+    state.partners[id].hungerAt = Date.now();
+    partnerSceneKey = "";
+    save(); renderAll(); paintPartnerHunger();
+    var d = partnerDef(id);
+    toast(d.emoji + " " + d.name + "升到 Lv." + (lv + 1) + " 啦！" +
+      (lv + 1 === 3 ? "技能加强！" : lv + 1 === 5 ? "技能大加强！" :
+       lv + 1 === 10 ? "满级发光啦✨" : "合成更快、饥饿掉更慢"));
+    sfx("day"); vibrate([30, 50, 30]);
+    particles(innerWidth / 2, innerHeight * 0.35);
+    return true;
+  }
   function showPartnerCelebration(idOrTitle, subText) {
     var el = $("partnerCelebration");
     if (!el) return;
@@ -5917,11 +6144,9 @@
     el.innerHTML = '<div class="pc-rays"></div>' + hearts +
       '<div class="pc-inner"><div class="pc-panda">' + partnerSVGFor(id, false) + '</div>' +
       '<div class="pc-title">' + (title || ("🎉 抽中" + def.species + "啦！")) + '</div>' +
-      '<div class="pc-sub">' + (subText || ((id === "xiaomi" ? "百分之一" : "百分之三") +
-      "的运气！" + def.species + "「" + def.name + "」成为你的伙伴<br>" +
-      (id === "xiaomi"
-        ? "它和红豆一样会站在棋盘外帮你自动合成，还会把能满足订单的物品自动帮你上交<br>记得喂它吃东西，别让它饿到偷吃；宠物只能带一个，可在伙伴面板切换"
-        : "它会站在棋盘外帮你自动合成低级食材，记得喂它吃东西，别让它饿到偷吃<br>宠物只能带一个，可在伙伴面板切换"))) + '</div>' +
+      '<div class="pc-sub">' + (subText || ("百分之一的运气！" + def.species + "「" + def.name + "」成为你的伙伴<br>" +
+      def.skill + "<br>它会站在棋盘外帮你自动合成低级食材，记得喂它吃东西，别让它饿到偷吃<br>" +
+      "花钻石可以升级（1-10 级），宠物只能带一个，可在伙伴面板切换")) + '</div>' +
       '<button class="pc-btn" id="partnerCelebrationBtn">太好啦！</button></div>';
     el.classList.add("show");
     heartBurst(innerWidth / 2, innerHeight * 0.4);
@@ -5938,20 +6163,20 @@
     el.onclick = function (e) { if (!e.target.closest(".pc-inner")) dismissCelebration(); };
   }
   function partnerSwitchHTML() {
-    return '<div class="partner-switch">' + ["hongdou", "xiaomi"].map(function (id) {
+    return '<div class="partner-switch">' + PARTNER_IDS.filter(partnerVisibleInPanel).map(function (id) {
       var d = partnerDef(id), owned = partnerOwned(id);
       var active = owned && activePartnerId() === id;
       return '<button type="button" data-switch-partner="' + id + '" class="' +
         (active ? "active" : owned ? "" : "locked") + '">' +
-        (active ? "✅ 正在带 " : owned ? "带 " : "🔒 ") + d.emoji + " " + d.name +
-        (owned ? "" : " · " + Math.round(d.chance * 100) + "%") + '</button>';
+        (active ? "✅ " : owned ? "" : "🔒 ") + d.emoji + " " + d.name +
+        (owned ? " Lv." + partnerLevel(id) : " · 1%") + '</button>';
     }).join("") + '</div>';
   }
   function bindPartnerSwitch() {
     modal.querySelectorAll("[data-switch-partner]").forEach(function (btn) {
       btn.addEventListener("click", function () {
         var id = btn.dataset.switchPartner;
-        if (!partnerOwned(id)) { sfx("click"); openShop("gacha"); return; }
+        if (!partnerOwned(id)) { sfx("click"); openShop("partnerGacha"); return; }
         if (activePartnerId() !== id && switchPartner(id)) openPartner();
       });
     });
@@ -5960,21 +6185,21 @@
     ensureFeatures(state);
     var scroll = modal.scrollTop || 0;
     if (!anyPartnerUnlocked()) {
-      openModal('<h2>🐾 伙伴</h2>' +
-        '<div class="partner-hero locked"><div class="p-avatar">' + partnerSVGFor("hongdou", true) + '</div>' +
-        '<div class="p-info"><div class="p-name">红豆' +
-        '<span class="p-lv">🔒 小熊猫 · 3%</span></div>' +
-        '<div class="p-xp">圆滚滚的小熊猫，会自己跑去把低级食材合成好。</div></div></div>' +
-        '<div class="partner-hero locked"><div class="p-avatar">' + partnerSVGFor("xiaomi", true) + '</div>' +
-        '<div class="p-info"><div class="p-name">小咪' +
-        '<span class="p-lv">🔒 小猫咪 · 1%</span></div>' +
-        '<div class="p-xp">可爱的小猫咪，和红豆一样会自动合成，还会把能满足订单的物品自动帮你上交。</div></div></div>' +
-        '<div class="partner-status">🎁 <b>解锁方式</b>：去商店「盲盒」开盒，有 <b>3%</b> 概率开出小熊猫红豆、<b>1%</b> 概率开出小猫咪小咪，抽中后永久解锁；已拥有的伙伴和皮肤不会再重复抽到。<br>' +
-        '🔀 解锁后它会站在棋盘外（可以拖动换位置、会动），自动把一对低 2 级的同级食材合成升级，速度随饥饿值变（51-100 每 2 秒一对，31-50 每 4 秒，21-30 每 6 秒，20 及以下每 8 秒）；小咪还会自动上交能满足订单的物品。<br>' +
-        '🍖 它们有饥饿值（100，每分钟 -5），要喂食材恢复饥饿；20 及以下会偷吃棋盘上的低级食材，喂一点抬回 20 以上就不偷啦。<br>' +
-        '🐾 <b>宠物只能带一个</b>，两只都解锁后在伙伴面板里切换带哪只。</div>' +
-        '<div class="close-row"><button class="big-btn green" id="partnerGoGacha">🎁 去开盲盒</button></div>');
-      $("partnerGoGacha").addEventListener("click", function () { sfx("click"); openShop("gacha"); });
+      var lockedHeroes = PARTNER_GACHA_IDS.map(function (id) {
+        var d = partnerDef(id);
+        return '<div class="partner-hero locked"><div class="p-avatar">' + partnerSVGFor(id, true) + '</div>' +
+          '<div class="p-info"><div class="p-name">' + d.name +
+          '<span class="p-lv">🔒 ' + d.species + ' · 1%</span></div>' +
+          '<div class="p-xp">' + d.desc + '<br>' + d.skill + '</div></div></div>';
+      }).join("");
+      openModal('<h2>🐾 伙伴</h2>' + lockedHeroes +
+        '<div class="partner-status">🎁 <b>解锁方式</b>：去商店「伙伴盲盒」开盒，<b>每只宠物各 1%</b> 概率，抽中永久解锁；已拥有的伙伴不会再重复抽到（该格改为大奖钻石）。<br>' +
+        '🔀 解锁后它会站在棋盘外（可以拖动换位置、会动），自动把低级同级食材合成升级，速度随饥饿值和等级变；每只宠物还有自己的专属技能（见上面）。<br>' +
+        '⭐ <b>花钻石升级</b>：1-10 级，越往后越贵；升级合成更快、饥饿掉更慢，3/5 级技能加强，10 级满级发光。<br>' +
+        '🍖 它们有饥饿值（100，每分钟约 -5，等级越高掉越慢），要喂食材恢复饥饿；20 及以下会偷吃棋盘上的低级食材，喂一点抬回 20 以上就不偷啦。<br>' +
+        '🐾 <b>宠物只能带一个</b>，解锁多只后在伙伴面板里切换带哪只。</div>' +
+        '<div class="close-row"><button class="big-btn green" id="partnerGoGacha">🎁 去开伙伴盲盒</button></div>');
+      $("partnerGoGacha").addEventListener("click", function () { sfx("click"); openShop("partnerGacha"); });
       return;
     }
     // per-chain auto-merge caps, for a transparent status line
@@ -6004,15 +6229,21 @@
         '<div class="f-xp">🍖+' + partnerFeedHunger(g.lv) + '</div></button>';
     }).join("");
     openModal('<h2>🐾 伙伴</h2>' +
-      '<div class="partner-hero"><div class="p-avatar">' + partnerSVG(true) + '</div>' +
+      '<div class="partner-hero"><div class="p-avatar' + (partnerLevel() >= PARTNER_MAX_LV ? " partner-max" : "") + '">' + partnerSVG(true) + '</div>' +
       '<div class="p-info"><div class="p-name">' + PARTNER.name +
-      '<span class="p-lv">' + PARTNER.species + '</span></div>' +
-      '<div class="p-xp">' + PARTNER.desc + '</div></div></div>' +
+      '<span class="p-lv">' + PARTNER.species + ' · Lv.' + partnerLevel() + (partnerLevel() >= PARTNER_MAX_LV ? " ✨满级" : "") + '</span></div>' +
+      '<div class="p-xp">' + PARTNER.desc + '<br>⭐ ' + partnerSkillText(activePartnerId()) + '</div></div></div>' +
       partnerSwitchHTML() +
-      '<div class="partner-status">🐾 <b>宠物只能带一个</b>，点上面按钮切换带红豆还是小咪（没解锁的点它去开盲盒）。<br>' +
-      (activePartnerId() === "xiaomi"
-        ? '🐱 <b>小咪专属</b>：棋盘上有能满足订单（含大胃王大单）的物品时，她会自动跑去帮你上交，交完还会接着找下一件。<br>'
-        : '') +
+      (partnerUpgradeCost() === null
+        ? '<div class="partner-upgrade"><div class="pu-info">⭐ 已满级 Lv.10，外观发光，技能最强啦！</div>' +
+          '<button type="button" class="pu-btn" disabled>满级 ✨</button></div>'
+        : '<div class="partner-upgrade"><div class="pu-info">⭐ <b>花钻升级</b> Lv.' + partnerLevel() + ' → Lv.' + (partnerLevel() + 1) +
+          '：合成更快、饥饿掉更慢' + (partnerLevel() + 1 === 3 || partnerLevel() + 1 === 5 ? '、<b>技能加强</b>' : partnerLevel() + 1 === 10 ? '、<b>满级发光</b>' : '') +
+          '<br>下一级费用 💎' + partnerUpgradeCost() + '（越往后越贵，满级共 ' +
+          PARTNER_UPGRADE_COSTS.reduce(function (a, b) { return a + b; }, 0) + ' 钻）</div>' +
+          '<button type="button" class="pu-btn" id="partnerUpgradeBtn">⬆️ 升级 💎' + partnerUpgradeCost() + '</button></div>') +
+      '<div class="partner-status">🐾 <b>宠物只能带一个</b>，点上面按钮切换带哪只（没解锁的点它去开伙伴盲盒，每只 1%）。<br>' +
+      PARTNER.emoji + ' <b>' + PARTNER.name + '专属</b>：' + partnerSkillText(activePartnerId()) + '<br>' +
       '🔀 <b>自动合成</b>：现在每 ' + Math.round(partnerMergeIntervalMs() / 1000) + ' 秒一对（饥饿值越高越快，见下面四档），' + PARTNER.name +
       '会跑到棋盘上，把一对「比该链最高已解锁等级低 2 级及以下」的同级物品合成升级，有可合成的就连续合，没有才跑回它站的地方。<br>' +
       capLines + '<br>👆 可以直接拖动' + PARTNER.name + '，让它站在你喜欢的位置（底部、侧边都可以），位置会保存。</div>' +
@@ -6021,7 +6252,7 @@
       Math.round(state.partner.hunger) + ' / ' + PARTNER_HUNGER_MAX + '</span></div>' +
       '<div class="ph-track"><div class="ph-fill" id="partnerPanelHungerFill" style="transform:scaleX(' +
       (state.partner.hunger / PARTNER_HUNGER_MAX).toFixed(3) + ')"></div></div>' +
-      '<div class="ph-note">每分钟 -5，头顶小条也能看到。<b>合成速度随饥饿值变：51-100 每 2 秒合一对，31-50 每 4 秒，21-30 每 6 秒，20 及以下每 8 秒</b>（现在每 ' +
+      '<div class="ph-note">每分钟约 -' + (60 / (partnerHungerDecayMs(activePartnerId()) / 1000)).toFixed(1) + '（等级越高掉越慢），头顶小条也能看到。<b>合成速度随饥饿值和等级变</b>（现在每 ' +
       Math.round(partnerMergeIntervalMs() / 1000) + ' 秒一对）。低于 30 它会喊饿；<b>20 及以下会每 30 秒偷吃一个棋盘上的低级食材</b>（优先 1-3 级），不用喂满，喂一点把饥饿值抬回 20 以上就不偷吃、速度也变快。</div></div>' +
       '<div class="feed-title">🍖 喂食恢复饥饿</div>' +
       '<div class="sub" style="text-align:left;margin-bottom:4px">喂' + PARTNER.name +
@@ -6042,6 +6273,10 @@
     lastPaintedHunger = -1;
     paintPartnerHunger();
     bindPartnerSwitch();
+    var upBtn = $("partnerUpgradeBtn");
+    if (upBtn) upBtn.addEventListener("click", function () {
+      if (upgradePartner(activePartnerId())) openPartner();
+    });
     modal.querySelectorAll("[data-feed-idx]").forEach(function (btn) {
       btn.addEventListener("click", function () {
         feedPartnerCell(+btn.dataset.feedIdx, { reopen: true });
@@ -6064,8 +6299,8 @@
       '<div class="guide-step"><div class="g-emoji">🐰</div><div class="g-text"><b>拖动提交订单</b><br>把做好的菜品从棋盘拖到上方订单卡上松手提交，拖对了订单会收走并打勾变亮，拖错会弹回来；多件订单一样一样拖上去，全部提交完就发钻石奖励。天数越高小动物一次要的样数越多（后面最多 6 样）、等级越高、奖励越丰厚；交满当天订单数（进度条 x/所需，第 1 天 3 单、之后越来越多）进入下一天领随机奖励，大胃王大单也算 1 单；点左上角「天数」做每日任务，第 10、20、30…天还有大礼包！</div></div>' +
       '<div class="guide-step"><div class="g-emoji">💎📦</div><div class="g-text"><b>泡泡和木箱</b><br>钻石泡泡点一下领 1 颗钻石，合成偶尔也会掉 1 颗；木箱多点几次能开出奖励。不想要的物品拖到上方红色小垃圾桶🗑️，松手就能卖钻石；先点选物品再点垃圾桶也可以卖。</div></div>' +
       '<div class="guide-step"><div class="g-emoji">🔓❤️</div><div class="g-text"><b>棋盘解锁与好感</b><br>棋盘一开始只有上面 3 行能用，之后第 3、5、8、11、15 天各解锁一行，第 20 天 9 行全开，不用花钻石买格子。常给同一只小动物交单会涨好感，在「图鉴」的「好感」页签里看。合成还有 5% 概率暴击跳 2 级！</div></div>' +
-      '<div class="guide-step"><div class="g-emoji">🍖🎉</div><div class="g-text"><b>盲盒与活动</b><br>订单奖励固定（每单最多 10 钻），卡上写多少钻交完就给多少，不会因为交得慢变少。大胃王限时大单常驻顶栏不会动：刷新时原地亮起、不用点开接单，10 分钟内直接把食材拖到限时单横条上交齐拿奖励（最多 25 钻）；做完或超时后它会变灰锁住并倒计时，2-5 分钟后刷新新单。商店分体力、盲盒、装修、充值四栏，盲盒有六个印着动物食堂的盒子，点哪个开哪个，开 1 个 100 钻、开 10 个 900 钻，装修页 Hello Kitty 皮肤、库洛米皮肤和大耳狗皮肤都上锁，只能靠开盲盒（每个各 5%），开出永久解锁可装备/卸下，三款皮肤互斥、卸下恢复四季主题，换皮肤存档互通进度不变；开 10 个直接展示 10 样东西汇总；棋盘两边的花带会跟着设置里的四季主题变样；每天点顶栏「活动」签到和做季节活动，每日任务里有 1 个高奖励挑战任务，图鉴里还有成就和称号可以领！顶栏左边小格子里是体力和钻石，点 + 号去商店对应页。</div></div>' +
-      '<div class="guide-step"><div class="g-emoji">🐾</div><div class="g-text"><b>伙伴红豆与小咪</b><br>商店「盲盒」有 3% 概率开出小熊猫伙伴红豆、1% 概率开出小猫咪伙伴小咪，抽中永久解锁，已拥有的伙伴和皮肤不会再重复抽到。宠物只能带一个，在伙伴面板切换。它站在棋盘外（可以拖动换位置），自动把一对低 2 级的同级食材合成升级，速度随饥饿值变：51-100 每 2 秒一对、31-50 每 4 秒、21-30 每 6 秒、20 及以下每 8 秒；小咪还会把能满足订单的物品自动帮你上交。它有饥饿值（100，每分钟 -5，头顶小条显示），拖食材喂它（拖到它身上或「伙伴」按钮上）按等级恢复饥饿；低于 30 会喊饿，20 及以下会每 30 秒偷吃一个低级食材，喂一点抬回 20 以上就不偷、速度也变快。</div></div>' +
+      '<div class="guide-step"><div class="g-emoji">🍖🎉</div><div class="g-text"><b>盲盒与活动</b><br>订单奖励固定，卡上写多少钻交完就给多少（带桃桃时还会加钻），不会因为交得慢变少。大胃王限时大单常驻顶栏不会动：刷新时原地亮起、不用点开接单，10 分钟内直接把食材拖到限时单横条上交齐拿奖励；做完或超时后它会变灰锁住并倒计时，2-5 分钟后刷新新单。商店分体力、皮肤盲盒、伙伴盲盒、装修、充值五栏：<b>皮肤盲盒</b>只出皮肤（Hello Kitty、库洛米、大耳狗各 1%），<b>伙伴盲盒</b>只出宠物（红豆、团子、布丁、雪球、桃桃各 1%），已拥有的不会再重复抽到。两种盲盒都是六个盒子，点哪个开哪个，开 1 个 100 钻、开 6 个 600 钻（六个全开并展示汇总）。装修页三款皮肤上锁，只能靠皮肤盲盒开出，永久解锁可装备/卸下，三款互斥、卸下恢复四季主题，换皮肤存档互通进度不变；棋盘两边的花带会跟着设置里的四季主题变样；每天点顶栏「活动」签到和做季节活动，每日任务里有 1 个高奖励挑战任务，图鉴里还有成就和称号可以领！顶栏左边小格子里是体力和钻石，点 + 号去商店对应页。</div></div>' +
+      '<div class="guide-step"><div class="g-emoji">🐾</div><div class="g-text"><b>五只宠物伙伴</b><br>商店「伙伴盲盒」每只宠物各 1%：红豆（小熊猫，自动合成更快、饥饿掉更慢）、团子（熊猫，自动点生成器备菜）、布丁（合成暴击翻倍）、雪球（企鹅，体力恢复加快）、桃桃（狐狸，订单奖励钻石 +20%）。抽中永久解锁，已拥有的不会再重复抽到。<b>宠物只能带一个</b>，在伙伴面板切换。它站在棋盘外（可以拖动换位置），自动把低级同级食材合成升级，速度随饥饿值和等级变。⭐ <b>花钻石升级</b> 1-10 级，越往后越贵：升级合成更快、饥饿掉更慢，3/5 级专属技能加强，10 级满级发光。它有饥饿值（100，头顶小条显示），拖食材喂它（拖到它身上或「伙伴」按钮上）按等级恢复饥饿；低于 30 会喊饿，20 及以下会每 30 秒偷吃一个低级食材，喂一点抬回 20 以上就不偷、速度也变快。</div></div>' +
       '<div class="close-row" style="position:sticky;bottom:-14px;padding:10px 0 14px;margin-top:8px"><button class="big-btn green" id="guideStart">开始做菜！</button></div>'
     );
     $("guideStart").addEventListener("click", function () {
@@ -6080,35 +6315,37 @@
   ];
   var SHOP_TABS = [
     { id: "stamina", label: "⚡ 体力" },
-    { id: "gacha", label: "🎁 盲盒" },
+    { id: "skinGacha", label: "🎀 皮肤盲盒" },
+    { id: "partnerGacha", label: "🐾 伙伴盲盒" },
     { id: "decor", label: "🏠 装修" },
     { id: "recharge", label: "💰 充值" }
   ];
-  var KITTY_GACHA_CHANCE = 0.05; // 5% per pull: Hello Kitty skin (only way to unlock)
-  var KUROMI_GACHA_CHANCE = 0.05; // 5% per pull: Kuromi skin (only way to unlock)
-  var CINNAMOROLL_GACHA_CHANCE = 0.05; // 5% per pull: Cinnamoroll skin (4.0, only way to unlock)
-  var GACHA_COST = 100;      // one blind box (4.1)
-  var GACHA_TEN_COST = 900;  // ten blind boxes (4.1)
+  var SKIN_GACHA_CHANCE = 0.01; // 1% per pull for EACH skin
+  var GACHA_COST = 100;      // one blind box
+  var GACHA_SIX_COST = 600;  // six blind boxes (all six boxes)
   var gachaRolling = false;
-  // 4.1 blind box face: paw logo + 动物食堂 printed on every box
-  function blindBoxFaceHTML() {
+  var currentGachaKind = "partner"; // "skin" | "partner"
+  // blind box face: paw logo + 动物食堂 printed on every box
+  function blindBoxFaceHTML(kind) {
     return '<svg class="bb-logo" viewBox="0 0 40 36" aria-hidden="true">' +
       '<ellipse cx="20" cy="25" rx="9" ry="7" fill="#b06a12"/>' +
       '<ellipse cx="6" cy="16" rx="4" ry="5.5" fill="#b06a12" transform="rotate(-18 6 16)"/>' +
       '<ellipse cx="14" cy="9" rx="4.2" ry="6" fill="#b06a12" transform="rotate(-6 14 9)"/>' +
       '<ellipse cx="26" cy="9" rx="4.2" ry="6" fill="#b06a12" transform="rotate(6 26 9)"/>' +
       '<ellipse cx="34" cy="16" rx="4" ry="5.5" fill="#b06a12" transform="rotate(18 34 16)"/></svg>' +
-      '<span class="bb-name">动物食堂</span><span class="bb-sub">盲盒 · ?</span>';
+      '<span class="bb-name">动物食堂</span><span class="bb-sub">' +
+      (kind === "skin" ? "皮肤盲盒" : "伙伴盲盒") + ' · ?</span>';
   }
-  function blindBoxHTML(i, afford) {
+  function blindBoxHTML(i, afford, kind) {
     return '<button type="button" class="blind-box bb-c' + i + '" data-blind="' + i + '"' +
-      (afford ? "" : " disabled") + ' aria-label="开第 ' + (i + 1) + ' 个动物食堂盲盒，花 100 钻石">' +
-      blindBoxFaceHTML() + '</button>';
+      (afford ? "" : " disabled") + ' aria-label="开第 ' + (i + 1) + ' 个' +
+      (kind === "skin" ? "皮肤" : "伙伴") + '盲盒，花 100 钻石">' +
+      blindBoxFaceHTML(kind) + '</button>';
   }
-  function resetBlindBoxes() {
+  function resetBlindBoxes(kind) {
     document.querySelectorAll("[data-blind]").forEach(function (box) {
       box.classList.remove("dim", "shaking");
-      box.innerHTML = blindBoxFaceHTML();
+      box.innerHTML = blindBoxFaceHTML(kind || currentGachaKind);
     });
   }
   function revealBlindBox(box, prize) {
@@ -6122,75 +6359,62 @@
       { transform: "scale(1) rotate(0deg)" }
     ], { duration: 420, easing: "cubic-bezier(.34,1.56,.64,1)" });
   }
-  function gachaSectionHTML() {
-    var afford1 = state.unlimited || state.gems >= GACHA_COST;
-    var afford10 = state.unlimited || state.gems >= GACHA_TEN_COST;
-    var partnerLine = partnerOwned("hongdou")
-      ? '🐾 小熊猫红豆已解锁，不再重复出，3% 大奖改为 💎+30 或 💎+1<br>'
-      : '🐾 <b>小熊猫伙伴红豆（每个 3%）</b>开出永久解锁<br>';
-    var xiaomiLine = partnerOwned("xiaomi")
-      ? '🐱 小猫咪小咪已解锁，不再重复出，1% 大奖改为 💎+30 或 💎+1<br>'
-      : '🐱 <b>小猫咪伙伴小咪（每个 1%）</b>开出永久解锁，会自动上交订单物品<br>';
+  var SKIN_GACHA_POOL = [
+    { id: "kitty", key: "kittySkin", emoji: "🎀", name: "Hello Kitty 皮肤" },
+    { id: "kuromi", key: "kuromiSkin", emoji: "🖤", name: "库洛米皮肤" },
+    { id: "cinnamoroll", key: "cinnamorollSkin", emoji: "☁️", name: "大耳狗皮肤" }
+  ];
+  function gachaSectionHTML(kind) {
+    kind = kind === "skin" ? "skin" : "partner";
+    currentGachaKind = kind;
     ensureFeatures(state);
-    var kittyLine = state.kittySkin.owned
-      ? '🎀 Hello Kitty 皮肤已解锁，不再重复出，5% 大奖改为 💎+30 或 💎+1<br>'
-      : '🎀 <b>Hello Kitty 皮肤（每个 5%）</b>开出永久解锁，去装修页装备<br>';
-    var kuromiLine = state.kuromiSkin.owned
-      ? '🖤 库洛米皮肤已解锁，不再重复出，5% 大奖改为 💎+30 或 💎+1<br>'
-      : '🖤 <b>库洛米皮肤（每个 5%）</b>开出永久解锁，去装修页装备<br>';
-    var cinnamorollLine = state.cinnamorollSkin.owned
-      ? '☁️ 大耳狗皮肤已解锁，不再重复出，5% 大奖改为 💎+30 或 💎+1<br>'
-      : '☁️ <b>大耳狗皮肤（每个 5%）</b>开出永久解锁，去装修页装备<br>';
+    var afford1 = state.unlimited || state.gems >= GACHA_COST;
+    var afford6 = state.unlimited || state.gems >= GACHA_SIX_COST;
+    var lines = "";
+    if (kind === "skin") {
+      lines = SKIN_GACHA_POOL.map(function (sk) {
+        return state[sk.key].owned
+          ? sk.emoji + ' ' + sk.name + '已解锁，不再重复出，1% 大奖改为 💎+30 或 💎+1<br>'
+          : sk.emoji + ' <b>' + sk.name + '（每个 1%）</b>开出永久解锁，去装修页装备<br>';
+      }).join("");
+    } else {
+      lines = PARTNER_GACHA_IDS.map(function (id) {
+        var d = partnerDef(id);
+        return partnerOwned(id)
+          ? d.emoji + ' ' + d.species + d.name + '已解锁（Lv.' + partnerLevel(id) + '），不再重复出，1% 大奖改为 💎+30 或 💎+1<br>'
+          : d.emoji + ' <b>' + d.species + '伙伴' + d.name + '（每个 1%）</b>开出永久解锁<br>';
+      }).join("");
+    }
     var boxes = "";
-    for (var bi = 0; bi < 6; bi++) boxes += blindBoxHTML(bi, afford1);
+    for (var bi = 0; bi < 6; bi++) boxes += blindBoxHTML(bi, afford1, kind);
+    var title = kind === "skin" ? "皮肤盲盒" : "伙伴盲盒";
     return '<div class="gacha-stage"><div class="blind-grid" id="blindGrid">' + boxes + '</div>' +
-      '<div class="gacha-result" id="gachaResult">点一个盒子开盲盒，看看里面藏着什么？</div>' +
+      '<div class="gacha-result" id="gachaResult">点一个盒子开' + title + '，看看里面藏着什么？</div>' +
       '<div class="gacha-summary" id="gachaSummary"></div></div>' +
-      '<div class="gacha-prizes">🎁 奖池（开 1 个 💎100 · 开 10 个 💎900）：<br>' + partnerLine + xiaomiLine + kittyLine + kuromiLine + cinnamorollLine +
-      '🍽️ 已解锁食材 1-5 级（40%）· 💎 钻石 +1（25%）<br>' +
-      '💎 钻石 2-6（约 16%）<br>' +
-      '食材会落进棋盘空格，棋盘满时自动转成 1 颗钻石；每个盒子独立判定红豆 3%、小咪 1% 与三款皮肤（各 5%），已拥有的伙伴和皮肤不会再重复抽到（改为大奖钻石），开 10 个直接展示 10 样东西汇总；宠物只能带一个，在伙伴面板切换</div>' +
+      '<div class="gacha-prizes">🎁 ' + title + '奖池（开 1 个 💎100 · 开 6 个 💎600）：<br>' + lines +
+      '🍽️ 已解锁食材 1-5 级（40%）· 💎 钻石 +1（25%）· 💎 钻石 2-6（其余）<br>' +
+      '食材会落进棋盘空格，棋盘满时自动转成 1 颗钻石；每个盒子独立判定，' +
+      (kind === "skin" ? "三款皮肤各 1%，已拥有的皮肤不会再重复抽到（改为大奖钻石）"
+                       : "五只宠物各 1%，已拥有的伙伴不会再重复抽到（改为大奖钻石），宠物只能带一个，在伙伴面板切换") +
+      '；开 6 个就是把六个盒子全开，直接展示 6 样东西汇总</div>' +
       '<div class="gacha-btns">' +
       '<button class="big-btn green" id="gachaBtn"' + (afford1 ? "" : " disabled") + '>' +
       (afford1 ? "🎁 随机开 1 个 💎" + GACHA_COST : "💎 不够（要 " + GACHA_COST + "）") + '</button>' +
-      '<button class="big-btn" id="gachaTenBtn"' + (afford10 ? "" : " disabled") + '>' +
-      (afford10 ? "🎁 开 10 个 💎" + GACHA_TEN_COST : "💎 不够（要 " + GACHA_TEN_COST + "）") + '</button></div>';
+      '<button class="big-btn" id="gachaSixBtn"' + (afford6 ? "" : " disabled") + '>' +
+      (afford6 ? "🎁 开 6 个 💎" + GACHA_SIX_COST : "💎 不够（要 " + GACHA_SIX_COST + "）") + '</button></div>';
   }
-  // roll + apply one gacha prize; returns {emoji, text, short, kind, amt, idx}
-  // prize values are balanced for the 10-gem single pull
-  function rollGachaPrize() {
+  // roll + apply one gacha prize from the skin or partner pool.
+  // Each skin / each partner is exactly 1%; an already-owned one never
+  // drops again (its 1% slot pays a big gem prize instead), including
+  // within the same 6-pull because unlocks apply immediately.
+  function rollGachaPrize(kind) {
+    kind = kind === "skin" ? "skin" : "partner";
     ensureFeatures(state);
     state.stats.gacha++;
     var r = Math.random();
-    if (r < HONGDOU_GACHA_CHANCE) {
-      // 3% per pull: 红豆 (once owned it never drops again; big prize instead)
-      if (!partnerOwned("hongdou")) {
-        unlockPartner("hongdou");
-        return { emoji: "🐾", idx: -1, kind: "partner", partner: true, partnerId: "hongdou",
-          short: "🐾 小熊猫红豆！",
-          text: "开出小熊猫伙伴红豆！永久解锁啦" };
-      }
+    function bigPrize() {
       if (Math.random() < 0.5) {
-        state.gems += 30;
-        state.stats.gemsEarned += 30;
-        return { emoji: "💎", idx: -1, kind: "gems", amt: 30,
-          short: "💎+30 大奖", text: "3% 大奖！💎 钻石 +30 到账" };
-      }
-      state.gems += 1; state.stats.gemsEarned += 1;
-      return { emoji: "💎", idx: -1, kind: "gems", amt: 1,
-        short: "💎+1 大奖", text: "3% 大奖！💎 钻石 +1 到账" };
-    }
-    if (r < HONGDOU_GACHA_CHANCE + XIAOMI_GACHA_CHANCE) {
-      // 1% per pull: 小咪 (once owned it never drops again; big prize instead)
-      if (!partnerOwned("xiaomi")) {
-        unlockPartner("xiaomi");
-        return { emoji: "🐱", idx: -1, kind: "partner", partner: true, partnerId: "xiaomi",
-          short: "🐱 小猫咪小咪！",
-          text: "开出小猫咪伙伴小咪！永久解锁啦，她还会自动上交订单物品" };
-      }
-      if (Math.random() < 0.5) {
-        state.gems += 30;
-        state.stats.gemsEarned += 30;
+        state.gems += 30; state.stats.gemsEarned += 30;
         return { emoji: "💎", idx: -1, kind: "gems", amt: 30,
           short: "💎+30 大奖", text: "1% 大奖！💎 钻石 +30 到账" };
       }
@@ -6198,63 +6422,37 @@
       return { emoji: "💎", idx: -1, kind: "gems", amt: 1,
         short: "💎+1 大奖", text: "1% 大奖！💎 钻石 +1 到账" };
     }
-    if (r < HONGDOU_GACHA_CHANCE + XIAOMI_GACHA_CHANCE + KITTY_GACHA_CHANCE) {
-      // 5% per pull: the Hello Kitty skin (once owned, big prize instead)
-      if (!state.kittySkin.owned) {
-        state.kittySkin.owned = true;
-        return { emoji: "🎀", idx: -1, kind: "kitty", kitty: true,
-          short: "🎀 Hello Kitty皮肤！",
-          text: "开出 Hello Kitty 皮肤！永久解锁，去装修页装备吧" };
+    if (kind === "partner") {
+      for (var pi = 0; pi < PARTNER_GACHA_IDS.length; pi++) {
+        if (r < (pi + 1) * PARTNER_GACHA_CHANCE) {
+          var pid = PARTNER_GACHA_IDS[pi], d = partnerDef(pid);
+          if (!partnerOwned(pid)) {
+            unlockPartner(pid);
+            return { emoji: d.emoji, idx: -1, kind: "partner", partner: true, partnerId: pid,
+              short: d.emoji + " " + d.species + d.name + "！",
+              text: "开出" + d.species + "伙伴" + d.name + "！永久解锁啦" };
+          }
+          return bigPrize();
+        }
       }
-      if (Math.random() < 0.5) {
-        state.gems += 30;
-        state.stats.gemsEarned += 30;
-        return { emoji: "💎", idx: -1, kind: "gems", amt: 30,
-          short: "💎+30 大奖", text: "5% 大奖！💎 钻石 +30 到账" };
+    } else {
+      for (var si = 0; si < SKIN_GACHA_POOL.length; si++) {
+        if (r < (si + 1) * SKIN_GACHA_CHANCE) {
+          var sk = SKIN_GACHA_POOL[si];
+          if (!state[sk.key].owned) {
+            state[sk.key].owned = true;
+            var prize = { emoji: sk.emoji, idx: -1, kind: sk.id,
+              short: sk.emoji + " " + sk.name + "！",
+              text: "开出 " + sk.name + "！永久解锁，去装修页装备吧" };
+            prize[sk.id] = true;
+            return prize;
+          }
+          return bigPrize();
+        }
       }
-      state.gems += 1; state.stats.gemsEarned += 1; // 4.1: stamina prize pays 1 gem
-      return { emoji: "💎", idx: -1, kind: "gems", amt: 1,
-        short: "💎+1 大奖", text: "5% 大奖！💎 钻石 +1 到账" };
     }
-    if (r < HONGDOU_GACHA_CHANCE + XIAOMI_GACHA_CHANCE + KITTY_GACHA_CHANCE + KUROMI_GACHA_CHANCE) {
-      // 5% per pull: the Kuromi skin (once owned it no longer drops;
-      // the slot pays a big prize instead, same as Hello Kitty)
-      if (!state.kuromiSkin.owned) {
-        state.kuromiSkin.owned = true;
-        return { emoji: "💜", idx: -1, kind: "kuromi", kuromi: true,
-          short: "🖤 库洛米皮肤！",
-          text: "开出库洛米皮肤！永久解锁，去装修页装备吧" };
-      }
-      if (Math.random() < 0.5) {
-        state.gems += 30;
-        state.stats.gemsEarned += 30;
-        return { emoji: "💎", idx: -1, kind: "gems", amt: 30,
-          short: "💎+30 大奖", text: "5% 大奖！💎 钻石 +30 到账" };
-      }
-      state.gems += 1; state.stats.gemsEarned += 1; // 4.1: stamina prize pays 1 gem
-      return { emoji: "💎", idx: -1, kind: "gems", amt: 1,
-        short: "💎+1 大奖", text: "5% 大奖！💎 钻石 +1 到账" };
-    }
-    if (r < HONGDOU_GACHA_CHANCE + XIAOMI_GACHA_CHANCE + KITTY_GACHA_CHANCE + KUROMI_GACHA_CHANCE + CINNAMOROLL_GACHA_CHANCE) {
-      // 5% per pull: the Cinnamoroll skin (once owned it no longer drops;
-      // the slot pays a big prize instead, same as the other skins)
-      if (!state.cinnamorollSkin.owned) {
-        state.cinnamorollSkin.owned = true;
-        return { emoji: "☁️", idx: -1, kind: "cinnamoroll", cinnamoroll: true,
-          short: "☁️ 大耳狗皮肤！",
-          text: "开出大耳狗皮肤！永久解锁，去装修页装备吧" };
-      }
-      if (Math.random() < 0.5) {
-        state.gems += 30;
-        state.stats.gemsEarned += 30;
-        return { emoji: "💎", idx: -1, kind: "gems", amt: 30,
-          short: "💎+30 大奖", text: "5% 大奖！💎 钻石 +30 到账" };
-      }
-      state.gems += 1; state.stats.gemsEarned += 1; // 4.1: stamina prize pays 1 gem
-      return { emoji: "💎", idx: -1, kind: "gems", amt: 1,
-        short: "💎+1 大奖", text: "5% 大奖！💎 钻石 +1 到账" };
-    }
-    if (r < 0.59) { // +40% food (special slots now total 19%: 3+1+5+5+5)
+    var specialEnd = (kind === "partner" ? PARTNER_GACHA_IDS.length : SKIN_GACHA_POOL.length) * 0.01;
+    if (r < specialEnd + 0.40) { // 40% food
       var pool = unlockedChains(state.day);
       var chain = pool[Math.floor(Math.random() * pool.length)];
       var lvRoll = Math.random();
@@ -6274,7 +6472,7 @@
         short: info[0] + info[1] + " " + lv + "级",
         text: info[0] + " " + info[1] + "（" + CHAINS[chain].name + " " + lv + "级）落进棋盘啦" };
     }
-    if (r < 0.84) { // +25% single gem, rest gems 2-6 (~16%)
+    if (r < specialEnd + 0.65) { // +25% single gem, rest gems 2-6
       state.gems += 1; state.stats.gemsEarned += 1;
       return { emoji: "💎", idx: -1, kind: "gems", amt: 1,
         short: "💎+1", text: "💎 钻石 +1 到账" };
@@ -6286,18 +6484,18 @@
       short: "💎+" + gems, text: "💎 钻石 +" + gems + " 到账" };
   }
   function refreshGachaButtons() {
-    var btn = $("gachaBtn"), btn10 = $("gachaTenBtn");
+    var btn = $("gachaBtn"), btn6 = $("gachaSixBtn");
     var afford1 = state.unlimited || state.gems >= GACHA_COST;
     if (btn) {
       btn.disabled = gachaRolling || !afford1;
       btn.textContent = gachaRolling ? "开盒中…"
         : afford1 ? "🎁 随机开 1 个 💎" + GACHA_COST : "💎 不够（要 " + GACHA_COST + "）";
     }
-    if (btn10) {
-      var afford10 = state.unlimited || state.gems >= GACHA_TEN_COST;
-      btn10.disabled = gachaRolling || !afford10;
-      btn10.textContent = gachaRolling ? "开盒中…"
-        : afford10 ? "🎁 开 10 个 💎" + GACHA_TEN_COST : "💎 不够（要 " + GACHA_TEN_COST + "）";
+    if (btn6) {
+      var afford6 = state.unlimited || state.gems >= GACHA_SIX_COST;
+      btn6.disabled = gachaRolling || !afford6;
+      btn6.textContent = gachaRolling ? "开盒中…"
+        : afford6 ? "🎁 开 6 个 💎" + GACHA_SIX_COST : "💎 不够（要 " + GACHA_SIX_COST + "）";
     }
     document.querySelectorAll("[data-blind]").forEach(function (box) {
       box.disabled = gachaRolling || !afford1;
@@ -6314,10 +6512,12 @@
     if (prize.emoji === "💎") flyGems(innerWidth / 2, innerHeight * 0.42);
     sfx("gem"); vibrate([30, 50, 30]);
   }
-  function bindGacha() {
-    var btn = $("gachaBtn"), btn10 = $("gachaTenBtn");
+  function bindGacha(kind) {
+    kind = kind === "skin" ? "skin" : "partner";
+    currentGachaKind = kind;
+    var btn = $("gachaBtn"), btn6 = $("gachaSixBtn");
     var boxes = Array.prototype.slice.call(document.querySelectorAll("[data-blind]"));
-    if (!btn && !btn10 && !boxes.length) return;
+    if (!btn && !btn6 && !boxes.length) return;
     function startRoll(cost) {
       if (gachaRolling) return false;
       if (!state.unlimited && state.gems < cost) {
@@ -6333,14 +6533,14 @@
       if (!startRoll(GACHA_COST)) return;
       var summary = $("gachaSummary");
       if (summary) summary.innerHTML = "";
-      resetBlindBoxes();
+      resetBlindBoxes(kind);
       boxes.forEach(function (b) { if (b !== box) b.classList.add("dim"); });
       box.classList.add("shaking");
       var result = $("gachaResult");
       if (result) result.textContent = "咕噜咕噜…盒子在晃啦！";
       sfx("produce"); vibrate([20, 40, 20, 40, 20]);
       setTimeout(function () {
-        var prize = rollGachaPrize();
+        var prize = rollGachaPrize(kind);
         checkAchievements();
         save(); renderAll(prize.idx >= 0 ? prize.idx : undefined);
         gachaRolling = false;
@@ -6358,28 +6558,27 @@
     if (btn) btn.addEventListener("click", function () {
       if (boxes.length) openOne(boxes[Math.floor(Math.random() * boxes.length)]);
     });
-    if (btn10) btn10.addEventListener("click", function () {
-      if (!startRoll(GACHA_TEN_COST)) return;
-      resetBlindBoxes();
+    if (btn6) btn6.addEventListener("click", function () {
+      if (!startRoll(GACHA_SIX_COST)) return;
+      resetBlindBoxes(kind);
       var summary0 = $("gachaSummary");
       if (summary0) summary0.innerHTML = "";
       boxes.forEach(function (b) { b.classList.add("shaking"); });
       var result0 = $("gachaResult");
-      if (result0) result0.textContent = "咕噜咕噜…十个盒子一起开啦！";
+      if (result0) result0.textContent = "咕噜咕噜…六个盒子一起开啦！";
       sfx("produce"); vibrate([20, 40, 20, 40, 20]);
       setTimeout(function () {
         var results = [];
-        for (var i = 0; i < 10; i++) results.push(rollGachaPrize());
+        for (var i = 0; i < 6; i++) results.push(rollGachaPrize(kind));
         checkAchievements();
         save(); renderAll();
         gachaRolling = false;
         refreshGachaButtons();
         boxes.forEach(function (b, j) { revealBlindBox(b, results[j]); });
         var gotPartners = results.filter(function (x) { return x.partner; });
-        var gotPartner = gotPartners.length > 0;
-        var gotKitty = results.some(function (x) { return x.kitty; });
-        var gotKuromi = results.some(function (x) { return x.kuromi; });
-        var gotCinnamoroll = results.some(function (x) { return x.cinnamoroll; });
+        var gotSkins = SKIN_GACHA_POOL.filter(function (sk) {
+          return results.some(function (x) { return x[sk.id]; });
+        });
         var summary = $("gachaSummary");
         if (summary) {
           summary.innerHTML = results.map(function (x, j) {
@@ -6389,10 +6588,8 @@
         }
         var food = results.filter(function (x) { return x.kind === "food"; }).length;
         var gems = results.reduce(function (sum, x) { return sum + (x.kind === "gems" ? x.amt : 0); }, 0);
-        var totals = "开 10 个完成！" +
-          (gotKitty ? "🎀 开出 Hello Kitty 皮肤！" : "") +
-          (gotKuromi ? "🖤 开出库洛米皮肤！" : "") +
-          (gotCinnamoroll ? "☁️ 开出大耳狗皮肤！" : "") +
+        var totals = "开 6 个完成！" +
+          gotSkins.map(function (sk) { return sk.emoji + " 开出" + sk.name + "！"; }).join("") +
           gotPartners.map(function (x) {
             var d = partnerDef(x.partnerId);
             return d.emoji + " 开出" + d.species + d.name + "！";
@@ -6405,8 +6602,7 @@
         particles(innerWidth / 2, innerHeight * 0.38);
         if (gems) flyGems(innerWidth / 2, innerHeight * 0.42);
         sfx("gem"); vibrate([30, 50, 30]);
-        if (gotPartner) {
-          // celebrate the rarer / last won pet; both stay unlocked
+        if (gotPartners.length) {
           var celebId = gotPartners[gotPartners.length - 1].partnerId;
           setTimeout(function () { closeModal(); showPartnerCelebration(celebId); }, 900);
         }
@@ -6415,6 +6611,7 @@
   }
   function openShop(tab) {
     ensureFeatures(state);
+    if (tab === "gacha") tab = "partnerGacha"; // legacy alias
     if (!SHOP_TABS.some(function (t) { return t.id === tab; })) tab = "stamina";
     var tabs = '<div class="shop-tabs">' + SHOP_TABS.map(function (t) {
       return '<button type="button" class="shop-tab' + (t.id === tab ? " active" : "") +
@@ -6429,8 +6626,8 @@
           '<button class="buy-btn" data-shop="' + i + '"' + (afford ? "" : " disabled") + '>💎 ' + s.cost + '</button></div>';
       }).join("");
       body = rows;
-    } else if (tab === "gacha") {
-      body = gachaSectionHTML();
+    } else if (tab === "skinGacha" || tab === "partnerGacha") {
+      body = gachaSectionHTML(tab === "skinGacha" ? "skin" : "partner");
     } else if (tab === "decor") {
       body = skinSectionHTML();
     } else {
@@ -6455,8 +6652,8 @@
           save(); renderAll(); openShop("stamina");
         });
       });
-    } else if (tab === "gacha") {
-      bindGacha();
+    } else if (tab === "skinGacha" || tab === "partnerGacha") {
+      bindGacha(tab === "skinGacha" ? "skin" : "partner");
     } else if (tab === "decor") {
       bindSkinCard();
     } else {
@@ -7683,7 +7880,7 @@
       state.partnerMet = true;
       save();
       setTimeout(function () {
-        toast("🐾 商店盲盒有 3% 概率开出小熊猫伙伴红豆，1% 概率开出小猫咪伙伴小咪！");
+        toast("🐾 商店伙伴盲盒每只宠物 1% 概率：红豆、团子、布丁、雪球、桃桃！");
       }, 2600);
     }
   }
@@ -8011,6 +8208,12 @@
       partnerUnlocked: partnerUnlocked, switchPartner: switchPartner,
       partnerOwned: partnerOwned, anyPartnerUnlocked: anyPartnerUnlocked,
       activePartnerId: activePartnerId, findXiaomiOrderTarget: findXiaomiOrderTarget,
+      partnerLevel: partnerLevel, partnerUpgradeCost: partnerUpgradeCost,
+      upgradePartner: upgradePartner, critChance: critChance,
+      staminaRegenMs: staminaRegenMs, orderGemMultiplier: orderGemMultiplier,
+      bigOrderPaidGems: bigOrderPaidGems, partnerMergeIntervalMs: partnerMergeIntervalMs,
+      PARTNER_IDS: PARTNER_IDS, PARTNER_GACHA_IDS: PARTNER_GACHA_IDS,
+      PARTNER_DEFS: PARTNER_DEFS, partnerVisibleInPanel: partnerVisibleInPanel,
       cloudStatus: function () { return cloudStatus; },
       cloudSession: function () {
         return cloudSession && { key: cloudSession.key,
