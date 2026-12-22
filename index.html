@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
 <meta name="color-scheme" content="light" />
-<meta name="theme-color" content="#ffe9c9" />
+<meta name="theme-color" content="#ffdfc4" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -54,24 +54,17 @@
     color: #6b3f1d;
     overflow: hidden; position: fixed; inset: 0;
     touch-action: manipulation;
-    background-color: #a8e6c3;
-    background:
-      linear-gradient(180deg, #ffe9c9 0%, #ffdfc4 26%, #cdeedd 62%, #a8e6c3 100%);
+    background-color: #ffdfc4;
+    background: #ffdfc4;
   }
-  /* ---- cream kitchen backdrop layers ---- */
-  .bg { position: fixed; inset: 0; height: 100dvh; height: 100lvh; overflow: hidden; pointer-events: none; }
-  /* 3.6: top haze layers (window light / shelf blur / blurred deco) removed */
-  .bg .counter {
-    position: absolute; left: 0; right: 0; bottom: 0; height: 15%;
-    background:
-      repeating-linear-gradient(90deg, rgba(255,255,255,.16) 0 26px, rgba(255,255,255,0) 26px 52px),
-      linear-gradient(180deg, rgba(255,214,170,.0), rgba(240,180,120,.45));
-  }
+  /* 3.7: no top haze at all — solid page colour behind the status bar
+     and topbar, no gradient mask / glow / blur layer over the top UI.
+     Seasonal particles are clipped to the board area in seasonResize(). */
   .app {
     position: relative; z-index: 1;
     width: min(100dvw, 600px); margin: 0 auto; height: 100dvh; max-height: 100dvh;
     display: flex; flex-direction: column; gap: 3px; overflow: hidden;
-    padding: calc(4px + env(safe-area-inset-top, 0px)) calc(5px + env(safe-area-inset-right, 0px)) calc(5px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))) calc(5px + env(safe-area-inset-left, 0px));
+    padding: calc(4px + env(safe-area-inset-top, 0px)) calc(4px + env(safe-area-inset-right, 0px)) calc(5px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))) calc(4px + env(safe-area-inset-left, 0px));
   }
   .app button { touch-action: manipulation; }
   .app > * { flex-shrink: 0; }
@@ -81,10 +74,10 @@
     font-variant-numeric: tabular-nums; letter-spacing: 0;
   }
   /* ---- top resource bar ---- */
-  .topbar { display: flex; align-items: stretch; gap: 4px; flex: 0 0 38px; height: 38px; }
+  .topbar { display: flex; align-items: stretch; gap: 3px; flex: 0 0 38px; height: 38px; }
   .day-plaque {
     position: relative; cursor: pointer; font-family: inherit;
-    flex: 0 0 auto; width: 40px; border-radius: 12px; text-align: center;
+    flex: 0 0 auto; width: 34px; border-radius: 12px; text-align: center;
     background: linear-gradient(180deg, #ffb254, #f5821f);
     border: 2px solid #fff3df; box-shadow: 0 3px 0 rgba(180,90,20,.55), 0 6px 12px rgba(180,90,20,.25), inset 0 2px 3px rgba(255,255,255,.65);
     color: #fff; padding: 2px 0 3px; line-height: 1.05;
@@ -105,24 +98,24 @@
   .res-box {
     flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; justify-content: center;
     background: linear-gradient(180deg, #fffdf4, #fff1d6);
-    border: 2px solid #f3c98a; border-radius: 14px; padding: 1px 5px 1px 7px;
+    border: 2px solid #f3c98a; border-radius: 14px; padding: 1px 3px 1px 4px;
     box-shadow: inset 0 2px 3px #fff, 0 3px 6px rgba(180,110,40,.18);
   }
-  .res-row { display: flex; align-items: center; gap: 3px; min-width: 0; line-height: 1; }
+  .res-row { display: flex; align-items: center; gap: 2px; min-width: 0; line-height: 1; }
   .res-row + .res-row { border-top: 1.5px dashed rgba(220,160,80,.45); }
   .res-ico { flex: 0 0 auto; font-size: 11.5px; line-height: 1; }
   .res-row.stamina .res-ico { filter: drop-shadow(0 1px 1px rgba(180,110,0,.55)); }
   .res-row.gems .res-ico { filter: drop-shadow(0 1px 1px rgba(190,80,140,.5)); }
   .res-val { flex: 1; min-width: 0; text-align: center; font-size: 11.5px; color: #7a4512; white-space: nowrap; overflow: hidden; }
   .res-plus {
-    flex: 0 0 auto; width: 14px; height: 14px; border-radius: 50%; border: 1.5px solid #fff;
-    background: linear-gradient(180deg, #8be06e, #43b02a); color: #fff; font-size: 11px; font-weight: 900;
+    flex: 0 0 auto; width: 13px; height: 13px; border-radius: 50%; border: 1.5px solid #fff;
+    background: linear-gradient(180deg, #8be06e, #43b02a); color: #fff; font-size: 10px; font-weight: 900;
     line-height: 1; padding: 0; cursor: pointer; box-shadow: 0 2px 0 rgba(40,110,20,.6);
   }
   .res-plus:active { transform: translateY(1px); box-shadow: none; }
   .activity-pill {
-    position: relative; flex: 0 0 auto; width: 56px; border-radius: 999px; cursor: pointer; padding: 0;
-    border: 2px solid #ffd93d; font-family: inherit; font-size: 13.5px; font-weight: 900; color: #8a4d08;
+    position: relative; flex: 0 0 auto; width: 42px; border-radius: 999px; cursor: pointer; padding: 0;
+    border: 2px solid #ffd93d; font-family: inherit; font-size: 11px; font-weight: 900; color: #8a4d08;
     background: linear-gradient(180deg, #fff8d6, #ffe08a);
     box-shadow: 0 3px 0 rgba(200,140,20,.55), inset 0 2px 3px #fff; white-space: nowrap;
   }
@@ -135,21 +128,21 @@
   }
   .has-claim .db-dot { display: block; }
   .icon-btn {
-    flex: 0 0 auto; width: 33px; border-radius: 12px; border: 2px solid #f3c98a; cursor: pointer;
+    flex: 0 0 auto; width: 31px; border-radius: 12px; border: 2px solid #f3c98a; cursor: pointer;
     background: linear-gradient(180deg, #fffdf4, #ffeecb); font-size: 16px; padding: 0;
     box-shadow: 0 3px 0 rgba(190,120,50,.45);
   }
   .icon-btn:active { transform: translateY(2px); box-shadow: none; }
   .shop-pill {
-    flex: 0 0 auto; width: 58px; border-radius: 999px; cursor: pointer; padding: 0;
-    border: 2px solid #ffc7d9; font-family: inherit; font-size: 13.5px; font-weight: 900; color: #b23a6d;
+    flex: 0 0 auto; width: 42px; border-radius: 999px; cursor: pointer; padding: 0;
+    border: 2px solid #ffc7d9; font-family: inherit; font-size: 11px; font-weight: 900; color: #b23a6d;
     background: linear-gradient(180deg, #fff5f8, #ffd9e8);
     box-shadow: 0 3px 0 rgba(220,120,160,.55), inset 0 2px 3px #fff; white-space: nowrap;
   }
   .shop-pill:active { transform: translateY(2px); box-shadow: none; }
   /* cloud sync status pill: icon + tiny label, tap to sync now */
   .cloud-pill {
-    flex: 0 0 auto; width: 37px; border-radius: 12px; cursor: pointer; padding: 1px 0;
+    flex: 0 0 auto; width: 30px; border-radius: 12px; cursor: pointer; padding: 1px 0;
     display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0;
     border: 2px solid #bfe3c8; font-family: inherit; line-height: 1.05;
     background: linear-gradient(180deg, #f2fff5, #d8f5df);
@@ -698,27 +691,29 @@
   .particle { position: fixed; z-index: 74; pointer-events: none; transform: translate(-50%, -50%); line-height: 1; }
   .fly-gem { position: fixed; z-index: 76; pointer-events: none; font-size: 24px; transform: translate(-50%, -50%); filter: drop-shadow(0 3px 4px rgba(160,100,0,.5)); }
 
-  /* ---- 3.6 big (timed) order: popup offer + topbar badge ----
-     No in-flow banner row any more, so the board never shifts when a
-     big order appears. The badge lives inside the fixed-height topbar;
-     while it shows, the cloud pill hides and the activity/shop pills
-     slim down to make room (topbar only, board untouched). */
-  .big-order{display:none;align-items:center;justify-content:center;gap:3px;flex:0 0 auto;height:38px;border-radius:999px;padding:0 10px;cursor:pointer;
-    font-family:inherit;font-size:13px;font-weight:900;color:#8a4d08;white-space:nowrap;
+  /* ---- 3.8 big (timed) order: permanent topbar slot, never moves ----
+     The badge is ALWAYS in the topbar at a fixed 60x38 size: a fresh
+     offer lights it up in place (no popup), an accepted order counts
+     down in it, and finishing / declining / timing out turns it grey
+     and locked with the countdown to the next refresh (2-5 min).
+     Nothing else in the topbar or board ever shifts for it. */
+  .big-order{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;flex:0 0 60px;width:60px;height:38px;border-radius:14px;padding:1px 2px;cursor:pointer;
+    font-family:inherit;font-weight:900;color:#8a4d08;white-space:nowrap;line-height:1.12;
     background:linear-gradient(180deg,#fff3d6,#ffd9a8);border:2px solid #ff9f1c;
     box-shadow:0 3px 0 rgba(200,120,0,.55),inset 0 2px 3px #fff}
   .big-order.show{display:flex}
   .big-order:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(200,120,0,.55)}
+  .big-order .bo-label{font-size:10px}
+  .big-order .bo-sub{font-size:10.5px;font-variant-numeric:tabular-nums}
   .big-order .bo-time{color:#c92a2a;font-variant-numeric:tabular-nums}
-  .big-order.offer{animation:boPulse .9s ease-in-out infinite}
-  @keyframes boPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+  .big-order.locked{color:#7a7263;background:linear-gradient(180deg,#e9e5dc,#cfc9ba);border-color:#a89f8d;
+    box-shadow:0 3px 0 rgba(120,110,90,.45),inset 0 2px 3px rgba(255,255,255,.7);filter:grayscale(.55)}
+  .big-order.locked:active{box-shadow:0 1px 0 rgba(120,110,90,.45)}
+  body.skin-kitty .big-order.locked,body.skin-kuromi .big-order.locked{color:#7a7263;background:linear-gradient(180deg,#e9e5dc,#cfc9ba);border-color:#a89f8d}
   .big-order.drag-want{border-color:#51cf66;box-shadow:0 0 0 3px rgba(81,207,102,.7),0 0 18px 4px rgba(81,207,102,.55)}
   .big-order.drag-over-want{border-color:#2f9e44;transform:scale(1.12);box-shadow:0 0 0 3.5px rgba(47,158,68,.9),0 0 24px 7px rgba(81,207,102,.8)}
   .big-order.drag-dim{opacity:.55;filter:grayscale(.4)}
   .big-order.drag-over-no{border-color:#ff8787;opacity:.8}
-  body.big-badge-on .cloud-pill{display:none}
-  body.big-badge-on .activity-pill{width:46px;font-size:12px}
-  body.big-badge-on .shop-pill{width:46px;font-size:12px}
   /* offer / detail modal */
   .bo-hero{text-align:center}
   .bo-avatar-lg{width:76px;height:76px;margin:4px auto 4px;border-radius:50%;overflow:hidden;border:3px solid #fff;box-shadow:0 4px 12px rgba(160,90,30,.4);line-height:0}
@@ -738,7 +733,6 @@
   .bo-reward-line{text-align:center;font-size:18px;font-weight:900;color:#b05e0e;margin-top:10px}
   .bo-hint{text-align:center;font-size:12.5px;font-weight:700;color:#a06a28;line-height:1.6;margin-top:6px}
   .bo-hint b{color:#c92a2a;font-variant-numeric:tabular-nums}
-  @media (prefers-reduced-motion:reduce){.big-order.offer{animation:none}}
   /* affection badge on order cards + speech bubble */
   .order .order-head{gap:3px}.order .cust-name{padding:1px 4px}.order .reward{padding:1px 4px}
   .order .aff-badge{font-size:9px;font-weight:900;color:#e0459b;background:rgba(255,240,246,.9);border:1px solid #ffc7d9;border-radius:999px;padding:0 4px;line-height:1.5;white-space:nowrap}
@@ -940,7 +934,7 @@
   .overlay {
     position: fixed; inset: 0; z-index: 90; display: grid; place-items: center;
     padding: 14px 18px calc(14px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
-    background: rgba(90,55,20,.45); backdrop-filter: blur(3px);
+    background: rgba(90,55,20,.45);
     opacity: 0; pointer-events: none; transition: opacity .2s;
   }
   .overlay.show { opacity: 1; pointer-events: auto; }
@@ -954,7 +948,7 @@
   .overlay.show .modal { transform: none; }
   .modal h2 { margin: 0 0 4px; text-align: center; font-family: "ZCOOL KuaiLe", sans-serif; font-size: 26px; color: #b05e0e; letter-spacing: .04em; }
   .modal .sub { text-align: center; font-size: 13px; font-weight: 700; color: #a06a28; margin-bottom: 14px; }
-  .modal .close-row { display: flex; gap: 10px; margin-top: 16px; position: sticky; bottom: -14px; z-index: 3; padding: 12px 0 14px; background: linear-gradient(180deg, rgba(255,243,214,0), rgba(255,243,214,.96) 38%); }
+  .modal .close-row { display: flex; gap: 10px; margin-top: 16px; position: sticky; bottom: -14px; z-index: 3; padding: 12px 0 14px; background: rgba(255,243,214,.96); }
   .big-btn {
     flex: 1; border: none; cursor: pointer; border-radius: 15px; padding: 12px 10px;
     font-family: inherit; font-size: 16px; font-weight: 900; color: #fff;
@@ -1107,23 +1101,23 @@
   @keyframes umbSplash{0%{transform:translateY(2px) scale(.4);opacity:0}35%{opacity:1}100%{transform:translateY(-7px) scale(1.25);opacity:0}}
   @keyframes umbRipple{0%{transform:scale(.45);opacity:.9}100%{transform:scale(1.5);opacity:0}}
   #seasonDecor .ground{position:absolute;left:0;right:0;bottom:0;height:13px;pointer-events:none}
-  body[data-theme="spring"]{background:linear-gradient(180deg,#fff3d1 0%,#ffe9c2 24%,#d9f3c9 62%,#a9e29a 100%)}
+  body[data-theme="spring"]{background:#c9f0ae}
   body[data-theme="spring"] .board-frame{background:linear-gradient(180deg,#eaf7cf,#cdeeae);border-color:#f4ffe3}
   body[data-theme="spring"] .cell{background:linear-gradient(180deg,#fffef2,#f0f9d8)}
-  body[data-theme="summer"]{background:linear-gradient(180deg,#cdeffd 0%,#a5e3f5 30%,#8fd8cf 66%,#5fb8ad 100%);color:#14424a}
+  body[data-theme="summer"]{background:#a5e3f5;color:#14424a}
   body[data-theme="summer"] .board-frame{background:linear-gradient(180deg,#c9f0f2,#93d8dd);border-color:#eaffff}
   body[data-theme="summer"] .cell{background:linear-gradient(180deg,#f4feff,#d9f4f6)}
   body[data-theme="summer"] .pill,body[data-theme="summer"] .icon-btn,body[data-theme="summer"] .tool-btn{background:linear-gradient(180deg,#f2feff,#d6f2f5);border-color:#8fd0dd;color:#14505c}
   body[data-theme="summer"] .order{background:linear-gradient(180deg,#f6feff,#dcf5f2);border-color:#7fc9c9}
   body[data-theme="summer"] .progress-wrap{background:rgba(240,253,255,.9);border-color:#8fd0dd}
   body[data-theme="summer"] .modal{background:linear-gradient(180deg,#f4feff,#dcf5f2);border-color:#7fc9c9}
-  body[data-theme="autumn"]{background:linear-gradient(180deg,#ffe3b3 0%,#ffcf8f 30%,#f2a65a 68%,#c96f2e 100%);color:#5f3410}
+  body[data-theme="autumn"]{background:#ffcf8f;color:#5f3410}
   body[data-theme="autumn"] .board-frame{background:linear-gradient(180deg,#f7d9a8,#e8ae6b);border-color:#fff0d6}
   body[data-theme="autumn"] .cell{background:linear-gradient(180deg,#fff8ea,#ffe3ba)}
   body[data-theme="autumn"] .pill,body[data-theme="autumn"] .icon-btn,body[data-theme="autumn"] .tool-btn{background:linear-gradient(180deg,#fff8ea,#ffe0b3);border-color:#e0a44e;color:#7a4512}
   body[data-theme="autumn"] .order{background:linear-gradient(180deg,#fffaf0,#ffe3ba);border-color:#e0a44e}
   body[data-theme="autumn"] .modal{background:linear-gradient(180deg,#fffaf0,#ffe3ba);border-color:#e0a44e}
-  body[data-theme="winter"]{background:linear-gradient(180deg,#eaf6ff 0%,#cfe9fb 34%,#a9d4f2 70%,#7fb6e0 100%);color:#274b63}
+  body[data-theme="winter"]{background:#cfe9fb;color:#274b63}
   body[data-theme="winter"] .board-frame{background:linear-gradient(180deg,#e6f4ff,#bcdffb);border-color:#ffffff;box-shadow:0 -4px 18px rgba(70,130,180,.3),inset 0 6px 0 rgba(255,255,255,.95),inset 0 -6px 12px rgba(110,170,220,.35)}
   body[data-theme="winter"] .cell{background:linear-gradient(180deg,#ffffff,#e3f2fd);box-shadow:inset 0 3px 0 #fff,inset 0 2px 5px rgba(90,140,190,.25)}
   body[data-theme="winter"] .pill,body[data-theme="winter"] .icon-btn,body[data-theme="winter"] .tool-btn{background:linear-gradient(180deg,#ffffff,#e1f1fd);border-color:#a9d4f2;color:#2c5a7a;box-shadow:0 3px 0 rgba(110,170,220,.5),inset 0 3px 0 #fff}
@@ -1132,7 +1126,7 @@
   body[data-theme="winter"] .modal{background:linear-gradient(180deg,#ffffff,#e6f4ff);border-color:#a9d4f2}
   body[data-theme="winter"] .gen-btn{border-color:#fff;box-shadow:0 4px 0 rgba(110,170,220,.45),inset 0 5px 0 rgba(255,255,255,.95)}
   /* full-page seasonal colour: top bar / orders / buttons / generators / modal follow the theme */
-  body[data-theme="spring"]{background:linear-gradient(180deg,#dcf7c0 0%,#c9f0ae 26%,#ffe3ee 58%,#a9e29a 100%);color:#3d5c1e}
+  body[data-theme="spring"]{background:#c9f0ae;color:#3d5c1e}
   body[data-theme="spring"] .day-plaque{background:linear-gradient(180deg,#8ede8e,#43b02a);box-shadow:0 3px 0 rgba(40,110,20,.55),0 6px 12px rgba(40,110,20,.25),inset 0 2px 3px rgba(255,255,255,.65)}
   body[data-theme="spring"] .pill,body[data-theme="spring"] .icon-btn,body[data-theme="spring"] .tool-btn{background:linear-gradient(180deg,#fbfff2,#e2f7c9);border-color:#9bd97c;color:#3d6b1e;box-shadow:inset 0 2px 3px #fff,0 3px 6px rgba(80,150,50,.22)}
   body[data-theme="spring"] .pill .val{color:#3d6b1e}
@@ -1211,8 +1205,7 @@
 
   /* ===== Hello Kitty skin (equipped from decor): pink-white bows everywhere,
      overrides whichever season theme is underneath ===== */
-  body.skin-kitty{background:radial-gradient(circle at 12% 8%,rgba(255,255,255,.95) 0 7px,transparent 8px),radial-gradient(circle at 88% 14%,rgba(255,255,255,.9) 0 6px,transparent 7px),radial-gradient(circle at 78% 46%,rgba(255,255,255,.55) 0 5px,transparent 6px),linear-gradient(180deg,#ffe3ec 0%,#ffd0e0 30%,#ffb7cd 66%,#ff9eb8 100%);color:#8a2a52}
-  body.skin-kitty .bg .counter{background:linear-gradient(180deg,rgba(255,183,205,.55),rgba(255,143,171,.75))}
+  body.skin-kitty{background:#ffd0e0;color:#8a2a52}
   body.skin-kitty .day-plaque{background:linear-gradient(180deg,#ff8fab,#e0459b);box-shadow:0 3px 0 rgba(180,40,110,.55),0 6px 12px rgba(224,69,155,.35),inset 0 2px 3px rgba(255,255,255,.7)}
   body.skin-kitty .res-box{background:linear-gradient(180deg,rgba(255,255,255,.96),rgba(255,227,236,.96));border-color:#ff8fab;box-shadow:inset 0 2px 3px #fff,0 3px 6px rgba(224,69,155,.28)}
   body.skin-kitty .res-row + .res-row{border-top-color:rgba(255,143,171,.55)}
@@ -1251,13 +1244,12 @@
   body.skin-kitty .big-btn.ghost{background:linear-gradient(180deg,#fff,#ffe3ec);color:#b23a6d;box-shadow:0 4px 0 rgba(224,69,155,.45)}
   body.skin-kitty .toast{background:rgba(178,58,109,.94);border-color:#ffd9e8}
   body.skin-kitty #seasonDecor .kitty-decor svg{width:100%;height:auto}
-  body.skin-kitty #auth{background:linear-gradient(180deg,#ffe3ec,#ffb7cd)}
+  body.skin-kitty #auth{background:#ffd0e0}
   body.skin-kitty .auth-card{background:linear-gradient(180deg,#fff7fa,#ffe3ec);border-color:#ff9eb8}
   body.skin-kitty .auth-submit{background:linear-gradient(180deg,#ff8fab,#e0459b);box-shadow:0 4px 0 rgba(180,40,110,.55)}
   /* ===== Kuromi skin (equipped from decor): black-purple-pink little-devil
      look; dark frame, light readable cards, overrides the season theme ===== */
-  body.skin-kuromi{background:radial-gradient(circle at 12% 6%,rgba(255,255,255,.9) 0 3px,transparent 4px),radial-gradient(circle at 88% 12%,rgba(255,183,205,.9) 0 3px,transparent 4px),radial-gradient(circle at 76% 42%,rgba(192,132,252,.55) 0 4px,transparent 5px),radial-gradient(circle at 20% 58%,rgba(255,255,255,.5) 0 2.5px,transparent 3.5px),linear-gradient(180deg,#3b1d52 0%,#2a1638 34%,#241033 68%,#170a24 100%);color:#f3e8ff}
-  body.skin-kuromi .bg .counter{background:linear-gradient(180deg,rgba(124,58,237,.35),rgba(23,10,36,.8))}
+  body.skin-kuromi{background:#2a1638;color:#f3e8ff}
   body.skin-kuromi .day-plaque{background:linear-gradient(180deg,#7c3aed,#3b1d52);border-color:#ff8fab;box-shadow:0 3px 0 rgba(20,8,35,.7),0 6px 12px rgba(90,40,160,.5),inset 0 2px 3px rgba(255,255,255,.45)}
   body.skin-kuromi .res-box{background:linear-gradient(180deg,rgba(255,247,250,.97),rgba(243,232,255,.97));border-color:#c084fc;box-shadow:inset 0 2px 3px #fff,0 3px 6px rgba(60,25,110,.45)}
   body.skin-kuromi .res-row + .res-row{border-top-color:rgba(192,132,252,.6)}
@@ -1297,7 +1289,7 @@
   body.skin-kuromi .big-btn.ghost{background:linear-gradient(180deg,#fff,#f3e8ff);color:#5b21b6;box-shadow:0 4px 0 rgba(124,58,237,.45)}
   body.skin-kuromi .toast{background:rgba(36,16,51,.95);border-color:#ff8fab;color:#ffd9e8}
   body.skin-kuromi #seasonDecor .kuromi-decor svg{width:100%;height:auto}
-  body.skin-kuromi #auth{background:linear-gradient(180deg,#3b1d52,#170a24)}
+  body.skin-kuromi #auth{background:#2a1638}
   body.skin-kuromi .auth-card{background:linear-gradient(180deg,#fff7fa,#f3e8ff);border-color:#c084fc}
   body.skin-kuromi .auth-submit{background:linear-gradient(180deg,#7c3aed,#3b1d52);box-shadow:0 4px 0 rgba(20,8,35,.6)}
 
@@ -1311,7 +1303,7 @@
   .res-plus{position:relative}
   .res-plus::after{content:"";position:absolute;inset:-10px}
   .tool-btn:not(.trash-entry)::after{content:"";position:absolute;inset:-8px -2px}
-  .icon-btn{min-width:38px}
+  .icon-btn{min-width:33px}
   .shop-tab{min-height:42px}
   .buy-btn{min-height:42px}
   .task-claim{min-height:42px}
@@ -1322,7 +1314,7 @@
 
   /* ===== splash ===== */
   #splash{position:fixed;inset:0;height:100dvh;height:100lvh;z-index:220;display:grid;place-items:center;overflow:hidden;
-    background:radial-gradient(120% 70% at 50% -10%,#fffbe8 0%,rgba(255,251,232,0) 60%),linear-gradient(180deg,#ffe9c9 0%,#ffdfc4 34%,#cdeedd 72%,#a8e6c3 100%);
+    background:#ffdfc4;
     transition:opacity .45s ease}
   #splash.gone{opacity:0;pointer-events:none}
   .splash-inner{text-align:center;padding:20px;width:min(430px,94vw)}
@@ -1345,7 +1337,7 @@
   /* ===== auth ===== */
   #auth{position:fixed;inset:0;height:100dvh;height:100lvh;z-index:210;display:grid;place-items:center;overflow-y:auto;
     padding:16px 16px calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
-    background:radial-gradient(120% 70% at 50% -10%,#fffbe8 0%,rgba(255,251,232,0) 60%),linear-gradient(180deg,#ffe9c9 0%,#ffdfc4 34%,#cdeedd 72%,#a8e6c3 100%);
+    background:#ffdfc4;
     opacity:0;pointer-events:none;transition:opacity .4s ease}
   #auth.show{opacity:1;pointer-events:auto}
   #auth.hidden{display:none}
@@ -1467,10 +1459,6 @@
 </style>
 </head>
 <body>
-<div class="bg" aria-hidden="true">
-  <div class="counter"></div>
-</div>
-
 <main class="app">
   <header class="topbar">
     <button type="button" class="day-plaque" id="dayPlaque" aria-label="查看每日任务"><span class="day-dot" aria-hidden="true"></span><div class="d-label">day</div><div class="d-num num" id="dayNum">1</div></button>
@@ -1478,7 +1466,7 @@
       <div class="res-row stamina"><span class="res-ico">⚡</span><span class="res-val num" id="staminaVal">100</span><button class="res-plus" id="staminaPlus" aria-label="补充体力，去商店体力页">+</button></div>
       <div class="res-row gems" id="gemPill"><span class="res-ico">💎</span><span class="res-val num" id="gemVal">0</span><button class="res-plus" id="gemPlus" aria-label="钻石，去商店充值页">+</button></div>
     </div>
-    <button type="button" class="big-order" id="bigOrder" aria-label="大胃王限时订单"></button>
+    <button type="button" class="big-order show locked" id="bigOrder" aria-label="大胃王限时订单"><span class="bo-label">🔒限时单</span><span class="bo-sub" id="bigOrderTime">--:--后刷新</span></button>
     <button type="button" class="cloud-pill cloud-idle" id="cloudPill" aria-label="云同步：未登录" title="云同步（点一下立即同步）"><span class="cloud-ico">☁️</span><span class="cloud-label">未登录</span></button>
     <button class="activity-pill" id="activityBtn" aria-label="活动，每日签到在这里">🎉 活动<span class="db-dot"></span></button>
     <button class="shop-pill" id="shopBtn" aria-label="打开商店">🏪 商店</button>
@@ -1960,7 +1948,8 @@
     if (s.bigOrder) {
       var bo = s.bigOrder;
       if (!bo || !Array.isArray(bo.items) || !bo.items.length || typeof bo.expiresAt !== "number" || bo.expiresAt <= Date.now()) {
-        s.bigOrder = null; // expired while away: gone, no penalty
+        s.bigOrder = null; // expired while away: no penalty, slot locks
+        s.bigNextAt = Date.now() + bigRefreshWaitMs();
       } else {
         bo.items = normalizeOrderItems(bo);
         bo.submitted = normalizeSubmitted(bo, true);
@@ -1968,9 +1957,13 @@
         if (typeof bo.gems !== "number") bo.gems = 50;
       }
     } else s.bigOrder = null;
-    // 3.6: pending big-order offer + pacing (max 2 offers per calendar
-    // day, at least 45 minutes between offers)
+    // 3.8: pending big-order offer + refresh lock (a finished /
+    // declined / timed-out order locks the slot for a random 2-5
+    // minutes, then a new offer lights up in place; no daily cap)
     if (typeof s.bigNextAt !== "number" || !(s.bigNextAt >= 0)) s.bigNextAt = 0;
+    if (!s.bigOrder && !s.bigOffer && s.bigNextAt > Date.now() + 5 * 60 * 1000) {
+      s.bigNextAt = Date.now() + bigRefreshWaitMs(); // old 45-min cooldown save
+    }
     if (typeof s.bigOfferDate !== "string") s.bigOfferDate = "";
     if (typeof s.bigOfferCount !== "number" || s.bigOfferCount < 0) s.bigOfferCount = 0;
     if (s.bigOffer) {
@@ -2032,17 +2025,6 @@
     if (Array.isArray(s.orders)) s.orders.forEach(function (o) {
       delete o.bornAt; delete o.patienceTotal;
     });
-    // a "deliver the big order" challenge is impossible once today's 2
-    // offers are used up with none active/pending: swap for merge
-    if (s.tasks && Array.isArray(s.tasks.list) && s.tasks.day === s.day &&
-        !s.bigOrder && !s.bigOffer &&
-        s.bigOfferDate === todayStr() && (s.bigOfferCount || 0) >= 2) {
-      s.tasks.list.forEach(function (t) {
-        if (t.type === "challenge" && t.kind === "big" && !t.claimed && t.progress < t.target) {
-          t.kind = "merge"; t.target = 12; t.progress = 0;
-        }
-      });
-    }
     return s;
   }
   /* ---------- board rows unlock by day ---------- */
@@ -2136,34 +2118,135 @@
     });
   }
 
-  /* ---------- cloud account server (Supabase REST) ----------
-     Table public.game_saves(username PK, password_hash, save_data jsonb,
-     updated_at). The publishable key is the public client key; the
-     password itself never leaves the device — only a salted SHA-256
-     hash (username + app salt) is stored and compared. Local storage
-     stays the offline cache: every save() marks the cloud copy dirty
-     and a debounced upload follows; failures retry with backoff and
-     the topbar pill shows 已同步 / 同步中 / 离线.
-     Server-wins rule: save_data carries a _ts stamp and each session
-     remembers the server version it last synced (baseTs + content
-     fingerprint, persisted on the local account record). Every upload
-     first re-reads the server row; if the server copy changed since
-     that base (admin grant, another device), the server save is
-     pulled over the local one instead of being overwritten by it.
-     Refresh / re-login reconcile the same way, and a 20s poll plus
-     tab-visible check pick up server changes while playing. */
+  /* ---------- cloud account server (Supabase Auth + REST, 3.7) ----------
+     Login is Supabase Auth: the player still types username+password,
+     the client maps it to username@animal-canteen.local (non-ASCII
+     usernames map to u.<sha256-prefix>@animal-canteen.local) and sends
+     a derived long password (Ac1!<sha256>) so short game passwords
+     pass Auth length/complexity rules. game_saves rows carry user_id
+     (auth.users id, unique) and RLS only lets a signed-in user read /
+     insert / update their own row — the old anonymous read/write
+     channel on game_saves is gone. The mailbox table stays read-only
+     for clients (authenticated select of broadcast + own mail only,
+     enforced by RLS; admin writes via dashboard/service role).
+     Legacy migration: the 4 pre-Auth accounts keep username +
+     password_hash rows with user_id null. On next password login the
+     client first tries Auth login; if that fails it asks the
+     legacy_account_status RPC whether the old password matches, and
+     only then signs up the Auth user and calls claim_legacy_account,
+     which re-verifies the old hash server-side, binds user_id and
+     nulls password_hash. After binding, only the Auth JWT channel is
+     used. Remember-me stores the Auth refresh token (rotated on every
+     refresh); unmigrated remembered logins enter unbound and must log
+     in with the password once to bind. Local storage stays the offline
+     cache; server-wins reconcile (baseTs/baseFp) is unchanged.
+     Required server SQL (run BEFORE uploading 3.7; full text also in
+     the 3.7 handoff notes):
+       alter table public.game_saves add column if not exists user_id
+         uuid references auth.users(id);
+       create unique index if not exists game_saves_user_id_key
+         on public.game_saves(user_id) where user_id is not null;
+       alter table public.game_saves alter column password_hash
+         drop not null;
+       -- auto-confirm the fake .local emails (or disable
+       -- Authentication > Providers > Email > Confirm email)
+       create or replace function public.auto_confirm_game_user()
+       returns trigger language plpgsql security definer
+       set search_path = '' as $$ begin
+         if new.email like '%@animal-canteen.local' then
+           new.email_confirmed_at :=
+             coalesce(new.email_confirmed_at, now());
+         end if; return new; end $$;
+       drop trigger if exists auto_confirm_game_user on auth.users;
+       create trigger auto_confirm_game_user before insert
+         on auth.users for each row
+         execute function public.auto_confirm_game_user();
+       revoke all on function public.auto_confirm_game_user()
+         from public, anon, authenticated;
+       create or replace function public.legacy_account_status(
+         p_username text, p_password_hash text)
+       returns text language plpgsql security definer
+       set search_path = '' as $$ declare r record; begin
+         select user_id, password_hash into r from public.game_saves
+           where username = lower(p_username);
+         if not found then return 'none'; end if;
+         if r.user_id is not null then return 'claimed'; end if;
+         if r.password_hash is not null
+            and r.password_hash = p_password_hash then
+           return 'match'; end if;
+         perform pg_sleep(0.3); return 'mismatch'; end $$;
+       create or replace function public.claim_legacy_account(
+         p_username text, p_password_hash text)
+       returns table(username text, save_data jsonb,
+                     updated_at timestamptz)
+       language plpgsql security definer set search_path = '' as $$
+       begin
+         if auth.uid() is null then return; end if;
+         if coalesce(auth.jwt()->'user_metadata'->>'username','')
+            <> lower(p_username) then return; end if;
+         return query update public.game_saves g
+           set user_id = auth.uid(), password_hash = null
+           where g.username = lower(p_username)
+             and g.user_id is null
+             and g.password_hash = p_password_hash
+           returning g.username, g.save_data, g.updated_at;
+       end $$;
+       revoke all on function
+         public.legacy_account_status(text,text) from public;
+       grant execute on function
+         public.legacy_account_status(text,text)
+         to anon, authenticated;
+       revoke all on function
+         public.claim_legacy_account(text,text) from public;
+       grant execute on function
+         public.claim_legacy_account(text,text) to authenticated;
+       -- drop every old policy on both tables, then lock down
+       do $$ declare pol record; begin
+         for pol in select policyname, tablename from pg_policies
+           where schemaname='public'
+             and tablename in ('game_saves','game_mails') loop
+           execute format('drop policy if exists %I on public.%I',
+                          pol.policyname, pol.tablename);
+         end loop; end $$;
+       alter table public.game_saves enable row level security;
+       revoke all on public.game_saves from anon;
+       grant select, insert, update on public.game_saves
+         to authenticated;
+       create policy game_saves_select_own on public.game_saves
+         for select to authenticated using (auth.uid() = user_id);
+       create policy game_saves_insert_own on public.game_saves
+         for insert to authenticated with check (
+           auth.uid() = user_id and username =
+           coalesce(auth.jwt()->'user_metadata'->>'username',''));
+       create policy game_saves_update_own on public.game_saves
+         for update to authenticated using (auth.uid() = user_id)
+         with check (auth.uid() = user_id and username =
+           coalesce(auth.jwt()->'user_metadata'->>'username',''));
+       alter table public.game_mails enable row level security;
+       revoke all on public.game_mails from anon;
+       revoke insert, update, delete on public.game_mails
+         from authenticated;
+       grant select on public.game_mails to authenticated;
+       create policy game_mails_read_own on public.game_mails
+         for select to authenticated using (
+           target is null or target = 'all' or target =
+           coalesce(auth.jwt()->'user_metadata'->>'username',''));
+     After all legacy accounts have bound once, password_hash can be
+     dropped: alter table public.game_saves drop column password_hash;
+  */
   var CLOUD_URL = "https://rbenfaykuxukjcojbves.supabase.co";
   var CLOUD_KEY = "sb_publishable_QG_m-MC7DZ3dTLMJaai-Dw_zuS0H6p6";
-  var cloudSession = null; // { key, hash, registered, conflict, baseTs, baseFp, lastSentFp, localTsAtEnter }
+  var cloudSession = null; // { key, displayName, userId, accessToken, refreshToken, expiresAt, remember, registered(bound row), conflict, authExpired, baseTs, baseFp, lastSentFp, localTsAtEnter }
   var cloudDirty = false, cloudDirtySince = 0, cloudSyncing = false, cloudTimer = 0;
   var cloudStatus = "idle"; // idle | unbound | syncing | synced | offline | conflict
   var cloudLastSyncAt = 0, saveCounter = 0, enteredAt = 0, enteredSaveCounter = 0;
-  /* in-game mailbox (3.3): admin mails live in Supabase table
-     game_mails(id, title, body, gems, stamina, target, created_at,
-     expires_at). target empty/'all' = every player, otherwise the
-     lowercase username it is addressed to (定向补发). gems/stamina
-     > 0 makes it a reward mail. If the table does not exist yet (or
-     the network is down) the mailbox simply shows 暂无邮件. */
+  /* in-game mailbox (3.3, read-only + RLS in 3.7): admin mails live in
+     Supabase table game_mails(id, title, body, gems, stamina, target,
+     created_at, expires_at). target empty/'all' = every player,
+     otherwise the lowercase username it is addressed to (定向补发).
+     gems/stamina > 0 makes it a reward mail. Fetched with the Auth JWT
+     only, so RLS returns broadcast + own mail; unbound/offline sessions
+     simply show 暂无邮件. */
   var mailCache = [], mailLoaded = false, mailFetching = false, mailFetchedAt = 0;
   function cloudStatusText() {
     if (cloudStatus === "synced")
@@ -2172,7 +2255,7 @@
     if (cloudStatus === "syncing") return "☁️ 云同步：同步中…";
     if (cloudStatus === "conflict") return "☁️ 云同步：账号在服务器上已被占用，进度先存本机";
     if (cloudStatus === "offline") return "📴 云同步：离线中，进度先存本机，连上网自动上传";
-    if (cloudStatus === "unbound") return "☁️ 云同步：老账号还没绑定服务器，退出后用密码登录一次即可绑定上传";
+    if (cloudStatus === "unbound") return "☁️ 云同步：还没连接云账号，退出后用密码登录一次即可绑定同步";
     return "☁️ 云同步：未登录";
   }
   function setCloudStatus(s) {
@@ -2181,7 +2264,7 @@
     if (pill) {
       var label = s === "synced" ? "已同步" : s === "syncing" ? "同步中" :
         s === "conflict" ? "冲突" : s === "offline" ? "离线" :
-        s === "unbound" ? "未绑定" : "未登录";
+        s === "unbound" ? "待登录" : "未登录";
       var html = '<span class="cloud-ico">' + (s === "offline" ? "📴" : "☁️") +
         '</span><span class="cloud-label">' + label + "</span>";
       if (pill.innerHTML !== html) pill.innerHTML = html;
@@ -2194,7 +2277,7 @@
   }
   function cloudFetch(path, opts) {
     opts = opts || {};
-    var headers = { "apikey": CLOUD_KEY, "Authorization": "Bearer " + CLOUD_KEY };
+    var headers = { "apikey": CLOUD_KEY, "Authorization": "Bearer " + (opts.token || CLOUD_KEY) };
     if (opts.body) headers["Content-Type"] = "application/json";
     if (opts.prefer) headers["Prefer"] = opts.prefer;
     var ctl = (typeof AbortController !== "undefined") ? new AbortController() : null;
@@ -2212,33 +2295,147 @@
       });
     }, function (err) { if (killer) clearTimeout(killer); throw err; });
   }
-  function cloudGetRow(key) {
-    return cloudFetch("/rest/v1/game_saves?username=eq." + encodeURIComponent(key) +
-      "&select=username,password_hash,save_data,updated_at");
+  function sha256Hex(material) {
+    if (window.crypto && crypto.subtle && crypto.subtle.digest && window.TextEncoder) {
+      return crypto.subtle.digest("SHA-256", new TextEncoder().encode(material)).then(function (buf) {
+        var hex = "", bytes = new Uint8Array(buf);
+        for (var i = 0; i < bytes.length; i++) hex += ("0" + bytes[i].toString(16)).slice(-2);
+        return hex;
+      }).catch(function () { return sha256HexFallback(material); });
+    }
+    return Promise.resolve(sha256HexFallback(material));
   }
-  function cloudInsertRow(key, hash, saveData) {
+  function sha256HexFallback(material) {
+    var out = "";
+    for (var i = 0; out.length < 64; i++) out += hashPassword(material, "sha-fallback::" + i);
+    return out.slice(0, 64);
+  }
+  // username -> Auth email; plain ASCII usernames stay literal
+  // (aix00026@animal-canteen.local), others hash-map deterministically
+  function authEmailFor(key) {
+    if (/^[a-z0-9._-]+$/.test(key) && key.length <= 60)
+      return Promise.resolve(key + "@animal-canteen.local");
+    return sha256Hex("animal-canteen-auth-email::" + key).then(function (h) {
+      return "u." + h.slice(0, 48) + "@animal-canteen.local";
+    });
+  }
+  // derived Auth password: always long + mixed-class, so a 4-char game
+  // password still passes Supabase Auth rules; player types the original
+  function authPasswordFor(key, pass) {
+    return sha256Hex("animal-canteen-auth-pass::" + key + "::" + pass)
+      .then(function (h) { return "Ac1!" + h; });
+  }
+  function authRequest(path, body, token) {
+    return cloudFetch(path, { method: "POST", body: body || {}, token: token });
+  }
+  function parseAuthSession(data) {
+    if (!data || !data.access_token || !data.user || !data.user.id) return null;
+    return { accessToken: data.access_token,
+      refreshToken: data.refresh_token || "",
+      expiresAt: data.expires_at ? data.expires_at * 1000
+        : Date.now() + ((data.expires_in || 3600) * 1000),
+      userId: data.user.id };
+  }
+  function makeCloudSession(name, auth, registered, remember) {
+    return { key: name.toLowerCase(), displayName: name,
+      userId: auth ? auth.userId || "" : "",
+      accessToken: auth ? auth.accessToken || "" : "",
+      refreshToken: auth ? auth.refreshToken || "" : "",
+      expiresAt: auth ? auth.expiresAt || 0 : 0,
+      remember: !!remember, registered: !!registered,
+      conflict: false, authExpired: false, refreshing: null,
+      expiredToasted: false,
+      baseTs: 0, baseFp: "", lastSentFp: "", localTsAtEnter: 0 };
+  }
+  function persistAuthSession(session) {
+    // refresh tokens rotate: always keep the newest one for remember-me
+    if (!session.remember || !session.refreshToken) return;
+    if (cloudSession !== session) return; // logged out / superseded
+    try {
+      localStorage.setItem(SESSION_KEY, JSON.stringify({
+        name: session.displayName, refreshToken: session.refreshToken,
+        userId: session.userId }));
+    } catch (e) {}
+  }
+  function ensureAuthToken(session) {
+    if (!session || (!session.accessToken && !session.refreshToken))
+      return Promise.resolve(false);
+    if (session.accessToken && session.expiresAt > Date.now() + 60000)
+      return Promise.resolve(true);
+    if (session.refreshing) return session.refreshing;
+    if (!session.refreshToken) { session.authExpired = true; return Promise.resolve(false); }
+    session.refreshing = authRequest("/auth/v1/token?grant_type=refresh_token",
+      { refresh_token: session.refreshToken }).then(function (res) {
+      session.refreshing = null;
+      var auth = parseAuthSession(res.data);
+      if (!res.ok || !auth) { session.authExpired = true; return false; }
+      session.accessToken = auth.accessToken;
+      if (auth.refreshToken) session.refreshToken = auth.refreshToken;
+      session.expiresAt = auth.expiresAt;
+      if (auth.userId) session.userId = auth.userId;
+      session.authExpired = false;
+      persistAuthSession(session);
+      return true;
+    }).catch(function () { session.refreshing = null; return false; });
+    return session.refreshing;
+  }
+  function withAuthToken(session, fn) {
+    return ensureAuthToken(session).then(function (ok) {
+      if (!ok) { var e = new Error("no auth token"); e.noAuth = true; throw e; }
+      return fn(session.accessToken);
+    });
+  }
+  // own row only: RLS (auth.uid() = user_id) enforces it server-side
+  function cloudGetRow(session) {
+    return withAuthToken(session, function (token) {
+      return cloudFetch("/rest/v1/game_saves?user_id=eq." +
+        encodeURIComponent(session.userId) +
+        "&select=username,user_id,save_data,updated_at", { token: token });
+    });
+  }
+  function cloudInsertRow(session, saveData) {
     var ts = Date.now(), data = null;
     if (saveData) {
       data = JSON.parse(JSON.stringify(saveData));
       data._ts = ts;
     }
-    return cloudFetch("/rest/v1/game_saves", { method: "POST", prefer: "return=minimal",
-      body: { username: key, password_hash: hash, save_data: data,
-        updated_at: new Date(ts).toISOString() } }).then(function (res) {
+    return withAuthToken(session, function (token) {
+      return cloudFetch("/rest/v1/game_saves",
+        { method: "POST", prefer: "return=minimal", token: token,
+          body: { username: session.key, user_id: session.userId,
+            save_data: data, updated_at: new Date(ts).toISOString() } });
+    }).then(function (res) {
       res.sentTs = ts;
       res.sentFp = data ? cloudSaveFp(data) : "";
       return res;
     });
   }
-  function cloudPatchSave(key, saveData, keepalive) {
+  function cloudPatchSave(session, saveData) {
     var ts = Date.now();
     saveData._ts = ts;
-    return cloudFetch("/rest/v1/game_saves?username=eq." + encodeURIComponent(key) + "&select=username",
-      { method: "PATCH", prefer: "return=representation", keepalive: !!keepalive,
-        body: { save_data: saveData, updated_at: new Date(ts).toISOString() } }).then(function (res) {
+    return withAuthToken(session, function (token) {
+      return cloudFetch("/rest/v1/game_saves?user_id=eq." +
+        encodeURIComponent(session.userId) + "&select=username,user_id",
+        { method: "PATCH", prefer: "return=representation", token: token,
+          body: { save_data: saveData,
+            updated_at: new Date(ts).toISOString() } });
+    }).then(function (res) {
       res.sentTs = ts;
       res.sentFp = cloudSaveFp(saveData);
       return res;
+    });
+  }
+  // legacy (pre-Auth) account check + claim via security-definer RPCs:
+  // the old password hash is never readable by clients any more
+  function legacyAccountStatus(key, hash) {
+    return cloudFetch("/rest/v1/rpc/legacy_account_status",
+      { method: "POST", body: { p_username: key, p_password_hash: hash } });
+  }
+  function claimLegacyAccount(session, hash) {
+    return withAuthToken(session, function (token) {
+      return cloudFetch("/rest/v1/rpc/claim_legacy_account",
+        { method: "POST", token: token,
+          body: { p_username: session.key, p_password_hash: hash } });
     });
   }
   function cloudHashFor(key, pass) {
@@ -2251,12 +2448,6 @@
       }).catch(function () { return "fnv:" + hashPassword(pass, "cloud::" + key); });
     }
     return Promise.resolve("fnv:" + hashPassword(pass, "cloud::" + key));
-  }
-  function cloudHashMatches(stored, key, pass) {
-    if (!stored) return Promise.resolve(false);
-    if (stored.indexOf("fnv:") === 0)
-      return Promise.resolve(stored === "fnv:" + hashPassword(pass, "cloud::" + key));
-    return cloudHashFor(key, pass).then(function (h) { return h === stored; });
   }
   function validCloudSave(s) {
     return !!(s && typeof s === "object" && Array.isArray(s.board) &&
@@ -2370,7 +2561,7 @@
   }
   // keep a local account record so offline login keeps working; the
   // cloud hash + registered flag ride along for auto-login sync
-  function ensureLocalAccount(name, pass, cloudHash, registered) {
+  function ensureLocalAccount(name, pass, authUserId, registered) {
     var accounts = loadAccounts(), key = name.toLowerCase(), acct = accounts[key];
     if (!acct) {
       var salt = Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
@@ -2379,7 +2570,10 @@
     } else if (pass && acct.hash !== hashPassword(pass, acct.salt)) {
       acct.hash = hashPassword(pass, acct.salt); // cloud-verified password wins
     }
-    if (cloudHash) acct.cloudHash = cloudHash;
+    if (authUserId) {
+      acct.authUserId = authUserId;
+      delete acct.cloudHash; // bound: legacy hash no longer kept on device
+    }
     if (typeof registered === "boolean") acct.cloudRegistered = registered;
     saveAccounts(accounts);
     return acct;
@@ -2390,13 +2584,21 @@
     var accounts = loadAccounts(), acct = accounts[cloudSession.key];
     if (acct) {
       acct.cloudRegistered = true;
-      acct.cloudHash = cloudSession.hash;
+      if (cloudSession.userId) acct.authUserId = cloudSession.userId;
+      delete acct.cloudHash;
       saveAccounts(accounts);
     }
   }
   function scheduleCloudSync(delay) {
     if (!cloudSession) return;
     if (cloudSession.conflict) { setCloudStatus("conflict"); return; }
+    if (!cloudSession.registered ||
+        (!cloudSession.accessToken && !cloudSession.refreshToken) ||
+        cloudSession.authExpired) {
+      cloudDirty = true; // progress is safe locally; sync after re-login
+      setCloudStatus("unbound");
+      return;
+    }
     if (!cloudDirty) cloudDirtySince = Date.now();
     cloudDirty = true;
     setCloudStatus(navigator.onLine === false ? "offline" : "syncing");
@@ -2409,6 +2611,12 @@
   function cloudSyncNow() {
     if (!cloudSession || cloudSyncing || !cloudDirty) return Promise.resolve(false);
     if (cloudSession.conflict) { setCloudStatus("conflict"); return Promise.resolve(false); }
+    if (!cloudSession.registered ||
+        (!cloudSession.accessToken && !cloudSession.refreshToken) ||
+        cloudSession.authExpired) {
+      setCloudStatus("unbound");
+      return Promise.resolve(false);
+    }
     if (navigator.onLine === false) { setCloudStatus("offline"); return Promise.resolve(false); }
     cloudSyncing = true;
     cloudDirty = false;
@@ -2433,6 +2641,9 @@
         cloudLastSyncAt = Date.now();
         if (!session.conflict) setCloudStatus("synced");
         if (cloudDirty && !session.conflict) scheduleCloudSync(800);
+      } else if (session.authExpired) {
+        cloudDirty = true;
+        setCloudStatus("unbound"); // re-login with password to resume sync
       } else {
         if (!cloudDirty) cloudDirtySince = Date.now();
         cloudDirty = true;
@@ -2444,13 +2655,13 @@
     }
     function httpFail(res) { var e = new Error("cloud http " + res.status); e.http = true; throw e; }
     function uploadSnapshot() {
-      return cloudPatchSave(session.key, snapshot).then(function (res) {
+      return cloudPatchSave(session, snapshot).then(function (res) {
         if (res.ok && Array.isArray(res.data) && res.data.length) {
           persistCloudBase(session, res.sentTs, res.sentFp);
           return true;
         }
-        if (res.ok) // row vanished server-side: re-create it
-          return cloudInsertRow(session.key, session.hash, snapshot)
+        if (res.ok) // row vanished server-side: re-create it (own user_id)
+          return cloudInsertRow(session, snapshot)
             .then(function (ins) {
               if (ins.ok) persistCloudBase(session, ins.sentTs, ins.sentFp);
               return ins.ok;
@@ -2458,72 +2669,34 @@
         httpFail(res);
       });
     }
-    // "pull-applied" | "deferred" | "stale" when the server copy wins,
-    // null when it is unchanged since our last sync and uploading the
-    // local snapshot is safe
-    function pullIfServerNewer(row) {
-      if (!decidePull(row, session)) {
-        if (row && validCloudSave(row.save_data) && session.baseFp &&
-            cloudSaveFp(row.save_data) === session.baseFp)
-          persistCloudBase(session,
-            Math.max(session.baseTs || 0, cloudServerVersion(row)), session.baseFp);
-        return null;
-      }
-      var applied = applyServerSave(row, session);
-      return applied === "applied" ? "pull-applied" : applied;
-    }
-    var work;
-    if (session.registered) {
-      // read the server row BEFORE uploading: if it changed since our
-      // last sync (admin grant, another device), pull it over the
-      // local save instead of overwriting it with the older local one
-      work = cloudGetRow(session.key).then(function (res) {
-        if (!res.ok) httpFail(res);
-        var row = res.data && res.data[0];
-        if (!row)
-          return cloudInsertRow(session.key, session.hash, snapshot)
-            .then(function (ins) {
-              if (ins.ok) persistCloudBase(session, ins.sentTs, ins.sentFp);
-              return ins.ok;
-            });
-        if (row.password_hash !== session.hash) {
-          session.conflict = true;
-          setCloudStatus("conflict");
-          return true; // stop retrying; local play continues
-        }
-        var pulled = pullIfServerNewer(row);
-        if (pulled === "pull-applied" || pulled === "stale") return true;
-        if (pulled === "deferred") return "deferred";
-        return uploadSnapshot();
-      });
-    } else {
-      // first upload for an offline-registered / old local account:
-      // insert-only, so we never overwrite somebody else's account
-      work = cloudInsertRow(session.key, session.hash, snapshot).then(function (res) {
-        if (res.ok) {
-          markCloudRegistered();
-          persistCloudBase(session, res.sentTs, res.sentFp);
-          return true;
-        }
-        if (res.status === 409) {
-          return cloudGetRow(session.key).then(function (got) {
-            var row = got.ok && got.data && got.data[0];
-            if (row && row.password_hash === session.hash) {
-              markCloudRegistered();
-              var pulled = pullIfServerNewer(row);
-              if (pulled === "pull-applied" || pulled === "stale") return true;
-              if (pulled === "deferred") return "deferred";
-              return uploadSnapshot();
-            }
-            session.conflict = true;
-            setCloudStatus("conflict");
-            toast("⚠️ 这个账号在服务器上已被占用，进度先存本机");
-            return true; // stop retrying; local play continues
+    // read the own server row BEFORE uploading: if it changed since our
+    // last sync (admin grant, another device), pull it over the local
+    // save instead of overwriting it with the older local one
+    var work = cloudGetRow(session).then(function (res) {
+      if (!res.ok) httpFail(res);
+      var row = res.data && res.data[0];
+      if (!row)
+        return cloudInsertRow(session, snapshot)
+          .then(function (ins) {
+            if (ins.ok) persistCloudBase(session, ins.sentTs, ins.sentFp);
+            return ins.ok;
           });
-        }
-        httpFail(res);
-      });
-    }
+      if (row.username !== session.key) {
+        session.conflict = true;
+        setCloudStatus("conflict");
+        return true; // stop retrying; local play continues
+      }
+      if (decidePull(row, session)) {
+        var applied = applyServerSave(row, session);
+        if (applied === "applied" || applied === "stale") return true;
+        return "deferred";
+      }
+      if (validCloudSave(row.save_data) && session.baseFp &&
+          cloudSaveFp(row.save_data) === session.baseFp)
+        persistCloudBase(session,
+          Math.max(session.baseTs || 0, cloudServerVersion(row)), session.baseFp);
+      return uploadSnapshot();
+    });
     return work.then(function (ok) {
       if (ok === "deferred") return done(false, false, true);
       return done(!!ok, false);
@@ -2542,13 +2715,18 @@
   // enterGame's save() had just bumped to now, so it never pulled.)
   function cloudReconcile() {
     if (!cloudSession || cloudSession.conflict) return;
+    if (!cloudSession.registered ||
+        (!cloudSession.accessToken && !cloudSession.refreshToken)) {
+      setCloudStatus("unbound");
+      return;
+    }
     var session = cloudSession;
-    cloudGetRow(session.key).then(function (res) {
+    cloudGetRow(session).then(function (res) {
       if (cloudSession !== session || !currentUser) return;
       if (!res.ok) { scheduleCloudSync(400); return; }
       var row = res.data && res.data[0];
-      if (!row) { session.registered = false; scheduleCloudSync(400); return; }
-      if (row.password_hash !== session.hash) {
+      if (!row) { scheduleCloudSync(400); return; } // sync re-creates the row
+      if (row.username !== session.key) {
         session.conflict = true;
         setCloudStatus("conflict");
         return;
@@ -2564,31 +2742,39 @@
             Math.max(session.baseTs || 0, cloudServerVersion(row)), session.baseFp);
         scheduleCloudSync(600); // server unchanged: upload local / offline progress
       }
-    }).catch(function () { if (cloudSession === session) scheduleCloudSync(400); });
+    }).catch(function () {
+      if (cloudSession !== session) return;
+      if (session.authExpired) {
+        setCloudStatus("unbound");
+        if (!session.expiredToasted) {
+          session.expiredToasted = true;
+          toast("☁️ 云登录已过期，退出后用密码重新登录即可继续同步，进度已存本机");
+        }
+      } else scheduleCloudSync(400);
+    });
   }
   // while playing: notice server-side changes (admin grant, another
   // device) without waiting for a refresh or the next local save
   function cloudCheckNow(force) {
-    if (!cloudSession || cloudSession.conflict || !cloudSession.registered || !currentUser) return;
+    if (!cloudSession || cloudSession.conflict || !cloudSession.registered ||
+        !currentUser || cloudSession.authExpired) return;
     if (cloudSyncing || navigator.onLine === false) return;
     if (!force && document.visibilityState === "hidden") return;
     if (cloudDirty) { cloudSyncNow(); return; }
     var session = cloudSession;
-    cloudGetRow(session.key).then(function (res) {
+    cloudGetRow(session).then(function (res) {
       if (cloudSession !== session || !currentUser || !res.ok) return;
       var row = res.data && res.data[0];
-      if (!row) return;
-      if (row.password_hash !== session.hash) {
-        session.conflict = true;
-        setCloudStatus("conflict");
-        return;
-      }
+      if (!row || row.username !== session.key) return;
       if (decidePull(row, session)) applyServerSave(row, session);
       else if (validCloudSave(row.save_data) && session.baseFp &&
           cloudSaveFp(row.save_data) === session.baseFp)
         persistCloudBase(session,
           Math.max(session.baseTs || 0, cloudServerVersion(row)), session.baseFp);
-    }).catch(function () {});
+    }).catch(function () {
+      if (cloudSession === session && session.authExpired)
+        setCloudStatus("unbound");
+    });
   }
   setInterval(function () { cloudCheckNow(false); }, 20000);
   setInterval(function () { if (currentUser) fetchMails(false); }, 60000);
@@ -3223,9 +3409,20 @@
       day: day // expiresAt is set when the offer is accepted
     };
   }
-  var BIG_OFFER_COOLDOWN_MS = 45 * 60 * 1000; // at least 45 min between offers
-  var BIG_OFFER_MAX_PER_DAY = 2;              // and at most 2 offers a day
   var BIG_ORDER_MS = 10 * 60 * 1000;          // 10 min to deliver once accepted
+  // 3.8: after an order is finished / declined / timed out, the slot
+  // stays grey-locked for a random 2-5 minutes, then a new offer
+  // lights up in the same place. No daily cap, no popup.
+  function bigRefreshWaitMs() { return (2 + Math.random() * 3) * 60 * 1000; }
+  function lockBigOrder() {
+    var wait = bigRefreshWaitMs();
+    state.bigNextAt = Date.now() + wait;
+    return wait;
+  }
+  function fmtBigWait(ms) {
+    var sec = Math.max(0, Math.ceil(ms / 1000));
+    return Math.floor(sec / 60) + "分" + String(sec % 60).padStart(2, "0") + "秒";
+  }
   function bigOffersToday() {
     return state.bigOfferDate === todayStr() ? (state.bigOfferCount || 0) : 0;
   }
@@ -3242,29 +3439,14 @@
         '<div class="w-name">' + info[1] + '</div><div class="w-lv">' + it.lv + '级</div></div>';
     }).join("") + '</div>';
   }
-  // 3.6: the big order arrives as a popup offer. Accepting starts the
-  // 10-minute countdown and shows the topbar badge; declining (or
-  // finishing / letting it expire) starts the 45-minute cooldown.
-  // Nothing is inserted into the layout flow, so the board never moves.
-  var bigSpawnRetry = 0;
+  // 3.8: a new big order never pops up and never moves anything: the
+  // permanent topbar slot simply lights up as a fresh offer. Tapping
+  // the slot shows the detail / accept panel.
   function maybeSpawnBigOrder(force) {
     ensureFeatures(state);
     if (!currentUser) return false;
     if (state.bigOrder || state.bigOffer) return false;
-    if ($("overlay").classList.contains("show") || busy || (drag && drag.active) ||
-        document.visibilityState === "hidden") {
-      // never pop over another panel / mid-drag: retry shortly
-      if (!force && !bigSpawnRetry) {
-        bigSpawnRetry = setTimeout(function () {
-          bigSpawnRetry = 0; maybeSpawnBigOrder(false);
-        }, 4000);
-      }
-      return false;
-    }
-    if (!force) {
-      if (Date.now() < (state.bigNextAt || 0)) return false;
-      if (bigOffersToday() >= BIG_OFFER_MAX_PER_DAY) return false;
-    }
+    if (!force && Date.now() < (state.bigNextAt || 0)) return false;
     state.bigOffer = makeBigOrder();
     state.bigOrderDay = state.day;
     if (!force) {
@@ -3272,8 +3454,11 @@
       state.bigOfferDate = todayStr();
     }
     save(); renderAll();
-    openBigOfferModal();
-    sfx("day"); vibrate([40, 60, 40]);
+    if (document.visibilityState !== "hidden" &&
+        !$("overlay").classList.contains("show")) {
+      toast("🍖 新限时大单刷新啦！点顶栏限时单查看接单");
+      sfx("day"); vibrate([40, 60, 40]);
+    }
     return true;
   }
   function openBigOfferModal() {
@@ -3286,8 +3471,8 @@
       '<div class="bo-cust">大胃王' + cust.name + '饿啦，想吃这些！</div></div>' +
       bigWantsHTML(offer) +
       '<div class="bo-reward-line">交齐奖励 💎' + offer.gems + '</div>' +
-      '<div class="bo-hint">接受后开始 10 分钟倒计时，把食材拖到顶栏 🍖 徽标上提交。<br>' +
-      '每天最多 2 次、间隔至少 45 分钟；点弹窗外可以稍后再决定，徽标会留着。</div>' +
+      '<div class="bo-hint">接受后开始 10 分钟倒计时，把食材拖到顶栏限时单上提交。<br>' +
+      '先不要的话限时单会变灰锁住，2-5 分钟后刷新新单；点弹窗外可以稍后再决定。</div>' +
       '<div class="close-row"><button class="big-btn ghost" id="boDecline">先不要</button>' +
       '<button class="big-btn green" id="boAccept">接受订单</button></div>');
     $("boAccept").addEventListener("click", acceptBigOffer);
@@ -3302,15 +3487,15 @@
     bo.day = state.day;
     state.bigOrder = bo;
     closeModal(); save(); renderAll();
-    toast("🍖 已接受大单！10 分钟内把食材拖到顶栏徽标上提交");
+    toast("🍖 已接受大单！10 分钟内把食材拖到顶栏限时单上提交");
     sfx("pop"); vibrate([30, 40, 30]);
   }
   function declineBigOffer() {
     if (!state.bigOffer) { closeModal(); return; }
     state.bigOffer = null;
-    state.bigNextAt = Date.now() + BIG_OFFER_COOLDOWN_MS;
+    var wait = lockBigOrder();
     closeModal(); save(); renderAll();
-    toast("好的，下一次大单至少 45 分钟后再来");
+    toast("🔒 限时单已锁住，" + fmtBigWait(wait) + "后刷新新单");
     sfx("click");
   }
   function openBigDetailModal() {
@@ -3328,7 +3513,7 @@
       bigWantsHTML(bo) +
       '<div class="bo-reward-line">交齐奖励 💎' + bo.gems + '</div>' +
       '<div class="bo-hint">剩余 <b id="bigDetailTime">' + fmtBigTime(sec) + '</b> · 还差 ' +
-      (m.items.length - m.got) + ' 样<br>把食材拖到顶栏 🍖 徽标上提交，或先选中食材再点徽标。</div>' +
+      (m.items.length - m.got) + ' 样<br>把食材拖到顶栏限时单上提交，或先选中食材再点限时单。</div>' +
       '<div class="close-row">' +
       (selFits ? '<button class="big-btn green" id="boSubmitSel">提交选中的' +
         chainItem(selCell.chain, selCell.lv)[1] + '</button>' : '') +
@@ -3363,11 +3548,12 @@
     floater(x, (rect ? rect.top : 130), "🍖大单 +💎" + bo.gems, "#e0459b");
     gainAffection(bo.customer, rect);
     state.bigOrder = null;
-    state.bigNextAt = Date.now() + BIG_OFFER_COOLDOWN_MS;
+    var wait = lockBigOrder();
     if ($("boDetailMark")) closeModal();
     sfx("gem"); vibrate([40, 60, 40, 60, 80]);
     if (!advanceDayIfQuotaMet(false)) {
-      toast("🎉 大胃王订单完成！" + cust.name + "吃得超满足 💎+" + bo.gems);
+      toast("🎉 大胃王订单完成！" + cust.name + "吃得超满足 💎+" + bo.gems +
+        " · 🔒 " + fmtBigWait(wait) + "后刷新新单");
     }
     save(); renderAll();
   }
@@ -3388,29 +3574,32 @@
     return true;
   }
   setInterval(function () {
-    if (document.visibilityState === "hidden") return;
-    if (!state.bigOrder || !currentUser) return;
-    var left = state.bigOrder.expiresAt - Date.now();
-    if (left <= 0) {
-      state.bigOrder = null;
-      state.bigNextAt = Date.now() + BIG_OFFER_COOLDOWN_MS;
-      if ($("boDetailMark")) closeModal();
-      save(); renderAll();
-      toast("🍖 大胃王等太久先走啦，这次不扣任何东西");
+    if (document.visibilityState === "hidden" || !currentUser) return;
+    if (state.bigOrder) {
+      var left = state.bigOrder.expiresAt - Date.now();
+      if (left <= 0) {
+        state.bigOrder = null;
+        var wait = lockBigOrder();
+        if ($("boDetailMark")) closeModal();
+        save(); renderAll();
+        toast("🍖 大胃王等太久先走啦，不扣任何东西 · 🔒 " +
+          fmtBigWait(wait) + "后刷新新单");
+        return;
+      }
+      var sec = Math.ceil(left / 1000);
+      var el = $("bigOrderTime");
+      if (el) el.textContent = fmtBigTime(sec);
+      var det = $("bigDetailTime");
+      if (det) det.textContent = fmtBigTime(sec);
       return;
     }
-    var sec = Math.ceil(left / 1000);
-    var el = $("bigOrderTime");
-    if (el) el.textContent = fmtBigTime(sec);
-    var det = $("bigDetailTime");
-    if (det) det.textContent = fmtBigTime(sec);
+    if (state.bigOffer) return; // fresh offer lit in place, waiting for a tap
+    // grey-locked: count down to the next refresh, then light up in place
+    var leftNext = (state.bigNextAt || 0) - Date.now();
+    if (leftNext <= 0) { maybeSpawnBigOrder(false); return; }
+    var lockEl = $("bigOrderTime");
+    if (lockEl) lockEl.textContent = fmtBigTime(Math.ceil(leftNext / 1000)) + "后刷新";
   }, 1000);
-  // pacing check: offer the next big order once the 45-minute cooldown
-  // has passed (still capped at 2 offers per calendar day)
-  setInterval(function () {
-    if (document.visibilityState === "hidden" || !currentUser) return;
-    maybeSpawnBigOrder(false);
-  }, 30000);
 
   /* ---------- render ---------- */
   var lastShownNums = {};
@@ -3675,22 +3864,35 @@
     var el = $("bigOrder");
     if (!el) return;
     var bo = state.bigOrder, offer = state.bigOffer;
-    document.body.classList.toggle("big-badge-on", !!(bo || offer));
-    if (!bo && !offer) { el.className = "big-order"; el.innerHTML = ""; return; }
-    if (!bo) {
+    if (!bo && offer) {
       el.className = "big-order show offer";
       el.setAttribute("aria-label", "有新的大胃王限时大单，点开查看并决定接不接");
-      el.innerHTML = "🍖 新大单";
+      el.innerHTML = '<span class="bo-label">🍖新限时单</span>' +
+        '<span class="bo-sub">点开接单</span>';
       return;
     }
-    var cust = customerOf(bo);
-    var m = matchOrder(bo);
-    var sec = Math.ceil(Math.max(0, bo.expiresAt - Date.now()) / 1000);
-    el.className = "big-order show";
-    el.setAttribute("aria-label", "大胃王" + cust.name + "的限时订单，还差 " +
-      (m.items.length - m.got) + " 样，剩余 " + fmtBigTime(sec) +
-      "，奖励 " + bo.gems + " 钻石，把物品拖到这里提交，点开看详情");
-    el.innerHTML = '🍖 <span class="bo-time" id="bigOrderTime">' + fmtBigTime(sec) + '</span>';
+    if (bo) {
+      var cust = customerOf(bo);
+      var m = matchOrder(bo);
+      var sec = Math.ceil(Math.max(0, bo.expiresAt - Date.now()) / 1000);
+      el.className = "big-order show";
+      el.setAttribute("aria-label", "大胃王" + cust.name + "的限时订单，还差 " +
+        (m.items.length - m.got) + " 样，剩余 " + fmtBigTime(sec) +
+        "，奖励 " + bo.gems + " 钻石，把物品拖到这里提交，点开看详情");
+      el.innerHTML = '<span class="bo-label">🍖限时单</span>' +
+        '<span class="bo-sub bo-time" id="bigOrderTime">' + fmtBigTime(sec) + '</span>';
+      return;
+    }
+    // grey-locked until the next refresh (2-5 min after the last order)
+    var leftNext = Math.max(0, (state.bigNextAt || 0) - Date.now());
+    var lockSec = Math.ceil(leftNext / 1000);
+    el.className = "big-order show locked";
+    el.setAttribute("aria-label", lockSec > 0
+      ? "限时订单已锁定，下次刷新还有 " + fmtBigWait(leftNext)
+      : "限时订单马上刷新");
+    el.innerHTML = '<span class="bo-label">🔒限时单</span>' +
+      '<span class="bo-sub" id="bigOrderTime">' +
+      (lockSec > 0 ? fmtBigTime(lockSec) + "后刷新" : "马上刷新") + '</span>';
   }
   // move hidden-stash items (from a retired warehouse in an old save)
   // back onto unlocked empty board cells; whatever still does not fit
@@ -4617,7 +4819,14 @@
   $("bigOrder").addEventListener("click", function () {
     lastInteract = Date.now();
     if (!state.bigOrder && state.bigOffer) { openBigOfferModal(); sfx("click"); return; }
-    if (!state.bigOrder) return;
+    if (!state.bigOrder) {
+      var leftNext = Math.max(0, (state.bigNextAt || 0) - Date.now());
+      toast(leftNext > 0
+        ? "🔒 限时单锁住啦，" + fmtBigWait(leftNext) + "后刷新新单"
+        : "🍖 限时单马上刷新");
+      sfx("click");
+      return;
+    }
     var cell = selected >= 0 ? state.board[selected] : null;
     var fromBoard = selected;
     if (cell && findWantSlot(state.bigOrder, cell) >= 0) {
@@ -5515,7 +5724,7 @@
       '<div class="guide-step"><div class="g-emoji">🐰</div><div class="g-text"><b>拖动提交订单</b><br>把做好的菜品从棋盘拖到上方订单卡上松手提交，拖对了订单会收走并打勾变亮，拖错会弹回来；多件订单一样一样拖上去，全部提交完就发钻石奖励。天数越高小动物一次要的样数越多（后面最多 6 样）、等级越高、奖励越丰厚；交满当天订单数（进度条 x/所需，第 1 天 3 单、之后越来越多）进入下一天领随机奖励，大胃王大单也算 1 单；点左上角「天数」做每日任务，第 10、20、30…天还有大礼包！</div></div>' +
       '<div class="guide-step"><div class="g-emoji">⚡📦</div><div class="g-text"><b>泡泡和木箱</b><br>能量泡泡点一下领体力；木箱多点几次能开出奖励。不想要的物品拖到上方红色小垃圾桶🗑️，松手就能卖钻石；先点选物品再点垃圾桶也可以卖。</div></div>' +
       '<div class="guide-step"><div class="g-emoji">🔓❤️</div><div class="g-text"><b>棋盘解锁与好感</b><br>棋盘一开始只有上面 3 行能用，之后第 3、5、8、11、15 天各解锁一行，第 20 天 9 行全开，不用花钻石买格子。常给同一只小动物交单会涨好感，在「图鉴」的「好感」页签里看。合成还有 5% 概率暴击跳 2 级！</div></div>' +
-      '<div class="guide-step"><div class="g-emoji">🍖🎉</div><div class="g-text"><b>扭蛋与活动</b><br>订单奖励固定，卡上写多少钻交完就给多少，不会因为交得慢变少。大胃王限时大单会弹窗出现（每天最多 2 次、间隔至少 45 分钟），接受后顶栏会出现倒计时徽标，10 分钟内把食材拖到徽标上交齐拿 50-80 钻，点徽标看详情。商店分体力、扭蛋、装修、充值四栏，扭蛋单抽 10 钻、10连抽 90 钻，装修页 Hello Kitty 皮肤和库洛米皮肤都上锁，只能靠扭蛋抽（每抽各 5%），抽中永久解锁可装备/卸下，两款皮肤互斥、卸下恢复四季主题；10连抽直接展示 10 样东西汇总；棋盘两边的花带会跟着设置里的四季主题变样；每天点顶栏「活动」签到和做季节活动，每日任务里有 1 个高奖励挑战任务，图鉴里还有成就和称号可以领！顶栏左边小格子里是体力和钻石，点 + 号去商店对应页。</div></div>' +
+      '<div class="guide-step"><div class="g-emoji">🍖🎉</div><div class="g-text"><b>扭蛋与活动</b><br>订单奖励固定，卡上写多少钻交完就给多少，不会因为交得慢变少。大胃王限时大单常驻顶栏不会动：刷新时原地亮起「新限时单」，点开接单后 10 分钟内把食材拖到限时单上交齐拿 50-80 钻；做完、放弃或超时后它会变灰锁住并倒计时，2-5 分钟后刷新新单。商店分体力、扭蛋、装修、充值四栏，扭蛋单抽 10 钻、10连抽 90 钻，装修页 Hello Kitty 皮肤和库洛米皮肤都上锁，只能靠扭蛋抽（每抽各 5%），抽中永久解锁可装备/卸下，两款皮肤互斥、卸下恢复四季主题；10连抽直接展示 10 样东西汇总；棋盘两边的花带会跟着设置里的四季主题变样；每天点顶栏「活动」签到和做季节活动，每日任务里有 1 个高奖励挑战任务，图鉴里还有成就和称号可以领！顶栏左边小格子里是体力和钻石，点 + 号去商店对应页。</div></div>' +
       '<div class="guide-step"><div class="g-emoji">🐾</div><div class="g-text"><b>小熊猫伙伴</b><br>商店「扭蛋」有 1%（百分之一）概率抽中小熊猫伙伴红豆，抽中永久解锁。它站在棋盘外（可以拖动换位置），自动把一对低 2 级的同级食材合成升级，速度随饥饿值变：51-100 每 2 秒一对、31-50 每 4 秒、21-30 每 6 秒、20 及以下每 8 秒。它有饥饿值（100，每分钟 -5，头顶小条显示），拖食材喂它（拖到它身上或「伙伴」按钮上）按等级恢复饥饿；低于 30 会喊饿，20 及以下会每 30 秒偷吃一个低级食材，喂一点抬回 20 以上就不偷、速度也变快。</div></div>' +
       '<div class="close-row" style="position:sticky;bottom:-14px;padding:10px 0 14px;margin-top:8px"><button class="big-btn green" id="guideStart">开始做菜！</button></div>'
     );
@@ -6283,8 +6492,9 @@
   $("mailBtn").addEventListener("click", function () { sfx("click"); openMailbox(); });
   $("cloudPill").addEventListener("click", function () {
     sfx("click");
-    if (!cloudSession) { toast(cloudStatusText()); return; }
-    if (cloudSession.conflict) { toast(cloudStatusText()); return; }
+    if (!cloudSession || cloudSession.conflict || !cloudSession.registered ||
+        (!cloudSession.accessToken && !cloudSession.refreshToken) ||
+        cloudSession.authExpired) { toast(cloudStatusText()); return; }
     cloudDirty = true;
     cloudDirtySince = Date.now();
     clearTimeout(cloudTimer);
@@ -6358,32 +6568,40 @@
   function fetchMails(force) {
     if (mailFetching) return Promise.resolve(mailCache);
     if (!force && Date.now() - mailFetchedAt < 45000) return Promise.resolve(mailCache);
+    if (!cloudSession || (!cloudSession.accessToken && !cloudSession.refreshToken)) {
+      // no Auth session: mailbox is authenticated-read-only, show empty
+      mailCache = []; mailLoaded = true; mailFetchedAt = Date.now();
+      renderResources();
+      return Promise.resolve(mailCache);
+    }
     mailFetching = true;
-    // ask the server only for broadcast + my own mail (client filter
-    // in normalizeMail stays as a second line of defence)
+    // ask the server only for broadcast + my own mail (RLS enforces the
+    // same rule; the client filter in normalizeMail is a second defence)
     var me = currentUser ? currentUser.name.toLowerCase().replace(/["\\]/g, "") : "";
     var orFilter = "(target.is.null,target.eq.all" +
       (me ? ',target.eq."' + me + '"' : "") + ")";
-    return cloudFetch("/rest/v1/game_mails?select=*&order=created_at.desc&limit=100&or=" +
-      encodeURIComponent(orFilter))
-      .then(function (res) {
-        mailFetching = false;
-        mailFetchedAt = Date.now();
-        // table not created yet / no permission / offline: 暂无邮件, no error
-        mailCache = (res.ok && Array.isArray(res.data))
-          ? res.data.map(normalizeMail).filter(Boolean) : [];
-        mailLoaded = true;
-        renderResources();
-        return mailCache;
-      })
-      .catch(function () {
-        mailFetching = false;
-        mailFetchedAt = Date.now();
-        mailCache = [];
-        mailLoaded = true;
-        renderResources();
-        return mailCache;
-      });
+    var session = cloudSession;
+    return ensureAuthToken(session).then(function (ok) {
+      if (!ok) throw new Error("no auth token");
+      return cloudFetch("/rest/v1/game_mails?select=*&order=created_at.desc&limit=100&or=" +
+        encodeURIComponent(orFilter), { token: session.accessToken });
+    }).then(function (res) {
+      mailFetching = false;
+      mailFetchedAt = Date.now();
+      // table not created yet / no permission / offline: 暂无邮件, no error
+      mailCache = (res.ok && Array.isArray(res.data))
+        ? res.data.map(normalizeMail).filter(Boolean) : [];
+      mailLoaded = true;
+      renderResources();
+      return mailCache;
+    }).catch(function () {
+      mailFetching = false;
+      mailFetchedAt = Date.now();
+      mailCache = [];
+      mailLoaded = true;
+      renderResources();
+      return mailCache;
+    });
   }
   function mailIsRead(m) { return !!(state.mailRead && state.mailRead[m.id]); }
   function mailIsClaimed(m) { return !!(state.mailClaimed && state.mailClaimed[m.id]); }
@@ -6565,7 +6783,7 @@
         '</div>' +
       '<div class="set-section"><button type="button" class="restart-btn" id="settingsRestart">↺ 重新开始</button></div>' +
       '<div class="close-row"><button class="big-btn ghost" id="settingsClose">关 闭</button></div>' +
-      '<div class="settings-version">版本 3.6</div>'
+      '<div class="settings-version">版本 3.8</div>'
     );
     $("settingsClose").addEventListener("click", closeModal);
     $("settingsRestart").addEventListener("click", function () { sfx("click"); openRestart(); });
@@ -6781,6 +6999,10 @@
     // roughly halves fill-rate work on high-refresh phones
     var dpr = 1;
     season.w = window.innerWidth; season.h = window.innerHeight;
+    // 3.7: particles never drift over the status bar / topbar / orders /
+    // generators — clip the canvas to the board frame and below
+    var bf = document.querySelector(".board-frame");
+    if (bf) cv.style.clipPath = "inset(" + Math.max(0, Math.round(bf.getBoundingClientRect().top)) + "px 0 0 0)";
     cv.width = Math.round(season.w * dpr); cv.height = Math.round(season.h * dpr);
     cv.style.width = season.w + "px"; cv.style.height = season.h + "px";
     season.cv = cv;
@@ -6895,8 +7117,8 @@
     document.body.classList.toggle("skin-kuromi", skin === "kuromi");
     var meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.setAttribute("content",
-      skin === "kitty" ? "#ffe3ec" : skin === "kuromi" ? "#3b1d52" :
-      theme === "summer" ? "#cdeffd" : theme === "autumn" ? "#ffe3b3" : theme === "winter" ? "#eaf6ff" : "#dcf7c0");
+      skin === "kitty" ? "#ffd0e0" : skin === "kuromi" ? "#2a1638" :
+      theme === "summer" ? "#a5e3f5" : theme === "autumn" ? "#ffcf8f" : theme === "winter" ? "#cfe9fb" : "#c9f0ae");
     document.documentElement.style.backgroundColor =
       skin === "kitty" ? "#ff9eb8" : skin === "kuromi" ? "#170a24" :
       theme === "summer" ? "#5fb8ad" : theme === "autumn" ? "#c96f2e" : theme === "winter" ? "#7fb6e0" : "#a9e29a";
@@ -6966,36 +7188,33 @@
     // (no recorded sync base) comparison point for cloudReconcile
     var priorLocal = readLocalSave(name);
     var localTsAtEnter = priorLocal ? (priorLocal._ts || priorLocal.lastSeen || 0) : 0;
-    if (cloud && cloud.hash) {
-      cloudSession = { key: name.toLowerCase(), hash: cloud.hash,
-        registered: !!cloud.registered, conflict: false,
-        baseTs: 0, baseFp: "", lastSentFp: "", localTsAtEnter: localTsAtEnter };
-      if (validCloudSave(cloud.saveData)) {
-        // cloud login: the server copy replaces this device's save
-        try {
-          localStorage.setItem(accountSaveKey(name), JSON.stringify(cloud.saveData));
-        } catch (e) {}
-      }
-    } else {
-      var existing = loadAccounts()[name.toLowerCase()];
-      cloudSession = (existing && existing.cloudHash)
-        ? { key: name.toLowerCase(), hash: existing.cloudHash,
-            registered: !!existing.cloudRegistered, conflict: false,
-            baseTs: 0, baseFp: "", lastSentFp: "", localTsAtEnter: localTsAtEnter }
-        : null; // pre-server local account: binds on next password login
+    cloudSession = makeCloudSession(name, cloud && cloud.auth,
+      !!(cloud && cloud.registered), remember);
+    cloudSession.localTsAtEnter = localTsAtEnter;
+    if (cloud && validCloudSave(cloud.saveData)) {
+      // cloud login: the server copy replaces this device's save
+      try {
+        localStorage.setItem(accountSaveKey(name), JSON.stringify(cloud.saveData));
+      } catch (e) {}
     }
-    if (cloudSession) {
-      loadCloudBase(cloudSession);
-      // password login / fresh insert already knows the exact server
-      // version it just read or wrote: that is the sync base
-      if (cloud && cloud.serverTs)
-        persistCloudBase(cloudSession, cloud.serverTs, cloud.serverFp || "");
-    }
+    loadCloudBase(cloudSession);
+    // password login / fresh insert already knows the exact server
+    // version it just read or wrote: that is the sync base
+    if (cloud && cloud.serverTs)
+      persistCloudBase(cloudSession, cloud.serverTs, cloud.serverFp || "");
     try {
       var accounts = loadAccounts();
       var acct = accounts[name.toLowerCase()];
-      if (remember && acct) {
-        // remember-me: store a random login token (only its hash on the account), never the password
+      if (remember && acct && cloudSession.refreshToken) {
+        // remember-me: keep the Auth refresh token (rotated on refresh)
+        if (acct.rememberHash) { delete acct.rememberHash; saveAccounts(accounts); }
+        localStorage.setItem(SESSION_KEY, JSON.stringify({
+          name: name, refreshToken: cloudSession.refreshToken,
+          userId: cloudSession.userId }));
+      } else if (remember && acct) {
+        // unbound / offline account: random local login token (only its
+        // hash on the account), never the password; sync stays unbound
+        // until a password login binds the Auth account
         var token = Math.random().toString(36).slice(2) + Math.random().toString(36).slice(2) + Date.now().toString(36);
         acct.rememberHash = hashPassword(token, acct.salt);
         saveAccounts(accounts);
@@ -7011,8 +7230,9 @@
     partnerSceneKey = "";
     save();
     enteredSaveCounter = saveCounter;
-    if (cloudSession) {
-      setCloudStatus(cloudSession.registered ? "syncing" : "offline");
+    if (cloudSession.registered &&
+        (cloudSession.accessToken || cloudSession.refreshToken)) {
+      setCloudStatus("syncing");
       if (cloud && cloud.reconcile) cloudReconcile();
       else scheduleCloudSync(700);
     } else {
@@ -7041,6 +7261,7 @@
   function logout() {
     save();
     cloudFlushKeepalive();
+    var session = cloudSession;
     if (cloudDirty) cloudSyncNow(); // final upload before the session ends
     clearTimeout(cloudTimer);
     mailCache = []; mailLoaded = false; mailFetchedAt = 0;
@@ -7055,6 +7276,8 @@
       var acct = name && accounts[name.toLowerCase()];
       if (acct && acct.rememberHash) { delete acct.rememberHash; saveAccounts(accounts); }
     } catch (e) {}
+    if (session && session.accessToken)
+      authRequest("/auth/v1/logout", {}, session.accessToken).catch(function () {});
     closeModal();
     selected = -1; selectedGen = null;
     showAuth(name);
@@ -7073,11 +7296,21 @@
     try { session = JSON.parse(localStorage.getItem(SESSION_KEY) || "null"); } catch (e) {}
     var accounts = loadAccounts();
     var acct = session && session.name && accounts[session.name.toLowerCase()];
-    if (acct && session.token && acct.rememberHash &&
+    if (acct && session.refreshToken) {
+      // remembered Auth login: straight into the game on the local save,
+      // then refresh the token and reconcile with the server copy
+      enterGame(acct.name, acct.createdAt, false, true,
+        { auth: { refreshToken: session.refreshToken,
+            userId: session.userId || acct.authUserId || "" },
+          registered: true, reconcile: true });
+    } else if (acct && session.token && acct.rememberHash &&
         acct.rememberHash === hashPassword(session.token, acct.salt)) {
-      // remembered login: splash is done, go straight into the game,
-      // then reconcile with the server copy in the background
-      enterGame(acct.name, acct.createdAt, false, true, { reconcile: true });
+      // pre-Auth remembered login: enter unbound (no anonymous channel
+      // any more); a password login binds the account and resumes sync
+      enterGame(acct.name, acct.createdAt, false, true, { registered: false });
+      setTimeout(function () {
+        toast("☁️ 账号安全升级啦，退出后用密码登录一次即可绑定同步，进度已存本机");
+      }, 900);
     } else if (acct) {
       showAuth(acct.name);
       $("authSub").textContent = "欢迎回来，" + acct.name + "！输入密码继续玩";
@@ -7112,39 +7345,158 @@
       authFail("出了点小问题，再试一次吧");
     });
   }
-  // cloud-first auth: register inserts a row, login verifies the hash
-  // and pulls save_data; an old local account binds + uploads on its
-  // first cloud login; no connection falls back to the local account
+  // Supabase Auth login (3.7): try Auth first; on failure verify the
+  // legacy password via RPC and only then sign up + claim the old row.
+  // No connection falls back to the local account (unbound, no sync
+  // until a password login binds the Auth account).
   function cloudAuth(name, pass, mode, remember) {
     var key = name.toLowerCase();
     var local = loadAccounts()[key];
     var localOk = !!(local && local.hash === hashPassword(pass, local.salt));
-    return cloudHashFor(key, pass).then(function (hash) {
-      return cloudGetRow(key).then(function (res) {
-        if (!res.ok) throw new Error("cloud http " + res.status);
-        return { hash: hash, row: (res.data && res.data[0]) || null, offline: false };
-      }).catch(function () { return { hash: hash, row: null, offline: true }; });
-    }).then(function (ctx) {
-      var hash = ctx.hash;
-      if (!ctx.offline && ctx.row) {
-        return cloudHashMatches(ctx.row.password_hash, key, pass).then(function (match) {
-          if (!match) {
-            authFail(mode === "register"
-              ? "这个账号已经被注册啦，换一个或直接登录"
-              : "账号或密码不对，再检查一下吧");
+    var email = "", authPass = "", legacyHash = "", entered = false;
+
+    function enterWithSession(session, row, opts) {
+      opts = opts || {};
+      entered = true;
+      var acct = ensureLocalAccount(name, pass, session.userId,
+        opts.registered !== false);
+      var cloudSave = row && validCloudSave(row.save_data) ? row.save_data : null;
+      enterGame(acct.name || name, acct.createdAt, !!opts.isNew, remember, {
+        auth: { userId: session.userId, accessToken: session.accessToken,
+          refreshToken: session.refreshToken, expiresAt: session.expiresAt },
+        registered: opts.registered !== false, saveData: cloudSave,
+        serverTs: row ? cloudServerVersion(row) : (opts.serverTs || 0),
+        serverFp: cloudSave ? cloudSaveFp(cloudSave) : (opts.serverFp || "")
+      });
+      if (opts.toast) setTimeout(function () { toast(opts.toast); }, 700);
+    }
+    function enterUnbound(session, msg) {
+      enterWithSession(session, null, { registered: false, toast: msg });
+    }
+    // Auth login succeeded: load the bound row, or claim the legacy row
+    // (interrupted migration), or create the row (interrupted signup)
+    function enterBoundOrClaim(auth) {
+      var session = makeCloudSession(name, auth, true, remember);
+      return cloudGetRow(session).then(function (res) {
+        if (!res.ok) {
+          enterUnbound(session, "☁️ 服务器升级中，进度先存本机，稍后重新登录同步");
+          return;
+        }
+        var row = res.data && res.data[0];
+        if (row) {
+          if (row.username !== key) { authFail("账号数据对不上，请联系管理员"); return; }
+          enterWithSession(session, row, {
+            toast: validCloudSave(row.save_data) ? "☁️ 已从服务器拉取存档" : null });
+          return;
+        }
+        return claimLegacyAccount(session, legacyHash).then(function (cres) {
+          var crow = cres.ok && cres.data && cres.data[0];
+          if (crow) {
+            enterWithSession(session, crow,
+              { toast: "☁️ 账号已升级，旧进度已绑定到云账号" });
             return;
           }
-          var acct = ensureLocalAccount(name, pass, hash, true);
-          var cloudSave = validCloudSave(ctx.row.save_data) ? ctx.row.save_data : null;
-          enterGame(acct.name || name, acct.createdAt, false, remember,
-            { hash: hash, registered: true, saveData: cloudSave,
-              serverTs: cloudServerVersion(ctx.row),
-              serverFp: cloudSave ? cloudSaveFp(cloudSave) : "" });
-          if (cloudSave)
-            setTimeout(function () { toast("☁️ 已从服务器拉取存档"); }, 700);
+          return cloudInsertRow(session, readLocalSave(name)).then(function (ins) {
+            if (ins.ok)
+              enterWithSession(session, null, {
+                isNew: mode === "register" && !local,
+                serverTs: ins.sentTs, serverFp: ins.sentFp });
+            else
+              enterUnbound(session, "☁️ 云绑定没完成，进度先存本机，退出后重新登录再试");
+          });
         });
-      }
-      if (!ctx.offline && !ctx.row) {
+      }).catch(function () {
+        if (!entered)
+          enterUnbound(session, "📴 没连上服务器，进度先存本机，重新登录后同步");
+      });
+    }
+    function signupThen(next) {
+      return authRequest("/auth/v1/signup",
+        { email: email, password: authPass,
+          data: { username: key, display_name: name } }).then(function (res) {
+        var auth = parseAuthSession(res.data);
+        if (auth) return next(auth);
+        // no session back: email-confirmation flow (the auto-confirm
+        // trigger / disabled confirmation makes the login succeed), or
+        // the Auth user already exists with another password
+        return authRequest("/auth/v1/token?grant_type=password",
+          { email: email, password: authPass }).then(function (res2) {
+          var auth2 = parseAuthSession(res2.data);
+          if (res2.ok && auth2) return next(auth2);
+          authFail(mode === "register"
+            ? "这个账号已经被注册啦，换一个或直接登录"
+            : "账号或密码不对，再检查一下吧");
+        });
+      });
+    }
+    // legacy password verified: create the Auth user, then claim the row
+    function signupThenClaim() {
+      return signupThen(function (auth) {
+        var session = makeCloudSession(name, auth, true, remember);
+        return claimLegacyAccount(session, legacyHash).then(function (cres) {
+          var crow = cres.ok && cres.data && cres.data[0];
+          if (crow) {
+            enterWithSession(session, crow,
+              { toast: "☁️ 账号已升级，旧进度已绑定到云账号" });
+            return;
+          }
+          // maybe an earlier attempt already bound it to this Auth user
+          return cloudGetRow(session).then(function (res) {
+            var row = res.ok && res.data && res.data[0];
+            if (row && row.username === key) enterWithSession(session, row, {});
+            else enterUnbound(session,
+              "☁️ 云绑定没完成，进度先存本机，退出后重新登录再试");
+          });
+        }).catch(function () {
+          if (!entered)
+            enterUnbound(session, "📴 没连上服务器，进度先存本机，重新登录后同步");
+        });
+      });
+    }
+    // brand-new account (or old local-only account): signup + insert row
+    function signupThenInsert() {
+      return signupThen(function (auth) {
+        var session = makeCloudSession(name, auth, true, remember);
+        var initial = readLocalSave(name);
+        return cloudInsertRow(session, initial).then(function (ins) {
+          if (ins.ok)
+            enterWithSession(session, null, {
+              isNew: mode === "register" && !local,
+              serverTs: ins.sentTs, serverFp: ins.sentFp,
+              toast: local && initial ? "☁️ 本机进度已上传绑定到云账号" : null });
+          else if (ins.status === 409)
+            authFail("这个账号刚被注册啦，请直接登录");
+          else
+            enterUnbound(session, "☁️ 云绑定没完成，进度先存本机，退出后重新登录再试");
+        }).catch(function () {
+          if (!entered)
+            enterUnbound(session, "📴 没连上服务器，进度先存本机，重新登录后同步");
+        });
+      });
+    }
+
+    return Promise.all([authEmailFor(key), authPasswordFor(key, pass),
+      cloudHashFor(key, pass)]).then(function (v) {
+      email = v[0]; authPass = v[1]; legacyHash = v[2];
+      return authRequest("/auth/v1/token?grant_type=password",
+        { email: email, password: authPass });
+    }).then(function (res) {
+      var auth = parseAuthSession(res.data);
+      if (res.ok && auth) return enterBoundOrClaim(auth);
+      if (res.status >= 500) throw new Error("auth http " + res.status);
+      // Auth login failed: not migrated yet, wrong password, or new user.
+      // Ask the server about the legacy row without exposing its hash.
+      return legacyAccountStatus(key, legacyHash).then(function (st) {
+        if (!st.ok) throw new Error("legacy http " + st.status);
+        var status = typeof st.data === "string" ? st.data : "";
+        if (status === "claimed" || status === "mismatch") {
+          authFail(mode === "register"
+            ? "这个账号已经被注册啦，换一个或直接登录"
+            : "账号或密码不对，再检查一下吧");
+          return;
+        }
+        if (status === "match") return signupThenClaim();
+        // no legacy row
         if (mode === "login" && !local) {
           authFail("这个账号还没注册，点下面「点击注册」先注册吧");
           return;
@@ -7155,47 +7507,32 @@
             : "账号或密码不对，再检查一下吧");
           return;
         }
-        var initial = readLocalSave(name);
-        return cloudInsertRow(key, hash, initial).then(function (ins) {
-          if (ins.ok) {
-            var acct = ensureLocalAccount(name, pass, hash, true);
-            enterGame(name, acct.createdAt, mode === "register" && !local, remember,
-              { hash: hash, registered: true, saveData: null,
-                serverTs: ins.sentTs, serverFp: ins.sentFp });
-            if (local && initial)
-              setTimeout(function () { toast("☁️ 本机进度已上传绑定到云账号"); }, 700);
-          } else if (ins.status === 409) {
-            authFail("这个账号刚被注册啦，请直接登录");
-          } else {
-            enterOffline(name, pass, mode, remember, hash, local, localOk);
-          }
-        }).catch(function () {
-          enterOffline(name, pass, mode, remember, hash, local, localOk);
-        });
-      }
-      enterOffline(name, pass, mode, remember, hash, local, localOk);
+        return signupThenInsert();
+      });
+    }).catch(function () {
+      if (!entered) enterOffline(name, pass, mode, remember, local, localOk);
     });
   }
-  function enterOffline(name, pass, mode, remember, hash, local, localOk) {
+  function enterOffline(name, pass, mode, remember, local, localOk) {
     if (mode === "register") {
       if (local) {
         authFail(localOk
-          ? "本机已有这个账号，直接登录就行，连上网会自动同步"
+          ? "本机已有这个账号，直接登录就行，连上网后用密码登录绑定同步"
           : "这个账号在本机已存在，密码不一致");
         return;
       }
-      var acct = ensureLocalAccount(name, pass, hash, false);
-      enterGame(name, acct.createdAt, true, remember,
-        { hash: hash, registered: false, saveData: null });
+      var acct = ensureLocalAccount(name, pass, "", false);
+      enterGame(name, acct.createdAt, true, remember, { registered: false });
       setTimeout(function () {
-        toast("📴 没连上服务器，先离线玩，连上网自动注册同步");
+        toast("📴 没连上服务器，先离线玩，连上网后用密码登录绑定同步");
       }, 700);
     } else {
       if (!local) { authFail("连不上服务器，本机也没有这个账号，检查网络后再试"); return; }
       if (!localOk) { authFail("账号或密码不对，再检查一下吧"); return; }
-      var acct2 = ensureLocalAccount(name, pass, hash, !!local.cloudRegistered);
+      var acct2 = ensureLocalAccount(name, pass, local.authUserId || "",
+        !!local.cloudRegistered);
       enterGame(acct2.name || name, acct2.createdAt, false, remember,
-        { hash: hash, registered: !!local.cloudRegistered, saveData: null });
+        { registered: false });
       setTimeout(function () { toast("📴 离线模式，进度先存本机"); }, 700);
     }
   }
@@ -7226,6 +7563,8 @@
       save: save, renderAll: renderAll,
       setCritForce: function (v) { critForce = !!v; },
       spawnBigOrder: function () { return maybeSpawnBigOrder(true); },
+      bigRefreshWaitMs: bigRefreshWaitMs, lockBigOrder: lockBigOrder,
+      renderBigOrder: renderBigOrder,
       acceptBigOffer: acceptBigOffer, declineBigOffer: declineBigOffer,
       openBigOfferModal: openBigOfferModal, openBigDetailModal: openBigDetailModal,
       openSignin: openSignin, openActivity: openActivity, openAffection: openAffection,
@@ -7246,9 +7585,12 @@
       cloudStatus: function () { return cloudStatus; },
       cloudSession: function () {
         return cloudSession && { key: cloudSession.key,
-          registered: cloudSession.registered, conflict: cloudSession.conflict };
+          registered: cloudSession.registered, conflict: cloudSession.conflict,
+          bound: !!cloudSession.userId, authExpired: !!cloudSession.authExpired };
       },
-      cloudSyncNow: cloudSyncNow, cloudGetRow: cloudGetRow,
+      cloudSyncNow: cloudSyncNow,
+      cloudGetRow: function () { return cloudGetRow(cloudSession); },
+      authEmailFor: authEmailFor, legacyAccountStatus: legacyAccountStatus,
       cloudHashFor: cloudHashFor, cloudAuth: cloudAuth,
       cloudCheckNow: cloudCheckNow, cloudReconcile: cloudReconcile,
       cloudSaveFp: cloudSaveFp, cloudServerVersion: cloudServerVersion,
