@@ -1794,7 +1794,7 @@
     if (hunger > 20) return 6000;
     return 8000;
   }
-  var PARTNER_GACHA_CHANCE = 0.01; // 1% gacha unlock (红豆测试 redeem code also unlocks)
+  var PARTNER_GACHA_CHANCE = 0.01; // 1% gacha unlock, the only way to get the partner
   var PARTNER_HUNGER_MAX = 100;
   var PARTNER_HUNGER_DECAY_MS = 12000; // 1 point per 12s = 5 per minute
   var PARTNER_STEAL_MS = 30000;        // at hunger 0, steal every 30s
@@ -2079,10 +2079,18 @@
      hash (username + app salt) is stored and compared. Local storage
      stays the offline cache: every save() marks the cloud copy dirty
      and a debounced upload follows; failures retry with backoff and
-     the topbar pill shows 已同步 / 同步中 / 离线. */
+     the topbar pill shows 已同步 / 同步中 / 离线.
+     Server-wins rule: save_data carries a _ts stamp and each session
+     remembers the server version it last synced (baseTs + content
+     fingerprint, persisted on the local account record). Every upload
+     first re-reads the server row; if the server copy changed since
+     that base (admin grant, another device), the server save is
+     pulled over the local one instead of being overwritten by it.
+     Refresh / re-login reconcile the same way, and a 20s poll plus
+     tab-visible check pick up server changes while playing. */
   var CLOUD_URL = "https://rbenfaykuxukjcojbves.supabase.co";
   var CLOUD_KEY = "sb_publishable_QG_m-MC7DZ3dTLMJaai-Dw_zuS0H6p6";
-  var cloudSession = null; // { key, hash, registered, conflict }
+  var cloudSession = null; // { key, hash, registered, conflict, baseTs, baseFp, lastSentFp, localTsAtEnter }
   var cloudDirty = false, cloudDirtySince = 0, cloudSyncing = false, cloudTimer = 0;
   var cloudStatus = "idle"; // idle | unbound | syncing | synced | offline | conflict
   var cloudLastSyncAt = 0, saveCounter = 0, enteredAt = 0, enteredSaveCounter = 0;
@@ -2138,14 +2146,29 @@
       "&select=username,password_hash,save_data,updated_at");
   }
   function cloudInsertRow(key, hash, saveData) {
+    var ts = Date.now(), data = null;
+    if (saveData) {
+      data = JSON.parse(JSON.stringify(saveData));
+      data._ts = ts;
+    }
     return cloudFetch("/rest/v1/game_saves", { method: "POST", prefer: "return=minimal",
-      body: { username: key, password_hash: hash, save_data: saveData || null,
-        updated_at: new Date().toISOString() } });
+      body: { username: key, password_hash: hash, save_data: data,
+        updated_at: new Date(ts).toISOString() } }).then(function (res) {
+      res.sentTs = ts;
+      res.sentFp = data ? cloudSaveFp(data) : "";
+      return res;
+    });
   }
   function cloudPatchSave(key, saveData, keepalive) {
+    var ts = Date.now();
+    saveData._ts = ts;
     return cloudFetch("/rest/v1/game_saves?username=eq." + encodeURIComponent(key) + "&select=username",
       { method: "PATCH", prefer: "return=representation", keepalive: !!keepalive,
-        body: { save_data: saveData, updated_at: new Date().toISOString() } });
+        body: { save_data: saveData, updated_at: new Date(ts).toISOString() } }).then(function (res) {
+      res.sentTs = ts;
+      res.sentFp = cloudSaveFp(saveData);
+      return res;
+    });
   }
   function cloudHashFor(key, pass) {
     var material = "animal-canteen-cloud::" + key + "::" + pass;
@@ -2174,6 +2197,105 @@
       var s = raw && JSON.parse(raw);
       return validCloudSave(s) ? s : null;
     } catch (e) { return null; }
+  }
+  // canonical content fingerprint of a save (key order independent,
+  // _ts/lastSeen ignored) so a server-side edit is detected even when
+  // whoever edited it did not bump updated_at / _ts
+  function cloudCanonical(v, top) {
+    if (v === null || typeof v !== "object") return JSON.stringify(v);
+    if (Array.isArray(v))
+      return "[" + v.map(function (x) { return cloudCanonical(x, false); }).join(",") + "]";
+    var keys = Object.keys(v).sort(), parts = [];
+    for (var i = 0; i < keys.length; i++) {
+      var k = keys[i];
+      if (top && (k === "_ts" || k === "lastSeen")) continue;
+      if (typeof v[k] === "undefined") continue;
+      parts.push(JSON.stringify(k) + ":" + cloudCanonical(v[k], false));
+    }
+    return "{" + parts.join(",") + "}";
+  }
+  function cloudSaveFp(s) {
+    if (!validCloudSave(s)) return "";
+    var str;
+    try { str = cloudCanonical(s, true); } catch (e) { return ""; }
+    var h1 = 0x811c9dc5, h2 = 5381;
+    for (var i = 0; i < str.length; i++) {
+      var ch = str.charCodeAt(i);
+      h1 ^= ch; h1 = Math.imul(h1, 0x01000193);
+      h2 = (Math.imul(h2, 33) ^ ch) | 0;
+    }
+    return str.length + ":" + (h1 >>> 0).toString(16) + "-" + (h2 >>> 0).toString(16);
+  }
+  function cloudServerVersion(row) {
+    if (!row) return 0;
+    var at = row.updated_at ? Date.parse(row.updated_at) : 0;
+    var ts = (row.save_data && typeof row.save_data._ts === "number") ? row.save_data._ts : 0;
+    return Math.max(at || 0, ts || 0);
+  }
+  // the server version this device last synced, kept on the account
+  // record so a refresh still knows what "changed on the server" means
+  function persistCloudBase(session, ts, fp) {
+    if (!session) return;
+    if (typeof ts === "number" && ts > 0) session.baseTs = ts;
+    if (typeof fp === "string" && fp) session.baseFp = fp;
+    try {
+      var accounts = loadAccounts(), acct = accounts[session.key];
+      if (acct) {
+        acct.cloudBaseTs = session.baseTs || 0;
+        acct.cloudBaseFp = session.baseFp || "";
+        saveAccounts(accounts);
+      }
+    } catch (e) {}
+  }
+  function loadCloudBase(session) {
+    try {
+      var acct = loadAccounts()[session.key];
+      if (acct) {
+        session.baseTs = acct.cloudBaseTs || 0;
+        session.baseFp = acct.cloudBaseFp || "";
+      }
+    } catch (e) {}
+  }
+  // true when the server row must win over this device's save: its
+  // content differs from what we last synced (or last sent) and its
+  // version is at least as new as that base. With no base yet (first
+  // run of this build), compare against the local save's stamp from
+  // before entering the game bumped it, so offline progress that is
+  // genuinely newer than the server still uploads.
+  function decidePull(row, session) {
+    if (!row || !validCloudSave(row.save_data)) return false;
+    var sfp = cloudSaveFp(row.save_data);
+    if (sfp && (sfp === session.baseFp || sfp === session.lastSentFp)) return false;
+    var sv = cloudServerVersion(row);
+    if (session.baseTs) return sv >= session.baseTs;
+    return sv >= (session.localTsAtEnter || 0);
+  }
+  // pull the server save over the local one. Returns "applied",
+  // "deferred" (mid-drag: caller retries, and must not upload over
+  // the server copy meanwhile) or "stale" (session already ended).
+  function applyServerSave(row, session) {
+    if (cloudSession !== session || !currentUser ||
+        currentUser.name.toLowerCase() !== session.key) return "stale";
+    if (typeof drag !== "undefined" && drag && drag.active) return "deferred";
+    if (!validCloudSave(row.save_data)) return "stale";
+    var prevGems = (state && typeof state.gems === "number") ? state.gems : 0;
+    try {
+      localStorage.setItem(accountSaveKey(currentUser.name), JSON.stringify(row.save_data));
+    } catch (e) {}
+    state = loadAccountState(currentUser.name);
+    selected = -1; selectedGen = null;
+    persistCloudBase(session, cloudServerVersion(row), cloudSaveFp(row.save_data));
+    cloudDirty = false;
+    cloudLastSyncAt = Date.now();
+    setCloudStatus("synced");
+    applyTheme(state.theme);
+    renderAll();
+    var newGems = (typeof state.gems === "number") ? state.gems : prevGems;
+    toast(newGems > prevGems
+      ? "☁️ 服务器存档已同步 💎+" + (newGems - prevGems) + "（共 " + newGems + "）"
+      : "☁️ 已同步服务器上的最新存档");
+    save(); // persist the normalized state; its upload re-checks first
+    return "applied";
   }
   // keep a local account record so offline login keeps working; the
   // cloud hash + registered flag ride along for auto-login sync
@@ -2222,9 +2344,20 @@
     setCloudStatus("syncing");
     var session = cloudSession;
     var snapshot = JSON.parse(JSON.stringify(state));
-    function done(ok, httpError) {
+    snapshot._ts = Date.now();
+    session.lastSentFp = cloudSaveFp(snapshot);
+    function done(ok, httpError, deferred) {
       cloudSyncing = false;
       if (cloudSession !== session) return ok;
+      if (deferred) {
+        // the server holds a newer save but a drag is in progress:
+        // retry shortly and never upload over the server copy
+        cloudDirty = true;
+        setCloudStatus("syncing");
+        clearTimeout(cloudTimer);
+        cloudTimer = setTimeout(cloudSyncNow, 3000);
+        return false;
+      }
       if (ok) {
         cloudLastSyncAt = Date.now();
         if (!session.conflict) setCloudStatus("synced");
@@ -2239,27 +2372,77 @@
       return ok;
     }
     function httpFail(res) { var e = new Error("cloud http " + res.status); e.http = true; throw e; }
-    var work;
-    if (session.registered) {
-      work = cloudPatchSave(session.key, snapshot).then(function (res) {
-        if (res.ok && Array.isArray(res.data) && res.data.length) return true;
+    function uploadSnapshot() {
+      return cloudPatchSave(session.key, snapshot).then(function (res) {
+        if (res.ok && Array.isArray(res.data) && res.data.length) {
+          persistCloudBase(session, res.sentTs, res.sentFp);
+          return true;
+        }
         if (res.ok) // row vanished server-side: re-create it
           return cloudInsertRow(session.key, session.hash, snapshot)
-            .then(function (ins) { return ins.ok; });
+            .then(function (ins) {
+              if (ins.ok) persistCloudBase(session, ins.sentTs, ins.sentFp);
+              return ins.ok;
+            });
         httpFail(res);
+      });
+    }
+    // "pull-applied" | "deferred" | "stale" when the server copy wins,
+    // null when it is unchanged since our last sync and uploading the
+    // local snapshot is safe
+    function pullIfServerNewer(row) {
+      if (!decidePull(row, session)) {
+        if (row && validCloudSave(row.save_data) && session.baseFp &&
+            cloudSaveFp(row.save_data) === session.baseFp)
+          persistCloudBase(session,
+            Math.max(session.baseTs || 0, cloudServerVersion(row)), session.baseFp);
+        return null;
+      }
+      var applied = applyServerSave(row, session);
+      return applied === "applied" ? "pull-applied" : applied;
+    }
+    var work;
+    if (session.registered) {
+      // read the server row BEFORE uploading: if it changed since our
+      // last sync (admin grant, another device), pull it over the
+      // local save instead of overwriting it with the older local one
+      work = cloudGetRow(session.key).then(function (res) {
+        if (!res.ok) httpFail(res);
+        var row = res.data && res.data[0];
+        if (!row)
+          return cloudInsertRow(session.key, session.hash, snapshot)
+            .then(function (ins) {
+              if (ins.ok) persistCloudBase(session, ins.sentTs, ins.sentFp);
+              return ins.ok;
+            });
+        if (row.password_hash !== session.hash) {
+          session.conflict = true;
+          setCloudStatus("conflict");
+          return true; // stop retrying; local play continues
+        }
+        var pulled = pullIfServerNewer(row);
+        if (pulled === "pull-applied" || pulled === "stale") return true;
+        if (pulled === "deferred") return "deferred";
+        return uploadSnapshot();
       });
     } else {
       // first upload for an offline-registered / old local account:
       // insert-only, so we never overwrite somebody else's account
       work = cloudInsertRow(session.key, session.hash, snapshot).then(function (res) {
-        if (res.ok) { markCloudRegistered(); return true; }
+        if (res.ok) {
+          markCloudRegistered();
+          persistCloudBase(session, res.sentTs, res.sentFp);
+          return true;
+        }
         if (res.status === 409) {
           return cloudGetRow(session.key).then(function (got) {
             var row = got.ok && got.data && got.data[0];
             if (row && row.password_hash === session.hash) {
               markCloudRegistered();
-              return cloudPatchSave(session.key, snapshot)
-                .then(function (p) { return p.ok; });
+              var pulled = pullIfServerNewer(row);
+              if (pulled === "pull-applied" || pulled === "stale") return true;
+              if (pulled === "deferred") return "deferred";
+              return uploadSnapshot();
             }
             session.conflict = true;
             setCloudStatus("conflict");
@@ -2270,18 +2453,22 @@
         httpFail(res);
       });
     }
-    return work.then(function (ok) { return done(!!ok, false); },
-      function (err) { return done(false, !!(err && err.http)); });
+    return work.then(function (ok) {
+      if (ok === "deferred") return done(false, false, true);
+      return done(!!ok, false);
+    }, function (err) { return done(false, !!(err && err.http)); });
   }
   function cloudFlushKeepalive() {
-    if (!cloudSession || !cloudSession.registered || cloudSession.conflict || !cloudDirty) return;
-    try {
-      cloudPatchSave(cloudSession.key, JSON.parse(JSON.stringify(state)), true)
-        .catch(function () {});
-    } catch (e) {}
+    // deliberately no blind upload on pagehide / backgrounding: it
+    // cannot check the server first, so it used to overwrite newer
+    // server saves (e.g. an admin diamond grant) with the local one.
+    // The local save is already persisted; the next enter / visible /
+    // poll reconciles, uploading only if the server is unchanged.
   }
-  // remembered auto-login: pull the server copy when it is newer than
-  // this device's, otherwise upload the local progress
+  // refresh / remembered auto-login: pull the server copy whenever it
+  // changed since our last sync, otherwise upload local progress.
+  // (The old check compared updated_at against state.lastSeen, which
+  // enterGame's save() had just bumped to now, so it never pulled.)
   function cloudReconcile() {
     if (!cloudSession || cloudSession.conflict) return;
     var session = cloudSession;
@@ -2296,34 +2483,44 @@
         return;
       }
       markCloudRegistered();
-      var cloudAt = row.updated_at ? Date.parse(row.updated_at) : 0;
-      var localAt = (state && state.lastSeen) || 0;
-      if (validCloudSave(row.save_data) && cloudAt > localAt + 10000 &&
-          saveCounter <= enteredSaveCounter + 1 && Date.now() - enteredAt < 8000) {
-        try {
-          localStorage.setItem(accountSaveKey(currentUser.name), JSON.stringify(row.save_data));
-        } catch (e) {}
-        state = loadAccountState(currentUser.name);
-        selected = -1; selectedGen = null;
-        applyTheme(state.theme);
-        renderAll();
-        toast("☁️ 已同步服务器上的最新存档");
-        cloudDirty = false;
-        cloudLastSyncAt = Date.now();
-        setCloudStatus("synced");
-        scheduleCloudSync(1500); // upload the migrated/normalized state
+      if (decidePull(row, session)) {
+        if (applyServerSave(row, session) !== "applied")
+          scheduleCloudSync(3000); // drag-deferred: the upload pre-check retries the pull
       } else {
-        scheduleCloudSync(600);
+        if (validCloudSave(row.save_data) && session.baseFp &&
+            cloudSaveFp(row.save_data) === session.baseFp)
+          persistCloudBase(session,
+            Math.max(session.baseTs || 0, cloudServerVersion(row)), session.baseFp);
+        scheduleCloudSync(600); // server unchanged: upload local / offline progress
       }
     }).catch(function () { if (cloudSession === session) scheduleCloudSync(400); });
   }
-  window.addEventListener("online", function () {
-    if (cloudSession && !cloudSession.conflict) {
-      cloudDirty = true;
-      cloudDirtySince = Date.now();
-      cloudSyncNow();
-    }
-  });
+  // while playing: notice server-side changes (admin grant, another
+  // device) without waiting for a refresh or the next local save
+  function cloudCheckNow(force) {
+    if (!cloudSession || cloudSession.conflict || !cloudSession.registered || !currentUser) return;
+    if (cloudSyncing || navigator.onLine === false) return;
+    if (!force && document.visibilityState === "hidden") return;
+    if (cloudDirty) { cloudSyncNow(); return; }
+    var session = cloudSession;
+    cloudGetRow(session.key).then(function (res) {
+      if (cloudSession !== session || !currentUser || !res.ok) return;
+      var row = res.data && res.data[0];
+      if (!row) return;
+      if (row.password_hash !== session.hash) {
+        session.conflict = true;
+        setCloudStatus("conflict");
+        return;
+      }
+      if (decidePull(row, session)) applyServerSave(row, session);
+      else if (validCloudSave(row.save_data) && session.baseFp &&
+          cloudSaveFp(row.save_data) === session.baseFp)
+        persistCloudBase(session,
+          Math.max(session.baseTs || 0, cloudServerVersion(row)), session.baseFp);
+    }).catch(function () {});
+  }
+  setInterval(function () { cloudCheckNow(false); }, 20000);
+  window.addEventListener("online", function () { cloudCheckNow(true); });
   window.addEventListener("offline", function () {
     if (cloudSession) setCloudStatus("offline");
   });
@@ -2426,7 +2623,7 @@
   }
   function save() {
     if (!currentUser) return; // nothing is written before login
-    state.lastSeen = Date.now();
+    state.lastSeen = state._ts = Date.now();
     saveCounter++;
     try { localStorage.setItem(accountSaveKey(currentUser.name), JSON.stringify(state)); } catch (e) {}
     scheduleCloudSync(); // debounced upload; offline retries automatically
@@ -2459,14 +2656,17 @@
   var hiddenAt = 0;
   document.addEventListener("visibilitychange", function () {
     if (document.visibilityState === "hidden") { hiddenAt = Date.now(); save(); cloudFlushKeepalive(); }
-    else if (hiddenAt) {
-      // patience does not drain while the game is in the background
-      var gap = Date.now() - hiddenAt;
-      hiddenAt = 0;
-      if (gap > 1000 && state && Array.isArray(state.orders)) {
-        state.orders.forEach(function (o) { if (typeof o.bornAt === "number") o.bornAt += gap; });
-        renderOrders();
+    else {
+      if (hiddenAt) {
+        // patience does not drain while the game is in the background
+        var gap = Date.now() - hiddenAt;
+        hiddenAt = 0;
+        if (gap > 1000 && state && Array.isArray(state.orders)) {
+          state.orders.forEach(function (o) { if (typeof o.bornAt === "number") o.bornAt += gap; });
+          renderOrders();
+        }
       }
+      cloudCheckNow(true); // pull a newer server save, or upload local progress
     }
   });
 
@@ -5116,8 +5316,7 @@
         '<div class="partner-status">🎰 <b>解锁方式</b>：去商店「扭蛋」抽奖，有 <b>1%（百分之一）</b>概率抽中小熊猫' +
         PARTNER.name + '，抽中后永久解锁。<br>' +
         '🔀 解锁后它会站在棋盘外（可以拖动换位置），自动把一对低 2 级的同级食材合成升级，速度随饥饿值变（51-100 每 2 秒一对，31-50 每 4 秒，21-30 每 6 秒，20 及以下每 8 秒）；' +
-        '🍖 它有饥饿值（100，每分钟 -5），要喂它吃食材恢复饥饿；20 及以下会偷吃棋盘上的低级食材，喂一点抬回 20 以上就不偷啦。<br>' +
-        '🧪 <b>想先测试</b>：到「设置 → 兑换码」输入 <b>红豆测试</b>，可以直接解锁小熊猫' + PARTNER.name + '。</div>' +
+        '🍖 它有饥饿值（100，每分钟 -5），要喂它吃食材恢复饥饿；20 及以下会偷吃棋盘上的低级食材，喂一点抬回 20 以上就不偷啦。</div>' +
         '<div class="close-row"><button class="big-btn green" id="partnerGoGacha">🎰 去扭蛋抽（1%）</button>' +
         '<button class="big-btn ghost" id="partnerClose">关 闭</button></div>');
       $("partnerClose").addEventListener("click", closeModal);
@@ -5979,7 +6178,7 @@
     clearTimeout(cloudTimer);
     toast("☁️ 正在同步到服务器…");
     cloudSyncNow().then(function (ok) {
-      toast(ok ? "☁️ 已同步到服务器" : "📴 还没连上服务器，进度先存本机");
+      toast(ok ? "☁️ 已同步最新存档" : "📴 还没连上服务器，进度先存本机");
     });
   });
 
@@ -5990,8 +6189,7 @@
                 (no record -> stamina 100, gems 10); 667799 can re-enable
      我爱孟恒 : +100 stamina +100 gems, once per account, works while
                 unlimited too (credited to the saved finite values)
-     红豆测试 : unlock the red panda partner directly (test code);
-                the gacha 1% unlock stays as the normal route */
+     (the red panda partner unlocks only via the 1% gacha) */
   function applyRedeemCode(code) {
     code = (code || "").trim();
     if (code === "667799") {
@@ -6021,19 +6219,6 @@
         state.preUnlimited.gems += 100;
       }
       return { ok: true, msg: "🎉 兑换成功！⚡ 体力 +100　💎 钻石 +100" };
-    }
-    if (code === "红豆测试") {
-      ensureFeatures(state);
-      if (state.partner.unlocked) return { ok: false, msg: "小熊猫" + PARTNER.name + "已经是你的伙伴啦 🐾" };
-      state.partner.unlocked = true;
-      state.partnerMet = true;
-      state.partner.hunger = PARTNER_HUNGER_MAX;
-      state.partner.hungerAt = Date.now();
-      state.partner.stealAt = 0;
-      partnerPrevHunger = PARTNER_HUNGER_MAX;
-      partnerSceneKey = "";
-      partnerNextMergeAt = Date.now() + 3000;
-      return { ok: true, partner: true, msg: "🎉 兑换成功！小熊猫" + PARTNER.name + "解锁啦 🐾" };
     }
     return { ok: false, msg: "兑换码不对，再检查一下吧" };
   }
@@ -6082,7 +6267,7 @@
         '</div>' +
       '<div class="set-section"><button type="button" class="restart-btn" id="settingsRestart">↺ 重新开始</button></div>' +
       '<div class="close-row"><button class="big-btn ghost" id="settingsClose">关 闭</button></div>' +
-      '<div class="settings-version">版本 3.1 · 云账号服务器已接入</div>'
+      '<div class="settings-version">版本 3.2 · 云同步防覆盖</div>'
     );
     $("settingsClose").addEventListener("click", closeModal);
     $("settingsRestart").addEventListener("click", function () { sfx("click"); openRestart(); });
@@ -6105,11 +6290,6 @@
         sfx("day"); vibrate([30, 50, 30, 50, 60]);
         particles(innerWidth / 2, innerHeight * 0.32);
         openSettings();
-        if (res.partner) setTimeout(function () {
-          showPartnerCelebration("🎉 小熊猫" + PARTNER.name + "来啦！",
-            "兑换码解锁成功！小熊猫「" + PARTNER.name + "」成为你的伙伴<br>" +
-            "它会站在棋盘外帮你自动合成低级食材，记得喂它吃东西，别让它饿到偷吃");
-        }, 350);
       } else {
         $("redeemError").textContent = res.msg;
         sfx("error"); vibrate(50);
@@ -6480,9 +6660,14 @@
   function enterGame(name, createdAt, isNew, remember, cloud) {
     currentUser = { name: name, createdAt: createdAt };
     enteredAt = Date.now();
+    // the local save's stamp before this enter bumps it: the legacy
+    // (no recorded sync base) comparison point for cloudReconcile
+    var priorLocal = readLocalSave(name);
+    var localTsAtEnter = priorLocal ? (priorLocal._ts || priorLocal.lastSeen || 0) : 0;
     if (cloud && cloud.hash) {
       cloudSession = { key: name.toLowerCase(), hash: cloud.hash,
-        registered: !!cloud.registered, conflict: false };
+        registered: !!cloud.registered, conflict: false,
+        baseTs: 0, baseFp: "", lastSentFp: "", localTsAtEnter: localTsAtEnter };
       if (validCloudSave(cloud.saveData)) {
         // cloud login: the server copy replaces this device's save
         try {
@@ -6493,8 +6678,16 @@
       var existing = loadAccounts()[name.toLowerCase()];
       cloudSession = (existing && existing.cloudHash)
         ? { key: name.toLowerCase(), hash: existing.cloudHash,
-            registered: !!existing.cloudRegistered, conflict: false }
+            registered: !!existing.cloudRegistered, conflict: false,
+            baseTs: 0, baseFp: "", lastSentFp: "", localTsAtEnter: localTsAtEnter }
         : null; // pre-server local account: binds on next password login
+    }
+    if (cloudSession) {
+      loadCloudBase(cloudSession);
+      // password login / fresh insert already knows the exact server
+      // version it just read or wrote: that is the sync base
+      if (cloud && cloud.serverTs)
+        persistCloudBase(cloudSession, cloud.serverTs, cloud.serverFp || "");
     }
     try {
       var accounts = loadAccounts();
@@ -6640,7 +6833,9 @@
           var acct = ensureLocalAccount(name, pass, hash, true);
           var cloudSave = validCloudSave(ctx.row.save_data) ? ctx.row.save_data : null;
           enterGame(acct.name || name, acct.createdAt, false, remember,
-            { hash: hash, registered: true, saveData: cloudSave });
+            { hash: hash, registered: true, saveData: cloudSave,
+              serverTs: cloudServerVersion(ctx.row),
+              serverFp: cloudSave ? cloudSaveFp(cloudSave) : "" });
           if (cloudSave)
             setTimeout(function () { toast("☁️ 已从服务器拉取存档"); }, 700);
         });
@@ -6661,7 +6856,8 @@
           if (ins.ok) {
             var acct = ensureLocalAccount(name, pass, hash, true);
             enterGame(name, acct.createdAt, mode === "register" && !local, remember,
-              { hash: hash, registered: true, saveData: null });
+              { hash: hash, registered: true, saveData: null,
+                serverTs: ins.sentTs, serverFp: ins.sentFp });
             if (local && initial)
               setTimeout(function () { toast("☁️ 本机进度已上传绑定到云账号"); }, 700);
           } else if (ins.status === 409) {
@@ -6745,7 +6941,15 @@
           registered: cloudSession.registered, conflict: cloudSession.conflict };
       },
       cloudSyncNow: cloudSyncNow, cloudGetRow: cloudGetRow,
-      cloudHashFor: cloudHashFor, cloudAuth: cloudAuth
+      cloudHashFor: cloudHashFor, cloudAuth: cloudAuth,
+      cloudCheckNow: cloudCheckNow, cloudReconcile: cloudReconcile,
+      cloudSaveFp: cloudSaveFp, cloudServerVersion: cloudServerVersion,
+      decidePull: decidePull, applyServerSave: applyServerSave,
+      cloudBase: function () {
+        return cloudSession && { baseTs: cloudSession.baseTs,
+          baseFp: cloudSession.baseFp, lastSentFp: cloudSession.lastSentFp,
+          localTsAtEnter: cloudSession.localTsAtEnter };
+      }
     };
   }
 })();
