@@ -2311,10 +2311,10 @@
   var SAVE_KEY = "merge-kitchen-public-v1";
   // bump GAME_VERSION + UPDATE_NOTES on every release: the settings page
   // shows it and entering the game pops the announcement once per version
-  var GAME_VERSION = "5.3.3";
+  var GAME_VERSION = "5.3.4";
   var UPDATE_NOTES = [
-    "🍽️ 伙伴不吃高阶食材啦：只吃低于该合成链最高等级 2 级以上的食材（等级 ≤ 最高等级-2）",
-    "🙅 太高级的食材会留在盘子里并提示，等该链最高等级升上去它才吃"
+    "⚡ 生成器不再随天数涨体力啦：不管第几天，每点一次固定花 1 点体力",
+    "🎁 天数越高越容易直接掉高等级食材，这个不变"
   ];
   var STAMINA_CAP = 120;
 
@@ -2339,11 +2339,13 @@
   var GEN_UNLOCK_DAY = { prep: 1, fridge: 5, oven: 10, stove: 15, sea: 20 };
   var CHAIN_UNLOCK_DAY = { veg: 1, fruit: 5, bake: 10, meat: 15, sea: 20 };
   function genUnlocked(id, day) { return (day || state.day || 1) >= (GEN_UNLOCK_DAY[id] || 1); }
-  // stamina cost per generator tap rises with the day:
-  // days 1-9: 1, 10-19: 2, 20-29: 3, 30-44: 4, 45+: 5 (cap)
-  function genCost(day) {
+  // 5.3.4: stamina cost per generator tap is fixed at 1, any day
+  function genCost() { return 1; }
+  // drop-level bonus tier still rises with the day (was tied to cost tier):
+  // days 1-9: 0, 10-19: 1, 20-29: 2, 30-44: 3, 45+: 4
+  function genDropTier(day) {
     var d = day || state.day || 1;
-    return d >= 45 ? 5 : d >= 30 ? 4 : d >= 20 ? 3 : d >= 10 ? 2 : 1;
+    return d >= 45 ? 4 : d >= 30 ? 3 : d >= 20 ? 2 : d >= 10 ? 1 : 0;
   }
   function chainUnlocked(chain, day) { return (day || state.day || 1) >= (CHAIN_UNLOCK_DAY[chain] || 1); }
   function unlockedChains(day) {
@@ -5562,9 +5564,9 @@
     });
     var target = empties[0];
     // generators yield higher levels as days pass (occasionally 3-4 later on);
-    // chances come only from the day (incl. the day-based stamina-cost tier)
+    // chances come only from the day (drop tier, no longer tied to stamina cost)
     var roll = Math.random();
-    var tier = genCost() - 1;
+    var tier = genDropTier();
     var p4 = Math.min(0.07, Math.max(0, (state.day - 12) * 0.006)) + tier * 0.015;
     var p3 = Math.min(0.18, Math.max(0, (state.day - 4) * 0.05)) + tier * 0.035;
     var p2 = Math.min(0.75, 0.24 + Math.min(0.2, state.day * 0.05) + tier * 0.05);
@@ -7805,7 +7807,7 @@
   function openGuide() {
     openModal(
       '<h2>🍳 动物食堂</h2><div class="sub">点一点、合一合，把小厨房做大做强！</div>' +
-      '<div class="guide-step"><div class="g-emoji">🔪</div><div class="g-text"><b>点上方生成器产食材</b><br>棋盘上方一排生成器，每点一次花体力产食材（第 1-9 天 1 点，之后每档 +1，第 45 天起 5 点封顶；天数越高越容易直接掉高等级食材），食材会飞进棋盘。备菜台第 1 天就能用，冰箱第 5 天、烤箱第 10 天、灶台第 15 天、海鲜池第 20 天陆续解锁，订单也只会要已解锁的食材。</div></div>' +
+      '<div class="guide-step"><div class="g-emoji">🔪</div><div class="g-text"><b>点上方生成器产食材</b><br>棋盘上方一排生成器，每点一次固定花 1 点体力产食材（不管第几天都是 1 点；天数越高越容易直接掉高等级食材），食材会飞进棋盘。备菜台第 1 天就能用，冰箱第 5 天、烤箱第 10 天、灶台第 15 天、海鲜池第 20 天陆续解锁，订单也只会要已解锁的食材。</div></div>' +
       '<div class="guide-step"><div class="g-emoji">🥬➕🥬</div><div class="g-text"><b>两个一样合成升级</b><br>把相同物品拖到一起，或先后点选两个，就能合成更高级的菜品。每条链最高 15 级封顶，等级越高光效越华丽！</div></div>' +
       '<div class="guide-step"><div class="g-emoji">🐰</div><div class="g-text"><b>拖动提交订单</b><br>把做好的菜品从棋盘拖到上方订单卡上松手提交，拖对了订单会收走并打勾变亮，拖错会弹回来；多件订单一样一样拖上去，全部提交完就发钻石奖励。天数越高小动物一次要的样数越多（后面最多 6 样）、等级越高、奖励越丰厚；交满当天订单数（进度条 x/所需，第 1 天 3 单、之后越来越多）进入下一天领随机奖励，大胃王大单也算 1 单；点左上角「天数」做每日任务，第 10、20、30…天还有大礼包！</div></div>' +
       '<div class="guide-step"><div class="g-emoji">💎📦</div><div class="g-text"><b>泡泡和木箱</b><br>钻石泡泡点一下领 1 颗钻石，自己合成和伙伴自动合成都有 5% 概率随机掉钻石或体力（最低给 10，掉的时候有大号飘字提示）；木箱多点几次能开出奖励。不想要的物品拖到上方红色小垃圾桶🗑️，松手就能卖钻石；先点选物品再点垃圾桶也可以卖。</div></div>' +
