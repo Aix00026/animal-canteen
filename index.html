@@ -519,7 +519,7 @@
     box-shadow: inset 0 0 0 3.5px #e03131, 0 0 12px 3px rgba(224,49,49,.65);
     background: linear-gradient(180deg, #e6c9c9, #c9a3a3);
   }
-  /* shop tabs: 体力 / 扭蛋 / 装修 / 充值 */
+  /* shop tabs: 体力 / 盲盒 / 装修 / 充值 */
   .shop-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin: 0 0 13px; }
   .shop-tabs.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .shop-tab {
@@ -819,6 +819,27 @@
   .gacha-chip.kitty{color:#fff;background:linear-gradient(180deg,#ff8fab,#e0459b);border-color:#fff;box-shadow:0 3px 9px rgba(224,69,155,.55)}
   .gacha-chip.kuromi{color:#fff;background:linear-gradient(180deg,#7c3aed,#2a1638);border-color:#ff8fab;box-shadow:0 3px 9px rgba(90,40,160,.6)}
   .gacha-chip.cinnamoroll{color:#fff;background:linear-gradient(180deg,#5db9f5,#1b7fc1);border-color:#fff;box-shadow:0 3px 9px rgba(27,127,193,.55)}
+  /* ---- 4.1 blind boxes: six printed 动物食堂 boxes, tap one to open ---- */
+  .blind-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:2px 0 10px}
+  .blind-box{position:relative;border:2.5px solid rgba(255,255,255,.95);border-radius:16px;padding:20px 4px 10px;cursor:pointer;font-family:inherit;color:#7a4512;box-shadow:0 6px 14px rgba(160,90,20,.28),inset 0 2px 3px rgba(255,255,255,.9);transition:transform .15s,filter .15s;overflow:hidden}
+  .blind-box::before{content:"";position:absolute;left:0;right:0;top:0;height:15px;background:var(--bb-lid);border-bottom:2px solid rgba(255,255,255,.85)}
+  .blind-box::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:11px;transform:translateX(-50%);background:rgba(255,255,255,.38);pointer-events:none}
+  .blind-box:active{transform:scale(.96)}
+  .blind-box[disabled]{filter:grayscale(.55) brightness(1.05);cursor:default}
+  .blind-box.dim{filter:grayscale(.35) brightness(.94)}
+  .blind-box.shaking{animation:gachaShake .13s ease-in-out infinite}
+  .blind-box .bb-logo{display:block;width:34px;height:30px;margin:0 auto 1px;position:relative;z-index:1}
+  .blind-box .bb-name{display:block;font-size:15px;font-weight:900;letter-spacing:2px;position:relative;z-index:1;text-shadow:0 1px 0 rgba(255,255,255,.8)}
+  .blind-box .bb-sub{display:block;font-size:10px;font-weight:800;opacity:.75;position:relative;z-index:1}
+  .blind-box .bb-prize{display:block;font-size:38px;line-height:1.25;position:relative;z-index:1}
+  .blind-box .bb-prize-name{display:block;font-size:11px;font-weight:900;position:relative;z-index:1}
+  .bb-c0{background:linear-gradient(165deg,#ffe3ec,#ffb7cd);--bb-lid:#ff8fab}
+  .bb-c1{background:linear-gradient(165deg,#dff3ff,#a8dcff);--bb-lid:#5db9f5}
+  .bb-c2{background:linear-gradient(165deg,#e2f9e5,#a9e8b8);--bb-lid:#57c785}
+  .bb-c3{background:linear-gradient(165deg,#fff6d8,#ffe08a);--bb-lid:#ffb703}
+  .bb-c4{background:linear-gradient(165deg,#f0e6ff,#cdb2ff);--bb-lid:#9b6bff}
+  .bb-c5{background:linear-gradient(165deg,#ffe8d9,#ffc59e);--bb-lid:#ff9f43}
+  @media (prefers-reduced-motion:reduce){.blind-box.shaking{animation:none}}
   /* decor shop: Hello Kitty skin card (locked; gacha 5% to unlock, then equip/unequip) */
   .skin-card{border:3px solid #ffb7cd;border-radius:20px;overflow:hidden;background:linear-gradient(180deg,#fff5f8,#ffe3ec);box-shadow:0 8px 20px rgba(224,69,155,.25),inset 0 2px 3px #fff;cursor:pointer}
   .skin-card:active{transform:scale(.99)}
@@ -1643,7 +1664,7 @@
 </div>
 
 <div class="toast" id="toast"></div>
-<div id="partnerCelebration" role="dialog" aria-modal="true" aria-label="抽中小熊猫伙伴红豆"></div>
+<div id="partnerCelebration" role="dialog" aria-modal="true" aria-label="开出小熊猫伙伴红豆"></div>
 <div class="overlay" id="overlay"><div class="modal" id="modal" role="dialog" aria-modal="true"></div></div>
 
 <script>
@@ -1859,7 +1880,7 @@
   /* ---------- feature pack: affection / big order / gen upgrades /
      atlas rewards / crit / sign-in ---------- */
   var AFFECTION_TIERS = [5, 15, 30];
-  var AFFECTION_GIFTS = [{ type: "gems", amt: 5 }, { type: "stamina", amt: 30 }, { type: "gems", amt: 20 }];
+  var AFFECTION_GIFTS = [{ type: "gems", amt: 5 }, { type: "gems", amt: 1 }, { type: "gems", amt: 20 }]; // 4.1: stamina rewards pay 1 gem instead
   var AFFECTION_LINES = {
     rabbit:   ["胡萝卜味的幸福，就是这个味道！", "奶糖把最软的耳朵借你摸一下下～", "以后我的下午茶，只认准你家啦！"],
     panda:    ["竹子都比不上你做的饭香！", "团子吃饱了，想在你店里打个滚～", "你就是我心里圆滚滚的第一名！"],
@@ -1879,38 +1900,38 @@
     deer:     ["铃铛的角上，开出了小花，好开心！", "林间小路的尽头，就是你家的香味～", "以后每个清晨，我都来陪你开张！"]
   };
   var SEASON_EVENTS = {
-    spring: { name: "春日花开活动", emoji: "🌸", desc: "春天来啦！交付订单集花瓣，集满领钻石和体力奖励" },
-    summer: { name: "夏日荷花活动", emoji: "🪷", desc: "夏天到啦！交付订单集荷叶，集满领钻石和体力奖励" },
-    autumn: { name: "秋日丰收活动", emoji: "🍁", desc: "秋天丰收啦！交付订单集枫叶，集满领钻石和体力奖励" },
-    winter: { name: "冬日雪人活动", emoji: "⛄", desc: "冬天来啦！交付订单堆雪人，集满领钻石和体力奖励" }
+    spring: { name: "春日花开活动", emoji: "🌸", desc: "春天来啦！交付订单集花瓣，集满领钻石奖励" },
+    summer: { name: "夏日荷花活动", emoji: "🪷", desc: "夏天到啦！交付订单集荷叶，集满领钻石奖励" },
+    autumn: { name: "秋日丰收活动", emoji: "🍁", desc: "秋天丰收啦！交付订单集枫叶，集满领钻石奖励" },
+    winter: { name: "冬日雪人活动", emoji: "⛄", desc: "冬天来啦！交付订单堆雪人，集满领钻石奖励" }
   };
-  var SEASON_TIERS = [
-    { need: 5, gems: 20, stamina: 0 },
-    { need: 15, gems: 30, stamina: 50 },
-    { need: 30, gems: 80, stamina: 50 }
+  var SEASON_TIERS = [ // 4.1: old stamina part pays 1 gem instead
+    { need: 5, gems: 20 },
+    { need: 15, gems: 31 },
+    { need: 30, gems: 81 }
   ];
   var ACHIEVEMENTS = [
-    { id: "merge10", icon: "🔀", name: "合成 10 次", metric: "merges", target: 10, gems: 10, title: "新手合成师" },
-    { id: "merge100", icon: "🔀", name: "合成 100 次", metric: "merges", target: 100, gems: 30, title: "合成达人" },
-    { id: "merge500", icon: "🔀", name: "合成 500 次", metric: "merges", target: 500, gems: 80, title: "合成大师" },
-    { id: "deliver10", icon: "🐰", name: "交付 10 单订单", metric: "delivers", target: 10, gems: 10, title: "订单新手" },
-    { id: "deliver50", icon: "🐰", name: "交付 50 单订单", metric: "delivers", target: 50, gems: 30, title: "人气食堂" },
-    { id: "deliver200", icon: "🐰", name: "交付 200 单订单", metric: "delivers", target: 200, gems: 80, title: "排队名店" },
-    { id: "gems200", icon: "💎", name: "累计赚到 200 钻石", metric: "gemsEarned", target: 200, gems: 20, title: "小有积蓄" },
-    { id: "gems1500", icon: "💎", name: "累计赚到 1500 钻石", metric: "gemsEarned", target: 1500, gems: 50, title: "钻石富翁" },
-    { id: "gems5000", icon: "💎", name: "累计赚到 5000 钻石", metric: "gemsEarned", target: 5000, gems: 120, title: "钻石大亨" },
-    { id: "day7", icon: "📅", name: "开张到第 7 天", metric: "day", target: 7, gems: 20, title: "一周店长" },
-    { id: "day20", icon: "📅", name: "开张到第 20 天", metric: "day", target: 20, gems: 50, title: "二十天老店" },
-    { id: "day50", icon: "📅", name: "开张到第 50 天", metric: "day", target: 50, gems: 120, title: "传奇食堂" },
-    { id: "atlas20", icon: "📖", name: "图鉴解锁 20 种", metric: "atlas", target: 20, gems: 20, title: "图鉴收藏家" },
-    { id: "atlas45", icon: "📖", name: "图鉴解锁 45 种", metric: "atlas", target: 45, gems: 50, title: "图鉴大师" },
-    { id: "atlas75", icon: "📖", name: "图鉴解锁全部 75 种", metric: "atlas", target: 75, gems: 150, title: "全图鉴传说" },
-    { id: "maxlv15", icon: "👑", name: "合出 15 级封顶物品", metric: "maxLv", target: 15, gems: 80, title: "封顶主厨" },
-    { id: "gacha1", icon: "🎰", name: "扭蛋 1 次", metric: "gacha", target: 1, gems: 10, title: "扭蛋初体验" },
-    { id: "gacha10", icon: "🎰", name: "扭蛋 10 次", metric: "gacha", target: 10, gems: 40, title: "扭蛋收藏家" },
-    { id: "big1", icon: "🍖", name: "交付 1 单大胃王大单", metric: "big", target: 1, gems: 20, title: "大胃王克星" },
-    { id: "big10", icon: "🍖", name: "交付 10 单大胃王大单", metric: "big", target: 10, gems: 60, title: "大单专家" },
-    { id: "aff60", icon: "❤️", name: "小动物好感总和 60", metric: "affection", target: 60, gems: 40, title: "小动物之友" }
+    { id: "merge10", icon: "🔀", name: "合成 10 次", metric: "merges", target: 10, gems: 5, title: "新手合成师" },
+    { id: "merge100", icon: "🔀", name: "合成 100 次", metric: "merges", target: 100, gems: 15, title: "合成达人" },
+    { id: "merge500", icon: "🔀", name: "合成 500 次", metric: "merges", target: 500, gems: 40, title: "合成大师" },
+    { id: "deliver10", icon: "🐰", name: "交付 10 单订单", metric: "delivers", target: 10, gems: 5, title: "订单新手" },
+    { id: "deliver50", icon: "🐰", name: "交付 50 单订单", metric: "delivers", target: 50, gems: 15, title: "人气食堂" },
+    { id: "deliver200", icon: "🐰", name: "交付 200 单订单", metric: "delivers", target: 200, gems: 40, title: "排队名店" },
+    { id: "gems200", icon: "💎", name: "累计赚到 200 钻石", metric: "gemsEarned", target: 200, gems: 10, title: "小有积蓄" },
+    { id: "gems1500", icon: "💎", name: "累计赚到 1500 钻石", metric: "gemsEarned", target: 1500, gems: 25, title: "钻石富翁" },
+    { id: "gems5000", icon: "💎", name: "累计赚到 5000 钻石", metric: "gemsEarned", target: 5000, gems: 60, title: "钻石大亨" },
+    { id: "day7", icon: "📅", name: "开张到第 7 天", metric: "day", target: 7, gems: 10, title: "一周店长" },
+    { id: "day20", icon: "📅", name: "开张到第 20 天", metric: "day", target: 20, gems: 25, title: "二十天老店" },
+    { id: "day50", icon: "📅", name: "开张到第 50 天", metric: "day", target: 50, gems: 60, title: "传奇食堂" },
+    { id: "atlas20", icon: "📖", name: "图鉴解锁 20 种", metric: "atlas", target: 20, gems: 10, title: "图鉴收藏家" },
+    { id: "atlas45", icon: "📖", name: "图鉴解锁 45 种", metric: "atlas", target: 45, gems: 25, title: "图鉴大师" },
+    { id: "atlas75", icon: "📖", name: "图鉴解锁全部 75 种", metric: "atlas", target: 75, gems: 75, title: "全图鉴传说" },
+    { id: "maxlv15", icon: "👑", name: "合出 15 级封顶物品", metric: "maxLv", target: 15, gems: 40, title: "封顶主厨" },
+    { id: "gacha1", icon: "🎁", name: "开盲盒 1 次", metric: "gacha", target: 1, gems: 5, title: "盲盒初体验" },
+    { id: "gacha10", icon: "🎁", name: "开盲盒 10 次", metric: "gacha", target: 10, gems: 20, title: "盲盒收藏家" },
+    { id: "big1", icon: "🍖", name: "交付 1 单大胃王大单", metric: "big", target: 1, gems: 10, title: "大胃王克星" },
+    { id: "big10", icon: "🍖", name: "交付 10 单大胃王大单", metric: "big", target: 10, gems: 30, title: "大单专家" },
+    { id: "aff60", icon: "❤️", name: "小动物好感总和 60", metric: "affection", target: 60, gems: 20, title: "小动物之友" }
   ];
   /* ---------- partner （伙伴）: one red panda, no levels. It stands
      outside the board (drag it anywhere; position saved as viewport
@@ -1981,14 +2002,14 @@
     { lv: 10, gems: 30, title: "炉火纯青" },
     { lv: 15, gems: 80, title: "传说主厨" }
   ];
-  var SIGNIN_REWARDS = [
-    [{ type: "stamina", amt: 30 }],
+  var SIGNIN_REWARDS = [ // 4.1: stamina days pay 1 gem instead
+    [{ type: "gems", amt: 1 }],
     [{ type: "gems", amt: 10 }],
-    [{ type: "stamina", amt: 50 }],
+    [{ type: "gems", amt: 1 }],
     [{ type: "gems", amt: 20 }],
     [{ type: "item", lv: 5 }],
-    [{ type: "gems", amt: 30 }, { type: "stamina", amt: 50 }],
-    [{ type: "gems", amt: 60 }, { type: "stamina", amt: 100 }, { type: "item", lv: 7 }]
+    [{ type: "gems", amt: 31 }],
+    [{ type: "gems", amt: 61 }, { type: "item", lv: 7 }]
   ];
   var CRIT_CHANCE = 0.05;
   var critForce = false; // test hook only (?test=1)
@@ -2067,7 +2088,7 @@
         bo.items = normalizeOrderItems(bo);
         bo.submitted = normalizeSubmitted(bo, true);
         if (!CUSTOMER_BY_ID[bo.customer]) bo.customer = pickCustomerId([]);
-        if (typeof bo.gems !== "number") bo.gems = 50;
+        bo.gems = Math.min(25, typeof bo.gems === "number" ? bo.gems : 25); // 4.1 cap
       }
     } else s.bigOrder = null;
     // 3.8: pending big-order offer + refresh lock (a finished /
@@ -2087,7 +2108,7 @@
         bof.items = normalizeOrderItems(bof);
         bof.submitted = bof.items.map(function () { return false; });
         if (!CUSTOMER_BY_ID[bof.customer]) bof.customer = pickCustomerId([]);
-        if (typeof bof.gems !== "number") bof.gems = 50;
+        bof.gems = Math.min(25, typeof bof.gems === "number" ? bof.gems : 25); // 4.1 cap
         delete bof.expiresAt; // countdown starts on accept, not on offer
       }
     } else s.bigOffer = null;
@@ -2942,7 +2963,7 @@
       if (!s.tasks || s.tasks.day !== s.day || !Array.isArray(s.tasks.list)) s.tasks = makeDailyTasks(s.day || 1);
       s.tasks.list.forEach(function (t) {
         if (typeof t.reward === "number") {
-          t.reward = Math.min(t.type === "challenge" ? 20 : 5, Math.max(1, t.reward));
+          t.reward = Math.min(5, Math.max(1, t.reward)); // 4.1: daily task reward caps at 5 gems
         }
       });
       // old saves: today's 3 tasks should include 1 challenge; only swap
@@ -2956,8 +2977,7 @@
       s.pendingRewards.forEach(function (entry) {
         (entry.rewards || []).forEach(function (r) {
           if (r.type === "gems") r.amt = Math.min(25, r.amt || 0);
-          else if (r.type === "stamina") r.amt = Math.min(80, r.amt || 0);
-          else if (r.type === "bubble") r.amt = Math.min(12, r.amt || 0);
+          else if (r.type === "stamina" || r.type === "bubble") { r.type = "gems"; r.amt = 1; } // 4.1
           else if (r.type === "item") r.lv = Math.min(10, r.lv || 1);
         });
       });
@@ -3171,14 +3191,13 @@
     return "最高 6 样超级大单，全部拖上去提交拿满额奖励";
   }
   // gems = sum of each item's base reward, multi-item bonus +10% per extra
-  // item, +1 gem per 10 days (cap +3), and a hard cap of 20💎 per order so
-  // late-game multi-item orders land around 15-20💎, never in the hundreds.
+  // item, +1 gem per 10 days (cap +3), hard cap 10💎 per order (4.1).
   function calcOrderGems(items, day) {
     var sum = 0;
     items.forEach(function (it) { sum += orderGemReward(it.lv); });
     var multi = 1 + Math.max(0, Math.min(6, items.length) - 1) * 0.1;
     var dayBonus = Math.min(3, Math.floor(Math.max(0, (day || 1) - 1) / 10));
-    return Math.min(20, Math.max(2, Math.round(sum * multi) + dayBonus));
+    return Math.min(10, Math.max(2, Math.round(sum * multi) + dayBonus)); // 4.1: order reward caps at 10 gems
   }
   // normalize any saved order shape to a valid 1-6 item list
   function normalizeOrderItems(o) {
@@ -3349,8 +3368,7 @@
       if (before < tier && state.affection[custId] >= tier && !state.affectionGifted[custId + ":" + tier]) {
         state.affectionGifted[custId + ":" + tier] = true;
         var gift = AFFECTION_GIFTS[ti];
-        if (gift.type === "gems") { state.gems += gift.amt; giftText = "💎+" + gift.amt; }
-        else { state.stamina += gift.amt; giftText = "⚡+" + gift.amt; }
+        state.gems += gift.amt; giftText = "💎+" + gift.amt; // 4.1: no stamina gifts
         line = AFFECTION_LINES[custId][ti];
       }
     });
@@ -3366,6 +3384,7 @@
     return state.affection[custId];
   }
   function atlasClaimable(chain) {
+    if (chain === "veg") return []; // 4.1: veg chain atlas rewards removed
     var max = state.discovered[chain] || 0;
     var claimed = (state.atlasClaimed && state.atlasClaimed[chain]) || [];
     return ATLAS_REWARDS.filter(function (r) { return max >= r.lv && claimed.indexOf(r.lv) < 0; });
@@ -3411,14 +3430,13 @@
   }
   function signinRewardText(r) {
     if (r.type === "gems") return ["💎", "钻石 +" + r.amt];
-    if (r.type === "stamina") return ["⚡", "体力 +" + r.amt];
     return ["🍽️", r.lv + " 级食材"];
   }
   /* ---- order reward (3.4) ----
      Fixed: the card shows order.gems and completing always pays exactly
      that — no fast-delivery tip, no slow-delivery deduction. */
   function orderPaidGems(order) {
-    return Math.max(1, order.gems || 0);
+    return Math.min(10, Math.max(1, order.gems || 0));
   }
   /* ---- seasonal event (in 活动) ---- */
   function currentSeason() {
@@ -3513,7 +3531,7 @@
     }
     var sum = 0;
     items.forEach(function (it) { sum += orderGemReward(it.lv); });
-    var gems = Math.max(50, Math.min(80, Math.round(sum * 1.7) + 22));
+    var gems = Math.max(12, Math.min(25, Math.round(sum * 0.8) + 6)); // 4.1: timed order caps at 25 gems
     return {
       items: items,
       submitted: items.map(function () { return false; }),
@@ -3756,7 +3774,7 @@
       partnerBtn.innerHTML = (unlocked ? "🐾" : "🔒") + " 伙伴" + '<span class="db-dot"></span>';
       partnerBtn.setAttribute("aria-label", unlocked
         ? "伙伴小熊猫" + PARTNER.name + "，饥饿值 " + Math.round(state.partner.hunger || 0) + "，点开喂食，或把食材拖到这里喂它"
-        : "伙伴未解锁，扭蛋有百分之一概率抽中小熊猫，点开看看");
+        : "伙伴未解锁，盲盒有百分之一概率开出小熊猫，点开看看");
     }
   }
   // red panda figure at its idle spot (only rebuilt when the saved
@@ -3879,7 +3897,7 @@
         '<span class="gen-name">' + g.name + '</span></div>';
     }
     if (c.t === "bubble") {
-      return '<div class="bubble ' + (c.amt >= 10 ? "green" : "blue") + '">⚡+' + c.amt + '</div>';
+      return '<div class="bubble ' + (c.amt >= 10 ? "green" : "blue") + '">💎+1</div>';
     }
     if (c.t === "crate") {
       var locked = state.day < c.unlockDay;
@@ -3892,7 +3910,7 @@
     if (!c) return "空格";
     if (c.t === "item") return chainItem(c.chain, c.lv)[1] + " " + c.lv + "级";
     if (c.t === "gen") return GENS[c.id].name + " 生成器";
-    if (c.t === "bubble") return "能量泡泡 加" + c.amt + "体力";
+    if (c.t === "bubble") return "钻石泡泡 加1钻石";
     if (c.t === "crate") return state.day < c.unlockDay ? "木箱 第" + c.unlockDay + "天解锁" : "木箱 点" + c.hp + "次打开";
     return "";
   }
@@ -4465,15 +4483,9 @@
     bumpTask("merge", newLv);
     checkAchievements();
     selected = toIdx;
-    // occasional energy bubble bonus
+    // occasional bonus gem (4.1: was an energy bubble)
     var bubbleIdx = -1;
-    if (Math.random() < 0.10) {
-      var empties = emptyCells();
-      if (empties.length) {
-        bubbleIdx = empties[Math.floor(Math.random() * empties.length)];
-        state.board[bubbleIdx] = { t: "bubble", amt: Math.random() < 0.3 ? 10 : 5 };
-      }
-    }
+    if (Math.random() < 0.10) { state.gems += 1; bubbleIdx = toIdx; }
     save(); renderAll(toIdx);
     var c = cellCenter(toIdx);
     particles(c.x, c.y);
@@ -4501,7 +4513,7 @@
     }
     if (bubbleIdx >= 0) {
       var bc = cellCenter(bubbleIdx);
-      floater(bc.x, bc.y - 10, "⚡泡泡!", "#e07b00");
+      floater(bc.x, bc.y - 34, "💎+1", "#e0459b");
     }
     sfx("merge"); vibrate(35);
     return true;
@@ -4532,11 +4544,11 @@
   function claimBubble(idx) {
     var c = state.board[idx];
     var center = cellCenter(idx);
-    state.stamina = Math.min(STAMINA_CAP + 60, state.stamina + c.amt);
+    state.gems += 1; // 4.1: bubble pays 1 gem, no stamina
     state.board[idx] = null;
     if (selected === idx) selected = -1;
     particles(center.x, center.y);
-    floater(center.x, center.y - 12, "⚡+" + c.amt, "#e07b00");
+    floater(center.x, center.y - 12, "💎+1", "#e0459b");
     sfx("pop"); vibrate(20);
     save(); renderAll();
   }
@@ -4568,9 +4580,9 @@
       floater(center.x, center.y - 12, "+💎3", "#e0459b");
       toast("🎉 木箱里开出 3 颗钻石！");
     } else if (reward === "bubble") {
-      state.board[idx] = { t: "bubble", amt: 10 };
-      floater(center.x, center.y - 12, "⚡+10 泡泡!", "#e07b00");
-      toast("🎉 木箱里开出能量泡泡，点它领取！");
+      state.gems += 1; // 4.1: no stamina bubble
+      floater(center.x, center.y - 12, "💎+1", "#e0459b");
+      toast("🎉 木箱里开出 1 颗钻石！");
     } else {
       var cratePool = unlockedChains(state.day);
       var chain = cratePool[Math.floor(Math.random() * cratePool.length)];
@@ -5137,8 +5149,8 @@
   function skinCardHTML(kind) {
     var isKitty = kind === "kitty", isCinn = kind === "cinnamoroll";
     var sk = state[SKIN_KEYS[kind]];
-    var badge = sk.equipped ? "装备中" : sk.owned ? "已拥有" : "🔒 上锁 · 扭蛋5%获取";
-    var btnText = sk.equipped ? "卸下" : sk.owned ? "装备" : "🔒 去扭蛋";
+    var badge = sk.equipped ? "装备中" : sk.owned ? "已拥有" : "🔒 上锁 · 盲盒5%获取";
+    var btnText = sk.equipped ? "卸下" : sk.owned ? "装备" : "🔒 去开盲盒";
     var btnCls = "skin-buy" + (sk.equipped ? " equipped" : sk.owned ? "" : " locked");
     var name = isKitty ? "🎀 Hello Kitty 皮肤" : isCinn ? "☁️ 大耳狗皮肤" : "🖤 库洛米皮肤";
     var desc = sk.equipped
@@ -5149,9 +5161,9 @@
       ? (isKitty ? "已解锁！点「装备」换上粉白蝴蝶结全界面皮肤（与其他皮肤互斥）。"
                  : isCinn ? "已解锁！点「装备」换上天空蓝白云朵大耳狗全界面皮肤（与其他皮肤互斥，存档互通）。"
                  : "已解锁！点「装备」换上黑紫粉小恶魔全界面皮肤（与其他皮肤互斥）。")
-      : (isKitty ? "上锁中🔒 只能通过扭蛋获取：每抽 5% 概率抽中 Hello Kitty 皮肤，抽中永久解锁，可装备/卸下（粉白蝴蝶结全界面）。"
-                 : isCinn ? "上锁中🔒 只能通过扭蛋获取：每抽 5% 概率抽中大耳狗皮肤，抽中永久解锁，可装备/卸下（天空蓝白云朵长耳小狗全界面，存档互通）。"
-                 : "上锁中🔒 只能通过扭蛋获取：每抽 5% 概率抽中库洛米皮肤，抽中永久解锁，可装备/卸下（黑紫粉小恶魔全界面）。");
+      : (isKitty ? "上锁中🔒 只能通过盲盒获取：每开 1 个 5% 概率开出 Hello Kitty 皮肤，抽中永久解锁，可装备/卸下（粉白蝴蝶结全界面）。"
+                 : isCinn ? "上锁中🔒 只能通过盲盒获取：每开 1 个 5% 概率开出大耳狗皮肤，抽中永久解锁，可装备/卸下（天空蓝白云朵长耳小狗全界面，存档互通）。"
+                 : "上锁中🔒 只能通过盲盒获取：每开 1 个 5% 概率开出库洛米皮肤，抽中永久解锁，可装备/卸下（黑紫粉小恶魔全界面）。");
     var cells = (isKitty
       ? ["🍓", "", "🎀", "", "🍰", "", "🌸",
          "", "🥦", "", "🎀", "", "🍒", "",
@@ -5207,7 +5219,7 @@
         var sk = state[SKIN_KEYS[kind]];
         if (!sk.owned) {
           // locked: no free claim, send them to the gacha (5% per pull)
-          toast("🔒 " + name + " 皮肤上锁中，去扭蛋抽吧，每抽 5% 概率！");
+          toast("🔒 " + name + " 皮肤上锁中，去开盲盒吧，每个 5% 概率！");
           sfx("click"); vibrate(15);
           openShop("gacha");
         } else if (!sk.equipped) {
@@ -5283,7 +5295,7 @@
     var rows = SEASON_TIERS.map(function (t, i) {
       var claimed = ev.claimed.indexOf(i) >= 0;
       var can = !claimed && ev.progress >= t.need;
-      var rewardText = "💎" + t.gems + (t.stamina ? " + ⚡" + t.stamina : "");
+      var rewardText = "💎" + t.gems;
       return '<div class="shop-item" style="margin-bottom:7px"><div class="s-emoji" style="font-size:26px">' +
         (claimed ? "✅" : def.emoji) + '</div><div class="s-info"><div class="s-name">交付 ' + t.need +
         ' 单</div><div class="s-desc">奖励 ' + rewardText + '</div></div>' +
@@ -5305,13 +5317,11 @@
     ev.claimed.push(i);
     state.gems += t.gems;
     state.stats.gemsEarned += t.gems;
-    if (t.stamina) state.stamina += t.stamina;
 
     save(); renderAll();
     particles(innerWidth / 2, innerHeight * 0.35);
     flyGems(innerWidth / 2, innerHeight * 0.4);
-    toast(SEASON_EVENTS[ev.id].emoji + " 活动奖励到账 💎+" + t.gems +
-      (t.stamina ? " ⚡+" + t.stamina : ""));
+    toast(SEASON_EVENTS[ev.id].emoji + " 活动奖励到账 💎+" + t.gems);
     sfx("gem"); vibrate([30, 50, 30]);
     openActivity(false);
   }
@@ -5798,11 +5808,11 @@
         '<div class="p-info"><div class="p-name">？？？' +
         '<span class="p-lv">🔒 未解锁</span></div>' +
         '<div class="p-xp">小熊猫「' + PARTNER.name + '」还没有来到食堂……</div></div></div>' +
-        '<div class="partner-status">🎰 <b>解锁方式</b>：去商店「扭蛋」抽奖，有 <b>1%（百分之一）</b>概率抽中小熊猫' +
+        '<div class="partner-status">🎁 <b>解锁方式</b>：去商店「盲盒」开盒，有 <b>1%（百分之一）</b>概率开出小熊猫' +
         PARTNER.name + '，抽中后永久解锁。<br>' +
         '🔀 解锁后它会站在棋盘外（可以拖动换位置），自动把一对低 2 级的同级食材合成升级，速度随饥饿值变（51-100 每 2 秒一对，31-50 每 4 秒，21-30 每 6 秒，20 及以下每 8 秒）；' +
         '🍖 它有饥饿值（100，每分钟 -5），要喂它吃食材恢复饥饿；20 及以下会偷吃棋盘上的低级食材，喂一点抬回 20 以上就不偷啦。</div>' +
-        '<div class="close-row"><button class="big-btn green" id="partnerGoGacha">🎰 去扭蛋抽（1%）</button>' +
+        '<div class="close-row"><button class="big-btn green" id="partnerGoGacha">🎁 去开盲盒（1%）</button>' +
         '<button class="big-btn ghost" id="partnerClose">关 闭</button></div>');
       $("partnerClose").addEventListener("click", closeModal);
       $("partnerGoGacha").addEventListener("click", function () { sfx("click"); openShop("gacha"); });
@@ -5889,10 +5899,10 @@
       '<div class="guide-step"><div class="g-emoji">🔪</div><div class="g-text"><b>点上方生成器产食材</b><br>棋盘上方一排生成器，每点一次花体力产食材（第 1-9 天 1 点，之后每档 +1，第 45 天起 5 点封顶；天数越高越容易直接掉高等级食材），食材会飞进棋盘。备菜台第 1 天就能用，冰箱第 5 天、烤箱第 10 天、灶台第 15 天、海鲜池第 20 天陆续解锁，订单也只会要已解锁的食材。</div></div>' +
       '<div class="guide-step"><div class="g-emoji">🥬➕🥬</div><div class="g-text"><b>两个一样合成升级</b><br>把相同物品拖到一起，或先后点选两个，就能合成更高级的菜品。每条链最高 15 级封顶，等级越高光效越华丽！</div></div>' +
       '<div class="guide-step"><div class="g-emoji">🐰</div><div class="g-text"><b>拖动提交订单</b><br>把做好的菜品从棋盘拖到上方订单卡上松手提交，拖对了订单会收走并打勾变亮，拖错会弹回来；多件订单一样一样拖上去，全部提交完就发钻石奖励。天数越高小动物一次要的样数越多（后面最多 6 样）、等级越高、奖励越丰厚；交满当天订单数（进度条 x/所需，第 1 天 3 单、之后越来越多）进入下一天领随机奖励，大胃王大单也算 1 单；点左上角「天数」做每日任务，第 10、20、30…天还有大礼包！</div></div>' +
-      '<div class="guide-step"><div class="g-emoji">⚡📦</div><div class="g-text"><b>泡泡和木箱</b><br>能量泡泡点一下领体力；木箱多点几次能开出奖励。不想要的物品拖到上方红色小垃圾桶🗑️，松手就能卖钻石；先点选物品再点垃圾桶也可以卖。</div></div>' +
+      '<div class="guide-step"><div class="g-emoji">💎📦</div><div class="g-text"><b>泡泡和木箱</b><br>钻石泡泡点一下领 1 颗钻石，合成偶尔也会掉 1 颗；木箱多点几次能开出奖励。不想要的物品拖到上方红色小垃圾桶🗑️，松手就能卖钻石；先点选物品再点垃圾桶也可以卖。</div></div>' +
       '<div class="guide-step"><div class="g-emoji">🔓❤️</div><div class="g-text"><b>棋盘解锁与好感</b><br>棋盘一开始只有上面 3 行能用，之后第 3、5、8、11、15 天各解锁一行，第 20 天 9 行全开，不用花钻石买格子。常给同一只小动物交单会涨好感，在「图鉴」的「好感」页签里看。合成还有 5% 概率暴击跳 2 级！</div></div>' +
-      '<div class="guide-step"><div class="g-emoji">🍖🎉</div><div class="g-text"><b>扭蛋与活动</b><br>订单奖励固定，卡上写多少钻交完就给多少，不会因为交得慢变少。大胃王限时大单常驻顶栏不会动：刷新时原地亮起「新限时单」，点开接单后 10 分钟内把食材拖到限时单上交齐拿 50-80 钻；做完、放弃或超时后它会变灰锁住并倒计时，2-5 分钟后刷新新单。商店分体力、扭蛋、装修、充值四栏，扭蛋单抽 10 钻、10连抽 90 钻，装修页 Hello Kitty 皮肤、库洛米皮肤和大耳狗皮肤都上锁，只能靠扭蛋抽（每抽各 5%），抽中永久解锁可装备/卸下，三款皮肤互斥、卸下恢复四季主题，换皮肤存档互通进度不变；10连抽直接展示 10 样东西汇总；棋盘两边的花带会跟着设置里的四季主题变样；每天点顶栏「活动」签到和做季节活动，每日任务里有 1 个高奖励挑战任务，图鉴里还有成就和称号可以领！顶栏左边小格子里是体力和钻石，点 + 号去商店对应页。</div></div>' +
-      '<div class="guide-step"><div class="g-emoji">🐾</div><div class="g-text"><b>小熊猫伙伴</b><br>商店「扭蛋」有 1%（百分之一）概率抽中小熊猫伙伴红豆，抽中永久解锁。它站在棋盘外（可以拖动换位置），自动把一对低 2 级的同级食材合成升级，速度随饥饿值变：51-100 每 2 秒一对、31-50 每 4 秒、21-30 每 6 秒、20 及以下每 8 秒。它有饥饿值（100，每分钟 -5，头顶小条显示），拖食材喂它（拖到它身上或「伙伴」按钮上）按等级恢复饥饿；低于 30 会喊饿，20 及以下会每 30 秒偷吃一个低级食材，喂一点抬回 20 以上就不偷、速度也变快。</div></div>' +
+      '<div class="guide-step"><div class="g-emoji">🍖🎉</div><div class="g-text"><b>盲盒与活动</b><br>订单奖励固定（每单最多 10 钻），卡上写多少钻交完就给多少，不会因为交得慢变少。大胃王限时大单常驻顶栏不会动：刷新时原地亮起「新限时单」，点开接单后 10 分钟内把食材拖到限时单上交齐拿奖励（最多 25 钻）；做完、放弃或超时后它会变灰锁住并倒计时，2-5 分钟后刷新新单。商店分体力、盲盒、装修、充值四栏，盲盒有六个印着动物食堂的盒子，点哪个开哪个，开 1 个 100 钻、开 10 个 900 钻，装修页 Hello Kitty 皮肤、库洛米皮肤和大耳狗皮肤都上锁，只能靠开盲盒（每个各 5%），开出永久解锁可装备/卸下，三款皮肤互斥、卸下恢复四季主题，换皮肤存档互通进度不变；开 10 个直接展示 10 样东西汇总；棋盘两边的花带会跟着设置里的四季主题变样；每天点顶栏「活动」签到和做季节活动，每日任务里有 1 个高奖励挑战任务，图鉴里还有成就和称号可以领！顶栏左边小格子里是体力和钻石，点 + 号去商店对应页。</div></div>' +
+      '<div class="guide-step"><div class="g-emoji">🐾</div><div class="g-text"><b>小熊猫伙伴</b><br>商店「盲盒」有 1%（百分之一）概率开出小熊猫伙伴红豆，抽中永久解锁。它站在棋盘外（可以拖动换位置），自动把一对低 2 级的同级食材合成升级，速度随饥饿值变：51-100 每 2 秒一对、31-50 每 4 秒、21-30 每 6 秒、20 及以下每 8 秒。它有饥饿值（100，每分钟 -5，头顶小条显示），拖食材喂它（拖到它身上或「伙伴」按钮上）按等级恢复饥饿；低于 30 会喊饿，20 及以下会每 30 秒偷吃一个低级食材，喂一点抬回 20 以上就不偷、速度也变快。</div></div>' +
       '<div class="close-row" style="position:sticky;bottom:-14px;padding:10px 0 14px;margin-top:8px"><button class="big-btn green" id="guideStart">开始做菜！</button></div>'
     );
     $("guideStart").addEventListener("click", function () {
@@ -5907,44 +5917,78 @@
   ];
   var SHOP_TABS = [
     { id: "stamina", label: "⚡ 体力" },
-    { id: "gacha", label: "🎰 扭蛋" },
+    { id: "gacha", label: "🎁 盲盒" },
     { id: "decor", label: "🏠 装修" },
     { id: "recharge", label: "💰 充值" }
   ];
   var KITTY_GACHA_CHANCE = 0.05; // 5% per pull: Hello Kitty skin (only way to unlock)
   var KUROMI_GACHA_CHANCE = 0.05; // 5% per pull: Kuromi skin (only way to unlock)
   var CINNAMOROLL_GACHA_CHANCE = 0.05; // 5% per pull: Cinnamoroll skin (4.0, only way to unlock)
-  var GACHA_COST = 10;       // single pull
-  var GACHA_TEN_COST = 90;   // 10-pull (one pull free)
+  var GACHA_COST = 100;      // one blind box (4.1)
+  var GACHA_TEN_COST = 900;  // ten blind boxes (4.1)
   var gachaRolling = false;
+  // 4.1 blind box face: paw logo + 动物食堂 printed on every box
+  function blindBoxFaceHTML() {
+    return '<svg class="bb-logo" viewBox="0 0 40 36" aria-hidden="true">' +
+      '<ellipse cx="20" cy="25" rx="9" ry="7" fill="#b06a12"/>' +
+      '<ellipse cx="6" cy="16" rx="4" ry="5.5" fill="#b06a12" transform="rotate(-18 6 16)"/>' +
+      '<ellipse cx="14" cy="9" rx="4.2" ry="6" fill="#b06a12" transform="rotate(-6 14 9)"/>' +
+      '<ellipse cx="26" cy="9" rx="4.2" ry="6" fill="#b06a12" transform="rotate(6 26 9)"/>' +
+      '<ellipse cx="34" cy="16" rx="4" ry="5.5" fill="#b06a12" transform="rotate(18 34 16)"/></svg>' +
+      '<span class="bb-name">动物食堂</span><span class="bb-sub">盲盒 · ?</span>';
+  }
+  function blindBoxHTML(i, afford) {
+    return '<button type="button" class="blind-box bb-c' + i + '" data-blind="' + i + '"' +
+      (afford ? "" : " disabled") + ' aria-label="开第 ' + (i + 1) + ' 个动物食堂盲盒，花 100 钻石">' +
+      blindBoxFaceHTML() + '</button>';
+  }
+  function resetBlindBoxes() {
+    document.querySelectorAll("[data-blind]").forEach(function (box) {
+      box.classList.remove("dim", "shaking");
+      box.innerHTML = blindBoxFaceHTML();
+    });
+  }
+  function revealBlindBox(box, prize) {
+    if (!box) return;
+    box.classList.remove("shaking", "dim");
+    box.innerHTML = '<span class="bb-prize">' + prize.emoji + '</span>' +
+      '<span class="bb-prize-name">' + prize.short + '</span>';
+    box.animate([
+      { transform: "scale(.85) rotate(-3deg)" },
+      { transform: "scale(1.12) rotate(2deg)", offset: 0.6 },
+      { transform: "scale(1) rotate(0deg)" }
+    ], { duration: 420, easing: "cubic-bezier(.34,1.56,.64,1)" });
+  }
   function gachaSectionHTML() {
     var afford1 = state.unlimited || state.gems >= GACHA_COST;
     var afford10 = state.unlimited || state.gems >= GACHA_TEN_COST;
     var partnerLine = partnerUnlocked()
-      ? '🐾 小熊猫' + PARTNER.name + '已解锁，1% 大奖改为 💎+30 或 ⚡+30<br>'
-      : '🐾 <b>小熊猫伙伴' + PARTNER.name + '（每抽 1%，百分之一！）</b>抽中永久解锁<br>';
+      ? '🐾 小熊猫' + PARTNER.name + '已解锁，1% 大奖改为 💎+30 或 💎+1<br>'
+      : '🐾 <b>小熊猫伙伴' + PARTNER.name + '（每个 1%，百分之一！）</b>开出永久解锁<br>';
     ensureFeatures(state);
     var kittyLine = state.kittySkin.owned
-      ? '🎀 Hello Kitty 皮肤已解锁，不再重复出，5% 大奖改为 💎+30 或 ⚡+30<br>'
-      : '🎀 <b>Hello Kitty 皮肤（每抽 5%）</b>抽中永久解锁，去装修页装备<br>';
+      ? '🎀 Hello Kitty 皮肤已解锁，不再重复出，5% 大奖改为 💎+30 或 💎+1<br>'
+      : '🎀 <b>Hello Kitty 皮肤（每个 5%）</b>开出永久解锁，去装修页装备<br>';
     var kuromiLine = state.kuromiSkin.owned
-      ? '🖤 库洛米皮肤已解锁，不再重复出，5% 大奖改为 💎+30 或 ⚡+30<br>'
-      : '🖤 <b>库洛米皮肤（每抽 5%）</b>抽中永久解锁，去装修页装备<br>';
+      ? '🖤 库洛米皮肤已解锁，不再重复出，5% 大奖改为 💎+30 或 💎+1<br>'
+      : '🖤 <b>库洛米皮肤（每个 5%）</b>开出永久解锁，去装修页装备<br>';
     var cinnamorollLine = state.cinnamorollSkin.owned
-      ? '☁️ 大耳狗皮肤已解锁，不再重复出，5% 大奖改为 💎+30 或 ⚡+30<br>'
-      : '☁️ <b>大耳狗皮肤（每抽 5%）</b>抽中永久解锁，去装修页装备<br>';
-    return '<div class="gacha-stage"><span class="gacha-egg" id="gachaEgg">🥚</span>' +
-      '<div class="gacha-result" id="gachaResult">扭一颗蛋，看看里面藏着什么？</div>' +
+      ? '☁️ 大耳狗皮肤已解锁，不再重复出，5% 大奖改为 💎+30 或 💎+1<br>'
+      : '☁️ <b>大耳狗皮肤（每个 5%）</b>开出永久解锁，去装修页装备<br>';
+    var boxes = "";
+    for (var bi = 0; bi < 6; bi++) boxes += blindBoxHTML(bi, afford1);
+    return '<div class="gacha-stage"><div class="blind-grid" id="blindGrid">' + boxes + '</div>' +
+      '<div class="gacha-result" id="gachaResult">点一个盒子开盲盒，看看里面藏着什么？</div>' +
       '<div class="gacha-summary" id="gachaSummary"></div></div>' +
-      '<div class="gacha-prizes">🎁 奖池（单抽 💎10 · 10连 💎90）：<br>' + partnerLine + kittyLine + kuromiLine + cinnamorollLine +
-      '🍽️ 已解锁食材 1-5 级（40%）· ⚡ 体力 3-8（25%）<br>' +
+      '<div class="gacha-prizes">🎁 奖池（开 1 个 💎100 · 开 10 个 💎900）：<br>' + partnerLine + kittyLine + kuromiLine + cinnamorollLine +
+      '🍽️ 已解锁食材 1-5 级（40%）· 💎 钻石 +1（25%）<br>' +
       '💎 钻石 2-6（约 19%）<br>' +
-      '食材会落进棋盘空格，棋盘满时自动转成体力；每抽独立判定小熊猫与三款皮肤概率（皮肤各 5%），10连直接展示 10 样汇总</div>' +
+      '食材会落进棋盘空格，棋盘满时自动转成 1 颗钻石；每个盒子独立判定小熊猫与三款皮肤概率（皮肤各 5%），开 10 个直接展示 10 样东西汇总</div>' +
       '<div class="gacha-btns">' +
       '<button class="big-btn green" id="gachaBtn"' + (afford1 ? "" : " disabled") + '>' +
-      (afford1 ? "🎰 单抽 💎" + GACHA_COST : "💎 不够（要 " + GACHA_COST + "）") + '</button>' +
+      (afford1 ? "🎁 随机开 1 个 💎" + GACHA_COST : "💎 不够（要 " + GACHA_COST + "）") + '</button>' +
       '<button class="big-btn" id="gachaTenBtn"' + (afford10 ? "" : " disabled") + '>' +
-      (afford10 ? "🎰 10连抽 💎" + GACHA_TEN_COST : "💎 不够（要 " + GACHA_TEN_COST + "）") + '</button></div>';
+      (afford10 ? "🎁 开 10 个 💎" + GACHA_TEN_COST : "💎 不够（要 " + GACHA_TEN_COST + "）") + '</button></div>';
   }
   // roll + apply one gacha prize; returns {emoji, text, short, kind, amt, idx}
   // prize values are balanced for the 10-gem single pull
@@ -5958,7 +6002,7 @@
         unlockPartner();
         return { emoji: "🐾", idx: -1, kind: "partner", partner: true,
           short: "🐾 小熊猫" + PARTNER.name + "！",
-          text: "抽中小熊猫伙伴" + PARTNER.name + "！永久解锁啦" };
+          text: "开出小熊猫伙伴" + PARTNER.name + "！永久解锁啦" };
       }
       if (Math.random() < 0.5) {
         state.gems += 30;
@@ -5966,9 +6010,9 @@
         return { emoji: "💎", idx: -1, kind: "gems", amt: 30,
           short: "💎+30 大奖", text: "1% 大奖！💎 钻石 +30 到账" };
       }
-      state.stamina += 30;
-      return { emoji: "⚡", idx: -1, kind: "stamina", amt: 30,
-        short: "⚡+30 大奖", text: "1% 大奖！⚡ 体力 +30 到账" };
+      state.gems += 1; state.stats.gemsEarned += 1; // 4.1: stamina prize pays 1 gem
+      return { emoji: "💎", idx: -1, kind: "gems", amt: 1,
+        short: "💎+1 大奖", text: "1% 大奖！💎 钻石 +1 到账" };
     }
     if (r < PARTNER_GACHA_CHANCE + KITTY_GACHA_CHANCE) {
       // 5% per pull: the Hello Kitty skin (once owned, big prize instead)
@@ -5976,7 +6020,7 @@
         state.kittySkin.owned = true;
         return { emoji: "🎀", idx: -1, kind: "kitty", kitty: true,
           short: "🎀 Hello Kitty皮肤！",
-          text: "抽中 Hello Kitty 皮肤！永久解锁，去装修页装备吧" };
+          text: "开出 Hello Kitty 皮肤！永久解锁，去装修页装备吧" };
       }
       if (Math.random() < 0.5) {
         state.gems += 30;
@@ -5984,9 +6028,9 @@
         return { emoji: "💎", idx: -1, kind: "gems", amt: 30,
           short: "💎+30 大奖", text: "5% 大奖！💎 钻石 +30 到账" };
       }
-      state.stamina += 30;
-      return { emoji: "⚡", idx: -1, kind: "stamina", amt: 30,
-        short: "⚡+30 大奖", text: "5% 大奖！⚡ 体力 +30 到账" };
+      state.gems += 1; state.stats.gemsEarned += 1; // 4.1: stamina prize pays 1 gem
+      return { emoji: "💎", idx: -1, kind: "gems", amt: 1,
+        short: "💎+1 大奖", text: "5% 大奖！💎 钻石 +1 到账" };
     }
     if (r < PARTNER_GACHA_CHANCE + KITTY_GACHA_CHANCE + KUROMI_GACHA_CHANCE) {
       // 5% per pull: the Kuromi skin (once owned it no longer drops;
@@ -5995,7 +6039,7 @@
         state.kuromiSkin.owned = true;
         return { emoji: "💜", idx: -1, kind: "kuromi", kuromi: true,
           short: "🖤 库洛米皮肤！",
-          text: "抽中库洛米皮肤！永久解锁，去装修页装备吧" };
+          text: "开出库洛米皮肤！永久解锁，去装修页装备吧" };
       }
       if (Math.random() < 0.5) {
         state.gems += 30;
@@ -6003,9 +6047,9 @@
         return { emoji: "💎", idx: -1, kind: "gems", amt: 30,
           short: "💎+30 大奖", text: "5% 大奖！💎 钻石 +30 到账" };
       }
-      state.stamina += 30;
-      return { emoji: "⚡", idx: -1, kind: "stamina", amt: 30,
-        short: "⚡+30 大奖", text: "5% 大奖！⚡ 体力 +30 到账" };
+      state.gems += 1; state.stats.gemsEarned += 1; // 4.1: stamina prize pays 1 gem
+      return { emoji: "💎", idx: -1, kind: "gems", amt: 1,
+        short: "💎+1 大奖", text: "5% 大奖！💎 钻石 +1 到账" };
     }
     if (r < PARTNER_GACHA_CHANCE + KITTY_GACHA_CHANCE + KUROMI_GACHA_CHANCE + CINNAMOROLL_GACHA_CHANCE) {
       // 5% per pull: the Cinnamoroll skin (once owned it no longer drops;
@@ -6014,7 +6058,7 @@
         state.cinnamorollSkin.owned = true;
         return { emoji: "☁️", idx: -1, kind: "cinnamoroll", cinnamoroll: true,
           short: "☁️ 大耳狗皮肤！",
-          text: "抽中大耳狗皮肤！永久解锁，去装修页装备吧" };
+          text: "开出大耳狗皮肤！永久解锁，去装修页装备吧" };
       }
       if (Math.random() < 0.5) {
         state.gems += 30;
@@ -6022,9 +6066,9 @@
         return { emoji: "💎", idx: -1, kind: "gems", amt: 30,
           short: "💎+30 大奖", text: "5% 大奖！💎 钻石 +30 到账" };
       }
-      state.stamina += 30;
-      return { emoji: "⚡", idx: -1, kind: "stamina", amt: 30,
-        short: "⚡+30 大奖", text: "5% 大奖！⚡ 体力 +30 到账" };
+      state.gems += 1; state.stats.gemsEarned += 1; // 4.1: stamina prize pays 1 gem
+      return { emoji: "💎", idx: -1, kind: "gems", amt: 1,
+        short: "💎+1 大奖", text: "5% 大奖！💎 钻石 +1 到账" };
     }
     if (r < 0.56) { // +40% food (special slots now total 16%)
       var pool = unlockedChains(state.day);
@@ -6034,10 +6078,10 @@
       var info = chainItem(chain, lv);
       var empties = emptyCells();
       if (!empties.length) {
-        state.stamina += 2;
-        return { emoji: info[0], idx: -1, kind: "stamina", amt: 2,
-          short: info[0] + info[1] + lv + "级→⚡+2",
-          text: info[0] + " " + info[1] + "（" + lv + "级）棋盘满啦，转成 ⚡+2" };
+        state.gems += 1; state.stats.gemsEarned += 1;
+        return { emoji: info[0], idx: -1, kind: "gems", amt: 1,
+          short: info[0] + info[1] + lv + "级→💎+1",
+          text: info[0] + " " + info[1] + "（" + lv + "级）棋盘满啦，转成 💎+1" };
       }
       var spot = empties[Math.floor(Math.random() * empties.length)];
       state.board[spot] = item(chain, lv);
@@ -6046,11 +6090,10 @@
         short: info[0] + info[1] + " " + lv + "级",
         text: info[0] + " " + info[1] + "（" + CHAINS[chain].name + " " + lv + "级）落进棋盘啦" };
     }
-    if (r < 0.81) { // +25% stamina, rest gems (~19%)
-      var amt = 3 + Math.floor(Math.random() * 6); // 3-8
-      state.stamina += amt;
-      return { emoji: "⚡", idx: -1, kind: "stamina", amt: amt,
-        short: "⚡+" + amt, text: "⚡ 体力 +" + amt + " 到账" };
+    if (r < 0.81) { // +25% single gem (4.1: was stamina), rest gems (~19%)
+      state.gems += 1; state.stats.gemsEarned += 1;
+      return { emoji: "💎", idx: -1, kind: "gems", amt: 1,
+        short: "💎+1", text: "💎 钻石 +1 到账" };
     }
     var gems = 2 + Math.floor(Math.random() * 5); // 2-6
     state.gems += gems;
@@ -6060,48 +6103,41 @@
   }
   function refreshGachaButtons() {
     var btn = $("gachaBtn"), btn10 = $("gachaTenBtn");
+    var afford1 = state.unlimited || state.gems >= GACHA_COST;
     if (btn) {
-      var afford1 = state.unlimited || state.gems >= GACHA_COST;
       btn.disabled = gachaRolling || !afford1;
-      btn.textContent = gachaRolling ? "扭蛋中…"
-        : afford1 ? "🎰 单抽 💎" + GACHA_COST : "💎 不够（要 " + GACHA_COST + "）";
+      btn.textContent = gachaRolling ? "开盒中…"
+        : afford1 ? "🎁 随机开 1 个 💎" + GACHA_COST : "💎 不够（要 " + GACHA_COST + "）";
     }
     if (btn10) {
       var afford10 = state.unlimited || state.gems >= GACHA_TEN_COST;
       btn10.disabled = gachaRolling || !afford10;
-      btn10.textContent = gachaRolling ? "扭蛋中…"
-        : afford10 ? "🎰 10连抽 💎" + GACHA_TEN_COST : "💎 不够（要 " + GACHA_TEN_COST + "）";
+      btn10.textContent = gachaRolling ? "开盒中…"
+        : afford10 ? "🎁 开 10 个 💎" + GACHA_TEN_COST : "💎 不够（要 " + GACHA_TEN_COST + "）";
     }
+    document.querySelectorAll("[data-blind]").forEach(function (box) {
+      box.disabled = gachaRolling || !afford1;
+    });
+    var res = $("shopRes");
+    if (res) res.textContent = "⚡ " + (state.unlimited ? "∞" : state.stamina) +
+      "　💎 " + (state.unlimited ? "∞" : state.gems);
   }
-  function revealGachaPrize(prize) {
-    var egg = $("gachaEgg"), result = $("gachaResult");
-    if (egg) {
-      egg.classList.remove("shaking");
-      egg.textContent = prize.emoji;
-      egg.animate([
-        { transform: "scale(.4) rotate(-14deg)" },
-        { transform: "scale(1.3) rotate(6deg)", offset: 0.6 },
-        { transform: "scale(1) rotate(0deg)" }
-      ], { duration: 420, easing: "cubic-bezier(.34,1.56,.64,1)" });
-    }
+  function revealGachaPrize(prize, box) {
+    revealBlindBox(box, prize);
+    var result = $("gachaResult");
     if (result) result.textContent = "🎉 " + prize.text;
     particles(innerWidth / 2, innerHeight * 0.38);
     if (prize.emoji === "💎") flyGems(innerWidth / 2, innerHeight * 0.42);
     sfx("gem"); vibrate([30, 50, 30]);
   }
-  function shakeGachaEgg(text) {
-    var egg = $("gachaEgg"), result = $("gachaResult");
-    if (egg) { egg.textContent = "🥚"; egg.classList.add("shaking"); }
-    if (result) result.textContent = text;
-    sfx("produce"); vibrate([20, 40, 20, 40, 20]);
-  }
   function bindGacha() {
     var btn = $("gachaBtn"), btn10 = $("gachaTenBtn");
-    if (!btn && !btn10) return;
+    var boxes = Array.prototype.slice.call(document.querySelectorAll("[data-blind]"));
+    if (!btn && !btn10 && !boxes.length) return;
     function startRoll(cost) {
       if (gachaRolling) return false;
       if (!state.unlimited && state.gems < cost) {
-        toast("💎 钻石不够啦，这次扭蛋要 " + cost + " 钻"); sfx("error"); return false;
+        toast("💎 钻石不够啦，开这个盲盒要 " + cost + " 钻"); sfx("error"); return false;
       }
       if (!state.unlimited) state.gems -= cost;
       gachaRolling = true;
@@ -6109,74 +6145,82 @@
       save(); renderResources();
       return true;
     }
-    if (btn) btn.addEventListener("click", function () {
+    function openOne(box) {
       if (!startRoll(GACHA_COST)) return;
       var summary = $("gachaSummary");
       if (summary) summary.innerHTML = "";
-      shakeGachaEgg("咕噜咕噜…蛋在晃啦！");
+      resetBlindBoxes();
+      boxes.forEach(function (b) { if (b !== box) b.classList.add("dim"); });
+      box.classList.add("shaking");
+      var result = $("gachaResult");
+      if (result) result.textContent = "咕噜咕噜…盒子在晃啦！";
+      sfx("produce"); vibrate([20, 40, 20, 40, 20]);
       setTimeout(function () {
         var prize = rollGachaPrize();
         checkAchievements();
         save(); renderAll(prize.idx >= 0 ? prize.idx : undefined);
         gachaRolling = false;
         refreshGachaButtons();
-        revealGachaPrize(prize);
-        toast("🎰 " + prize.text);
+        revealGachaPrize(prize, box);
+        toast("🎁 " + prize.text);
         if (prize.partner) {
           setTimeout(function () { closeModal(); showPartnerCelebration(); }, 650);
         }
       }, 850);
+    }
+    boxes.forEach(function (box) {
+      box.addEventListener("click", function () { openOne(box); });
+    });
+    if (btn) btn.addEventListener("click", function () {
+      if (boxes.length) openOne(boxes[Math.floor(Math.random() * boxes.length)]);
     });
     if (btn10) btn10.addEventListener("click", function () {
       if (!startRoll(GACHA_TEN_COST)) return;
-      // no one-by-one egg animation: roll all ten and show the summary at once
-      var results = [];
-      for (var i = 0; i < 10; i++) results.push(rollGachaPrize());
-      checkAchievements();
-      save(); renderAll();
-      gachaRolling = false;
-      refreshGachaButtons();
-      var gotPartner = results.some(function (p) { return p.partner; });
-      var gotKitty = results.some(function (p) { return p.kitty; });
-      var gotKuromi = results.some(function (p) { return p.kuromi; });
-      var gotCinnamoroll = results.some(function (p) { return p.cinnamoroll; });
-      var egg = $("gachaEgg");
-      if (egg) {
-        egg.classList.remove("shaking");
-        egg.textContent = gotCinnamoroll ? "☁️" : gotKitty && gotKuromi ? "🎀💜" : gotKitty ? "🎀" : gotKuromi ? "💜" : gotPartner ? "🐾" : "🎁";
-        egg.animate([
-          { transform: "scale(.4) rotate(-14deg)" },
-          { transform: "scale(1.3) rotate(6deg)", offset: 0.6 },
-          { transform: "scale(1) rotate(0deg)" }
-        ], { duration: 420, easing: "cubic-bezier(.34,1.56,.64,1)" });
-      }
-      var summary = $("gachaSummary");
-      if (summary) {
-        summary.innerHTML = results.map(function (p, j) {
-          return '<span class="gacha-chip' + (p.partner ? " partner" : p.kitty ? " kitty" : p.kuromi ? " kuromi" : p.cinnamoroll ? " cinnamoroll" : "") + '">' +
-            (j + 1) + ". " + p.short + '</span>';
-        }).join("");
-      }
-      var food = results.filter(function (p) { return p.kind === "food"; }).length;
-      var stamina = results.reduce(function (sum, p) { return sum + (p.kind === "stamina" ? p.amt : 0); }, 0);
-      var gems = results.reduce(function (sum, p) { return sum + (p.kind === "gems" ? p.amt : 0); }, 0);
-      var totals = "10连完成！" +
-        (gotKitty ? "🎀 抽中 Hello Kitty 皮肤！" : "") +
-        (gotKuromi ? "🖤 抽中库洛米皮肤！" : "") +
-        (gotCinnamoroll ? "☁️ 抽中大耳狗皮肤！" : "") +
-        (gotPartner ? "🐾 抽中小熊猫" + PARTNER.name + "！" : "") +
-        (food ? " 食材×" + food : "") +
-        (stamina ? " ⚡+" + stamina : "") +
-        (gems ? " 💎+" + gems : "");
-      var result = $("gachaResult");
-      if (result) result.textContent = "🎉 " + totals;
-      toast("🎰 " + totals);
-      particles(innerWidth / 2, innerHeight * 0.38);
-      if (gems) flyGems(innerWidth / 2, innerHeight * 0.42);
-      sfx("gem"); vibrate([30, 50, 30]);
-      if (gotPartner) {
-        setTimeout(function () { closeModal(); showPartnerCelebration(); }, 900);
-      }
+      resetBlindBoxes();
+      var summary0 = $("gachaSummary");
+      if (summary0) summary0.innerHTML = "";
+      boxes.forEach(function (b) { b.classList.add("shaking"); });
+      var result0 = $("gachaResult");
+      if (result0) result0.textContent = "咕噜咕噜…十个盒子一起开啦！";
+      sfx("produce"); vibrate([20, 40, 20, 40, 20]);
+      setTimeout(function () {
+        var results = [];
+        for (var i = 0; i < 10; i++) results.push(rollGachaPrize());
+        checkAchievements();
+        save(); renderAll();
+        gachaRolling = false;
+        refreshGachaButtons();
+        boxes.forEach(function (b, j) { revealBlindBox(b, results[j]); });
+        var gotPartner = results.some(function (x) { return x.partner; });
+        var gotKitty = results.some(function (x) { return x.kitty; });
+        var gotKuromi = results.some(function (x) { return x.kuromi; });
+        var gotCinnamoroll = results.some(function (x) { return x.cinnamoroll; });
+        var summary = $("gachaSummary");
+        if (summary) {
+          summary.innerHTML = results.map(function (x, j) {
+            return '<span class="gacha-chip' + (x.partner ? " partner" : x.kitty ? " kitty" : x.kuromi ? " kuromi" : x.cinnamoroll ? " cinnamoroll" : "") + '">' +
+              (j + 1) + ". " + x.short + '</span>';
+          }).join("");
+        }
+        var food = results.filter(function (x) { return x.kind === "food"; }).length;
+        var gems = results.reduce(function (sum, x) { return sum + (x.kind === "gems" ? x.amt : 0); }, 0);
+        var totals = "开 10 个完成！" +
+          (gotKitty ? "🎀 开出 Hello Kitty 皮肤！" : "") +
+          (gotKuromi ? "🖤 开出库洛米皮肤！" : "") +
+          (gotCinnamoroll ? "☁️ 开出大耳狗皮肤！" : "") +
+          (gotPartner ? "🐾 开出小熊猫" + PARTNER.name + "！" : "") +
+          (food ? " 食材×" + food : "") +
+          (gems ? " 💎+" + gems : "");
+        var result = $("gachaResult");
+        if (result) result.textContent = "🎉 " + totals;
+        toast("🎁 " + totals);
+        particles(innerWidth / 2, innerHeight * 0.38);
+        if (gems) flyGems(innerWidth / 2, innerHeight * 0.42);
+        sfx("gem"); vibrate([30, 50, 30]);
+        if (gotPartner) {
+          setTimeout(function () { closeModal(); showPartnerCelebration(); }, 900);
+        }
+      }, 850);
     });
   }
   function openShop(tab) {
@@ -6203,7 +6247,7 @@
       body = rechargeSectionHTML();
     }
     openModal(
-      '<h2>🏪 商店</h2><div class="sub">⚡ ' + (state.unlimited ? '∞' : state.stamina) + '　💎 ' + (state.unlimited ? '∞' : state.gems) + '</div>' +
+      '<h2>🏪 商店</h2><div class="sub" id="shopRes">⚡ ' + (state.unlimited ? '∞' : state.stamina) + '　💎 ' + (state.unlimited ? '∞' : state.gems) + '</div>' +
       tabs + body +
       '<div class="close-row"><button class="big-btn ghost" id="shopClose">关 闭</button></div>'
     );
@@ -6305,14 +6349,14 @@
       { label: "🌈 彩虹档 · 13-14 级", from: 13, to: 14 },
       { label: "👑 封顶档 · 15 级 MAX", from: 15, to: 15 }
     ];
-    var html = '<h2>📖 图鉴</h2>' + tabs + '<div class="sub">每条链都能合到 15 级封顶，每个等级样子都不一样，灰色剪影是还没解锁的！<br>合到 5/10/15 级可领钻石和称号，每档只领一次</div>';
+    var html = '<h2>📖 图鉴</h2>' + tabs + '<div class="sub">每条链都能合到 15 级封顶，每个等级样子都不一样，灰色剪影是还没解锁的！<br>合到 5/10/15 级可领钻石和称号（蔬菜链没有奖励），每档只领一次</div>';
     CHAIN_KEYS.forEach(function (key) {
       var chain = CHAINS[key];
       var max = Math.min(MAX_LV, state.discovered[key] || 0);
       var title = atlasTitle(key);
       html += '<div class="atlas-chain"><div class="a-title">' + chain.name + '（已解锁 ' + max + '/15）' +
         (title ? ' · 🏅' + title : "") + '</div>';
-      html += '<div class="atlas-rewards">' + ATLAS_REWARDS.map(function (r) {
+      if (key !== "veg") html += '<div class="atlas-rewards">' + ATLAS_REWARDS.map(function (r) {
         var claimed = (state.atlasClaimed[key] || []).indexOf(r.lv) >= 0;
         var can = max >= r.lv && !claimed;
         return '<button type="button" class="atlas-reward-btn' + (claimed ? " claimed" : "") + '"' +
@@ -6346,7 +6390,7 @@
         var parts = btn.dataset.atlasClaim.split(":");
         var chainKey = parts[0], lv = +parts[1];
         var reward = ATLAS_REWARDS.filter(function (r) { return r.lv === lv; })[0];
-        if (!reward) return;
+        if (!reward || chainKey === "veg") return;
         if ((state.discovered[chainKey] || 0) < lv) return;
         if ((state.atlasClaimed[chainKey] || []).indexOf(lv) >= 0) return;
         state.atlasClaimed[chainKey].push(lv);
@@ -6425,13 +6469,13 @@
       var pool = unlockedChains(day);
       var chain = pool[Math.floor(Math.random() * pool.length)];
       return { type: "challenge", kind: "chain", chain: chain,
-        target: day < 5 ? 1 : 2, progress: 0, reward: 10, claimed: false };
+        target: day < 5 ? 1 : 2, progress: 0, reward: 5, claimed: false };
     }
     if (kind === "big") {
-      return { type: "challenge", kind: "big", target: 1, progress: 0, reward: 15, claimed: false };
+      return { type: "challenge", kind: "big", target: 1, progress: 0, reward: 5, claimed: false };
     }
     return { type: "challenge", kind: "merge",
-      target: 12 + Math.min(10, Math.floor(day / 2)), progress: 0, reward: 12, claimed: false };
+      target: 12 + Math.min(10, Math.floor(day / 2)), progress: 0, reward: 5, claimed: false };
   }
   function makeDailyTasks(day) {
     var pool = ["merge", "produce", "deliver", "sell", "high"];
@@ -6515,8 +6559,8 @@
     var kind = kinds[Math.floor(Math.random() * kinds.length)];
     var reward;
     if (kind === "gems") reward = { type: "gems", amt: 3 + Math.min(4, Math.floor(day / 10)) + randInt(0, 1) };
-    else if (kind === "stamina") reward = { type: "stamina", amt: 15 + Math.min(10, Math.floor(day / 3)) + randInt(0, 5) };
-    else if (kind === "bubble") reward = { type: "bubble", amt: day < 10 ? 8 : 12 };
+    else if (kind === "stamina") reward = { type: "gems", amt: 1 }; // 4.1: no stamina rewards
+    else if (kind === "bubble") reward = { type: "gems", amt: 1 }; // 4.1: bubble pays 1 gem
     else reward = randomItemReward(day, false);
     return { kind: "day", day: day, rewards: [reward] };
   }
@@ -6524,29 +6568,21 @@
     return {
       kind: "milestone", day: day,
       rewards: [
-        { type: "gems", amt: 13 + Math.min(12, Math.floor(day / 10) * 2) },
-        { type: "stamina", amt: 45 + Math.min(35, Math.floor(day / 10) * 5) },
+        { type: "gems", amt: 14 + Math.min(12, Math.floor(day / 10) * 2) }, // +1 for the old stamina part
         randomItemReward(day, true)
       ]
     };
   }
   function rewardRowHTML(r) {
     if (r.type === "gems") return '<div class="reward-row"><div class="rw-ico">💎</div><div class="rw-info"><div class="rw-name">钻石</div><div class="rw-desc">直接到账</div></div><div class="rw-amt">+' + r.amt + '</div></div>';
-    if (r.type === "stamina") return '<div class="reward-row"><div class="rw-ico">⚡</div><div class="rw-info"><div class="rw-name">体力</div><div class="rw-desc">直接到账，生成器随便点</div></div><div class="rw-amt">+' + r.amt + '</div></div>';
-    if (r.type === "bubble") return '<div class="reward-row"><div class="rw-ico">🫧</div><div class="rw-info"><div class="rw-name">能量泡泡</div><div class="rw-desc">放进棋盘，点它领体力</div></div><div class="rw-amt">⚡+' + r.amt + '</div></div>';
+    if (r.type === "stamina" || r.type === "bubble") return '<div class="reward-row"><div class="rw-ico">💎</div><div class="rw-info"><div class="rw-name">钻石</div><div class="rw-desc">直接到账</div></div><div class="rw-amt">+1</div></div>';
     var info = chainItem(r.chain, r.lv);
     return '<div class="reward-row"><div class="rw-ico">' + info[0] + '</div><div class="rw-info"><div class="rw-name">' + info[1] + '</div><div class="rw-desc">' + CHAINS[r.chain].name + ' · 放进棋盘空格</div></div><div class="rw-amt">' + r.lv + '级</div></div>';
   }
   function applyReward(r) {
     if (r.type === "gems") { state.gems += r.amt; return { idx: -1, msg: null }; }
-    if (r.type === "stamina") { state.stamina += r.amt; return { idx: -1, msg: null }; }
+    if (r.type === "stamina" || r.type === "bubble") { state.gems += 1; return { idx: -1, msg: null }; } // 4.1
     var empties = emptyCells();
-    if (r.type === "bubble") {
-      if (!empties.length) { state.stamina += r.amt; return { idx: -1, msg: "棋盘已满，泡泡直接变 ⚡+" + r.amt }; }
-      var bSpot = empties[Math.floor(Math.random() * empties.length)];
-      state.board[bSpot] = { t: "bubble", amt: r.amt };
-      return { idx: bSpot, msg: null };
-    }
     // item
     if (!empties.length) {
       var converted = gemSellPrice(r.lv) * 2;
@@ -6630,7 +6666,7 @@
       ? '<div class="close-row" style="margin:0 0 12px"><button class="big-btn green" id="tasksPending">🎁 有 ' + state.pendingRewards.length + ' 份奖励待领取，点这里领</button></div>'
       : "";
     openModal(
-      '<h2>📋 每日任务</h2><div class="sub">第 ' + state.day + ' 天的任务：2 个普通任务 + 1 个高奖励挑战任务，完成领钻石；进入下一天会换新任务，没领的作废哦</div>' +
+      '<h2>📋 每日任务</h2><div class="sub">第 ' + state.day + ' 天的任务：2 个普通任务 + 1 个挑战任务，完成领钻石（每个最多 5 颗）；进入下一天会换新任务，没领的作废哦</div>' +
       '<div class="milestone-hint">🏆 距第 ' + nextMilestone + ' 天大礼包还差 ' + (nextMilestone - state.day) + ' 天</div>' +
       '<div class="milestone-hint">🍽️ 难度：' + difficultyText(state.day) + '</div>' +
       pendingBtn + rows +
@@ -6975,7 +7011,7 @@
         '</div>' +
       '<div class="set-section"><button type="button" class="restart-btn" id="settingsRestart">↺ 重新开始</button></div>' +
       '<div class="close-row"><button class="big-btn ghost" id="settingsClose">关 闭</button></div>' +
-      '<div class="settings-version">版本 4.0</div>'
+      '<div class="settings-version">版本 4.1</div>'
     );
     $("settingsClose").addEventListener("click", closeModal);
     $("settingsRestart").addEventListener("click", function () { sfx("click"); openRestart(); });
@@ -7476,7 +7512,7 @@
       state.partnerMet = true;
       save();
       setTimeout(function () {
-        toast("🐾 商店扭蛋有 1% 概率抽中小熊猫伙伴红豆！");
+        toast("🐾 商店盲盒有 1% 概率开出小熊猫伙伴红豆！");
       }, 2600);
     }
   }
