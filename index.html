@@ -100,8 +100,8 @@
   }
   .day-plaque.has-claim .day-dot { display: block; }
   @keyframes dayDotPulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.28)} }
-  /* stamina + gems shrunk into one box: two mini rows, each with its
-     own + into the matching shop tab; the freed topbar slot is 活动 */
+  /* stamina + gems shrunk into one box: two mini rows; only stamina
+     keeps a + into the shop stamina tab; freed topbar slot is 活动 */
   .res-box {
     flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; justify-content: center;
     background: linear-gradient(180deg, #fffdf4, #fff1d6);
@@ -303,11 +303,6 @@
   .tool-btn:active { transform: translateY(2px); box-shadow: none; }
   .tool-btn.small { height: 26px; padding: 0 7px; font-size: 11.5px; border-radius: 999px; }
   .tool-btn.entry { height: 27px; padding: 0 7px; font-size: 12px; white-space: nowrap; }
-  .tool-btn.recharge-entry {
-    border-color: #ffd93d; color: #8a4d08;
-    background: linear-gradient(180deg, #fff8d6, #ffe08a);
-    box-shadow: 0 3px 0 rgba(200,140,20,.55);
-  }
   /* red trash / sell button: always normal size (46x28), never expands.
      On select/drag it just glows and a small price badge pops above it;
      dragging over it deepens the colour and the badge reads 松手出售. */
@@ -355,43 +350,7 @@
   }
   .tool-btn.trash-entry:active { transform: translateY(calc(-50% + 2px)); }
   @media (prefers-reduced-motion: reduce) { .tool-btn.trash-entry.active { animation: none; } }
-  /* ---- recharge ---- */
-  .recharge-card {
-    display: flex; align-items: center; gap: 12px; border-radius: 18px;
-    padding: 12px 13px; margin-bottom: 10px; position: relative; overflow: hidden;
-    border: 2.5px solid #f3d9ab; background: rgba(255,255,255,.7);
-    box-shadow: inset 0 2px 3px #fff, 0 4px 9px rgba(180,110,40,.16);
-  }
-  .recharge-card.stamina { background: linear-gradient(120deg, #fffbe8, #ffe9a8); border-color: #ffd93d; }
-  .recharge-card.gems { background: linear-gradient(120deg, #fff5f8, #ffd9e8); border-color: #ffc7d9; }
-  .recharge-card .r-ico {
-    flex: 0 0 auto; width: 52px; height: 52px; border-radius: 50%;
-    display: grid; place-items: center; font-size: 29px;
-    border: 2px solid rgba(255,255,255,.95);
-    box-shadow: inset 0 -5px 8px rgba(0,0,0,.13), inset 0 4px 6px rgba(255,255,255,.85), 0 4px 8px rgba(120,70,20,.25);
-  }
-  .recharge-card.stamina .r-ico { background: none; border-color: transparent; box-shadow: none; font-size: 38px; filter: drop-shadow(0 2px 2px rgba(180,110,0,.5)); }
-  .recharge-card.gems .r-ico { background: none; border-color: transparent; box-shadow: none; font-size: 36px; filter: drop-shadow(0 2px 2px rgba(190,80,140,.5)); }
-  .recharge-card .r-info { flex: 1; min-width: 0; }
-  .recharge-card .r-name { font-size: 19px; font-weight: 900; color: #7a4512; line-height: 1.2; white-space: nowrap; }
-  .recharge-card .r-name .r-inf { font-size: 27px; line-height: 1; vertical-align: -3px; color: #e07b00; }
-  .recharge-card.stamina .r-name .r-inf { color: #e07b00; }
-  .recharge-card.gems .r-name .r-inf { color: #d63384; }
-  .recharge-card .r-desc { font-size: 12px; font-weight: 700; color: #a06a28; margin-top: 2px; }
-  .recharge-buy {
-    flex: 0 0 auto; border: none; cursor: pointer; border-radius: 999px;
-    padding: 10px 18px; font-family: inherit; font-size: 17px; font-weight: 900; color: #fff;
-    background: linear-gradient(180deg, #ffb254, #f5821f);
-    box-shadow: 0 4px 0 rgba(180,90,20,.65), inset 0 2px 3px rgba(255,255,255,.65);
-    text-shadow: 0 1px 2px rgba(140,60,0,.5); white-space: nowrap;
-  }
-  .recharge-buy:active { transform: translateY(3px); box-shadow: 0 1px 0 rgba(180,90,20,.65); }
-  .recharge-buy[disabled] {
-    background: linear-gradient(180deg, #8be06e, #43b02a); cursor: default;
-    box-shadow: 0 4px 0 rgba(40,110,20,.55); font-size: 14px; padding: 10px 13px;
-  }
-  .recharge-notice { min-height: 21px; text-align: center; font-size: 13.5px; font-weight: 900; color: #d64545; }
-  /* redeem code block inside the recharge modal */
+  /* redeem code block (settings) */
   .redeem-section { margin-top: 6px; border-top: 2px dashed #f0bd76; padding-top: 13px; }
   .redeem-section .redeem-title { font-size: 15px; font-weight: 900; color: #b23a6d; margin-bottom: 9px; }
   .redeem-row { display: flex; gap: 9px; align-items: stretch; }
@@ -405,12 +364,6 @@
   }
   .redeem-submit:active { transform: translateY(3px); box-shadow: 0 1px 0 rgba(40,110,20,.6); }
   .redeem-done { text-align: center; font-size: 14px; font-weight: 900; color: #2f9e44; padding: 4px 0 2px; }
-  .restart-link-row { text-align: center; margin-top: 12px; }
-  .restart-link {
-    border: none; background: none; cursor: pointer; font-family: inherit;
-    font-size: 12.5px; font-weight: 700; color: #b98a4e; padding: 4px 10px;
-    text-decoration: underline; text-underline-offset: 3px;
-  }
   /* ---- generators row (above board) ---- */
   .gen-row { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; flex: 0 0 46px; height: 46px; align-items: end; }
   .gen-btn {
@@ -520,8 +473,8 @@
     box-shadow: inset 0 0 0 3.5px #e03131, 0 0 12px 3px rgba(224,49,49,.65);
     background: linear-gradient(180deg, #e6c9c9, #c9a3a3);
   }
-  /* shop tabs: 体力 / 皮肤盲盒 / 伙伴盲盒 / 装修 / 充值 */
-  .shop-tabs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; margin: 0 0 13px; }
+  /* shop tabs: 体力 / 皮肤盲盒 / 伙伴盲盒 / 装修 */
+  .shop-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; margin: 0 0 13px; }
   .shop-tabs.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .shop-tab {
     border: 2px solid #f0cf9c; cursor: pointer; border-radius: 13px; padding: 8px 2px;
@@ -1256,7 +1209,6 @@
   body[data-theme="spring"] .progress-track{background:#d9f0bd}
   body[data-theme="spring"] .progress-fill{background:repeating-linear-gradient(45deg,#68c768 0 10px,#9be29b 10px 20px)}
   body[data-theme="spring"] .progress-text{color:#3d6b1e}
-  body[data-theme="spring"] .tool-btn.recharge-entry{background:linear-gradient(180deg,#fff0f6,#ffc7dd);border-color:#ff9eb8;color:#b23a6d}
   body[data-theme="spring"] .gen-btn{border-color:#f4ffe3;box-shadow:0 4px 0 rgba(80,150,50,.45),inset 0 -6px 9px rgba(0,0,0,.08),inset 0 4px 6px rgba(255,255,255,.85)}
   body[data-theme="spring"] .gen-btn .g-name{background:linear-gradient(180deg,#fbfff2,#e2f7c9);border-color:#7cc95e;color:#3d6b1e}
   body[data-theme="spring"] .gen-btn .g-lv{background:linear-gradient(180deg,#8ede8e,#43b02a)}
@@ -1273,7 +1225,6 @@
   body[data-theme="summer"] .progress-track{background:#bfe9f2}
   body[data-theme="summer"] .progress-fill{background:repeating-linear-gradient(45deg,#29b6f6 0 10px,#81d4fa 10px 20px)}
   body[data-theme="summer"] .progress-text{color:#14505c}
-  body[data-theme="summer"] .tool-btn.recharge-entry{background:linear-gradient(180deg,#e0f7fa,#a7e8f0);border-color:#4dd0e1;color:#0277bd}
   body[data-theme="summer"] .gen-btn{border-color:#eaffff;box-shadow:0 4px 0 rgba(40,140,170,.45),inset 0 -6px 9px rgba(0,0,0,.08),inset 0 4px 6px rgba(255,255,255,.85)}
   body[data-theme="summer"] .gen-btn .g-name{background:linear-gradient(180deg,#f2feff,#d6f2f5);border-color:#5fb8c9;color:#14505c}
   body[data-theme="summer"] .gen-btn .g-lv{background:linear-gradient(180deg,#4dd0e1,#0288d1)}
@@ -1290,7 +1241,6 @@
   body[data-theme="autumn"] .progress-track{background:#f3ddba}
   body[data-theme="autumn"] .progress-fill{background:repeating-linear-gradient(45deg,#e8763a 0 10px,#f2a65a 10px 20px)}
   body[data-theme="autumn"] .progress-text{color:#7a3c10}
-  body[data-theme="autumn"] .tool-btn.recharge-entry{background:linear-gradient(180deg,#ffe8c9,#ffb877);border-color:#e8763a;color:#a84e12}
   body[data-theme="autumn"] .gen-btn{border-color:#fff0d6;box-shadow:0 4px 0 rgba(180,100,35,.5),inset 0 -6px 9px rgba(0,0,0,.1),inset 0 4px 6px rgba(255,255,255,.8)}
   body[data-theme="autumn"] .gen-btn .g-name{background:linear-gradient(180deg,#fff8ea,#ffe0b3);border-color:#d98a3d;color:#7a3c10}
   body[data-theme="autumn"] .gen-btn .g-lv{background:linear-gradient(180deg,#f2a65a,#d96a1e)}
@@ -1306,7 +1256,6 @@
   body[data-theme="winter"] .progress-track{background:#cfe9fb}
   body[data-theme="winter"] .progress-fill{background:repeating-linear-gradient(45deg,#64b5e8 0 10px,#a9d9f7 10px 20px)}
   body[data-theme="winter"] .progress-text{color:#2c5a7a}
-  body[data-theme="winter"] .tool-btn.recharge-entry{background:linear-gradient(180deg,#ffffff,#d6ecfd);border-color:#7fc4ea;color:#2c6ea3}
   body[data-theme="winter"] .gen-btn .g-name{background:linear-gradient(180deg,#ffffff,#e1f1fd);border-color:#a9d4f2;color:#2c5a7a}
   body[data-theme="winter"] .gen-btn .g-lv{background:linear-gradient(180deg,#7fc4ea,#3d8bc2)}
   body[data-theme="winter"] .gen-btn .g-cost{border-color:#a9d4f2;color:#2c6ea3}
@@ -1660,10 +1609,6 @@
     padding:12px;border:2.5px dashed #f0bd76;background:#fff8e6;margin-bottom:12px;
     font-size:19px;font-weight:900;color:#b05e0e}
   .settings-version{text-align:center;font-size:11.5px;font-weight:700;color:#b8a88f;margin-top:12px}
-  .restart-btn{width:100%;border:2.5px solid #ffd9d9;cursor:pointer;border-radius:16px;padding:12px;
-    font-family:inherit;font-size:16px;font-weight:900;color:#c92a2a;background:linear-gradient(180deg,#fff5f5,#ffe3e3);
-    box-shadow:0 4px 0 rgba(200,80,80,.5)}
-  .restart-btn:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(200,80,80,.5)}
 
   /* ===== 4.2 fix: flowers / bottom scene / modal / skin-following UI ===== */
   #flowerBands{z-index:4}
@@ -1697,7 +1642,7 @@
     <button type="button" class="day-plaque" id="dayPlaque" aria-label="查看每日任务"><span class="day-dot" aria-hidden="true"></span><div class="d-label">day</div><div class="d-num num" id="dayNum">1</div></button>
     <div class="res-box" aria-label="体力和钻石">
       <div class="res-row stamina"><span class="res-ico">⚡</span><span class="res-val num" id="staminaVal">100</span><button class="res-plus" id="staminaPlus" aria-label="补充体力，去商店体力页">+</button></div>
-      <div class="res-row gems" id="gemPill"><span class="res-ico">💎</span><span class="res-val num" id="gemVal">0</span><button class="res-plus" id="gemPlus" aria-label="钻石，去商店充值页">+</button></div>
+      <div class="res-row gems" id="gemPill"><span class="res-ico">💎</span><span class="res-val num" id="gemVal">0</span></div>
     </div>
     <button type="button" class="cloud-pill cloud-idle" id="cloudPill" aria-label="云同步：未登录" title="云同步（点一下立即同步）"><span class="cloud-ico">☁️</span><span class="cloud-label">未登录</span></button>
     <button class="activity-pill" id="activityBtn" aria-label="活动，每日签到在这里">🎉 活动<span class="db-dot"></span></button>
@@ -2335,7 +2280,7 @@
   function ensureFeatures(s) {
     // in-game mailbox (3.3): read/claimed mail ids live in the save
     // (and therefore in cloud save_data) so a reward can never be
-    // claimed twice, even after a restart or on another device
+    // claimed twice, even on another device
     delete s.email; // retired binding experiment, never shipped to players
     if (!s.mailRead || typeof s.mailRead !== "object" || Array.isArray(s.mailRead)) s.mailRead = {};
     if (!s.mailClaimed || typeof s.mailClaimed !== "object" || Array.isArray(s.mailClaimed)) s.mailClaimed = {};
@@ -6401,7 +6346,7 @@
       '<div class="guide-step"><div class="g-emoji">🐰</div><div class="g-text"><b>拖动提交订单</b><br>把做好的菜品从棋盘拖到上方订单卡上松手提交，拖对了订单会收走并打勾变亮，拖错会弹回来；多件订单一样一样拖上去，全部提交完就发钻石奖励。天数越高小动物一次要的样数越多（后面最多 6 样）、等级越高、奖励越丰厚；交满当天订单数（进度条 x/所需，第 1 天 3 单、之后越来越多）进入下一天领随机奖励，大胃王大单也算 1 单；点左上角「天数」做每日任务，第 10、20、30…天还有大礼包！</div></div>' +
       '<div class="guide-step"><div class="g-emoji">💎📦</div><div class="g-text"><b>泡泡和木箱</b><br>钻石泡泡点一下领 1 颗钻石，合成偶尔也会掉 1 颗；木箱多点几次能开出奖励。不想要的物品拖到上方红色小垃圾桶🗑️，松手就能卖钻石；先点选物品再点垃圾桶也可以卖。</div></div>' +
       '<div class="guide-step"><div class="g-emoji">🔓❤️</div><div class="g-text"><b>棋盘解锁与好感</b><br>棋盘一开始只有上面 3 行能用，之后第 3、5、8、11、15 天各解锁一行，第 20 天 9 行全开，不用花钻石买格子。常给同一只小动物交单会涨好感，在「图鉴」的「好感」页签里看。合成还有 5% 概率暴击跳 2 级！</div></div>' +
-      '<div class="guide-step"><div class="g-emoji">🍖🎉</div><div class="g-text"><b>盲盒与活动</b><br>订单奖励固定，卡上写多少钻交完就给多少（带桃桃时还会加钻），不会因为交得慢变少。大胃王限时大单常驻顶栏不会动：刷新时原地亮起、不用点开接单，10 分钟内直接把食材拖到限时单横条上交齐拿奖励；做完或超时后它会变灰锁住并倒计时，2-5 分钟后刷新新单。商店分体力、皮肤盲盒、伙伴盲盒、装修、充值五栏：<b>皮肤盲盒</b>只出皮肤（Hello Kitty、库洛米、大耳狗、布丁狗各 1%），<b>伙伴盲盒</b>只出宠物（红豆、团子、布丁、雪球、桃桃各 1%），已拥有的不会再重复抽到。两种盲盒都是六个盒子，点哪个开哪个，开 1 个 100 钻、开 6 个 600 钻（六个全开并展示汇总）。装修页四款皮肤上锁，只能靠皮肤盲盒开出，永久解锁可装备/卸下，四款互斥、卸下恢复四季主题，换皮肤存档互通进度不变；棋盘两边的花带会跟着设置里的四季主题变样；每天点顶栏「活动」签到和做季节活动，每日任务里有 1 个高奖励挑战任务，图鉴里还有成就和称号可以领！顶栏左边小格子里是体力和钻石，点 + 号去商店对应页。</div></div>' +
+      '<div class="guide-step"><div class="g-emoji">🍖🎉</div><div class="g-text"><b>盲盒与活动</b><br>订单奖励固定，卡上写多少钻交完就给多少（带桃桃时还会加钻），不会因为交得慢变少。大胃王限时大单常驻顶栏不会动：刷新时原地亮起、不用点开接单，10 分钟内直接把食材拖到限时单横条上交齐拿奖励；做完或超时后它会变灰锁住并倒计时，2-5 分钟后刷新新单。商店分体力、皮肤盲盒、伙伴盲盒、装修四栏：<b>皮肤盲盒</b>只出皮肤（Hello Kitty、库洛米、大耳狗、布丁狗各 1%），<b>伙伴盲盒</b>只出宠物（红豆、团子、布丁、雪球、桃桃各 1%），已拥有的不会再重复抽到。两种盲盒都是六个盒子，点哪个开哪个，开 1 个 100 钻、开 6 个 600 钻（六个全开并展示汇总）。装修页四款皮肤上锁，只能靠皮肤盲盒开出，永久解锁可装备/卸下，四款互斥、卸下恢复四季主题，换皮肤存档互通进度不变；棋盘两边的花带会跟着设置里的四季主题变样；每天点顶栏「活动」签到和做季节活动，每日任务里有 1 个高奖励挑战任务，图鉴里还有成就和称号可以领！顶栏左边小格子里是体力和钻石，体力旁边的 + 号去商店体力页。</div></div>' +
       '<div class="guide-step"><div class="g-emoji">🐾</div><div class="g-text"><b>五只宠物伙伴</b><br>商店「伙伴盲盒」每只宠物各 1%：红豆（小熊猫，自动合成更快、饥饿掉更慢）、团子（熊猫，自动点生成器备菜）、布丁（合成暴击翻倍）、雪球（企鹅，体力恢复加快）、桃桃（狐狸，订单奖励钻石 +20%）。抽中永久解锁，已拥有的不会再重复抽到。<b>宠物只能带一个</b>，在伙伴面板切换。它站在棋盘外（可以拖动换位置），自动把低级同级食材合成升级，速度随饥饿值和等级变。⭐ <b>花钻石升级</b> 1-10 级，越往后越贵：升级合成更快、饥饿掉更慢，3/5 级专属技能加强，10 级满级发光。它有饥饿值（100，头顶小条显示），拖食材喂它（拖到它身上或「伙伴」按钮上）按等级恢复饥饿；低于 30 会喊饿，20 及以下会每 30 秒偷吃一个低级食材，喂一点抬回 20 以上就不偷、速度也变快。</div></div>' +
       '<div class="close-row" style="position:sticky;bottom:-14px;padding:10px 0 14px;margin-top:8px"><button class="big-btn green" id="guideStart">开始做菜！</button></div>'
     );
@@ -6419,8 +6364,7 @@
     { id: "stamina", label: "⚡ 体力" },
     { id: "skinGacha", label: "🎀 皮肤盲盒" },
     { id: "partnerGacha", label: "🐾 伙伴盲盒" },
-    { id: "decor", label: "🏠 装修" },
-    { id: "recharge", label: "💰 充值" }
+    { id: "decor", label: "🏠 装修" }
   ];
   var SKIN_GACHA_CHANCE = 0.01; // 1% per pull for EACH skin
   var GACHA_COST = 100;      // one blind box
@@ -6731,10 +6675,8 @@
       body = rows;
     } else if (tab === "skinGacha" || tab === "partnerGacha") {
       body = gachaSectionHTML(tab === "skinGacha" ? "skin" : "partner");
-    } else if (tab === "decor") {
-      body = skinSectionHTML();
     } else {
-      body = rechargeSectionHTML();
+      body = skinSectionHTML();
     }
     openModal(
       '<h2>🏪 商店</h2><div class="sub" id="shopRes">⚡ ' + (state.unlimited ? '∞' : state.stamina) + '　💎 ' + (state.unlimited ? '∞' : state.gems) + '</div>' +
@@ -6757,10 +6699,8 @@
       });
     } else if (tab === "skinGacha" || tab === "partnerGacha") {
       bindGacha(tab === "skinGacha" ? "skin" : "partner");
-    } else if (tab === "decor") {
-      bindSkinCard();
     } else {
-      bindRechargeBuy();
+      bindSkinCard();
     }
   }
   function achievementSectionHTML() {
@@ -6881,59 +6821,6 @@
       });
     });
   }
-  function openRestart() {
-    openModal(
-      '<h2>↺ 重新开始？</h2><div class="sub">现在的进度（第 ' + state.day + ' 天 · 已交付 ' + state.ordersTotal + ' 单）会被清空，从第 1 天重新开张。</div>' +
-      '<div class="close-row"><button class="big-btn ghost" id="restartCancel">先不</button>' +
-      '<button class="big-btn" id="restartYes">确定重开</button></div>'
-    );
-    $("restartCancel").addEventListener("click", function () { sfx("click"); openSettings(); });
-    $("restartYes").addEventListener("click", function () {
-      var volume = state.volume, theme = state.theme, unlimited = state.unlimited;
-      var redeemedLove = state.redeemedLove, preUnlimited = state.preUnlimited;
-      var mailRead = state.mailRead || {}, mailClaimed = state.mailClaimed || {}; // keep: no re-claiming mail rewards after a restart
-      state = freshState();
-      state.volume = volume; state.sound = volume > 0; state.theme = theme;
-      state.unlimited = unlimited;
-      state.redeemedLove = redeemedLove; state.preUnlimited = preUnlimited;
-      state.mailRead = mailRead; state.mailClaimed = mailClaimed;
-      state.seenGuide = true;
-      selected = -1; selectedGen = null;
-      save(); closeModal(); renderAll();
-      toast("🌅 新的一天，厨房重新开张啦！");
-      sfx("day");
-    });
-  }
-
-  function rechargeSectionHTML() {
-    var packs = [
-      { cls: "stamina", ico: "⚡", name: "体力", desc: "体力无限，生成器随便点" },
-      { cls: "gems", ico: "💎", name: "钻石", desc: "钻石无限，商店随便逛" }
-    ];
-    var cards = packs.map(function (p) {
-      return '<div class="recharge-card ' + p.cls + '">' +
-        '<div class="r-ico">' + p.ico + '</div>' +
-        '<div class="r-info"><div class="r-name"><span class="r-inf">∞</span> ' + p.name + '</div>' +
-        '<div class="r-desc">' + p.desc + '</div></div>' +
-        (state.unlimited
-          ? '<button class="recharge-buy" disabled>已无限</button>'
-          : '<button class="recharge-buy" data-recharge="' + p.name + '" aria-label="¥1 无限' + p.name + '">¥1</button>') +
-        '</div>';
-    }).join("");
-    return '<div class="sub" style="margin-bottom:10px">💰 充值中心</div>' + cards +
-      '<div class="recharge-notice" id="rechargeNotice"></div>';
-  }
-  function bindRechargeBuy() {
-    modal.querySelectorAll("[data-recharge]").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        // no real payment channel yet: never grant resources here
-        $("rechargeNotice").textContent = "支付暂未开放";
-        toast("支付暂未开放");
-        sfx("error"); vibrate(40);
-      });
-    });
-  }
-  function openRecharge() { openShop("recharge"); }
 
   /* ---------- daily tasks + day / milestone rewards ---------- */
   function randInt(min, max) { return min + Math.floor(Math.random() * (max - min + 1)); }
@@ -7188,7 +7075,6 @@
   });
   $("shopBtn").addEventListener("click", function () { sfx("click"); openShop("stamina"); });
   $("staminaPlus").addEventListener("click", function () { sfx("click"); openShop("stamina"); });
-  $("gemPlus").addEventListener("click", function () { sfx("click"); openShop("recharge"); });
   $("atlasBtn").addEventListener("click", function () { sfx("click"); openAtlas(); });
   $("dayPlaque").addEventListener("click", function () { sfx("click"); openTasks(); });
   $("settingsBtn").addEventListener("click", function () { sfx("click"); openSettings(); });
@@ -7482,10 +7368,8 @@
           '<button type="button" class="redeem-submit" id="redeemConfirm">兑 换</button></div>' +
         '<div class="redeem-error" id="redeemError"></div>' +
         '</div>' +
-      '<div class="set-section"><button type="button" class="restart-btn" id="settingsRestart">↺ 重新开始</button></div>' +
       '<div class="settings-version">版本 4.2</div>'
     );
-    $("settingsRestart").addEventListener("click", function () { sfx("click"); openRestart(); });
     $("logoutBtn").addEventListener("click", function () { sfx("click"); logout(); });
     var slider = $("volumeSlider");
     slider.addEventListener("input", function () {
@@ -8313,7 +8197,7 @@
       bigRefreshWaitMs: bigRefreshWaitMs, lockBigOrder: lockBigOrder,
       renderBigOrder: renderBigOrder,
       openSignin: openSignin, openActivity: openActivity, openAffection: openAffection,
-      openShop: openShop, openAtlas: openAtlas, openRecharge: openRecharge, openTasks: openTasks,
+      openShop: openShop, openAtlas: openAtlas, openTasks: openTasks,
       cellUnlocked: cellUnlocked, rowUnlockDay: rowUnlockDay, nextRowUnlockDay: nextRowUnlockDay,
       unlockedCellCount: unlockedCellCount, emptyCells: emptyCells,
       rollGachaPrize: rollGachaPrize, achievementClaimable: achievementClaimable,
