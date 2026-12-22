@@ -1093,7 +1093,7 @@
   .partner-hunger .ph-note{font-size:12px;font-weight:700;color:#a06a28;margin-top:6px;line-height:1.45}
   #partnerScene .ps-tag{display:inline-block;margin-top:0;font-size:9.5px;font-weight:900;color:#8a3f1f;background:rgba(255,255,255,.9);border:1.5px solid #f0bd76;border-radius:999px;padding:0 7px;line-height:1.5;box-shadow:0 2px 5px rgba(160,90,30,.3);white-space:nowrap}
   @keyframes partnerRun{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-6px) rotate(4deg)}}
-  @media (prefers-reduced-motion:reduce){.partner-hero .p-avatar,#partnerScene .ps-figure,.db-dot{animation:none}}
+  @media (prefers-reduced-motion:reduce){.partner-hero .p-avatar,#partnerScene .ps-figure,.db-dot,#partnerPlate .plate-dish,#partnerPlate .plate-food{animation:none}}
   .partner-hero.locked .p-avatar svg{filter:grayscale(1) brightness(.72) contrast(.9);opacity:.75}
   .partner-switch{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-bottom:10px}
   .partner-switch button{flex:1;border:2.5px solid #8ce99a;border-radius:14px;padding:9px 4px;font-family:inherit;font-size:13.5px;font-weight:900;color:#1e6b30;background:linear-gradient(180deg,#f2fff4,#c9f2d2);cursor:pointer;box-shadow:0 3px 0 rgba(47,158,68,.4)}
@@ -1107,6 +1107,45 @@
   .partner-upgrade .pu-btn[disabled]{filter:grayscale(.6);opacity:.65;cursor:default}
   #partnerScene.partner-max .ps-figure{filter:drop-shadow(0 0 10px rgba(255,205,40,.95)) drop-shadow(0 0 22px rgba(255,170,0,.65)) drop-shadow(0 5px 7px rgba(90,50,10,.4))}
   #partnerScene.partner-max .ps-tag{color:#7a4a00;background:linear-gradient(180deg,#fff8d6,#ffd93d);border-color:#ffb703}
+
+  /* 4.8: feeding plate beside the partner's home spot. Colours and
+     rim decor follow the season theme / equipped skin. */
+  #partnerPlate{position:fixed;left:62%;top:95%;width:66px;height:52px;transform:translate(-50%,-50%);z-index:44;text-align:center;pointer-events:none;user-select:none;-webkit-user-select:none;
+    --plate-a:#fffdf4;--plate-b:#ffe3ae;--plate-rim:#f0bd76;--plate-inner:#fff6df;--plate-tag:#8a5520;--plate-glow:rgba(240,189,118,.75)}
+  #partnerPlate .plate-dish{position:relative;width:62px;height:34px;margin:8px auto 0;border-radius:50%;background:radial-gradient(ellipse at 50% 42%,var(--plate-inner) 0 42%,var(--plate-a) 43% 68%,var(--plate-b) 69% 100%);border:3px solid var(--plate-rim);box-shadow:0 6px 10px rgba(90,50,10,.32),inset 0 -5px 8px rgba(90,50,10,.16),inset 0 3px 4px rgba(255,255,255,.95)}
+  #partnerPlate .plate-dish:before{content:"";position:absolute;inset:5px 9px;border-radius:50%;border:2px dashed var(--plate-rim);opacity:.65}
+  #partnerPlate .plate-food{position:absolute;left:50%;top:46%;transform:translate(-50%,-58%);font-size:25px;line-height:1;filter:drop-shadow(0 3px 3px rgba(90,50,10,.35))}
+  #partnerPlate .plate-decor{position:absolute;top:-7px;font-size:13px;line-height:1;filter:drop-shadow(0 2px 2px rgba(90,50,10,.35))}
+  #partnerPlate .plate-decor.left{left:-3px;transform:rotate(-14deg)}
+  #partnerPlate .plate-decor.right{right:-3px;transform:rotate(14deg)}
+  #partnerPlate .plate-count{position:absolute;right:-5px;top:-9px;min-width:17px;height:17px;border-radius:999px;background:linear-gradient(180deg,#ffb254,#f5821f);color:#fff;border:1.5px solid #fff;font-size:10px;font-weight:900;line-height:15px;padding:0 3px}
+  #partnerPlate .plate-tag{display:inline-block;margin-top:1px;font-size:9px;font-weight:900;color:var(--plate-tag);background:rgba(255,255,255,.92);border:1.5px solid var(--plate-rim);border-radius:999px;padding:0 7px;line-height:1.45;white-space:nowrap;box-shadow:0 2px 5px rgba(90,50,10,.25)}
+  #partnerPlate.drag-feed .plate-dish{box-shadow:0 0 0 3px rgba(81,207,102,.75),0 0 18px 5px rgba(81,207,102,.65),0 6px 10px rgba(90,50,10,.32)}
+  #partnerPlate.drag-over-feed{transform:translate(-50%,-50%) scale(1.16)}
+  #partnerPlate.drag-over-feed .plate-dish{box-shadow:0 0 0 4px rgba(47,158,68,.95),0 0 26px 8px rgba(81,207,102,.9),0 6px 10px rgba(90,50,10,.32)}
+  #partnerPlate.has-food .plate-dish{animation:plateReady 1s ease-in-out infinite}
+  #partnerPlate.eating .plate-food{animation:plateEat .34s ease-in-out infinite}
+  @keyframes plateReady{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+  @keyframes plateEat{0%,100%{transform:translate(-50%,-58%) scale(1)}50%{transform:translate(-50%,-46%) scale(.82)}}
+  #partnerScene.eating .ps-figure{animation:partnerEat .34s ease-in-out infinite}
+  @keyframes partnerEat{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(4px) rotate(4deg) scale(.97)}}
+  #partnerScene.drag-wrong .ps-figure{filter:drop-shadow(0 0 10px rgba(224,49,49,.85)) drop-shadow(0 5px 7px rgba(90,50,10,.4))}
+  body[data-theme="spring"] #partnerPlate{--plate-a:#fbfff2;--plate-b:#cdeeae;--plate-rim:#7cc95e;--plate-inner:#f0f9d8;--plate-tag:#3d6b1e}
+  body[data-theme="summer"] #partnerPlate{--plate-a:#f2feff;--plate-b:#a5e3f5;--plate-rim:#38a8c8;--plate-inner:#dcf7f7;--plate-tag:#146b7a}
+  body[data-theme="autumn"] #partnerPlate{--plate-a:#fff8ea;--plate-b:#ffcf8f;--plate-rim:#d98a3d;--plate-inner:#ffe9c4;--plate-tag:#7a4512}
+  body[data-theme="winter"] #partnerPlate{--plate-a:#ffffff;--plate-b:#cfe9fb;--plate-rim:#7fb6e0;--plate-inner:#eaf6ff;--plate-tag:#2c5a7a}
+  body.skin-kitty #partnerPlate{--plate-a:#fff5f8;--plate-b:#ffb7cd;--plate-rim:#ff8fab;--plate-inner:#ffe3ec;--plate-tag:#b23a6d}
+  body.skin-kuromi #partnerPlate{--plate-a:#f3e8ff;--plate-b:#7c3aed;--plate-rim:#c084fc;--plate-inner:#2a1638;--plate-tag:#5b21b6}
+  body.skin-cinnamoroll #partnerPlate{--plate-a:#f2faff;--plate-b:#bfe7ff;--plate-rim:#5db9f5;--plate-inner:#e3f4ff;--plate-tag:#14679e}
+  body.skin-pompompurin #partnerPlate{--plate-a:#fffdf2;--plate-b:#ffd95e;--plate-rim:#f2b705;--plate-inner:#fff3c4;--plate-tag:#8a5a00}
+  body.skin-pochacco #partnerPlate{--plate-a:#f2fff6;--plate-b:#8fe3ae;--plate-rim:#35b558;--plate-inner:#dcf7e4;--plate-tag:#146b36}
+  body.skin-mymelody #partnerPlate{--plate-a:#fff5f8;--plate-b:#ffc2d6;--plate-rim:#ff8fb5;--plate-inner:#ffe0ec;--plate-tag:#a83a67}
+  body.skin-linabell #partnerPlate{--plate-a:#fff7f2;--plate-b:#ffc4a8;--plate-rim:#ff9e7d;--plate-inner:#ffe6d9;--plate-tag:#9c4468}
+  body.skin-mintchoco #partnerPlate{--plate-a:#f4fff9;--plate-b:#8fe3c8;--plate-rim:#2a9d8f;--plate-inner:#e2f7ee;--plate-tag:#5a3a22}
+  body.skin-lavender #partnerPlate{--plate-a:#faf7ff;--plate-b:#c4aef5;--plate-rim:#8b5cf6;--plate-inner:#efe9ff;--plate-tag:#5b3a8a}
+  body.skin-seasalt #partnerPlate{--plate-a:#f2ffff;--plate-b:#7adcd8;--plate-rim:#1b8fb5;--plate-inner:#dcf7f7;--plate-tag:#146b7a}
+  body.skin-caramel #partnerPlate{--plate-a:#fffaf2;--plate-b:#eec088;--plate-rim:#b06a2c;--plate-inner:#fbeed9;--plate-tag:#7a4a1e}
+  body.skin-galaxy #partnerPlate{--plate-a:#f4f6ff;--plate-b:#8a97e8;--plate-rim:#5a6ee0;--plate-inner:#dde2ff;--plate-tag:#2e3570}
   .partner-hero .p-avatar.partner-max{box-shadow:0 0 0 3px #ffd93d,0 0 22px 6px rgba(255,190,30,.75)}
   /* fullscreen celebration when a partner is won from gacha */
   #partnerCelebration{position:fixed;inset:0;z-index:140;display:none;place-items:center;overflow:hidden;background:radial-gradient(circle at 50% 42%,rgba(255,214,150,.96),rgba(255,150,90,.94) 55%,rgba(214,90,60,.96))}
@@ -2186,6 +2225,7 @@
 
   <div class="board-frame"><div id="flowerBands" aria-hidden="true"></div><div class="board" id="board" aria-label="合成棋盘"></div></div>
   <div id="seasonDecor" aria-hidden="true"></div>
+  <div id="partnerPlate" aria-hidden="true"></div>
   <div id="partnerScene" role="button" aria-label="伙伴，可以拖动它站到任意位置，点它互动；进伙伴页面点顶部伙伴入口"></div>
   <canvas id="seasonCanvas" aria-hidden="true"></canvas>
 </main>
@@ -2243,10 +2283,11 @@
   var SAVE_KEY = "merge-kitchen-public-v1";
   // bump GAME_VERSION + UPDATE_NOTES on every release: the settings page
   // shows it and entering the game pops the announcement once per version
-  var GAME_VERSION = "4.7";
+  var GAME_VERSION = "4.8";
   var UPDATE_NOTES = [
-    "🐾 棋盘上伙伴名牌不再显示等级，只留名字，界面更清爽",
-    "⭐ 伙伴等级只在伙伴页面里显示，点顶部伙伴入口就能看等级和升级"
+    "🍽️ 伙伴站位旁新增一个盘子：把食材拖到盘子里，它才会吃，直接拖到伙伴身上不再喂食",
+    "🎨 盘子会跟着四季主题和当前皮肤变配色装饰，应景又好看",
+    "😋 盘子里有吃的时，伙伴会停下手上的活，跑到盘子旁边吃饭，吃完恢复饥饿再回去干活"
   ];
   var STAMINA_CAP = 120;
 
@@ -3104,6 +3145,12 @@
     s.partner = s.partners[wantActive];
     if (typeof state !== "undefined" && s === state) syncPartnerDef();
     if (typeof s.partnerMet !== "boolean") s.partnerMet = false;
+    // 4.8 feeding plate queue: food waiting in the plate (saved, so
+    // a reload never eats the player's item)
+    s.partnerPlate = (Array.isArray(s.partnerPlate) ? s.partnerPlate : [])
+      .filter(function (f) { return f && CHAINS[f.chain] && f.lv >= 1 && f.lv <= MAX_LV; })
+      .slice(0, 9)
+      .map(function (f) { return { chain: f.chain, lv: Math.round(f.lv) }; });
     // 3.4: order patience bar retired — strip its fields from old saves
     if (Array.isArray(s.orders)) s.orders.forEach(function (o) {
       delete o.bornAt; delete o.patienceTotal;
@@ -3184,7 +3231,7 @@
         zhangzhang: { unlocked: false, fx: 0.5, fy: 0.95, fed: 0, stolen: 0, hunger: 100, hungerAt: Date.now(), stealAt: 0, level: 1 }
       },
       partnerSystemVersion: PARTNER_SYSTEM_VERSION,
-      activePartner: "xiaozhu", partnerMet: false,
+      activePartner: "xiaozhu", partnerMet: false, partnerPlate: [],
       seasonEvent: { id: currentSeason(), progress: 0, claimed: [] }, lastSeen: Date.now()
     };
   }
@@ -4708,7 +4755,7 @@
       var unlocked = partnerUnlocked();
       partnerBtn.innerHTML = (unlocked ? PARTNER.emoji : "🔒") + " 伙伴" + '<span class="db-dot"></span>';
       partnerBtn.setAttribute("aria-label", unlocked
-        ? "伙伴" + PARTNER.name + "，饥饿值 " + Math.round(state.partner.hunger || 0) + "，点开喂食，或把食材拖到这里喂它"
+        ? "伙伴" + PARTNER.name + "，饥饿值 " + Math.round(state.partner.hunger || 0) + "，点开伙伴页面；喂食把食材拖到它站位旁的盘子里"
         : "伙伴未解锁，伙伴盲盒十一只各 1%、小鳄鱼 0.5%，点开看看");
     }
   }
@@ -4729,6 +4776,62 @@
     el.style.left = pos.x + "px";
     el.style.top = pos.y + "px";
   }
+
+  var partnerPlateKey = "";
+  function partnerPlateSide() {
+    var home = partnerHomePos();
+    return home.x > innerWidth - 118 ? -1 : 1;
+  }
+  function partnerPlatePos() {
+    var home = partnerHomePos(), side = partnerPlateSide();
+    return {
+      x: Math.max(38, Math.min(innerWidth - 38, home.x + side * 64)),
+      y: Math.max(42, Math.min(innerHeight - 34, home.y + 18)),
+      side: side
+    };
+  }
+  function partnerPlateDecor() {
+    var skin = (typeof equippedSkin === "function") ? equippedSkin() : null;
+    var map = {
+      spring: ["🌸", "🌷"], summer: ["🪷", "💧"], autumn: ["🍁", "🍂"], winter: ["❄️", "🌲"],
+      kitty: ["🎀", "🌸"], kuromi: ["🖤", "💜"], cinnamoroll: ["☁️", "⭐"],
+      pompompurin: ["🍮", "🐾"], pochacco: ["💚", "🌿"], mymelody: ["🌸", "🎀"],
+      linabell: ["🦊", "🌸"], mintchoco: ["🍫", "🌿"], lavender: ["🪻", "💜"],
+      seasalt: ["🫧", "🐚"], caramel: ["☕", "🍮"], galaxy: ["🌙", "⭐"]
+    };
+    return map[skin || state.theme] || map.spring;
+  }
+  function renderPartnerPlate() {
+    var el = $("partnerPlate");
+    if (!el) return;
+    ensureFeatures(state);
+    if (!partnerUnlocked()) {
+      if (partnerPlateKey !== "locked") { partnerPlateKey = "locked"; el.innerHTML = ""; el.style.display = "none"; }
+      return;
+    }
+    var pos = partnerPlatePos();
+    el.style.display = "";
+    el.style.left = pos.x + "px";
+    el.style.top = pos.y + "px";
+    var queue = state.partnerPlate || [];
+    var first = queue[0] || null;
+    var decor = partnerPlateDecor();
+    var key = activePartnerId() + ":" + pos.side + ":" + decor.join("") + ":" +
+      (first ? first.chain + first.lv : "empty") + ":" + queue.length;
+    el.classList.toggle("has-food", queue.length > 0);
+    if (key === partnerPlateKey) return;
+    partnerPlateKey = key;
+    var info = first ? chainItem(first.chain, first.lv) : null;
+    el.setAttribute("aria-label", first
+      ? PARTNER.name + "的盘子，里面有" + info[1] + (queue.length > 1 ? "等" + queue.length + "样" : "")
+      : PARTNER.name + "的盘子，把食材拖到盘子里喂它");
+    el.innerHTML = '<div class="plate-dish">' +
+      '<span class="plate-decor left">' + decor[0] + '</span>' +
+      '<span class="plate-decor right">' + decor[1] + '</span>' +
+      (info ? '<span class="plate-food">' + info[0] + '</span>' : "") +
+      (queue.length > 1 ? '<span class="plate-count">×' + queue.length + '</span>' : "") +
+      '</div><span class="plate-tag">🍽️ ' + (info ? info[1] : "盘子 · 拖吃的来") + '</span>';
+  }
   function renderPartnerScene() {
     var el = $("partnerScene");
     if (!el) return;
@@ -4740,14 +4843,16 @@
         el.innerHTML = "";
         el.style.display = "none";
       }
+      renderPartnerPlate();
       return;
     }
     var key = activePartnerId() + ":" + partnerLevel() + ":" + state.partner.fx.toFixed(3) + ":" + state.partner.fy.toFixed(3);
+    renderPartnerPlate();
     if (key === partnerSceneKey) return;
     partnerSceneKey = key;
     el.style.display = "";
     el.classList.toggle("partner-max", partnerLevel() >= PARTNER_MAX_LV); // Lv.10 glow
-    el.setAttribute("aria-label", "伙伴" + PARTNER.name + "，可以拖动它站到任意位置，点它互动；进伙伴页面点顶部伙伴入口");
+    el.setAttribute("aria-label", "伙伴" + PARTNER.name + "，可以拖动它站到任意位置，点它互动；喂食把食材拖到它旁边的盘子里；进伙伴页面点顶部伙伴入口");
     el.innerHTML = '<div class="ps-hunger" id="partnerHungerBar" title="' + PARTNER.name + '的饥饿值">' +
       '<div class="ps-hunger-fill" id="partnerHungerFill"></div></div>' +
       '<div class="ps-figure">' + partnerSVG(false) + '</div>' +
@@ -5573,7 +5678,7 @@
     if (!cellEl) return;
     var idx = +cellEl.dataset.idx;
     var c = state.board[idx];
-    drag = { idx: idx, startX: e.clientX, startY: e.clientY, active: false, ghost: null, hover: -1, overTrash: false, overOrder: -1, overBig: false, overPartner: false, overWh: -1, pointerId: e.pointerId };
+    drag = { idx: idx, startX: e.clientX, startY: e.clientY, active: false, ghost: null, hover: -1, overTrash: false, overOrder: -1, overBig: false, overPartner: false, overPlate: false, overWh: -1, pointerId: e.pointerId };
     if (c && c.t === "item") {
       try { boardEl.setPointerCapture(e.pointerId); } catch (err) {}
     }
@@ -5597,6 +5702,7 @@
       trash: rectOf($("trashBtn")),
       partnerBtn: rectOf($("partnerBtn")),
       partnerScene: rectOf($("partnerScene")),
+      partnerPlate: rectOf($("partnerPlate")),
       board: rectOf(boardEl),
       cell: boardEl.children[0] ? rectOf(boardEl.children[0]) : null
     };
@@ -5671,17 +5777,22 @@
         renderTrash();
         if (overTrash) vibrate(15);
       }
-      // partner button and the partner itself are feed drop targets
-      var pr = t.partnerBtn, sr = t.partnerScene;
-      var overPartner = overOrder < 0 && !overBig && !overTrash && partnerUnlocked() &&
+      // only the plate beside the partner accepts food; dropping on
+      // the partner itself / its entry button just prompts for the plate
+      var pr = t.partnerBtn, sr = t.partnerScene, plr = t.partnerPlate;
+      var overPlate = overOrder < 0 && !overBig && !overTrash && partnerUnlocked() &&
+        plr && pt.x >= plr.left - 12 && pt.x <= plr.right + 12 &&
+        pt.y >= plr.top - 12 && pt.y <= plr.bottom + 12;
+      var overPartner = !overPlate && overOrder < 0 && !overBig && !overTrash && partnerUnlocked() &&
         ((pr && pt.x >= pr.left - pad && pt.x <= pr.right + pad &&
           pt.y >= pr.top - pad && pt.y <= pr.bottom + pad) ||
          (sr && pt.x >= sr.left - 8 && pt.x <= sr.right + 8 &&
           pt.y >= sr.top - 8 && pt.y <= sr.bottom + 8));
-      if (overPartner !== drag.overPartner) {
+      if (overPlate !== drag.overPlate || overPartner !== drag.overPartner) {
+        drag.overPlate = overPlate;
         drag.overPartner = overPartner;
         renderPartnerDragHint();
-        if (overPartner) vibrate(15);
+        if (overPlate || overPartner) vibrate(15);
       }
       var hover = hoverCellAt(pt, t);
       if (hover !== drag.hover) {
@@ -5778,7 +5889,9 @@
     var pBtn0 = $("partnerBtn");
     if (pBtn0) pBtn0.classList.remove("drag-feed", "drag-over-feed");
     var pScene0 = $("partnerScene");
-    if (pScene0) pScene0.classList.remove("drag-feed", "drag-over-feed");
+    if (pScene0) pScene0.classList.remove("drag-feed", "drag-over-feed", "drag-wrong");
+    var pPlate0 = $("partnerPlate");
+    if (pPlate0) pPlate0.classList.remove("drag-feed", "drag-over-feed");
     var hover = cancelled ? -1 : d.hover;
     var from = d.idx;
     var ghost = d.ghost;
@@ -5807,13 +5920,22 @@
       submitToOrder(d.overOrder, from, ghost);
       return;
     }
+    if (!cancelled && d.overPlate) {
+      renderTrash();
+      var plate = $("partnerPlate");
+      var pRect = plate ? plate.getBoundingClientRect() : null;
+      if (feedPartnerCell(from, {})) {
+        if (pRect) flyGhostInto(ghost, pRect.left + pRect.width / 2, pRect.top + pRect.height / 2);
+        else cleanup();
+      } else snapGhostBack(ghost, from);
+      return;
+    }
     if (!cancelled && d.overPartner) {
       renderTrash();
-      var scene = $("partnerScene");
-      var sRect = scene ? scene.getBoundingClientRect() : null;
-      if (sRect) flyGhostInto(ghost, sRect.left + sRect.width / 2, sRect.top + sRect.height / 2);
-      else cleanup();
-      feedPartnerCell(from, {});
+      toast("🍽️ 把吃的拖到" + PARTNER.name + "站位旁边的盘子里，它才会吃哦");
+      showPartnerBubble("🍽️ 放我旁边的盘子里！");
+      sfx("error"); vibrate(35);
+      snapGhostBack(ghost, from);
       return;
     }
     if (!cancelled && d.overTrash) {
@@ -5867,7 +5989,9 @@
     var pBtnH = $("partnerBtn");
     if (pBtnH) pBtnH.classList.remove("drag-feed", "drag-over-feed");
     var pSceneH = $("partnerScene");
-    if (pSceneH) pSceneH.classList.remove("drag-feed", "drag-over-feed");
+    if (pSceneH) pSceneH.classList.remove("drag-feed", "drag-over-feed", "drag-wrong");
+    var pPlateH = $("partnerPlate");
+    if (pPlateH) pPlateH.classList.remove("drag-feed", "drag-over-feed");
     if (wasActive) { clearHover(); clearOrderDragHints(); renderAll(); }
   });
   // if capture is lost without an up/cancel (system gesture, incoming
@@ -5885,7 +6009,9 @@
     var pBtnB = $("partnerBtn");
     if (pBtnB) pBtnB.classList.remove("drag-feed", "drag-over-feed");
     var pSceneB = $("partnerScene");
-    if (pSceneB) pSceneB.classList.remove("drag-feed", "drag-over-feed");
+    if (pSceneB) pSceneB.classList.remove("drag-feed", "drag-over-feed", "drag-wrong");
+    var pPlateB = $("partnerPlate");
+    if (pPlateB) pPlateB.classList.remove("drag-feed", "drag-over-feed");
     if (wasActive) { clearHover(); clearOrderDragHints(); renderAll(); }
   });
 
@@ -6595,17 +6721,21 @@
   var partnerDragging = false;  // player is dragging the partner
   var partnerTripToken = 0;     // invalidates pending trip callbacks
   var partnerNextMergeAt = 0;   // next auto-merge time
+  var partnerEating = false;    // eating from the plate (work paused)
   function renderPartnerDragHint() {
     var active = !!(drag && drag.active && partnerUnlocked());
-    var btn = $("partnerBtn"), scene = $("partnerScene");
+    var btn = $("partnerBtn"), scene = $("partnerScene"), plate = $("partnerPlate");
     if (btn) {
-      btn.classList.toggle("drag-feed", active && !drag.overPartner);
-      btn.classList.toggle("drag-over-feed", active && drag.overPartner);
-      if (active) btn.setAttribute("aria-label", drag.overPartner ? "松手喂给" + PARTNER.name : "把食材拖到这里喂给" + PARTNER.name);
+      btn.classList.remove("drag-feed", "drag-over-feed");
+      if (active) btn.setAttribute("aria-label", "把食材拖到" + PARTNER.name + "站位旁边的盘子里喂它");
     }
     if (scene) {
-      scene.classList.toggle("drag-feed", active && !drag.overPartner);
-      scene.classList.toggle("drag-over-feed", active && drag.overPartner);
+      scene.classList.remove("drag-feed", "drag-over-feed");
+      scene.classList.toggle("drag-wrong", active && !!drag.overPartner);
+    }
+    if (plate) {
+      plate.classList.toggle("drag-feed", active && !drag.overPlate);
+      plate.classList.toggle("drag-over-feed", active && !!drag.overPlate);
     }
   }
   function heartBurst(x, y) {
@@ -6648,7 +6778,7 @@
       fill.style.transform = "scaleX(" + (hunger / PARTNER_HUNGER_MAX).toFixed(3) + ")";
       bar.className = "ps-hunger" + (hunger <= 20 ? " empty" : hunger < 30 ? " low" : "");
       bar.title = PARTNER.name + "的饥饿值 " + shown + "/" + PARTNER_HUNGER_MAX +
-        (hunger <= 20 ? "（饿坏了，会偷吃棋盘上的低级食材！）" : hunger < 30 ? "（有点饿，喂点东西吧）" : "");
+        (hunger <= 20 ? "（饿坏了，会偷吃棋盘上的低级食材！）" : hunger < 30 ? "（有点饿，把吃的拖到盘子里吧）" : "");
     }
     var pFill = $("partnerPanelHungerFill"), pText = $("partnerPanelHungerText"),
         pWrap = $("partnerPanelHunger");
@@ -6675,39 +6805,118 @@
     ], { duration: 2800, easing: "ease-out" }).onfinish = function () { el.remove(); };
     setTimeout(function () { if (el.parentNode) el.remove(); }, 3000);
   }
-  // feed one board item: restores hunger by level, no stamina back
+  function partnerPlateHasFood() {
+    ensureFeatures(state);
+    return !!(state.partnerPlate && state.partnerPlate.length);
+  }
+  // Put one board item into the plate beside the partner. This is
+  // the ONLY way to feed: the partner then stops its current work,
+  // runs to the plate, eats, and only then resumes.
   function feedPartnerCell(idx, opts) {
     opts = opts || {};
     ensureFeatures(state);
     if (!partnerUnlocked()) { openPartner(); return false; }
     var c = state.board[idx];
     if (!c || c.t !== "item") return false;
+    if (state.partnerPlate.length >= 9) {
+      toast("🍽️ 盘子满啦，等" + PARTNER.name + "吃完再放吧");
+      sfx("error"); vibrate(35);
+      return false;
+    }
     var info = chainItem(c.chain, c.lv);
-    var gain = partnerFeedHunger(c.lv);
-    var wasStarving = state.partner.hunger <= 20;
     state.board[idx] = null;
     if (selected === idx) selected = -1;
-    state.partner.hunger = Math.min(PARTNER_HUNGER_MAX, state.partner.hunger + gain);
-    state.partner.hungerAt = Date.now();
-    state.partner.stealAt = 0; // fed: stealing stops
-    state.partner.fed++;
-    partnerPrevHunger = state.partner.hunger;
-    save(); renderAll(); paintPartnerHunger();
-    if (!opts.reopen) {
-      var scene = $("partnerScene");
-      var r = scene ? scene.getBoundingClientRect() : null;
-      var x = r ? r.left + r.width / 2 : innerWidth / 2;
-      var y = r ? r.top + r.height / 2 : innerHeight * 0.8;
-      heartBurst(x, y);
-      floater(x, y - 34, "❤️ 饥饿+" + gain, "#e0459b");
-      showPartnerBubble("😋 好吃！饥饿值 " + Math.round(state.partner.hunger));
-    }
-    sfx("pop"); vibrate([20, 30, 20]);
-    toast("🍖 " + PARTNER.name + "吃掉了" + info[1] + "，饥饿值 +" + gain +
-      "（现在 " + Math.round(state.partner.hunger) + "）" +
-      (wasStarving && state.partner.hunger > 20 ? "，不偷吃啦" : ""));
-    if (opts.reopen) openPartner();
+    state.partnerPlate.push({ chain: c.chain, lv: c.lv });
+    save(); renderAll(); renderPartnerPlate();
+    sfx("pop"); vibrate([15, 25, 15]);
+    toast("🍽️ " + info[1] + "放进盘子里啦，" + PARTNER.name + "马上来吃");
+    if (opts.fromPanel) closeModal();
+    // stop whatever trip it is on and come eat (unless a panel is
+    // open / the player is dragging it — the tick retries then)
+    setTimeout(function () { maybeStartPartnerPlateEat(true); }, 80);
     return true;
+  }
+  function maybeStartPartnerPlateEat(interrupt) {
+    if (!currentUser || !partnerUnlocked() || partnerEating || partnerDragging) return false;
+    if (!partnerPlateHasFood()) return false;
+    if (overlay.classList.contains("show") || (drag && drag.active) || busy) return false;
+    if (document.visibilityState === "hidden") return false;
+    if (partnerBusy && !interrupt) return false;
+    // stop the current job: invalidate its callbacks, food first
+    partnerTripToken++;
+    partnerBusy = true;
+    partnerEating = true;
+    var token = partnerTripToken;
+    var scene = $("partnerScene"), plate = $("partnerPlate");
+    if (scene) scene.classList.remove("running");
+    if (plate) plate.classList.add("eating");
+    var pos = partnerPlatePos();
+    var eatX = Math.max(30, Math.min(innerWidth - 30, pos.x - pos.side * 50));
+    var eatY = Math.max(38, Math.min(innerHeight - 34, pos.y - 8));
+    showPartnerBubble("🍽️ 开饭啦！");
+    movePartnerTo(eatX, eatY, function () {
+      if (token !== partnerTripToken) return;
+      if (scene) { scene.classList.remove("running"); scene.classList.add("eating"); }
+      eatNextPlateItem(token);
+    });
+    return true;
+  }
+  function eatNextPlateItem(token) {
+    if (token !== partnerTripToken) return;
+    ensureFeatures(state);
+    var food = state.partnerPlate[0];
+    if (!food) { finishPartnerPlateEat(token); return; }
+    var info = chainItem(food.chain, food.lv);
+    showPartnerBubble("😋 吃" + info[1] + "中…");
+    sfx("pop");
+    setTimeout(function () {
+      if (token !== partnerTripToken) return;
+      ensureFeatures(state);
+      // consume exactly the item that was in the plate
+      var idx = state.partnerPlate.findIndex(function (f) {
+        return f.chain === food.chain && f.lv === food.lv;
+      });
+      if (idx >= 0) state.partnerPlate.splice(idx, 1);
+      var gain = partnerFeedHunger(food.lv);
+      var wasStarving = state.partner.hunger <= 20;
+      state.partner.hunger = Math.min(PARTNER_HUNGER_MAX, state.partner.hunger + gain);
+      state.partner.hungerAt = Date.now();
+      state.partner.stealAt = 0;
+      state.partner.fed++;
+      partnerPrevHunger = state.partner.hunger;
+      save(); renderAll(); renderPartnerPlate(); paintPartnerHunger();
+      var plate = $("partnerPlate");
+      var r = plate ? plate.getBoundingClientRect() : null;
+      var x = r ? r.left + r.width / 2 : innerWidth / 2;
+      var y = r ? r.top + r.height / 2 : innerHeight * 0.85;
+      heartBurst(x, y);
+      floater(x, y - 38, "❤️ 饥饿+" + gain, "#e0459b");
+      showPartnerBubble("😋 好吃！饥饿值 " + Math.round(state.partner.hunger));
+      toast("🍖 " + PARTNER.name + "在盘子边吃掉了" + info[1] + "，饥饿值 +" + gain +
+        "（现在 " + Math.round(state.partner.hunger) + "）" +
+        (wasStarving && state.partner.hunger > 20 ? "，不偷吃啦" : ""));
+      sfx("pop"); vibrate([20, 30, 20]);
+      if (state.partnerPlate.length) {
+        setTimeout(function () { eatNextPlateItem(token); }, 350);
+      } else finishPartnerPlateEat(token);
+    }, 1150);
+  }
+  function finishPartnerPlateEat(token) {
+    if (token !== partnerTripToken) return;
+    var scene = $("partnerScene"), plate = $("partnerPlate");
+    if (scene) scene.classList.remove("eating");
+    if (plate) plate.classList.remove("eating");
+    partnerEating = false;
+    partnerNextMergeAt = Date.now() + 900; // back to work right after
+    partnerReturnHome(token);
+  }
+  function cancelPartnerPlateEat() {
+    if (!partnerEating) return;
+    partnerEating = false;
+    var scene = $("partnerScene"), plate = $("partnerPlate");
+    if (scene) scene.classList.remove("eating", "running");
+    if (plate) plate.classList.remove("eating");
+    // food stays in the plate; the tick restarts eating later
   }
   // hunger 20 or below: run to a random low-level board item and eat it.
   // Submitted order items are already off the board, so anything
@@ -6750,7 +6959,7 @@
         particles(c2.x, c2.y);
         showPartnerBubble("😋 饿坏了，先吃一个" + info[1] + "…");
         toast("🍖 " + PARTNER.name + "饿坏了，偷吃了棋盘上的" + info[1] +
-          "！快喂它吃东西，喂饱就不偷吃啦");
+          "！快把吃的放进它旁边的盘子，喂饱就不偷吃啦");
         sfx("error"); vibrate([40, 40, 40]);
       } else {
         state.partner.stealAt = Date.now() + 5000;
@@ -6770,7 +6979,7 @@
     if (hunger < 30 && hunger > 20) {
       if (partnerPrevHunger >= 30) {
         toast("🍖 " + PARTNER.name + "饿了（饥饿值 " + Math.round(hunger) +
-          "），拖个食材喂它吧，降到 20 及以下会偷吃哦");
+          "），把食材拖到它旁边的盘子里，降到 20 及以下会偷吃哦");
         showPartnerBubble("🍖 " + PARTNER.name + "饿了…");
         partnerBubbleAt = now;
       } else if (now - partnerBubbleAt > 60000) {
@@ -6790,10 +6999,11 @@
       save();
       showPartnerBubble("🍖 " + PARTNER.name + "饿坏了！再不喂要偷吃啦");
       toast("🍖 " + PARTNER.name + "饥饿值只剩 " + Math.round(hunger) +
-        " 了！快喂它，不然它每 30 秒会偷吃一个低级食材");
+        " 了！快把吃的拖到它旁边的盘子里，不然它每 30 秒会偷吃一个低级食材");
       sfx("error"); vibrate([40, 40, 40]);
       return;
     }
+    if (partnerPlateHasFood() || partnerEating) return; // plate food first
     if (now >= state.partner.stealAt && !partnerBusy && !partnerDragging &&
         !overlay.classList.contains("show") && !(drag && drag.active) && !busy) {
       runPartnerSteal();
@@ -7002,6 +7212,11 @@
     if (!currentUser || !partnerUnlocked()) return;
     if (document.visibilityState === "hidden") return;
     tickPartnerHunger();
+    if (partnerPlateHasFood() && !partnerEating && !partnerDragging &&
+        !overlay.classList.contains("show") && !(drag && drag.active) && !busy) {
+      maybeStartPartnerPlateEat(true); // stop work, go eat first
+      return;
+    }
     if (partnerBusy || partnerDragging) return;
     if (overlay.classList.contains("show")) return;
     if ((drag && drag.active) || busy) return;
@@ -7032,6 +7247,7 @@
       // grabbing it cancels any merge trip in progress
       partnerTripToken++;
       partnerBusy = false;
+      cancelPartnerPlateEat();
       el.classList.remove("running");
       el.style.transition = "none";
       var left = parseFloat(el.style.left) || partnerHomePos().x;
@@ -7110,6 +7326,7 @@
     el.addEventListener("pointercancel", function (e) { endPartnerDrag(e, true); });
     window.addEventListener("resize", function () {
       if (!partnerBusy && !partnerDragging) positionPartner(false);
+      renderPartnerPlate();
     });
     document.addEventListener("visibilitychange", function () {
       if (document.visibilityState !== "hidden" || !dragState) return;
@@ -7148,6 +7365,7 @@
     if (state.activePartner === id) return true;
     partnerTripToken++;
     partnerBusy = false;
+    cancelPartnerPlateEat();
     state.activePartner = id;
     state.partner = state.partners[id];
     syncPartnerDef();
@@ -7257,7 +7475,7 @@
         '<div class="partner-status">🎁 <b>解锁方式</b>：去商店「伙伴盲盒」开盒，<b>小猪、小企鹅、小狗、小牛、小咪、小雪人、绵绵、咕咕、跳跳、皮皮、章章各 1%，小鳄鱼 0.5%</b>，抽中永久解锁；已拥有的伙伴不会再重复抽到（该格改为大奖钻石）。<br>' +
         '🔀 解锁后它会站在棋盘外（可以拖动换位置、会动；点它只互动，进伙伴页面点顶部「伙伴」入口）。前五只各负责一条链自动合成，小雪人自动提交订单，小鳄鱼合成所有链不限等级、多少级都能合，还会提交订单；绵绵、咕咕、跳跳、皮皮、章章分别自动按备菜台、烤箱、冰箱、灶台、海鲜池（照常花体力，棋盘满/体力不足会等待）。<br>' +
         '⭐ <b>花钻石升级</b>：1-10 级，越往后越贵；间隔 12 秒（小鳄鱼 10 秒），升一级间隔 -1 秒，10 级间隔 3 秒（小鳄鱼 1 秒）并满级发光。<br>' +
-        '🍖 它们有饥饿值（100，每分钟约 -5，等级越高掉越慢），饿了动作变慢，要喂食材恢复饥饿；20 及以下会偷吃棋盘上的低级食材，喂一点抬回 20 以上就不偷啦。<br>' +
+        '🍖 它们有饥饿值（100，每分钟约 -5，等级越高掉越慢），饿了动作变慢，把食材拖到它站位旁的盘子里恢复饥饿（直接拖到伙伴身上不吃）；20 及以下会偷吃棋盘上的低级食材，喂一点抬回 20 以上就不偷啦。<br>' +
         '🐾 <b>宠物只能带一个</b>，解锁多只后在伙伴页面里切换带哪只。</div>' +
         '<div class="close-row"><button class="big-btn green" id="partnerGoGacha">🎁 去开伙伴盲盒</button></div>');
       $("partnerGoGacha").addEventListener("click", function () { sfx("click"); openShop("partnerGacha"); });
@@ -7284,8 +7502,8 @@
     order.sort(function (a, b) { return a.lv - b.lv; });
     var feedCells = order.map(function (g) {
       var info = chainItem(g.chain, g.lv);
-      return '<button class="feed-cell" data-feed-idx="' + g.idx + '" aria-label="喂' + info[1] +
-        '给' + PARTNER.name + '，恢复饥饿加' + partnerFeedHunger(g.lv) + '">' +
+      return '<button class="feed-cell" data-feed-idx="' + g.idx + '" aria-label="把' + info[1] +
+        '放进' + PARTNER.name + '的盘子，恢复饥饿加' + partnerFeedHunger(g.lv) + '">' +
         '<span class="f-lv">' + g.lv + '</span>' +
         (g.count > 1 ? '<span class="f-count">×' + g.count + '</span>' : "") +
         '<div class="f-emoji">' + info[0] + '</div><div class="f-name">' + info[1] + '</div>' +
@@ -7320,13 +7538,11 @@
       (state.partner.hunger / PARTNER_HUNGER_MAX).toFixed(3) + ')"></div></div>' +
       '<div class="ph-note">每分钟约 -' + (60 / (partnerHungerDecayMs(activePartnerId()) / 1000)).toFixed(1) + '（等级越高掉越慢），头顶小条也能看到。<b>行动间隔随饥饿值变</b>（当前实际每 ' +
       Math.round(partnerActionIntervalMs() / 1000) + ' 秒一次）。低于 30 它会喊饿；<b>20 及以下会每 30 秒偷吃一个棋盘上的低级食材</b>（优先 1-3 级），不用喂满，喂一点把饥饿值抬回 20 以上就不偷吃、速度也变快。</div></div>' +
-      '<div class="feed-title">🍖 喂食恢复饥饿</div>' +
-      '<div class="sub" style="text-align:left;margin-bottom:4px">喂' + PARTNER.name +
-      '吃棋盘上的食材，按等级恢复饥饿：<b>6 + 等级 × 4</b>（比如 1 级 +10、3 级 +18、10 级 +46），不回体力。点下面的食材喂，或关掉面板把食材拖到' +
-      PARTNER.name + '身上 /「伙伴」按钮上，也可以先点选食材再点「伙伴」。</div>' +
+      '<div class="feed-title">🍽️ 放进盘子喂食</div>' +
+      '<div class="sub" style="text-align:left;margin-bottom:4px">伙伴站位旁有个盘子，<b>只有把食材放进盘子里它才会吃</b>（直接拖到伙伴身上不吃）。盘子里有吃的时，它会停下手上的活跑到盘子旁边吃饭，吃完恢复饥饿再回去干活。按等级恢复饥饿：<b>6 + 等级 × 4</b>（比如 1 级 +10、3 级 +18、10 级 +46），不回体力。点下面的食材放进盘子，或关掉面板把食材拖到盘子里。</div>' +
       (order.length
         ? '<div class="feed-grid">' + feedCells + '</div>' +
-          '<button class="big-btn green" id="partnerQuickFeed" style="width:100%">🍖 快速喂一个最低级食材</button>'
+          '<button class="big-btn green" id="partnerQuickFeed" style="width:100%">🍽️ 放一个最低级食材进盘子</button>'
         : '<div class="sub">棋盘上暂时没有食材，先去点生成器产一点吧</div>') +
       '<div class="feed-title">📊 喂食统计</div>' +
       '<div class="skill-row"><div class="sk-ico">🍖</div><div class="sk-info">' +
@@ -7345,7 +7561,7 @@
     });
     modal.querySelectorAll("[data-feed-idx]").forEach(function (btn) {
       btn.addEventListener("click", function () {
-        feedPartnerCell(+btn.dataset.feedIdx, { reopen: true });
+        feedPartnerCell(+btn.dataset.feedIdx, { fromPanel: true });
       });
     });
     var qf = $("partnerQuickFeed");
@@ -7354,7 +7570,7 @@
       state.board.forEach(function (c, idx) {
         if (c && c.t === "item" && (best < 0 || c.lv < state.board[best].lv)) best = idx;
       });
-      if (best >= 0) feedPartnerCell(best, { reopen: true });
+      if (best >= 0) feedPartnerCell(best, { fromPanel: true });
     });
   }
   function openGuide() {
@@ -7366,7 +7582,7 @@
       '<div class="guide-step"><div class="g-emoji">💎📦</div><div class="g-text"><b>泡泡和木箱</b><br>钻石泡泡点一下领 1 颗钻石，合成偶尔也会掉 1 颗；木箱多点几次能开出奖励。不想要的物品拖到上方红色小垃圾桶🗑️，松手就能卖钻石；先点选物品再点垃圾桶也可以卖。</div></div>' +
       '<div class="guide-step"><div class="g-emoji">🔓❤️</div><div class="g-text"><b>棋盘解锁与好感</b><br>棋盘一开始只有上面 3 行能用，之后第 3、5、8、11、15 天各解锁一行，第 20 天 9 行全开，不用花钻石买格子。常给同一只小动物交单会涨好感，在「图鉴」的「好感」页签里看。合成还有 5% 概率暴击跳 2 级！</div></div>' +
       '<div class="guide-step"><div class="g-emoji">🍖🎉</div><div class="g-text"><b>盲盒与活动</b><br>订单奖励固定，卡上写多少钻交完就给多少，不会因为交得慢变少。大胃王限时大单常驻顶栏不会动：刷新时原地亮起、不用点开接单，10 分钟内直接把食材拖到限时单横条上交齐拿奖励；做完或超时后它会变灰锁住并倒计时，2-5 分钟后刷新新单。商店分体力、皮肤盲盒、伙伴盲盒、装修四栏：<b>皮肤盲盒</b>只出皮肤（Hello Kitty、库洛米、大耳狗、帕恰狗、美乐蒂、玲娜贝儿、薄荷巧克力、薰衣草梦境、海盐汽水、焦糖拿铁、星空银河各 1%；布丁狗皮肤不在盲盒里，去游戏邮箱免费领），<b>伙伴盲盒</b>只出伙伴（小猪、小企鹅、小狗、小牛、小咪、小雪人、绵绵、咕咕、跳跳、皮皮、章章各 1%，小鳄鱼 0.5%），已拥有的不会再重复抽到。两种盲盒都是六个盒子，点哪个开哪个，开 1 个 100 钻、开 6 个 600 钻（六个全开并展示汇总）。装修页十二款皮肤上锁，十一款靠皮肤盲盒开出、布丁狗去游戏邮箱免费领，永久解锁可装备/卸下，十二款互斥、卸下恢复四季主题，换皮肤存档互通进度不变；棋盘两边的花带会跟着设置里的四季主题变样；每天点顶栏「活动」签到和做季节活动，每日任务里有 1 个高奖励挑战任务，图鉴里还有成就和称号可以领！顶栏左边小格子里是体力和钻石，体力旁边的 + 号去商店体力页。</div></div>' +
-      '<div class="guide-step"><div class="g-emoji">🐾</div><div class="g-text"><b>十二只伙伴</b><br>商店「伙伴盲盒」：小猪（备菜台）、小企鹅（冰箱）、小狗（烤箱）、小牛（灶台）、小咪（海鲜池）各负责一条链自动合成，合低于该链最高已解锁等级 3 级及以下的同级对；小雪人自动跑到订单面前提交订单；小鳄鱼合成所有链不限等级、多少级都能合，还会提交订单；绵绵自动按备菜台、咕咕自动按烤箱、跳跳自动按冰箱、皮皮自动按灶台、章章自动按海鲜池，照常花体力产食材，棋盘满或体力不足时会乖乖等待。概率十一只各 1%，小鳄鱼 0.5%，抽中永久解锁，已拥有的不会再重复抽到。<b>宠物只能带一个</b>，点顶部「伙伴」入口进伙伴页面切换、看等级技能和花钻升级；点棋盘上的伙伴只互动，不会进页面。它可以拖动换位置，位置会保存。⭐ <b>花钻石升级</b> 1-10 级，越往后越贵：间隔 12 秒（小鳄鱼 10 秒），升一级间隔 -1 秒，10 级间隔 3 秒（小鳄鱼 1 秒）并满级发光。它有饥饿值（100，头顶小条显示），饿了动作变慢，拖食材喂它（拖到它身上或「伙伴」按钮上）按等级恢复饥饿；低于 30 会喊饿，20 及以下会每 30 秒偷吃一个低级食材，喂一点抬回 20 以上就不偷、速度也变快。</div></div>' +
+      '<div class="guide-step"><div class="g-emoji">🐾</div><div class="g-text"><b>十二只伙伴</b><br>商店「伙伴盲盒」：小猪（备菜台）、小企鹅（冰箱）、小狗（烤箱）、小牛（灶台）、小咪（海鲜池）各负责一条链自动合成，合低于该链最高已解锁等级 3 级及以下的同级对；小雪人自动跑到订单面前提交订单；小鳄鱼合成所有链不限等级、多少级都能合，还会提交订单；绵绵自动按备菜台、咕咕自动按烤箱、跳跳自动按冰箱、皮皮自动按灶台、章章自动按海鲜池，照常花体力产食材，棋盘满或体力不足时会乖乖等待。概率十一只各 1%，小鳄鱼 0.5%，抽中永久解锁，已拥有的不会再重复抽到。<b>宠物只能带一个</b>，点顶部「伙伴」入口进伙伴页面切换、看等级技能和花钻升级；点棋盘上的伙伴只互动，不会进页面。它可以拖动换位置，位置会保存。⭐ <b>花钻石升级</b> 1-10 级，越往后越贵：间隔 12 秒（小鳄鱼 10 秒），升一级间隔 -1 秒，10 级间隔 3 秒（小鳄鱼 1 秒）并满级发光。它有饥饿值（100，头顶小条显示），饿了动作变慢，它站位旁有个盘子（跟着主题/皮肤变样），只有把食材拖到盘子里它才会吃，直接拖到伙伴身上不吃；盘子里有吃的时它会停下手上的活跑到盘子旁边吃饭，吃完按等级恢复饥饿再回去干活；低于 30 会喊饿，20 及以下会每 30 秒偷吃一个低级食材，喂一点抬回 20 以上就不偷、速度也变快。</div></div>' +
       '<div class="close-row" style="position:sticky;bottom:-14px;padding:10px 0 14px;margin-top:8px"><button class="big-btn green" id="guideStart">开始做菜！</button></div>'
     );
     $("guideStart").addEventListener("click", function () {
@@ -8102,7 +8318,12 @@
   $("partnerBtn").addEventListener("click", function () {
     lastInteract = Date.now();
     var c = selected >= 0 ? state.board[selected] : null;
-    if (c && c.t === "item") { feedPartnerCell(selected, {}); return; }
+    if (c && c.t === "item" && partnerUnlocked()) {
+      toast("🍽️ 把吃的拖到" + PARTNER.name + "站位旁边的盘子里，它才会吃哦");
+      showPartnerBubble("🍽️ 放我旁边的盘子里！");
+      sfx("error"); vibrate(30);
+      return;
+    }
     sfx("click"); openPartner();
   });
   $("shopBtn").addEventListener("click", function () { sfx("click"); openShop("stamina"); });
@@ -8940,6 +9161,7 @@
       skin === "kitty" ? "#ff9eb8" : skin === "kuromi" ? "#170a24" : skin === "cinnamoroll" ? "#7ec8f7" : skin === "pompompurin" ? "#ffd95e" : skin === "pochacco" ? "#7ed492" : skin === "mymelody" ? "#ffb3cc" : skin === "linabell" ? "#ffb08a" : skin === "mintchoco" ? "#8fe3c8" : skin === "lavender" ? "#c4aef5" : skin === "seasalt" ? "#7adcd8" : skin === "caramel" ? "#eec088" : skin === "galaxy" ? "#8a97e8" :
       theme === "summer" ? "#5fb8ad" : theme === "autumn" ? "#c96f2e" : theme === "winter" ? "#7fb6e0" : "#a9e29a";
     buildSeasonDecor(skin || theme);
+    if (typeof renderPartnerPlate === "function") renderPartnerPlate();
     var fb = $("flowerBands");
     if (fb) fb.dataset.key = "";
     if (typeof renderFlowerBands === "function") renderFlowerBands();
@@ -9392,7 +9614,7 @@
       currentSeason: currentSeason, seasonClaimableTiers: seasonClaimableTiers,
       renderFlowerBands: renderFlowerBands, makeDailyTasks: makeDailyTasks,
       gainAffection: gainAffection, doMerge: doMerge, completeOrder: completeOrder,
-      openPartner: openPartner, feedPartnerCell: feedPartnerCell,
+      openPartner: openPartner, feedPartnerCell: feedPartnerCell, partnerPlateHasFood: partnerPlateHasFood, renderPartnerPlate: renderPartnerPlate, maybeStartPartnerPlateEat: maybeStartPartnerPlateEat, partnerPlatePos: partnerPlatePos,
       openMailbox: openMailbox, fetchMails: fetchMails, mailUnreadCount: mailUnreadCount,
       GAME_VERSION: GAME_VERSION, UPDATE_NOTES: UPDATE_NOTES, openVersionNotice: openVersionNotice,
       SKIN_GACHA_POOL: SKIN_GACHA_POOL, localGiftMails: localGiftMails, KITTY_GIFT_MAIL_ID: KITTY_GIFT_MAIL_ID, isKittyGiftAccount: isKittyGiftAccount, claimMail: claimMail,
