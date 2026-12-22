@@ -2304,9 +2304,9 @@
   var SAVE_KEY = "merge-kitchen-public-v1";
   // bump GAME_VERSION + UPDATE_NOTES on every release: the settings page
   // shows it and entering the game pops the announcement once per version
-  var GAME_VERSION = "5.2.7";
+  var GAME_VERSION = "5.2.8";
   var UPDATE_NOTES = [
-    "🐾 伙伴改名：猪猪侠、牛来、嘟嘟、小白、蹦蹦、章鱼哥、图图"
+    "📬 邮箱入口只留顶栏一个，设置里的重复邮箱删掉啦"
   ];
   var STAMINA_CAP = 120;
 
@@ -8747,11 +8747,6 @@
         '<div class="ac-meta">注册于 ' + createdText + '<br>厨房进度：第 ' + state.day + ' 天 · 已交付 ' + state.ordersTotal + ' 单' + (state.unlimited ? ' · ⚡💎 无限' : '') +
         '<br><span id="cloudStatusLine">' + escHtml(cloudStatusText()) + '</span></div></div>' +
         '<button type="button" class="logout-btn" id="logoutBtn">退出登录</button></div></div>' +
-      '<div class="set-section"><button type="button" class="mail-entry" id="settingsMail">' +
-        '<span class="me-ico">📬</span><span class="me-text">游戏邮箱' +
-        '<span class="me-sub">' + (mailUnreadCount() > 0 ? mailUnreadCount() + " 封未读/待领取" : "公告和奖励邮件都在这里") + '</span></span>' +
-        (mailUnreadCount() > 0 ? '<span class="me-badge num">' + mailUnreadCount() + '</span>' : '') +
-        '<span class="me-arrow">›</span></button></div>' +
       '<div class="set-section"><div class="set-title">🔊 音量</div>' +
         '<div class="volume-row"><span class="v-ico" id="volumeIco">' + (state.volume === 0 ? "🔇" : state.volume < 50 ? "🔉" : "🔊") + '</span>' +
         '<input type="range" id="volumeSlider" min="0" max="100" step="1" value="' + state.volume + '" aria-label="音量" />' +
@@ -8781,7 +8776,6 @@
       save();
     });
     slider.addEventListener("change", function () { if (state.volume > 0) sfx("pop"); });
-    $("settingsMail").addEventListener("click", function () { sfx("click"); openMailbox(); });
     $("settingsSkin").addEventListener("click", function () { sfx("click"); openSkins(); });
     var redeemInput = $("redeemInput");
     var submitRedeem = function () {
