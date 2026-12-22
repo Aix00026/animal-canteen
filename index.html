@@ -1928,12 +1928,10 @@
   var SAVE_KEY = "merge-kitchen-public-v1";
   // bump GAME_VERSION + UPDATE_NOTES on every release: the settings page
   // shows it and entering the game pops the announcement once per version
-  var GAME_VERSION = "4.4";
+  var GAME_VERSION = "4.5";
   var UPDATE_NOTES = [
-    "🐾 伙伴大换新：旧伙伴全部退场，换成小猪、小企鹅、小狗、小牛、小咪、小雪人、小鳄鱼 7 只新伙伴（老存档其他进度不丢）",
-    "🎁 伙伴盲盒概率：小猪、小企鹅、小狗、小牛、小咪、小雪人各 1%，小鳄鱼 0.5%，已拥有的不会重复抽到",
-    "🔀 前五只各负责一条链自动合成（合低于该链最高等级 3 级及以下的同级对），小雪人自动跑去提交订单，小鳄鱼合成所有链还会提交订单；间隔 12 秒（小鳄鱼 11 秒），升一级间隔 -1 秒，最高 10 级，花钻升级",
-    "🍖 饥饿值、喂食、偷吃和拖拽站位都保留；点棋盘上的伙伴只互动不进页面，进伙伴页面点顶部「伙伴」入口，宠物只能带一个"
+    "🎀 邮箱定向补发：指定账号的游戏邮箱有一封 Hello Kitty 皮肤补发邮件，领取即可永久解锁（已拥有自动换 💎+30，不能重复领取）",
+    "📬 其他账号看不到这封定向补发邮件，布丁狗皮肤邮箱免费领保持不变"
   ];
   var STAMINA_CAP = 120;
 
@@ -2924,16 +2922,36 @@
   // bound or offline; claiming unlocks the skin and the claim is recorded
   // in the save (mailClaimed) so it can never be claimed twice.
   var POMPOMPURIN_MAIL_ID = "local-pompompurin-gift-4.3";
+  // 4.5 定向补发：Hello Kitty 皮肤只补发给账号 123456789。
+  // Built-in local mail gated on the logged-in account name, so only
+  // that account's mailbox ever sees it; other accounts get nothing.
+  // Claim is recorded in the save (mailClaimed), never claimable twice.
+  var KITTY_GIFT_MAIL_ID = "local-kitty-gift-123456789-4.5";
+  var KITTY_GIFT_TARGET = "123456789";
+  function isKittyGiftAccount() {
+    return !!(currentUser && String(currentUser.name || "").trim().toLowerCase() === KITTY_GIFT_TARGET);
+  }
   function localGiftMails() {
-    return [{
+    var mails = [{
       id: POMPOMPURIN_MAIL_ID,
       title: "回馈老玩家：布丁狗皮肤免费送 🍮",
       body: "感谢你一直陪动物食堂长大！\n布丁狗皮肤不上架皮肤盲盒，免费送给你：点下面「一键领取」即可永久解锁，去商店「装修」页就能装备奶油黄布丁狗全界面皮肤啦。\n（已经拥有布丁狗皮肤的话，领取会自动换成 💎+30）",
       gems: 0, stamina: 0, skin: "pompompurin", reward: true, at: 0
     }];
+    if (isKittyGiftAccount()) mails.push({
+      id: KITTY_GIFT_MAIL_ID,
+      title: "补发：Hello Kitty 皮肤 🎀",
+      body: "这是专门补发给你的 Hello Kitty（KT猫）皮肤！\n点下面「一键领取」即可永久解锁，去商店「装修」页就能装备粉色蝴蝶结全界面皮肤啦。\n（已经拥有 Hello Kitty 皮肤的话，领取会自动换成 💎+30）",
+      gems: 0, stamina: 0, skin: "kitty", reward: true, at: 0
+    });
+    return mails;
   }
   function withLocalMails(rows) {
-    var rest = (rows || []).filter(function (m) { return m.id !== POMPOMPURIN_MAIL_ID; });
+    var localIds = {};
+    localGiftMails().forEach(function (m) { localIds[m.id] = true; });
+    // also drop any stale copy of the targeted mail for other accounts
+    localIds[KITTY_GIFT_MAIL_ID] = true;
+    var rest = (rows || []).filter(function (m) { return !localIds[m.id]; });
     return localGiftMails().concat(rest);
   }
   function cloudStatusText() {
@@ -7522,8 +7540,8 @@
       title: String(row.title || "（无标题）"),
       body: String(row.body || row.content || ""),
       gems: gems, stamina: stamina,
-      skin: row.skin === "pompompurin" ? "pompompurin" : "",
-      reward: gems > 0 || stamina > 0 || row.skin === "pompompurin",
+      skin: (row.skin === "pompompurin" || row.skin === "kitty") ? row.skin : "",
+      reward: gems > 0 || stamina > 0 || row.skin === "pompompurin" || row.skin === "kitty",
       at: row.created_at ? Date.parse(row.created_at) || 0 : 0
     };
   }
@@ -7573,13 +7591,17 @@
   function mailUnreadCount() {
     if (!currentUser) return 0;
     var n = mailCache.filter(mailNeedsAttention).length;
-    var hasLocal = mailCache.some(function (m) { return m.id === POMPOMPURIN_MAIL_ID; });
-    if (!hasLocal && localGiftMails().some(mailNeedsAttention)) n++;
+    var cachedIds = {};
+    mailCache.forEach(function (m) { cachedIds[m.id] = true; });
+    localGiftMails().forEach(function (m) {
+      if (!cachedIds[m.id] && mailNeedsAttention(m)) n++;
+    });
     return n;
   }
   function mailRewardText(m) {
     var parts = [];
     if (m.skin === "pompompurin") parts.push("🍮 布丁狗皮肤");
+    if (m.skin === "kitty") parts.push("🎀 Hello Kitty 皮肤");
     if (m.gems) parts.push("💎 +" + m.gems);
     if (m.stamina) parts.push("⚡ +" + m.stamina);
     return parts.join("　");
@@ -7592,11 +7614,16 @@
   }
   function claimMail(m) {
     if (!m.reward || mailIsClaimed(m)) return false;
+    if (m.id === KITTY_GIFT_MAIL_ID && !isKittyGiftAccount()) return false;
     ensureFeatures(state);
     state.mailClaimed[m.id] = true; // recorded before crediting: never twice
     state.mailRead[m.id] = true;
     if (m.skin === "pompompurin") {
       if (!state.pompompurinSkin.owned) state.pompompurinSkin.owned = true;
+      else m.gems += 30; // already owned: 30 gems instead
+    }
+    if (m.skin === "kitty") {
+      if (!state.kittySkin.owned) state.kittySkin.owned = true;
       else m.gems += 30; // already owned: 30 gems instead
     }
     if (state.unlimited) {
@@ -7649,13 +7676,17 @@
     });
     var claimAll = $("mailClaimAll");
     if (claimAll) claimAll.addEventListener("click", function () {
-      var gems = 0, stamina = 0, n = 0, gotSkin = false;
+      var gems = 0, stamina = 0, n = 0, gotSkins = [];
       unclaimed.forEach(function (m) {
-        if (claimMail(m)) { gems += m.gems; stamina += m.stamina; n++; if (m.skin) gotSkin = true; }
+        if (claimMail(m)) {
+          gems += m.gems; stamina += m.stamina; n++;
+          if (m.skin === "pompompurin") gotSkins.push("🍮 布丁狗皮肤");
+          if (m.skin === "kitty") gotSkins.push("🎀 Hello Kitty 皮肤");
+        }
       });
       if (n) {
         toast("🎁 已领取 " + n + " 封邮件奖励" +
-          (gotSkin ? "　🍮 布丁狗皮肤" : "") +
+          (gotSkins.length ? "　" + gotSkins.join("　") : "") +
           (gems ? "　💎 +" + gems : "") + (stamina ? "　⚡ +" + stamina : ""));
         sfx("day"); vibrate([30, 50, 30, 50, 60]);
         particles(innerWidth / 2, innerHeight * 0.32);
@@ -8642,7 +8673,7 @@
       openPartner: openPartner, feedPartnerCell: feedPartnerCell,
       openMailbox: openMailbox, fetchMails: fetchMails, mailUnreadCount: mailUnreadCount,
       GAME_VERSION: GAME_VERSION, UPDATE_NOTES: UPDATE_NOTES, openVersionNotice: openVersionNotice,
-      SKIN_GACHA_POOL: SKIN_GACHA_POOL, localGiftMails: localGiftMails, claimMail: claimMail,
+      SKIN_GACHA_POOL: SKIN_GACHA_POOL, localGiftMails: localGiftMails, KITTY_GIFT_MAIL_ID: KITTY_GIFT_MAIL_ID, isKittyGiftAccount: isKittyGiftAccount, claimMail: claimMail,
       setMailCache: function (rows) { mailCache = withLocalMails(rows.map(normalizeMail).filter(Boolean)); mailLoaded = true; mailFetchedAt = Date.now(); renderResources(); return mailCache; },
       findPartnerPair: findPartnerPair, partnerChainCap: partnerChainCap,
       unlockPartner: unlockPartner, showPartnerCelebration: showPartnerCelebration,
