@@ -2311,10 +2311,10 @@
   var SAVE_KEY = "merge-kitchen-public-v1";
   // bump GAME_VERSION + UPDATE_NOTES on every release: the settings page
   // shows it and entering the game pops the announcement once per version
-  var GAME_VERSION = "5.3.6";
+  var GAME_VERSION = "5.3.7";
   var UPDATE_NOTES = [
-    "🍖 修复伙伴喂食：只能吃 1-4 级物品",
-    "🍽️ 5 级以上物品不能放进盘子，拖过去会提示太高了并弹回原位"
+    "💎 修复盲盒钻石：皮肤/伙伴盲盒抽到钻石最低 20 颗、最多 60 颗",
+    "🎁 删掉 +1 钻那种小奖，抽到重复还是换 50 钻不变"
   ];
   var STAMINA_CAP = 120;
 
@@ -7925,6 +7925,14 @@
         short: emoji + " " + name + " 重复→💎+50",
         text: "抽到重复的" + name + "，自动换成 💎 钻石 +50 到账" };
     }
+    // 5.3.7: every blind-box gem prize is 20-60, no more +1
+    function gemsPrize(prefix) {
+      var gems = 20 + Math.floor(Math.random() * 41); // 20-60
+      state.gems += gems; state.stats.gemsEarned += gems;
+      return { emoji: "💎", idx: -1, kind: "gems", amt: gems,
+        short: (prefix ? prefix + "→" : "") + "💎+" + gems,
+        text: (prefix ? prefix + "，" : "") + "💎 钻石 +" + gems + " 到账" };
+    }
     if (kind === "partner") {
       var acc = 0;
       for (var pi = 0; pi < PARTNER_GACHA_IDS.length; pi++) {
@@ -7967,10 +7975,9 @@
       var info = chainItem(chain, lv);
       var empties = emptyCells();
       if (!empties.length) {
-        state.gems += 1; state.stats.gemsEarned += 1;
-        return { emoji: info[0], idx: -1, kind: "gems", amt: 1,
-          short: info[0] + info[1] + lv + "级→💎+1",
-          text: info[0] + " " + info[1] + "（" + lv + "级）棋盘满啦，转成 💎+1" };
+        var fullPrize = gemsPrize(info[0] + info[1] + lv + "级棋盘满啦转成钻石");
+        fullPrize.emoji = info[0];
+        return fullPrize;
       }
       var spot = empties[Math.floor(Math.random() * empties.length)];
       state.board[spot] = item(chain, lv);
@@ -7979,16 +7986,8 @@
         short: info[0] + info[1] + " " + lv + "级",
         text: info[0] + " " + info[1] + "（" + CHAINS[chain].name + " " + lv + "级）落进棋盘啦" };
     }
-    if (r < specialEnd + 0.65) { // +25% single gem, rest gems 2-30
-      state.gems += 1; state.stats.gemsEarned += 1;
-      return { emoji: "💎", idx: -1, kind: "gems", amt: 1,
-        short: "💎+1", text: "💎 钻石 +1 到账" };
-    }
-    var gems = 2 + Math.floor(Math.random() * 29); // 2-30, cap 30
-    state.gems += gems;
-    state.stats.gemsEarned += gems;
-    return { emoji: "💎", idx: -1, kind: "gems", amt: gems,
-      short: "💎+" + gems, text: "💎 钻石 +" + gems + " 到账" };
+    // rest of the pool: gems 20-60 (5.3.7, no +1 / 2-30 tiers)
+    return gemsPrize("");
   }
   function refreshGachaButtons() {
     var btn = $("gachaBtn"), btn6 = $("gachaSixBtn");
