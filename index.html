@@ -1202,6 +1202,15 @@
   .signin-cell.done{opacity:.75;border-color:#8be06e;background:linear-gradient(160deg,#f4fff0,#dcf7cf)}
   .signin-cell.done::after{content:"✓";position:absolute;top:-7px;right:-5px;width:19px;height:19px;border-radius:50%;background:linear-gradient(180deg,#69db7c,#2f9e44);color:#fff;border:2px solid #fff;font-size:11px;font-weight:900;line-height:16px}
   .signin-cell.big{grid-column:span 1}
+  .lottery-box{margin:14px 0 4px;text-align:center}
+  .lottery-title{font-size:16px;font-weight:900;color:#b23a6d;margin:2px 0 4px;text-align:left}
+  .lottery-stage{position:relative;width:216px;height:216px;margin:10px auto 6px}
+  .lottery-pointer{position:absolute;left:50%;top:-6px;transform:translateX(-50%);z-index:3;font-size:24px;filter:drop-shadow(0 2px 2px rgba(120,40,80,.4))}
+  .lottery-wheel{position:absolute;inset:0;border-radius:50%;border:6px solid #fff;box-shadow:0 8px 20px rgba(150,60,100,.35),inset 0 0 0 3px rgba(255,183,3,.7);background:conic-gradient(from -22.5deg,#ffd6e8 0 45deg,#fff3bf 45deg 90deg,#d3f9d8 90deg 135deg,#d0ebff 135deg 180deg,#e5dbff 180deg 225deg,#ffe8cc 225deg 270deg,#c5f6fa 270deg 315deg,#ffe3e3 315deg 360deg);transition:transform 4.2s cubic-bezier(.12,.8,.08,1)}
+  .lottery-wheel span{position:absolute;left:50%;top:50%;width:64px;margin:-11px 0 0 -32px;text-align:center;font-size:12.5px;font-weight:900;color:#7a4512;text-shadow:0 1px 0 #fff}
+  .lottery-hub{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;width:54px;height:54px;border-radius:50%;background:linear-gradient(180deg,#ff8fab,#f15bb5);border:3px solid #fff;box-shadow:0 4px 10px rgba(180,40,120,.45);display:grid;place-items:center;font-size:24px}
+  .lottery-result{min-height:20px;font-size:13.5px;font-weight:900;color:#b23a6d;margin:4px 0 8px}
+  @media (prefers-reduced-motion:reduce){.lottery-wheel{transition:none}}
   .atlas-rewards{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 10px}
   .atlas-reward-btn{border:2px solid #f0bd76;background:linear-gradient(180deg,#fff8d6,#ffe08a);color:#8a4d08;border-radius:999px;padding:5px 10px;font-family:inherit;font-size:12px;font-weight:900;cursor:pointer;box-shadow:0 3px 0 rgba(200,140,20,.5)}
   .atlas-reward-btn:active{transform:translateY(2px);box-shadow:none}
@@ -2295,9 +2304,9 @@
   var SAVE_KEY = "merge-kitchen-public-v1";
   // bump GAME_VERSION + UPDATE_NOTES on every release: the settings page
   // shows it and entering the game pops the announcement once per version
-  var GAME_VERSION = "5.2.1";
+  var GAME_VERSION = "5.2.2";
   var UPDATE_NOTES = [
-    "🛠️ 修复已知bug"
+    "🎡 新增每日抽奖：每天在「活动」里免费转一次大转盘，钻石、体力、食材都有机会抽到"
   ];
   var STAMINA_CAP = 120;
 
@@ -2954,6 +2963,16 @@
     [{ type: "gems", amt: 31 }],
     [{ type: "gems", amt: 61 }, { type: "item", lv: 7 }]
   ];
+  var LOTTERY_PRIZES = [ // 5.2.2 daily wheel, weights sum to 100
+    { type: "gems", amt: 5, weight: 22, label: "💎5" },
+    { type: "stamina", amt: 20, weight: 18, label: "⚡20" },
+    { type: "gems", amt: 10, weight: 18, label: "💎10" },
+    { type: "item", lv: 4, weight: 10, label: "🍽️4级" },
+    { type: "stamina", amt: 30, weight: 12, label: "⚡30" },
+    { type: "gems", amt: 20, weight: 10, label: "💎20" },
+    { type: "gems", amt: 50, weight: 4, label: "💎50" },
+    { type: "item", lv: 6, weight: 6, label: "🍽️6级" }
+  ];
   var CRIT_CHANCE = 0.05;
   var critForce = false; // test hook only (?test=1)
   function ensureFeatures(s) {
@@ -3052,6 +3071,9 @@
     if (!s.signin || typeof s.signin !== "object") s.signin = { lastDate: "", streak: 0 };
     if (typeof s.signin.lastDate !== "string") s.signin.lastDate = "";
     if (typeof s.signin.streak !== "number") s.signin.streak = 0;
+    if (!s.dailyLottery || typeof s.dailyLottery !== "object") s.dailyLottery = { lastDate: "", lastPrize: "" };
+    if (typeof s.dailyLottery.lastDate !== "string") s.dailyLottery.lastDate = "";
+    if (typeof s.dailyLottery.lastPrize !== "string") s.dailyLottery.lastPrize = "";
     if (typeof s.bigOrderDay !== "number") s.bigOrderDay = 0;
     if (s.bigOrder) {
       var bo = s.bigOrder;
@@ -4496,6 +4518,24 @@
     if (r.type === "gems") return ["💎", "钻石 +" + r.amt];
     return ["🍽️", r.lv + " 级食材"];
   }
+  function lotteryPending() {
+    ensureFeatures(state);
+    return state.dailyLottery.lastDate !== todayStr();
+  }
+  function pickLotteryPrize() {
+    var total = LOTTERY_PRIZES.reduce(function (a, p) { return a + p.weight; }, 0);
+    var roll = Math.random() * total;
+    for (var i = 0; i < LOTTERY_PRIZES.length; i++) {
+      roll -= LOTTERY_PRIZES[i].weight;
+      if (roll < 0) return i;
+    }
+    return LOTTERY_PRIZES.length - 1;
+  }
+  function lotteryPrizeText(p) {
+    if (p.type === "gems") return "💎 钻石 +" + p.amt;
+    if (p.type === "stamina") return "⚡ 体力 +" + p.amt;
+    return "🍽️ " + p.lv + " 级食材";
+  }
   /* ---- order reward (3.4) ----
      Fixed: the card shows order.gems and completing always pays exactly
      that — no fast-delivery tip, no slow-delivery deduction. */
@@ -4756,7 +4796,7 @@
       achievementClaimable().length > 0);
     var activityBtn = $("activityBtn");
     if (activityBtn) activityBtn.classList.toggle("has-claim",
-      signinPending() || seasonClaimableTiers().length > 0);
+      signinPending() || lotteryPending() || seasonClaimableTiers().length > 0);
     var mailBtn = $("mailBtn");
     if (mailBtn) {
       var unread = mailUnreadCount();
@@ -6667,6 +6707,65 @@
     toast(msgs.length ? msgs.join("，") : "🎁 签到成功！第 " + (dayIdx + 1) + " 天奖励到账");
     sfx("gem"); vibrate([30, 50, 30]);
   }
+  var lotterySpinning = false;
+  function lotterySectionHTML() {
+    ensureFeatures(state);
+    var pending = lotteryPending();
+    var labels = LOTTERY_PRIZES.map(function (p, i) {
+      return '<span style="transform:rotate(' + (i * 45) + 'deg) translateY(-80px)">' + p.label + '</span>';
+    }).join("");
+    return '<div class="lottery-box"><div class="lottery-title">🎡 每日抽奖</div>' +
+      '<div class="sub" style="margin-bottom:2px">' +
+      (pending ? '每天免费转一次大转盘，钻石、体力、食材都有机会抽到'
+        : '今天已经抽过啦' + (state.dailyLottery.lastPrize ? '，抽中了 ' + state.dailyLottery.lastPrize : '') + '，明天再来') +
+      '</div><div class="lottery-stage"><div class="lottery-pointer">🔻</div>' +
+      '<div class="lottery-wheel" id="lotteryWheel">' + labels + '</div>' +
+      '<div class="lottery-hub">🎡</div></div>' +
+      '<div class="lottery-result" id="lotteryResult"></div>' +
+      (pending
+        ? '<button class="big-btn green" id="lotterySpin">🎡 免费抽一次</button>'
+        : '<button class="big-btn" disabled>明天再来</button>') +
+      '</div>';
+  }
+  function spinLottery() {
+    ensureFeatures(state);
+    if (lotterySpinning || !lotteryPending()) return;
+    lotterySpinning = true;
+    var idx = pickLotteryPrize();
+    var prize = LOTTERY_PRIZES[idx];
+    // mark the date and grant right away (saved) so closing or
+    // refreshing mid-spin can neither lose the prize nor re-roll
+    state.dailyLottery = { lastDate: todayStr(), lastPrize: lotteryPrizeText(prize) };
+    var placedIdx = -1, msg = null;
+    if (prize.type === "gems") {
+      state.gems += prize.amt;
+      if (state.stats) state.stats.gemsEarned += prize.amt;
+    } else if (prize.type === "stamina") {
+      state.stamina += prize.amt;
+    } else {
+      var pool = unlockedChains(state.day);
+      var res = applyReward({ type: "item", lv: prize.lv,
+        chain: pool[Math.floor(Math.random() * pool.length)] });
+      placedIdx = res.idx; msg = res.msg;
+    }
+    save(); renderAll(placedIdx >= 0 ? placedIdx : undefined);
+    var wheel = $("lotteryWheel"), btn = $("lotterySpin"), result = $("lotteryResult");
+    if (btn) { btn.disabled = true; btn.textContent = "🎡 转起来啦…"; }
+    if (wheel) {
+      var jitter = Math.round((Math.random() * 2 - 1) * 14);
+      wheel.style.transform = "rotate(" + (360 * 5 - idx * 45 + jitter) + "deg)";
+    }
+    sfx("click"); vibrate(20);
+    setTimeout(function () {
+      lotterySpinning = false;
+      if (result) result.textContent = "🎉 抽中啦：" + lotteryPrizeText(prize);
+      if (btn) { btn.textContent = "明天再来"; }
+      particles(innerWidth / 2, innerHeight * 0.35);
+      if (prize.type === "gems") flyGems(innerWidth / 2, innerHeight * 0.4);
+      toast("🎡 每日抽奖：" + (msg || lotteryPrizeText(prize) + " 到账"));
+      sfx("gem"); vibrate([30, 50, 30]);
+    }, 4350);
+  }
   function seasonSectionHTML() {
     ensureFeatures(state);
     var ev = state.seasonEvent;
@@ -6712,8 +6811,9 @@
     var todayIdx = signinNextDay() - 1;
     var locked = !!(auto && pending);
     openModal(
-      '<h2>🎉 活动</h2><div class="sub">每日签到、季节活动、每日任务都在这里</div>' +
+      '<h2>🎉 活动</h2><div class="sub">每日签到、每日抽奖、季节活动、每日任务都在这里</div>' +
       signinSectionHTML() +
+      (locked ? "" : lotterySectionHTML()) +
       (locked ? "" : seasonSectionHTML()) +
       (locked ? "" :
         '<div class="shop-item" style="margin-top:12px"><div class="s-emoji">📋</div><div class="s-info">' +
@@ -6727,6 +6827,7 @@
     if (pending) {
       $("signinClaim").addEventListener("click", function () { claimSignin(auto); });
     }
+    if ($("lotterySpin")) $("lotterySpin").addEventListener("click", spinLottery);
     if ($("activityTasks")) $("activityTasks").addEventListener("click", function () { sfx("click"); openTasks(); });
     modal.querySelectorAll("[data-season-claim]").forEach(function (btn) {
       btn.addEventListener("click", function () { claimSeasonTier(+btn.dataset.seasonClaim); });
@@ -7606,7 +7707,7 @@
       '<div class="guide-step"><div class="g-emoji">🐰</div><div class="g-text"><b>拖动提交订单</b><br>把做好的菜品从棋盘拖到上方订单卡上松手提交，拖对了订单会收走并打勾变亮，拖错会弹回来；多件订单一样一样拖上去，全部提交完就发钻石奖励。天数越高小动物一次要的样数越多（后面最多 6 样）、等级越高、奖励越丰厚；交满当天订单数（进度条 x/所需，第 1 天 3 单、之后越来越多）进入下一天领随机奖励，大胃王大单也算 1 单；点左上角「天数」做每日任务，第 10、20、30…天还有大礼包！</div></div>' +
       '<div class="guide-step"><div class="g-emoji">💎📦</div><div class="g-text"><b>泡泡和木箱</b><br>钻石泡泡点一下领 1 颗钻石，合成偶尔也会掉 1 颗；木箱多点几次能开出奖励。不想要的物品拖到上方红色小垃圾桶🗑️，松手就能卖钻石；先点选物品再点垃圾桶也可以卖。</div></div>' +
       '<div class="guide-step"><div class="g-emoji">🔓❤️</div><div class="g-text"><b>棋盘解锁与好感</b><br>棋盘一开始只有上面 3 行能用，之后第 3、5、8、11、15 天各解锁一行，第 20 天 9 行全开，不用花钻石买格子。常给同一只小动物交单会涨好感，在「图鉴」的「好感」页签里看。合成还有 5% 概率暴击跳 2 级！</div></div>' +
-      '<div class="guide-step"><div class="g-emoji">🍖🎉</div><div class="g-text"><b>盲盒与活动</b><br>订单奖励固定，卡上写多少钻交完就给多少，不会因为交得慢变少。大胃王限时大单常驻顶栏不会动：刷新时原地亮起、不用点开接单，10 分钟内直接把食材拖到限时单横条上交齐拿奖励；做完或超时后它会变灰锁住并倒计时，2-5 分钟后刷新新单。商店分体力、皮肤盲盒、伙伴盲盒、装修四栏：<b>皮肤盲盒</b>只出皮肤（Hello Kitty、库洛米、大耳狗、帕恰狗、美乐蒂、玲娜贝儿、薄荷巧克力、薰衣草梦境、海盐汽水、焦糖拿铁、星空银河各 1%；布丁狗皮肤不在盲盒里，去游戏邮箱免费领），<b>伙伴盲盒</b>只出伙伴（小猪、小企鹅、小狗、小牛、小咪、小雪人、绵绵、咕咕、跳跳、皮皮、章章各 1%，小鳄鱼 0.1%），已拥有的不会再重复抽到。两种盲盒都是六个盒子，点哪个开哪个，开 1 个 100 钻、开 6 个 600 钻（六个全开并展示汇总）。装修页十二款皮肤上锁，十一款靠皮肤盲盒开出、布丁狗去游戏邮箱免费领，永久解锁可装备/卸下，十二款互斥、卸下恢复四季主题，换皮肤存档互通进度不变；棋盘两边的花带会跟着设置里的四季主题变样；每天点顶栏「活动」签到和做季节活动，每日任务里有 1 个高奖励挑战任务，图鉴里还有成就和称号可以领！顶栏左边小格子里是体力和钻石，体力旁边的 + 号去商店体力页。</div></div>' +
+      '<div class="guide-step"><div class="g-emoji">🍖🎉</div><div class="g-text"><b>盲盒与活动</b><br>订单奖励固定，卡上写多少钻交完就给多少，不会因为交得慢变少。大胃王限时大单常驻顶栏不会动：刷新时原地亮起、不用点开接单，10 分钟内直接把食材拖到限时单横条上交齐拿奖励；做完或超时后它会变灰锁住并倒计时，2-5 分钟后刷新新单。商店分体力、皮肤盲盒、伙伴盲盒、装修四栏：<b>皮肤盲盒</b>只出皮肤（Hello Kitty、库洛米、大耳狗、帕恰狗、美乐蒂、玲娜贝儿、薄荷巧克力、薰衣草梦境、海盐汽水、焦糖拿铁、星空银河各 1%；布丁狗皮肤不在盲盒里，去游戏邮箱免费领），<b>伙伴盲盒</b>只出伙伴（小猪、小企鹅、小狗、小牛、小咪、小雪人、绵绵、咕咕、跳跳、皮皮、章章各 1%，小鳄鱼 0.1%），已拥有的不会再重复抽到。两种盲盒都是六个盒子，点哪个开哪个，开 1 个 100 钻、开 6 个 600 钻（六个全开并展示汇总）。装修页十二款皮肤上锁，十一款靠皮肤盲盒开出、布丁狗去游戏邮箱免费领，永久解锁可装备/卸下，十二款互斥、卸下恢复四季主题，换皮肤存档互通进度不变；棋盘两边的花带会跟着设置里的四季主题变样；每天点顶栏「活动」签到、转每日抽奖大转盘和做季节活动，每日任务里有 1 个高奖励挑战任务，图鉴里还有成就和称号可以领！顶栏左边小格子里是体力和钻石，体力旁边的 + 号去商店体力页。</div></div>' +
       '<div class="guide-step"><div class="g-emoji">🐾</div><div class="g-text"><b>十二只伙伴</b><br>商店「伙伴盲盒」：小猪（备菜台）、小企鹅（冰箱）、小狗（烤箱）、小牛（灶台）、小咪（海鲜池）各负责一条链自动合成，合低于该链最高已解锁等级 3 级及以下的同级对；小雪人自动跑到订单面前提交订单；小鳄鱼？？？；绵绵自动按备菜台、咕咕自动按烤箱、跳跳自动按冰箱、皮皮自动按灶台、章章自动按海鲜池，照常花体力产食材，棋盘满或体力不足时会乖乖等待。概率十一只各 1%，小鳄鱼 0.1%，抽中永久解锁，已拥有的不会再重复抽到。<b>宠物只能带一个</b>，点顶部「伙伴」入口进伙伴页面切换、看等级技能和花钻升级；点棋盘上的伙伴只互动，不会进页面。它可以拖动换位置，位置会保存。⭐ <b>花钻石升级</b> 1-10 级，越往后越贵：间隔 12 秒（小鳄鱼 9 秒），升一级间隔 -1 秒，10 级间隔 3 秒（小鳄鱼 1 秒）并满级发光。它有饥饿值（100，头顶小条显示），饿了动作变慢，棋盘下方空地中间有个盘子（跟着主题/皮肤变样），只有把食材拖到盘子里它才会吃，直接拖到伙伴身上不吃；盘子里有吃的时它会停下手上的活跑到盘子旁边吃饭，吃完按等级恢复饥饿再回去干活；低于 30 会喊饿，20 及以下会每 30 秒偷吃一个低级食材，喂一点抬回 20 以上就不偷、速度也变快。</div></div>' +
       '<div class="close-row" style="position:sticky;bottom:-14px;padding:10px 0 14px;margin-top:8px"><button class="big-btn green" id="guideStart">开始做菜！</button></div>'
     );
@@ -9630,7 +9731,7 @@
       spawnBigOrder: function () { return maybeSpawnBigOrder(true); },
       bigRefreshWaitMs: bigRefreshWaitMs, lockBigOrder: lockBigOrder,
       renderBigOrder: renderBigOrder,
-      openSignin: openSignin, openActivity: openActivity, openAffection: openAffection,
+      openSignin: openSignin, openActivity: openActivity, lotteryPending: lotteryPending, pickLotteryPrize: pickLotteryPrize, LOTTERY_PRIZES: LOTTERY_PRIZES, spinLottery: spinLottery, openAffection: openAffection,
       openShop: openShop, openAtlas: openAtlas, openTasks: openTasks,
       cellUnlocked: cellUnlocked, rowUnlockDay: rowUnlockDay, nextRowUnlockDay: nextRowUnlockDay,
       unlockedCellCount: unlockedCellCount, emptyCells: emptyCells,
