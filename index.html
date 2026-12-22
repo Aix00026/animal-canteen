@@ -64,8 +64,8 @@
   .app {
     position: relative; z-index: 1;
     width: min(100dvw, 600px); margin: 0 auto; height: 100dvh; max-height: 100dvh;
-    display: flex; flex-direction: column; gap: 3px; overflow: hidden;
-    padding: calc(4px + env(safe-area-inset-top, 0px)) calc(4px + env(safe-area-inset-right, 0px)) calc(5px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))) calc(4px + env(safe-area-inset-left, 0px));
+    display: flex; flex-direction: column; gap: 2px; overflow: hidden;
+    padding: calc(2px + env(safe-area-inset-top, 0px)) calc(2px + env(safe-area-inset-right, 0px)) calc(2px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))) calc(2px + env(safe-area-inset-left, 0px));
   }
   .app button { touch-action: manipulation; }
   .app > * { flex-shrink: 0; }
@@ -75,7 +75,7 @@
     font-variant-numeric: tabular-nums; letter-spacing: 0;
   }
   /* ---- top resource bar ---- */
-  .topbar { display: flex; align-items: stretch; gap: 3px; flex: 0 0 38px; height: 38px; position: relative; z-index: 10; }
+  .topbar { display: flex; align-items: stretch; gap: 3px; flex: 0 0 34px; height: 34px; position: relative; z-index: 10; }
   /* 3.9: nothing may haze the topbar — no blur/backdrop/filter on it or
      anything inside it, and it paints above the particle canvas (z3)
      and season decor (z2) so leaves/snow can never cover it. */
@@ -88,8 +88,8 @@
     border: 2px solid #fff3df; box-shadow: 0 3px 0 rgba(180,90,20,.55), 0 6px 12px rgba(180,90,20,.25), inset 0 2px 3px rgba(255,255,255,.65);
     color: #fff; padding: 2px 0 3px; line-height: 1.05;
   }
-  .day-plaque .d-label { font-size: 9px; letter-spacing: .12em; text-transform: lowercase; font-weight: 900; text-shadow: 0 1px 2px rgba(140,60,0,.6); }
-  .day-plaque .d-num { font-size: 17px; text-shadow: 0 2px 0 rgba(140,60,0,.55); }
+  .day-plaque .d-label { font-size: 8.5px; letter-spacing: .12em; text-transform: lowercase; font-weight: 900; text-shadow: 0 1px 2px rgba(140,60,0,.6); }
+  .day-plaque .d-num { font-size: 15.5px; text-shadow: 0 2px 0 rgba(140,60,0,.55); }
   .day-plaque:active { transform: translateY(2px); }
   .day-plaque .day-dot {
     position: absolute; top: -5px; right: -5px; z-index: 3; width: 15px; height: 15px;
@@ -172,19 +172,19 @@
   .auth-note { margin-top: 10px; font-size: 11.5px; font-weight: 700; color: #b98a4e; text-align: center; line-height: 1.5; }
   .auth-submit:disabled { opacity: .65; }
   /* ---- orders ---- */
-  .orders { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; flex: 0 0 66px; height: 66px; position: relative; z-index: 10; }
+  .orders { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; flex: 0 0 62px; height: 62px; position: relative; z-index: 10; }
   .order {
-    position: relative; border-radius: 14px; padding: 4px 6px 5px; cursor: pointer;
+    position: relative; border-radius: 14px; padding: 3px 6px 3px; cursor: pointer;
     background: linear-gradient(180deg, #fffdf2, #ffefcf);
     border: 2.5px solid #eebd7f;
     box-shadow: inset 0 2px 3px #fff, 0 4px 8px rgba(180,110,40,.18);
-    display: flex; flex-direction: column; gap: 2px; height: 66px; min-height: 66px; max-height: 66px; min-width: 0;
+    display: flex; flex-direction: column; gap: 1px; height: 62px; min-height: 62px; max-height: 62px; min-width: 0;
     transition: transform .12s;
   }
   .order:active { transform: scale(.97); }
   .order .order-head { display: flex; align-items: center; gap: 5px; min-width: 0; }
   .order .avatar {
-    flex: 0 0 auto; width: 25px; height: 25px; border-radius: 50%; overflow: hidden; line-height: 0;
+    flex: 0 0 auto; width: 22px; height: 22px; border-radius: 50%; overflow: hidden; line-height: 0;
     border: 2px solid #fff; box-shadow: 0 2px 5px rgba(160,90,30,.35), inset 0 -3px 5px rgba(0,0,0,.12);
   }
   .order .avatar svg { width: 100%; height: 100%; display: block; }
@@ -206,7 +206,7 @@
     background: rgba(255,255,255,.55); border: 1.5px solid rgba(238,189,127,.75);
     border-radius: 10px; padding: 1px 2px;
   }
-  .order .want .w-emoji { font-size: 19px; line-height: 1.05; filter: drop-shadow(0 3px 3px rgba(120,70,20,.35)); }
+  .order .want .w-emoji { font-size: 17px; line-height: 1.05; filter: drop-shadow(0 3px 3px rgba(120,70,20,.35)); }
   .order .want .w-name { font-size: 10px; font-weight: 900; color: #8a5520; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
   .order .want .w-lv {
     position: absolute; top: -4px; left: -4px; z-index: 2;
@@ -230,8 +230,8 @@
   .order .want.single .want-item { flex: 0 1 auto; max-width: 100%; flex-direction: row; gap: 6px; padding: 1px 12px 1px 8px; }
   /* 4-6 items: small chips in two rows; the whole orders row grows taller
      only while such a big order is on screen, so the board keeps its size */
-  .orders.tall { flex-basis: 96px; height: 96px; }
-  .orders.tall .order { height: 96px; min-height: 96px; max-height: 96px; }
+  .orders.tall { flex-basis: 90px; height: 90px; }
+  .orders.tall .order { height: 90px; min-height: 90px; max-height: 90px; }
   .orders.tall .want:not(.many) .w-emoji { font-size: 24px; }
   .orders.tall .want.single .w-emoji { font-size: 26px; }
   .order .want.many { flex-wrap: wrap; align-content: stretch; gap: 3px; }
@@ -277,9 +277,9 @@
     50% { box-shadow: 0 0 0 3px rgba(255,183,3,1), 0 0 24px 7px rgba(255,200,40,.95), inset 0 2px 3px #fff; }
   }
   /* ---- build progress + tools ---- */
-  .progress-row { display: flex; align-items: center; gap: 5px; flex: 0 0 28px; height: 28px; }
+  .progress-row { display: flex; align-items: center; gap: 5px; flex: 0 0 24px; height: 24px; }
   .progress-wrap {
-    flex: 1; min-width: 0; height: 28px; display: flex; align-items: center; gap: 6px;
+    flex: 1; min-width: 0; height: 24px; display: flex; align-items: center; gap: 6px;
     background: rgba(255,251,238,.85); border: 2px solid #f0cf9c; border-radius: 999px; padding: 3px 10px 3px 6px;
     box-shadow: inset 0 2px 3px #fff;
   }
@@ -294,14 +294,14 @@
   .progress-text { font-size: 11.5px; font-weight: 900; color: #9a5d16; white-space: nowrap; }
   .tool-btn {
     position: relative;
-    flex: 0 0 auto; height: 27px; padding: 0 7px; border-radius: 999px; cursor: pointer;
+    flex: 0 0 auto; height: 24px; padding: 0 7px; border-radius: 999px; cursor: pointer;
     border: 2px solid #f0cf9c; background: linear-gradient(180deg, #fffdf4, #ffeecb);
     font-size: 13px; font-weight: 900; color: #8a5520; box-shadow: 0 3px 0 rgba(190,120,50,.4);
     font-family: inherit;
   }
   .tool-btn:active { transform: translateY(2px); box-shadow: none; }
-  .tool-btn.small { height: 26px; padding: 0 7px; font-size: 11.5px; border-radius: 999px; }
-  .tool-btn.entry { height: 27px; padding: 0 7px; font-size: 12px; white-space: nowrap; }
+  .tool-btn.small { height: 24px; padding: 0 7px; font-size: 11.5px; border-radius: 999px; }
+  .tool-btn.entry { height: 24px; padding: 0 7px; font-size: 12px; white-space: nowrap; }
   .tool-btn.recharge-entry {
     border-color: #ffd93d; color: #8a4d08;
     background: linear-gradient(180deg, #fff8d6, #ffe08a);
@@ -311,10 +311,10 @@
      On select/drag it just glows and a small price badge pops above it;
      dragging over it deepens the colour and the badge reads 松手出售. */
   .progress-row { position: relative; z-index: 40; }
-  .trash-wrap { position: relative; flex: 0 0 auto; width: 46px; height: 28px; }
+  .trash-wrap { position: relative; flex: 0 0 auto; width: 44px; height: 24px; }
   .tool-btn.trash-entry {
     position: absolute; right: 0; top: 50%; transform: translateY(-50%);
-    width: 46px; height: 28px; padding: 0 6px; line-height: 1; white-space: nowrap;
+    width: 44px; height: 24px; padding: 0 6px; line-height: 1; white-space: nowrap;
     display: flex; align-items: center; justify-content: center; gap: 5px;
     border: 2px solid #ffd9d9; border-radius: 999px; color: #fff; cursor: pointer;
     background: linear-gradient(180deg, #ff7b7b, #e03131);
@@ -411,9 +411,9 @@
     text-decoration: underline; text-underline-offset: 3px;
   }
   /* ---- generators row (above board) ---- */
-  .gen-row { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; flex: 0 0 46px; height: 46px; align-items: end; }
+  .gen-row { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; flex: 0 0 42px; height: 42px; align-items: end; }
   .gen-btn {
-    position: relative; height: 46px; border-radius: 14px; cursor: pointer; padding: 0;
+    position: relative; height: 42px; border-radius: 14px; cursor: pointer; padding: 0;
     border: 2.5px solid #fff8ec; font-family: inherit;
     display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
     box-shadow: 0 4px 0 rgba(190,120,50,.45), inset 0 -6px 9px rgba(0,0,0,.10), inset 0 4px 6px rgba(255,255,255,.8);
@@ -425,7 +425,7 @@
   .gen-btn.oven  { background: linear-gradient(180deg, #ffe2d4, #ffab8c); }
   .gen-btn.stove { background: linear-gradient(180deg, #fff0b8, #ffc63d); }
   .gen-btn.sea   { background: linear-gradient(180deg, #d9f6f0, #7fd8cf); }
-  .gen-btn .g-emoji { font-size: 20px; line-height: 1.05; filter: drop-shadow(0 2px 2px rgba(120,70,20,.35)); }
+  .gen-btn .g-emoji { font-size: 19px; line-height: 1.05; filter: drop-shadow(0 2px 2px rgba(120,70,20,.35)); }
   .gen-btn .g-name {
     background: linear-gradient(180deg, #fffaf0, #ffe9c4); border: 1.5px solid #e8a94e; color: #8a4d08;
     font-size: 10px; font-weight: 900; padding: 0 5px; border-radius: 999px; line-height: 15px;
@@ -455,8 +455,8 @@
   /* ---- board ---- */
   .board-frame {
     /* full-bleed: from under the generators to the very bottom (safe area only), edge to edge */
-    flex: 1 1 auto; min-height: 0; border-radius: 16px 16px 0 0; padding: 3px 2px calc(5px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
-    margin: 0 -5px calc(-5px - max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+    flex: 1 1 auto; min-height: 0; border-radius: 16px 16px 0 0; padding: 2px 1px calc(2px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+    margin: 0 -2px calc(-2px - max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
     background: linear-gradient(180deg, #ffe7bd, #ffd3a1);
     border: 2px solid #fff6e3; border-bottom: none;
     box-shadow: 0 -4px 18px rgba(190,120,50,.28), inset 0 2px 4px rgba(255,255,255,.9), inset 0 -6px 12px rgba(200,130,55,.35);
@@ -464,14 +464,16 @@
   }
   /* The board is ALWAYS sized from the height actually available
      (7 cols x 9 rows, square cells) so it fills the width without
-     ever going flat; only a slim strip is reserved at the bottom
-     for the seasonal scene band. This must not be gated on aspect
-     ratio: in the public link the muse.ai header shortens the
-     viewport and an aspect gate would let the board stretch. */
+     ever going flat. 4.2: cells enlarged — side gutters slimmed to
+     4px a side and only a slim strip reserved at the bottom for the
+     seasonal scene band (rows above the board compressed too).
+     This must not be gated on aspect ratio: in the public link the
+     muse.ai header shortens the viewport and an aspect gate would
+     let the board stretch. */
   .board {
-    width: min(calc(100% - 30px), calc(max(0px, 100cqh - 60px) * 7 / 9));
+    width: min(calc(100% - 8px), calc(max(0px, 100cqh - 42px) * 7 / 9));
     height: auto; aspect-ratio: 7 / 9; margin: 0 auto;
-    display: grid; gap: 2px;
+    display: grid; gap: 1.5px;
     grid-template-columns: repeat(7, minmax(0, 1fr)); grid-template-rows: repeat(9, minmax(0, 1fr));
     touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
   }
@@ -706,13 +708,13 @@
      locked with the countdown to the next refresh (2-5 min).
      Grey is plain solid colour — no filter/blur ever touches the bar. */
   .big-order{position:relative;z-index:10;display:flex;align-items:center;gap:7px;
-    flex:0 0 48px;height:48px;width:100%;border-radius:16px;padding:4px 8px;cursor:pointer;
+    flex:0 0 42px;height:42px;width:100%;border-radius:16px;padding:3px 8px;cursor:pointer;
     font-family:inherit;font-weight:900;color:#7a3c05;text-align:left;
     background:linear-gradient(180deg,#fff3d6,#ffd9a8);border:2.5px solid #f76707;
     box-shadow:0 3px 0 rgba(200,100,0,.55),inset 0 2px 3px #fff}
   .big-order.show{display:flex}
   .big-order:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(200,100,0,.55)}
-  .big-order .bo-avatar{flex:0 0 auto;width:36px;height:36px;border-radius:50%;overflow:hidden;
+  .big-order .bo-avatar{flex:0 0 auto;width:30px;height:30px;border-radius:50%;overflow:hidden;
     border:2px solid #fff;box-shadow:0 2px 5px rgba(160,90,30,.35);line-height:0;background:#fff}
   .big-order .bo-avatar svg{width:100%;height:100%;display:block}
   .big-order .bo-avatar.lock-ava{display:grid;place-items:center;font-size:16px;
@@ -722,7 +724,7 @@
   .big-order .bo-name{font-size:13.5px;color:#b23a6d;white-space:nowrap}
   .big-order .bo-sub{font-size:12.5px;color:#c92a2a;font-variant-numeric:tabular-nums;white-space:nowrap}
   .big-order .bo-wants-bar{flex:1 1 0;min-width:0;display:flex;gap:5px;justify-content:center}
-  .big-order .bo-chip{position:relative;flex:1 1 0;max-width:64px;height:34px;
+  .big-order .bo-chip{position:relative;flex:1 1 0;max-width:64px;height:30px;
     display:flex;align-items:center;justify-content:center;
     background:rgba(255,255,255,.6);border:1.5px solid rgba(238,189,127,.9);border-radius:10px}
   .big-order .bo-chip .w-emoji{font-size:21px;line-height:1}
@@ -809,8 +811,8 @@
   .gacha-egg.shaking{animation:gachaShake .13s ease-in-out infinite}
   @keyframes gachaShake{0%{transform:rotate(-7deg) translateY(0)}50%{transform:rotate(7deg) translateY(-5px) scale(1.05)}100%{transform:rotate(-7deg) translateY(0)}}
   .gacha-result{font-size:17px;font-weight:900;color:#7a4512;min-height:27px;margin:2px 0 8px}
-  .gacha-prizes{font-size:12px;font-weight:700;color:#a06a28;line-height:1.65;background:rgba(255,255,255,.65);border:2px solid #f3d9ab;border-radius:15px;padding:8px 12px;margin-bottom:11px;text-align:left}
-  .gacha-btns{display:flex;gap:9px}
+  /* 4.2: no prize-pool text block — boxes, then the open buttons right under them */
+  .gacha-btns{display:flex;gap:9px;margin-top:2px}
   .gacha-btns .big-btn{flex:1;padding:12px 4px;font-size:15.5px}
   .gacha-summary{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;margin:2px 0 8px}
   .gacha-summary:empty{display:none}
@@ -1006,11 +1008,6 @@
   .signin-cell.done{opacity:.75;border-color:#8be06e;background:linear-gradient(160deg,#f4fff0,#dcf7cf)}
   .signin-cell.done::after{content:"✓";position:absolute;top:-7px;right:-5px;width:19px;height:19px;border-radius:50%;background:linear-gradient(180deg,#69db7c,#2f9e44);color:#fff;border:2px solid #fff;font-size:11px;font-weight:900;line-height:16px}
   .signin-cell.big{grid-column:span 1}
-  .atlas-rewards{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 10px}
-  .atlas-reward-btn{border:2px solid #f0bd76;background:linear-gradient(180deg,#fff8d6,#ffe08a);color:#8a4d08;border-radius:999px;padding:5px 10px;font-family:inherit;font-size:12px;font-weight:900;cursor:pointer;box-shadow:0 3px 0 rgba(200,140,20,.5)}
-  .atlas-reward-btn:active{transform:translateY(2px);box-shadow:none}
-  .atlas-reward-btn[disabled]{filter:grayscale(.8) brightness(1.08);cursor:default;box-shadow:none}
-  .atlas-reward-btn.claimed{background:linear-gradient(180deg,#dcf7cf,#b2f2bb);border-color:#8be06e;color:#2f9e44}
   @media (prefers-reduced-motion:reduce){.signin-cell.today,.tool-btn .db-dot{animation:none}}
 
   /* ---- modal ---- */
@@ -1279,7 +1276,7 @@
   body[data-theme="winter"] .modal h2{color:#2c6ea3}
   body[data-theme="winter"] .modal .sub{color:#6b9dbd}
   /* bottom seasonal scene band filling the blank strip */
-  #seasonDecor .scene-band{position:absolute;left:0;right:0;bottom:0;height:calc(70px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));pointer-events:none}
+  #seasonDecor .scene-band{position:absolute;left:0;right:0;bottom:0;height:calc(48px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));pointer-events:none}
   #seasonDecor .scene-band svg{width:100%;height:100%;display:block}
   #seasonDecor .butterfly{transform-box:fill-box;transform-origin:center;animation:butterflyFly 5s ease-in-out infinite}
   @keyframes butterflyFly{0%,100%{transform:translate(0,0) rotate(-6deg)}30%{transform:translate(26px,-14px) rotate(8deg)}60%{transform:translate(52px,-4px) rotate(-4deg)}}
@@ -1437,7 +1434,6 @@
   .buy-btn{min-height:42px}
   .task-claim{min-height:42px}
   .skin-buy{min-height:42px}
-  .atlas-reward-btn{min-height:36px;padding:8px 12px}
   #seasonCanvas{will-change:transform}
   .particle,.fly-gem,.floater{will-change:transform,opacity}
 
@@ -1585,6 +1581,193 @@
     box-shadow:0 4px 0 rgba(200,80,80,.5)}
   .restart-btn:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(200,80,80,.5)}
 
+  /* ---- 4.2 four entries: 食堂 / 农场（第15天）/ 钓鱼（第20天）/ 闯关，
+     bottom scene-band nav + shared sub-pages; skins/themes apply to all ---- */
+  #mainNav{position:fixed;left:50%;transform:translateX(-50%);bottom:0;z-index:86;
+    width:min(560px,100vw);display:flex;gap:4px;
+    padding:5px 8px calc(5px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    background:rgba(255,243,214,.92);border-top:2.5px solid #f0bd76;
+    box-shadow:0 -6px 18px rgba(160,90,20,.3);backdrop-filter:blur(4px)}
+  #mainNav button{flex:1;border:2px solid transparent;cursor:pointer;border-radius:13px;padding:4px 2px 5px;
+    font-family:inherit;font-size:13.5px;font-weight:900;color:#8a5520;line-height:1.2;background:transparent}
+  #mainNav button span{display:inline;margin-left:2px}
+  #mainNav button small{display:block;font-size:9.5px;font-weight:900;opacity:.85;line-height:1.25;min-height:12px}
+  #mainNav button.active{color:#fff;border-color:#fff;
+    background:linear-gradient(180deg,#ffb254,#f5821f);
+    box-shadow:0 3px 0 rgba(180,90,20,.6),inset 0 2px 3px rgba(255,255,255,.6);
+    text-shadow:0 1px 2px rgba(140,60,0,.55)}
+  #mainNav button:active{transform:translateY(2px)}
+  .sub-page{position:fixed;inset:0;z-index:85;display:none;overflow-y:auto;-webkit-overflow-scrolling:touch;
+    background:linear-gradient(180deg,#fff3d6,#ffe3ba 55%,#ffd3a1);color:#6b3f1d}
+  .sub-page.show{display:block}
+  .sub-page .lv-inner{padding-bottom:calc(74px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  /* skins + seasons are universal across 食堂/农场/钓鱼/闯关 */
+  body[data-theme="spring"] .sub-page{background:linear-gradient(180deg,#f2fbe4,#d9f2bc 55%,#b9e29a)}
+  body[data-theme="summer"] .sub-page{background:linear-gradient(180deg,#e2f7f4,#bdeae4 55%,#8fd8cf)}
+  body[data-theme="autumn"] .sub-page{background:linear-gradient(180deg,#fff0d9,#ffd9a8 55%,#f2b879)}
+  body[data-theme="winter"] .sub-page{background:linear-gradient(180deg,#eaf6ff,#cfeaff 55%,#a9d4f2)}
+  body.skin-kitty .sub-page{background:linear-gradient(180deg,#fff0f6,#ffd9e8 55%,#ffb7cd)}
+  body.skin-kitty .lv-title{color:#d63384}
+  body.skin-kitty #mainNav{background:rgba(255,240,246,.94);border-top-color:#ff8fab}
+  body.skin-kitty #mainNav button{color:#b23a6d}
+  body.skin-kitty #mainNav button.active{color:#fff;background:linear-gradient(180deg,#ff8fab,#e0459b);box-shadow:0 3px 0 rgba(180,40,110,.6)}
+  body.skin-kuromi .sub-page{background:linear-gradient(180deg,#3b1d52,#2a1638 55%,#170a24);color:#f3e8ff}
+  body.skin-kuromi .lv-title{color:#f3e8ff}
+  body.skin-kuromi .lv-sub,body.skin-kuromi .lv-hint{color:#d8b4fe}
+  body.skin-kuromi .lv-back{background:linear-gradient(180deg,#4b2566,#3b1d52);color:#f3e8ff;border-color:#c084fc}
+  body.skin-kuromi .lv-gems{background:rgba(59,29,82,.9);color:#ffd9e8;border-color:#c084fc}
+  body.skin-kuromi #mainNav{background:rgba(42,22,56,.94);border-top-color:#7c3aed}
+  body.skin-kuromi #mainNav button{color:#d8b4fe}
+  body.skin-kuromi #mainNav button.active{color:#fff;background:linear-gradient(180deg,#7c3aed,#3b1d52);box-shadow:0 3px 0 rgba(20,8,35,.7)}
+  body.skin-cinnamoroll .sub-page{background:linear-gradient(180deg,#f2faff,#d9f1ff 55%,#a8dcff)}
+  body.skin-cinnamoroll .lv-title{color:#14679e}
+  body.skin-cinnamoroll #mainNav{background:rgba(242,250,255,.94);border-top-color:#7ec8f7}
+  body.skin-cinnamoroll #mainNav button{color:#14679e}
+  body.skin-cinnamoroll #mainNav button.active{color:#fff;background:linear-gradient(180deg,#5db9f5,#1b7fc1);box-shadow:0 3px 0 rgba(20,103,158,.6)}
+  .lv-inner{width:min(560px,100%);margin:0 auto;padding:calc(10px + env(safe-area-inset-top,0px)) 14px calc(26px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .lv-head{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+  .lv-back{flex:0 0 auto;border:2px solid #f0cf9c;cursor:pointer;border-radius:999px;padding:7px 13px;font-family:inherit;
+    font-size:13.5px;font-weight:900;color:#8a5520;background:linear-gradient(180deg,#fffdf4,#ffeecb);box-shadow:0 3px 0 rgba(190,120,50,.45)}
+  .lv-back:active{transform:translateY(2px);box-shadow:none}
+  .lv-title{flex:1;text-align:center;font-family:"ZCOOL KuaiLe",sans-serif;font-size:25px;color:#b05e0e;letter-spacing:.04em}
+  .lv-gems{flex:0 0 auto;font-size:13.5px;font-weight:900;color:#b06a12;background:rgba(255,255,255,.85);
+    border:2px solid #f0bd76;border-radius:999px;padding:6px 11px;white-space:nowrap}
+  .lv-sub{text-align:center;font-size:12.5px;font-weight:700;color:#a06a28;line-height:1.55;margin:2px 0 12px}
+  .lv-chapter{text-align:center;margin:18px 0 4px}
+  .lv-chapter span{display:inline-block;font-size:14px;font-weight:900;color:#fff;border:2px solid #fff;border-radius:999px;padding:4px 16px;
+    background:linear-gradient(180deg,#ff9f43,#e8763a);box-shadow:0 3px 0 rgba(180,90,20,.55);text-shadow:0 1px 2px rgba(140,60,0,.5)}
+  .lv-path{display:flex;flex-direction:column;align-items:center}
+  .lv-node{position:relative;width:66px;height:66px;border-radius:50%;cursor:pointer;font-family:inherit;margin:7px 0;
+    border:3px solid #fff;color:#7a3c05;background:linear-gradient(180deg,#fff8d6,#ffd93d);
+    box-shadow:0 5px 0 rgba(200,140,20,.6),0 9px 16px rgba(160,90,20,.35),inset 0 3px 5px rgba(255,255,255,.9)}
+  .lv-node:active{transform:translateY(3px)}
+  .lv-node .lv-num{display:block;font-size:21px;font-weight:900;line-height:1.1}
+  .lv-node .lv-stars{display:block;font-size:11px;line-height:1.1;color:#f59e0b;letter-spacing:1px}
+  .lv-node .lv-stars .off{color:rgba(160,110,40,.35)}
+  .lv-node.done{background:linear-gradient(180deg,#d8f7dc,#8ce99a);box-shadow:0 5px 0 rgba(47,158,68,.55),0 9px 16px rgba(60,140,70,.35),inset 0 3px 5px rgba(255,255,255,.9)}
+  .lv-node.current{animation:lvPulse 1.1s ease-in-out infinite;border-color:#fff3bf}
+  @keyframes lvPulse{0%,100%{box-shadow:0 5px 0 rgba(200,140,20,.6),0 0 0 0 rgba(255,183,3,.75)}50%{box-shadow:0 5px 0 rgba(200,140,20,.6),0 0 0 11px rgba(255,183,3,0)}}
+  .lv-node.locked{background:linear-gradient(180deg,#e9e5dc,#c9c2b2);color:#8a7a5c;cursor:default;
+    box-shadow:0 5px 0 rgba(120,110,90,.5),inset 0 3px 5px rgba(255,255,255,.7)}
+  @media (prefers-reduced-motion:reduce){.lv-node.current{animation:none}}
+  .lv-steps{display:flex;align-items:center;gap:9px;background:rgba(255,255,255,.75);border:2px solid #f0cf9c;
+    border-radius:999px;padding:6px 13px;margin:4px 0 10px;box-shadow:inset 0 2px 3px #fff}
+  .lv-steps .lv-steps-num{font-size:15px;font-weight:900;color:#7a3c05;white-space:nowrap}
+  .lv-steps .lv-steps-num.low{color:#c92a2a}
+  .lv-steps-track{flex:1;height:12px;border-radius:999px;background:#f3ddba;box-shadow:inset 0 2px 4px rgba(160,100,30,.35);overflow:hidden}
+  .lv-steps-fill{height:100%;border-radius:999px;background:repeating-linear-gradient(45deg,#ffb703 0 10px,#ffcf4d 10px 20px);transition:width .3s}
+  .lv-targets{display:flex;gap:7px;justify-content:center;margin:0 0 10px}
+  .lv-target{position:relative;flex:1 1 0;max-width:150px;text-align:center;background:rgba(255,255,255,.85);
+    border:2.5px solid #eebd7f;border-radius:15px;padding:6px 4px 5px;box-shadow:inset 0 2px 3px #fff,0 4px 8px rgba(180,110,40,.18)}
+  .lv-target .t-emoji{font-size:27px;line-height:1.15}
+  .lv-target .t-name{font-size:11.5px;font-weight:900;color:#8a5520;line-height:1.25}
+  .lv-target .t-lv{display:inline-block;font-size:10px;font-weight:900;color:#fff;background:linear-gradient(180deg,#ffb254,#f5821f);
+    border-radius:999px;padding:0 7px;line-height:1.6}
+  .lv-target.ready{border-color:#51cf66;box-shadow:0 0 0 2px rgba(81,207,102,.6),0 0 14px 3px rgba(81,207,102,.55)}
+  .lv-target.done{opacity:.62;border-color:#8ce99a;background:linear-gradient(180deg,#f0fff2,#d8f7dc)}
+  .lv-target .t-check{position:absolute;top:-8px;right:-6px;width:21px;height:21px;border-radius:50%;display:none;
+    background:linear-gradient(180deg,#69db7c,#2f9e44);color:#fff;border:2px solid #fff;font-size:12px;font-weight:900;line-height:17px}
+  .lv-target.done .t-check{display:block}
+  .lv-gens{display:grid;gap:5px;margin:0 0 9px}
+  .lv-gen{position:relative;height:52px;border-radius:14px;cursor:pointer;padding:0;border:2.5px solid #fff8ec;font-family:inherit;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+    box-shadow:0 4px 0 rgba(190,120,50,.45),inset 0 -6px 9px rgba(0,0,0,.10),inset 0 4px 6px rgba(255,255,255,.8)}
+  .lv-gen:active{transform:scale(.93)}
+  .lv-gen.prep{background:linear-gradient(180deg,#ffe9c2,#f7c07c)}
+  .lv-gen.fridge{background:linear-gradient(180deg,#e2f4ff,#a5dcf6)}
+  .lv-gen.oven{background:linear-gradient(180deg,#ffe2d4,#ffab8c)}
+  .lv-gen.stove{background:linear-gradient(180deg,#fff0b8,#ffc63d)}
+  .lv-gen.sea{background:linear-gradient(180deg,#d9f6f0,#7fd8cf)}
+  .lv-gen .g-emoji{font-size:21px;line-height:1.05}
+  .lv-gen .g-name{background:linear-gradient(180deg,#fffaf0,#ffe9c4);border:1.5px solid #e8a94e;color:#8a4d08;
+    font-size:10px;font-weight:900;padding:0 5px;border-radius:999px;line-height:15px;white-space:nowrap}
+  .lv-board{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;width:min(430px,94vw);margin:0 auto;
+    background:linear-gradient(180deg,#ffe7bd,#ffd3a1);border:2.5px solid #fff6e3;border-radius:18px;padding:7px;
+    box-shadow:0 8px 20px rgba(190,120,50,.3),inset 0 2px 4px rgba(255,255,255,.9)}
+  .lv-cell{position:relative;aspect-ratio:1;border-radius:12px;container-type:size;cursor:pointer;
+    background:linear-gradient(180deg,#fffaf0,#ffedd2);
+    box-shadow:inset 0 2px 5px rgba(190,125,55,.26),inset 0 -2px 3px rgba(255,255,255,.95);
+    display:grid;place-items:center}
+  .lv-cell.selected{box-shadow:inset 0 0 0 3.5px #ff8fab,0 0 12px 3px rgba(255,143,171,.8);background:#fff0f4;z-index:2}
+  .lv-cell.ready{box-shadow:inset 0 0 0 3px #51cf66,0 0 12px 3px rgba(81,207,102,.75);background:#e6fbe9}
+  .lv-cell .lv-deliver{position:absolute;top:-7px;right:-4px;z-index:3;font-size:10px;font-weight:900;color:#fff;
+    background:linear-gradient(180deg,#69db7c,#2f9e44);border:2px solid #fff;border-radius:999px;padding:0 6px;line-height:1.5;
+    box-shadow:0 2px 5px rgba(30,130,55,.5);pointer-events:none}
+  .lv-board .item{font-size:min(72cqw,72cqh)}
+  .lv-hint{text-align:center;font-size:12.5px;font-weight:700;color:#a06a28;line-height:1.6;margin:11px 0 4px}
+  .lv-actions{display:flex;gap:9px;margin-top:10px}
+  .lv-result{text-align:center;background:rgba(255,255,255,.88);border:3px solid #ffb703;border-radius:20px;
+    padding:16px 14px 14px;margin-top:14px;box-shadow:0 10px 24px rgba(180,110,40,.35),inset 0 2px 3px #fff}
+  .lv-result.fail{border-color:#ffb3b3}
+  .lv-result .r-stars{font-size:40px;letter-spacing:6px;color:#f59e0b;line-height:1.2;text-shadow:0 3px 0 rgba(200,140,20,.4)}
+  .lv-result .r-stars .off{color:rgba(160,110,40,.3);text-shadow:none}
+  .lv-result .r-title{font-family:"ZCOOL KuaiLe",sans-serif;font-size:25px;color:#b05e0e;margin:2px 0}
+  .lv-result .r-desc{font-size:13.5px;font-weight:800;color:#a06a28;line-height:1.6}
+
+  /* ---- 4.2 farm + fishing pages ---- */
+  .farm-crops{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin:0 0 12px}
+  .farm-crop{border:2.5px solid #f0cf9c;cursor:pointer;border-radius:14px;padding:7px 2px 6px;font-family:inherit;
+    background:rgba(255,255,255,.85);color:#8a5520;box-shadow:inset 0 2px 3px #fff,0 3px 0 rgba(190,120,50,.4)}
+  .farm-crop .c-emoji{display:block;font-size:24px;line-height:1.2}
+  .farm-crop .c-name{display:block;font-size:11px;font-weight:900;line-height:1.3}
+  .farm-crop .c-meta{display:block;font-size:9.5px;font-weight:800;opacity:.85;line-height:1.35}
+  .farm-crop.sel{border-color:#51cf66;background:linear-gradient(180deg,#f0fff2,#d8f7dc);
+    box-shadow:0 0 0 2px rgba(81,207,102,.55),0 3px 0 rgba(47,158,68,.5)}
+  .farm-plots{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+  .farm-plot{position:relative;border:3px solid #a9744f;cursor:pointer;border-radius:18px;padding:14px 4px 11px;
+    font-family:inherit;color:#fff;text-align:center;min-height:118px;
+    background:repeating-linear-gradient(0deg,#8a5a30 0 10px,#7a4d26 10px 20px);
+    box-shadow:inset 0 3px 6px rgba(255,255,255,.25),inset 0 -8px 12px rgba(0,0,0,.3),0 6px 14px rgba(120,70,20,.35)}
+  .farm-plot:active{transform:scale(.97)}
+  .farm-plot .p-emoji{display:block;font-size:40px;line-height:1.25;filter:drop-shadow(0 4px 5px rgba(0,0,0,.35))}
+  .farm-plot .p-name{display:block;font-size:12.5px;font-weight:900;text-shadow:0 1px 3px rgba(0,0,0,.6);line-height:1.35}
+  .farm-plot .p-meta{display:block;font-size:11px;font-weight:900;opacity:.95;text-shadow:0 1px 3px rgba(0,0,0,.6);line-height:1.4}
+  .farm-plot .p-track{height:8px;border-radius:999px;background:rgba(0,0,0,.35);margin:6px 8px 0;overflow:hidden}
+  .farm-plot .p-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,#69db7c,#b2f2bb)}
+  .farm-plot.mature{border-color:#ffd93d;animation:lvPulse 1.1s ease-in-out infinite}
+  .farm-plot.mature .p-emoji{animation:partnerBob 1.2s ease-in-out infinite}
+  @media (prefers-reduced-motion:reduce){.farm-plot.mature,.farm-plot.mature .p-emoji{animation:none}}
+  .fish-pond{position:relative;border-radius:22px;padding:26px 12px 20px;text-align:center;overflow:hidden;
+    border:3px solid rgba(255,255,255,.9);
+    background:radial-gradient(ellipse 120px 26px at 22% 78%,rgba(255,255,255,.5) 62%,transparent 63%),
+      radial-gradient(ellipse 150px 30px at 78% 88%,rgba(255,255,255,.45) 62%,transparent 63%),
+      linear-gradient(180deg,#a8dcff,#5db9f5 55%,#1b7fc1);
+    box-shadow:0 10px 24px rgba(20,103,158,.4),inset 0 3px 6px rgba(255,255,255,.8)}
+  .fish-pond .pond-emoji{font-size:64px;line-height:1.25;display:block;filter:drop-shadow(0 8px 10px rgba(10,60,100,.45))}
+  .fish-pond .pond-text{font-size:15px;font-weight:900;color:#fff;text-shadow:0 2px 4px rgba(10,60,100,.65);line-height:1.55;min-height:46px}
+  .fish-pond.bite .pond-emoji{animation:gachaShake .13s ease-in-out infinite}
+  @media (prefers-reduced-motion:reduce){.fish-pond.bite .pond-emoji{animation:none}}
+  .fish-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:12px}
+  .fish-cell{text-align:center;background:rgba(255,255,255,.85);border:2px solid #bfe3ff;border-radius:14px;
+    padding:8px 2px 6px;box-shadow:inset 0 2px 3px #fff}
+  .fish-cell .f-emoji{font-size:27px;line-height:1.25}
+  .fish-cell .f-name{font-size:11px;font-weight:900;color:#14679e;line-height:1.3}
+  .fish-cell .f-count{font-size:10.5px;font-weight:900;color:#5b84a3;line-height:1.35}
+  .fish-cell.locked .f-emoji{filter:grayscale(1) brightness(.62) contrast(.9);opacity:.5}
+  .sub-lock{text-align:center;background:rgba(255,255,255,.85);border:3px dashed #f0bd76;border-radius:20px;
+    padding:26px 16px;margin-top:14px;box-shadow:inset 0 2px 3px #fff}
+  .sub-lock .lock-emoji{font-size:54px;line-height:1.3}
+  .sub-lock .lock-title{font-family:"ZCOOL KuaiLe",sans-serif;font-size:24px;color:#b05e0e;margin:4px 0}
+  .sub-lock .lock-desc{font-size:13.5px;font-weight:800;color:#a06a28;line-height:1.65}
+  body.skin-kuromi .sub-lock{background:rgba(59,29,82,.9);border-color:#c084fc}
+  body.skin-kuromi .sub-lock .lock-title{color:#f3e8ff}
+  body.skin-kuromi .sub-lock .lock-desc{color:#d8b4fe}
+
+  .farm-coop{display:flex;gap:11px;align-items:center;background:rgba(255,255,255,.88);border:2.5px solid #ffd93d;
+    border-radius:18px;padding:11px 13px;margin:0 0 12px;box-shadow:inset 0 2px 3px #fff,0 5px 12px rgba(200,150,30,.3)}
+  .farm-coop .coop-emoji{font-size:46px;line-height:1.15;flex:0 0 auto}
+  .farm-coop .coop-info{flex:1;min-width:0}
+  .farm-coop .coop-name{font-size:16px;font-weight:900;color:#7a4512}
+  .farm-coop .coop-desc{font-size:12px;font-weight:800;color:#a06a28;line-height:1.5}
+  .farm-coop .coop-btns{display:flex;flex-direction:column;gap:6px;flex:0 0 auto}
+  .coop-btn{border:2px solid #fff;cursor:pointer;border-radius:999px;padding:7px 13px;font-family:inherit;
+    font-size:13px;font-weight:900;color:#fff;background:linear-gradient(180deg,#ffb254,#f5821f);
+    box-shadow:0 3px 0 rgba(180,90,20,.6);text-shadow:0 1px 2px rgba(140,60,0,.5);white-space:nowrap}
+  .coop-btn:active{transform:translateY(2px);box-shadow:none}
+  .coop-btn.feed{background:linear-gradient(180deg,#69db7c,#2f9e44);box-shadow:0 3px 0 rgba(47,158,68,.6)}
+  body.skin-kuromi .farm-coop{background:rgba(59,29,82,.92);border-color:#c084fc}
+  body.skin-kuromi .farm-coop .coop-name{color:#f3e8ff}
+  body.skin-kuromi .farm-coop .coop-desc{color:#d8b4fe}
 </style>
 </head>
 <body>
@@ -1665,6 +1848,15 @@
 
 <div class="toast" id="toast"></div>
 <div id="partnerCelebration" role="dialog" aria-modal="true" aria-label="开出小熊猫伙伴红豆"></div>
+<div id="levelPage" class="sub-page" aria-hidden="true"><div class="lv-inner" id="levelInner"></div></div>
+<div id="farmPage" class="sub-page" aria-hidden="true"><div class="lv-inner" id="farmInner"></div></div>
+<div id="fishPage" class="sub-page" aria-hidden="true"><div class="lv-inner" id="fishInner"></div></div>
+<nav id="mainNav" aria-label="主入口">
+  <button type="button" data-nav="home" class="active" aria-label="食堂主页面">🍳<span>食堂</span><small></small></button>
+  <button type="button" data-nav="farm" aria-label="农场，第15天解锁">🌾<span>农场</span><small id="navFarmSub"></small></button>
+  <button type="button" data-nav="fish" aria-label="钓鱼，第20天解锁">🎣<span>钓鱼</span><small id="navFishSub"></small></button>
+  <button type="button" data-nav="level" aria-label="打开闯关地图">🗺️<span>闯关</span><small id="levelEntrySub"></small></button>
+</nav>
 <div class="overlay" id="overlay"><div class="modal" id="modal" role="dialog" aria-modal="true"></div></div>
 
 <script>
@@ -1997,11 +2189,7 @@
       '<ellipse cx="21.5" cy="38" rx="3.4" ry="2.1" fill="#ffb3a0" opacity=".8"/><ellipse cx="50.5" cy="38" rx="3.4" ry="2.1" fill="#ffb3a0" opacity=".8"/>' +
       '</svg>';
   }
-  var ATLAS_REWARDS = [
-    { lv: 5, gems: 10, title: "小有成就" },
-    { lv: 10, gems: 30, title: "炉火纯青" },
-    { lv: 15, gems: 80, title: "传说主厨" }
-  ];
+  // 4.2: atlas rewards deleted entirely (all chains, no 5/10/15 gem/title rows)
   var SIGNIN_REWARDS = [ // 4.1: stamina days pay 1 gem instead
     [{ type: "gems", amt: 1 }],
     [{ type: "gems", amt: 10 }],
@@ -2053,6 +2241,32 @@
     // the gacha skins are mutually exclusive: never more than one equipped
     if (s.kittySkin.equipped) { s.kuromiSkin.equipped = false; s.cinnamorollSkin.equipped = false; }
     else if (s.kuromiSkin.equipped) s.cinnamorollSkin.equipped = false;
+    // 4.2 闯关 progress: unlocked level (1..31) + best stars per level
+    if (!s.levels || typeof s.levels !== "object") s.levels = { unlocked: 1, stars: {} };
+    s.levels.unlocked = Math.max(1, Math.min(31, Math.floor(s.levels.unlocked) || 1));
+    if (!s.levels.stars || typeof s.levels.stars !== "object" || Array.isArray(s.levels.stars)) s.levels.stars = {};
+    Object.keys(s.levels.stars).forEach(function (k) {
+      var v = Math.max(0, Math.min(3, Math.floor(s.levels.stars[k]) || 0));
+      if (+k < 1 || +k > 30 || !v) delete s.levels.stars[k]; else s.levels.stars[k] = v;
+    });
+    // 4.2 farm （第15天） + fishing （第20天） progress
+    if (!s.farm || typeof s.farm !== "object" || !Array.isArray(s.farm.plots)) s.farm = { plots: [] };
+    s.farm.plots = s.farm.plots.slice(0, 6).map(function (pl) {
+      return pl && typeof pl.lv === "number" && typeof pl.at === "number" && typeof pl.sec === "number"
+        ? { lv: Math.max(3, Math.min(7, Math.floor(pl.lv))), at: pl.at, sec: 1800 } : null;
+    });
+    while (s.farm.plots.length < 6) s.farm.plots.push(null);
+    if (!s.farm.chicken || typeof s.farm.chicken !== "object") s.farm.chicken = { owned: false, nextEggAt: 0 };
+    s.farm.chicken.owned = !!s.farm.chicken.owned;
+    s.farm.chicken.nextEggAt = typeof s.farm.chicken.nextEggAt === "number" ? s.farm.chicken.nextEggAt : 0;
+    if (!s.fish || typeof s.fish !== "object") s.fish = { casts: 0, caught: {} };
+    s.fish.casts = Math.max(0, Math.floor(s.fish.casts) || 0);
+    if (!s.fish.caught || typeof s.fish.caught !== "object" || Array.isArray(s.fish.caught)) s.fish.caught = {};
+    Object.keys(s.fish.caught).forEach(function (k) {
+      var v = Math.max(0, Math.floor(s.fish.caught[k]) || 0);
+      if ([1,2,3,4,5,6,7,8,9,13,14].indexOf(+k) < 0 || !v) delete s.fish.caught[k];
+      else s.fish.caught[k] = v;
+    });
     // warehouse UI is retired: s.warehouse is now only a hidden stash
     // for items from old saves that do not fit on the board yet.
     // Keep every valid item (no cap slicing) so nothing is ever lost;
@@ -2192,12 +2406,11 @@
     board[0] = item("veg", 1); board[1] = item("veg", 1); board[2] = item("veg", 1);
     board[3] = item("veg", 2); board[4] = item("veg", 1); board[5] = item("veg", 2);
     board[6] = item("veg", 1); board[7] = item("veg", 1); board[8] = item("veg", 1);
-    board[9] = { t: "bubble", amt: 8 };
     board[10] = item("veg", 1); board[20] = { t: "crate", hp: 3, unlockDay: 1 };
     // starter crates stay inside the first 3 rows; lower rows unlock
     // by day (day 3 / 5 / 8 / 11 / 15 / 20)
     board[14] = { t: "crate", hp: 3, unlockDay: 2, reward: "gems" };
-    board[18] = { t: "crate", hp: 3, unlockDay: 3, reward: "bubble" };
+    board[18] = { t: "crate", hp: 3, unlockDay: 3, reward: "gem1" }; // 4.2: 1 gem, no stamina item
     var unlockedCells = [];
     for (var ui = 0; ui < N; ui++) unlockedCells.push(ui < INITIAL_UNLOCKED_CELLS);
     return {
@@ -2220,7 +2433,7 @@
       stats: { merges: 0, gemsEarned: 0, gacha: 0, bigOrders: 0 },
       achievementsClaimed: [], achToasted: [],
       partner: { unlocked: false, fx: 0.5, fy: 0.95, fed: 0, stolen: 0, hunger: 100, hungerAt: Date.now(), stealAt: 0 }, partnerMet: false,
-      seasonEvent: { id: currentSeason(), progress: 0, claimed: [] }, lastSeen: Date.now()
+      seasonEvent: { id: currentSeason(), progress: 0, claimed: [] }, levels: { unlocked: 1, stars: {} }, farm: { plots: [null, null, null, null, null, null], chicken: { owned: false, nextEggAt: 0 } }, fish: { casts: 0, caught: {} }, lastSeen: Date.now()
     };
   }
 
@@ -2937,6 +3150,13 @@
       // old saves: coins are retired, orders now pay gems only; keep gems/stamina/board
       delete s.coins;
       if (typeof s.gems !== "number") s.gems = 10;
+      // 4.2: no stamina/bubble items on the board — clear old-save bubbles
+      // for 1 gem each; old crate "bubble" rewards pay 1 gem directly
+      for (var bbi = 0; bbi < N; bbi++) {
+        var bc0 = s.board[bbi];
+        if (bc0 && bc0.t === "bubble") { s.board[bbi] = null; s.gems += 1; }
+        else if (bc0 && bc0.t === "crate" && bc0.reward === "bubble") bc0.reward = "gem1";
+      }
       // difficulty update: orders hold 1-6 wanted items in o.items[];
       // old single-item orders ({chain, lv}) migrate to a one-item list, reward kept.
       // Drag-to-submit: o.submitted[] tracks which wanted items were already
@@ -3113,7 +3333,7 @@
     return d <= 1 ? 3 : d <= 4 ? 5 : d <= 9 ? 6 : d <= 14 ? 8
       : d <= 19 ? 10 : d <= 29 ? 12 : 15;
   }
-  // quota met: roll into the next day (morning stamina + reward popup,
+  // quota met: roll into the next day (morning 1-gem + reward popup,
   // milestone gift every 10 days, fresh daily tasks, generator-unlock
   // toast, a chance at a big order). Carry-over counts toward the new
   // day, so an old save already over quota advances on load (quiet:
@@ -3123,7 +3343,7 @@
     if ((state.ordersToday || 0) < needed) return false;
     state.ordersToday -= needed;
     state.day++;
-    state.stamina = Math.min(STAMINA_CAP, state.stamina + 20);
+    state.gems += 1; // 4.2: morning bonus is 1 gem, no stamina rewards (mail excepted)
     if (!Array.isArray(state.pendingRewards)) state.pendingRewards = [];
     state.pendingRewards.push(makeDayReward(state.day));
     if (state.day % 10 === 0) state.pendingRewards.push(makeMilestoneReward(state.day));
@@ -3383,31 +3603,8 @@
     }
     return state.affection[custId];
   }
-  function atlasClaimable(chain) {
-    if (chain === "veg") return []; // 4.1: veg chain atlas rewards removed
-    var max = state.discovered[chain] || 0;
-    var claimed = (state.atlasClaimed && state.atlasClaimed[chain]) || [];
-    return ATLAS_REWARDS.filter(function (r) { return max >= r.lv && claimed.indexOf(r.lv) < 0; });
-  }
-  function atlasTitle(chain) {
-    var claimed = (state.atlasClaimed && state.atlasClaimed[chain]) || [];
-    var best = null;
-    ATLAS_REWARDS.forEach(function (r) { if (claimed.indexOf(r.lv) >= 0) best = r; });
-    return best ? best.title : null;
-  }
-  function notifyAtlasReward(chain, newLv) {
-    var hit = ATLAS_REWARDS.some(function (r) { return r.lv === newLv; });
-    if (hit && atlasClaimable(chain).length) {
-      setTimeout(function () {
-        toast("📖 " + CHAINS[chain].name + "合到 " + newLv + " 级！点图鉴领钻石奖励");
-      }, 900);
-    }
-  }
   function noteDiscovered(chain, lv) {
-    if (lv > (state.discovered[chain] || 0)) {
-      state.discovered[chain] = lv;
-      notifyAtlasReward(chain, lv);
-    }
+    if (lv > (state.discovered[chain] || 0)) state.discovered[chain] = lv;
   }
   // merge result with 5% crit: jump 2 levels instead of 1 (cap 15)
   function mergeResultLv(lv) {
@@ -3756,8 +3953,7 @@
     $("dayPlaque").setAttribute("aria-label", hasClaim ? "每日任务有奖励可领取，点开领取" : "查看每日任务");
     var atlasBtn = $("atlasBtn");
     if (atlasBtn) atlasBtn.classList.toggle("has-claim",
-      CHAIN_KEYS.some(function (k) { return atlasClaimable(k).length > 0; }) ||
-      achievementClaimable().length > 0);
+      achievementClaimable().length > 0); // 4.2: atlas rewards deleted
     var activityBtn = $("activityBtn");
     if (activityBtn) activityBtn.classList.toggle("has-claim",
       signinPending() || seasonClaimableTiers().length > 0);
@@ -4060,7 +4256,7 @@
     returnStashedItems();
     renderResources(); renderOrders(); renderBigOrder();
     renderGens(); renderBoard(popIdx); renderTrash();
-    renderFlowerBands(); renderPartnerScene();
+    renderFlowerBands(); renderPartnerScene(); renderNav();
   }
   /* ---- 两侧花带: theme flower columns in the board's side gutters ----
      Part of the season theme (not decor): spring cherry blossom,
@@ -4579,8 +4775,8 @@
       state.gems += 3;
       floater(center.x, center.y - 12, "+💎3", "#e0459b");
       toast("🎉 木箱里开出 3 颗钻石！");
-    } else if (reward === "bubble") {
-      state.gems += 1; // 4.1: no stamina bubble
+    } else if (reward === "gem1" || reward === "bubble") { // bubble = old saves only
+      state.gems += 1; // 4.2: crate pays 1 gem, never a stamina item
       floater(center.x, center.y - 12, "💎+1", "#e0459b");
       toast("🎉 木箱里开出 1 颗钻石！");
     } else {
@@ -5014,6 +5210,7 @@
   /* ---------- stamina regen ---------- */
   setInterval(function () {
     if (document.visibilityState === "hidden") return;
+    if (currentUser) farmChickenTick(Date.now()); // egg lands on the board when due
     if (!state.unlimited && state.stamina < STAMINA_CAP && Date.now() - (state.lastRegen || 0) >= 45000) {
       state.stamina++;
       state.lastRegen = Date.now();
@@ -5899,10 +6096,12 @@
       '<div class="guide-step"><div class="g-emoji">🔪</div><div class="g-text"><b>点上方生成器产食材</b><br>棋盘上方一排生成器，每点一次花体力产食材（第 1-9 天 1 点，之后每档 +1，第 45 天起 5 点封顶；天数越高越容易直接掉高等级食材），食材会飞进棋盘。备菜台第 1 天就能用，冰箱第 5 天、烤箱第 10 天、灶台第 15 天、海鲜池第 20 天陆续解锁，订单也只会要已解锁的食材。</div></div>' +
       '<div class="guide-step"><div class="g-emoji">🥬➕🥬</div><div class="g-text"><b>两个一样合成升级</b><br>把相同物品拖到一起，或先后点选两个，就能合成更高级的菜品。每条链最高 15 级封顶，等级越高光效越华丽！</div></div>' +
       '<div class="guide-step"><div class="g-emoji">🐰</div><div class="g-text"><b>拖动提交订单</b><br>把做好的菜品从棋盘拖到上方订单卡上松手提交，拖对了订单会收走并打勾变亮，拖错会弹回来；多件订单一样一样拖上去，全部提交完就发钻石奖励。天数越高小动物一次要的样数越多（后面最多 6 样）、等级越高、奖励越丰厚；交满当天订单数（进度条 x/所需，第 1 天 3 单、之后越来越多）进入下一天领随机奖励，大胃王大单也算 1 单；点左上角「天数」做每日任务，第 10、20、30…天还有大礼包！</div></div>' +
-      '<div class="guide-step"><div class="g-emoji">💎📦</div><div class="g-text"><b>泡泡和木箱</b><br>钻石泡泡点一下领 1 颗钻石，合成偶尔也会掉 1 颗；木箱多点几次能开出奖励。不想要的物品拖到上方红色小垃圾桶🗑️，松手就能卖钻石；先点选物品再点垃圾桶也可以卖。</div></div>' +
+      '<div class="guide-step"><div class="g-emoji">💎📦</div><div class="g-text"><b>钻石和木箱</b><br>合成偶尔会掉 1 颗钻石；木箱多点几次能开出奖励。不想要的物品拖到上方红色小垃圾桶🗑️，松手就能卖钻石；先点选物品再点垃圾桶也可以卖。</div></div>' +
       '<div class="guide-step"><div class="g-emoji">🔓❤️</div><div class="g-text"><b>棋盘解锁与好感</b><br>棋盘一开始只有上面 3 行能用，之后第 3、5、8、11、15 天各解锁一行，第 20 天 9 行全开，不用花钻石买格子。常给同一只小动物交单会涨好感，在「图鉴」的「好感」页签里看。合成还有 5% 概率暴击跳 2 级！</div></div>' +
-      '<div class="guide-step"><div class="g-emoji">🍖🎉</div><div class="g-text"><b>盲盒与活动</b><br>订单奖励固定（每单最多 10 钻），卡上写多少钻交完就给多少，不会因为交得慢变少。大胃王限时大单常驻顶栏不会动：刷新时原地亮起「新限时单」，点开接单后 10 分钟内把食材拖到限时单上交齐拿奖励（最多 25 钻）；做完、放弃或超时后它会变灰锁住并倒计时，2-5 分钟后刷新新单。商店分体力、盲盒、装修、充值四栏，盲盒有六个印着动物食堂的盒子，点哪个开哪个，开 1 个 100 钻、开 10 个 900 钻，装修页 Hello Kitty 皮肤、库洛米皮肤和大耳狗皮肤都上锁，只能靠开盲盒（每个各 5%），开出永久解锁可装备/卸下，三款皮肤互斥、卸下恢复四季主题，换皮肤存档互通进度不变；开 10 个直接展示 10 样东西汇总；棋盘两边的花带会跟着设置里的四季主题变样；每天点顶栏「活动」签到和做季节活动，每日任务里有 1 个高奖励挑战任务，图鉴里还有成就和称号可以领！顶栏左边小格子里是体力和钻石，点 + 号去商店对应页。</div></div>' +
+      '<div class="guide-step"><div class="g-emoji">🍖🎉</div><div class="g-text"><b>盲盒与活动</b><br>订单奖励固定（每单最多 10 钻），卡上写多少钻交完就给多少，不会因为交得慢变少。大胃王限时大单常驻顶栏不会动：刷新时原地亮起「新限时单」，点开接单后 10 分钟内把食材拖到限时单上交齐拿奖励（最多 25 钻）；做完、放弃或超时后它会变灰锁住并倒计时，2-5 分钟后刷新新单。商店分体力、盲盒、装修、充值四栏，盲盒有六个印着动物食堂的盒子，点哪个开哪个，开 1 个 100 钻、开 10 个 900 钻，装修页 Hello Kitty 皮肤、库洛米皮肤和大耳狗皮肤都上锁，只能靠开盲盒（每个各 5%），开出永久解锁可装备/卸下，三款皮肤互斥、卸下恢复四季主题，换皮肤存档互通进度不变；开 10 个直接展示 10 样东西汇总；棋盘两边的花带会跟着设置里的四季主题变样；每天点顶栏「活动」签到和做季节活动，每日任务里有 1 个高奖励挑战任务，图鉴里还有成就可以领！顶栏左边小格子里是体力和钻石，点 + 号去商店对应页。</div></div>' +
       '<div class="guide-step"><div class="g-emoji">🐾</div><div class="g-text"><b>小熊猫伙伴</b><br>商店「盲盒」有 1%（百分之一）概率开出小熊猫伙伴红豆，抽中永久解锁。它站在棋盘外（可以拖动换位置），自动把一对低 2 级的同级食材合成升级，速度随饥饿值变：51-100 每 2 秒一对、31-50 每 4 秒、21-30 每 6 秒、20 及以下每 8 秒。它有饥饿值（100，每分钟 -5，头顶小条显示），拖食材喂它（拖到它身上或「伙伴」按钮上）按等级恢复饥饿；低于 30 会喊饿，20 及以下会每 30 秒偷吃一个低级食材，喂一点抬回 20 以上就不偷、速度也变快。</div></div>' +
+      '<div class="guide-step"><div class="g-emoji">🗺️</div><div class="g-text"><b>闯关</b><br>点底部「🗺️ 闯关」进关卡地图，一共 30 关。每关步数有限：点生成器产食材花 1 步（不花体力），两个相同食材点选合成，合出目标食材后点发光的它交单；全部交齐过关，剩的步数越多星级越高（最高 3 星），星级奖励钻石，重复挑战提升星级会补发差额。</div></div>' +
+      '<div class="guide-step"><div class="g-emoji">🌾🎣</div><div class="g-text"><b>农场与钓鱼</b><br>底部四个入口：🍳食堂、🌾农场（第 15 天解锁）、🎣钓鱼（第 20 天解锁，和海鲜池同一天）、🗺️闯关，皮肤和四季主题四个页面通用。农场用钻石买种子种下（10钻起，等级越高越贵），30分钟成熟收获，蔬菜直接进棋盘；农场还能50钻买鸡，每30分钟下1个鸡蛋进棋盘，喂蔬菜加速；钓鱼抛竿花体力，鱼上钩时点「收竿」钓起海鲜生鲜（小虾到蓝鲸，做熟的寿司饭团钓不到），钓到的也直接进棋盘。</div></div>' +
       '<div class="close-row" style="position:sticky;bottom:-14px;padding:10px 0 14px;margin-top:8px"><button class="big-btn green" id="guideStart">开始做菜！</button></div>'
     );
     $("guideStart").addEventListener("click", function () {
@@ -5962,28 +6161,15 @@
   function gachaSectionHTML() {
     var afford1 = state.unlimited || state.gems >= GACHA_COST;
     var afford10 = state.unlimited || state.gems >= GACHA_TEN_COST;
-    var partnerLine = partnerUnlocked()
-      ? '🐾 小熊猫' + PARTNER.name + '已解锁，1% 大奖改为 💎+30 或 💎+1<br>'
-      : '🐾 <b>小熊猫伙伴' + PARTNER.name + '（每个 1%，百分之一！）</b>开出永久解锁<br>';
     ensureFeatures(state);
-    var kittyLine = state.kittySkin.owned
-      ? '🎀 Hello Kitty 皮肤已解锁，不再重复出，5% 大奖改为 💎+30 或 💎+1<br>'
-      : '🎀 <b>Hello Kitty 皮肤（每个 5%）</b>开出永久解锁，去装修页装备<br>';
-    var kuromiLine = state.kuromiSkin.owned
-      ? '🖤 库洛米皮肤已解锁，不再重复出，5% 大奖改为 💎+30 或 💎+1<br>'
-      : '🖤 <b>库洛米皮肤（每个 5%）</b>开出永久解锁，去装修页装备<br>';
-    var cinnamorollLine = state.cinnamorollSkin.owned
-      ? '☁️ 大耳狗皮肤已解锁，不再重复出，5% 大奖改为 💎+30 或 💎+1<br>'
-      : '☁️ <b>大耳狗皮肤（每个 5%）</b>开出永久解锁，去装修页装备<br>';
     var boxes = "";
     for (var bi = 0; bi < 6; bi++) boxes += blindBoxHTML(bi, afford1);
+    // 4.2: prize-pool description removed — only the six boxes and the
+    // open-1 / open-10 buttons directly beneath them (result + summary
+    // lines stay as opening feedback)
     return '<div class="gacha-stage"><div class="blind-grid" id="blindGrid">' + boxes + '</div>' +
       '<div class="gacha-result" id="gachaResult">点一个盒子开盲盒，看看里面藏着什么？</div>' +
       '<div class="gacha-summary" id="gachaSummary"></div></div>' +
-      '<div class="gacha-prizes">🎁 奖池（开 1 个 💎100 · 开 10 个 💎900）：<br>' + partnerLine + kittyLine + kuromiLine + cinnamorollLine +
-      '🍽️ 已解锁食材 1-5 级（40%）· 💎 钻石 +1（25%）<br>' +
-      '💎 钻石 2-6（约 19%）<br>' +
-      '食材会落进棋盘空格，棋盘满时自动转成 1 颗钻石；每个盒子独立判定小熊猫与三款皮肤概率（皮肤各 5%），开 10 个直接展示 10 样东西汇总</div>' +
       '<div class="gacha-btns">' +
       '<button class="big-btn green" id="gachaBtn"' + (afford1 ? "" : " disabled") + '>' +
       (afford1 ? "🎁 随机开 1 个 💎" + GACHA_COST : "💎 不够（要 " + GACHA_COST + "）") + '</button>' +
@@ -6349,20 +6535,11 @@
       { label: "🌈 彩虹档 · 13-14 级", from: 13, to: 14 },
       { label: "👑 封顶档 · 15 级 MAX", from: 15, to: 15 }
     ];
-    var html = '<h2>📖 图鉴</h2>' + tabs + '<div class="sub">每条链都能合到 15 级封顶，每个等级样子都不一样，灰色剪影是还没解锁的！<br>合到 5/10/15 级可领钻石和称号（蔬菜链没有奖励），每档只领一次</div>';
+    var html = '<h2>📖 图鉴</h2>' + tabs + '<div class="sub">每条链都能合到 15 级封顶，每个等级样子都不一样，灰色剪影是还没解锁的！</div>';
     CHAIN_KEYS.forEach(function (key) {
       var chain = CHAINS[key];
       var max = Math.min(MAX_LV, state.discovered[key] || 0);
-      var title = atlasTitle(key);
-      html += '<div class="atlas-chain"><div class="a-title">' + chain.name + '（已解锁 ' + max + '/15）' +
-        (title ? ' · 🏅' + title : "") + '</div>';
-      if (key !== "veg") html += '<div class="atlas-rewards">' + ATLAS_REWARDS.map(function (r) {
-        var claimed = (state.atlasClaimed[key] || []).indexOf(r.lv) >= 0;
-        var can = max >= r.lv && !claimed;
-        return '<button type="button" class="atlas-reward-btn' + (claimed ? " claimed" : "") + '"' +
-          (can ? ' data-atlas-claim="' + key + ":" + r.lv + '"' : " disabled") + '>' +
-          (claimed ? "✓ " : "") + r.lv + ' 级 · 💎' + r.gems + ' · ' + r.title + '</button>';
-      }).join("") + '</div>';
+      html += '<div class="atlas-chain"><div class="a-title">' + chain.name + '（已解锁 ' + max + '/15）</div>';
       TIERS.forEach(function (tier) {
         html += '<div class="atlas-tier">' + tier.label + '</div>';
         html += '<div class="atlas-row' + (tier.from === tier.to ? " single" : "") + '">';
@@ -6384,24 +6561,6 @@
     $("atlasClose").addEventListener("click", closeModal);
     modal.querySelectorAll("[data-atlas-tab]").forEach(function (btn) {
       btn.addEventListener("click", function () { sfx("click"); openAtlas(btn.dataset.atlasTab); });
-    });
-    modal.querySelectorAll("[data-atlas-claim]").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        var parts = btn.dataset.atlasClaim.split(":");
-        var chainKey = parts[0], lv = +parts[1];
-        var reward = ATLAS_REWARDS.filter(function (r) { return r.lv === lv; })[0];
-        if (!reward || chainKey === "veg") return;
-        if ((state.discovered[chainKey] || 0) < lv) return;
-        if ((state.atlasClaimed[chainKey] || []).indexOf(lv) >= 0) return;
-        state.atlasClaimed[chainKey].push(lv);
-        state.gems += reward.gems;
-        save(); renderAll();
-        toast("📖 " + CHAINS[chainKey].name + " " + lv + " 级奖励到账 💎+" + reward.gems + "，称号「" + reward.title + "」");
-        sfx("gem"); vibrate([30, 50, 30]);
-        particles(innerWidth / 2, innerHeight * 0.35);
-        flyGems(innerWidth / 2, innerHeight * 0.4);
-        openAtlas("chains");
-      });
     });
   }
   function openRestart() {
@@ -6555,12 +6714,11 @@
     return { type: "item", chain: chain, lv: lv };
   }
   function makeDayReward(day) {
-    var kinds = ["gems", "gems", "stamina", "item", "item", "bubble"];
+    var kinds = ["gems", "gems", "gem1", "item", "item", "gem1"]; // 4.2: old stamina/bubble slots pay 1 gem
     var kind = kinds[Math.floor(Math.random() * kinds.length)];
     var reward;
     if (kind === "gems") reward = { type: "gems", amt: 3 + Math.min(4, Math.floor(day / 10)) + randInt(0, 1) };
-    else if (kind === "stamina") reward = { type: "gems", amt: 1 }; // 4.1: no stamina rewards
-    else if (kind === "bubble") reward = { type: "gems", amt: 1 }; // 4.1: bubble pays 1 gem
+    else if (kind === "gem1") reward = { type: "gems", amt: 1 };
     else reward = randomItemReward(day, false);
     return { kind: "day", day: day, rewards: [reward] };
   }
@@ -6604,7 +6762,7 @@
       '<h2>' + (milestone ? "🎉 第 " + entry.day + " 天大礼包！" : "🌅 第 " + entry.day + " 天") + '</h2>' +
       '<div class="sub">' + (milestone
         ? "坚持到第 " + entry.day + " 天啦，里程碑大礼包送上，越往后越丰厚！"
-        : "新的一天开张啦！晨间体力 +20 已到账，再送一份随机奖励") +
+        : "新的一天开张啦！晨间钻石 +1 已到账，再送一份随机奖励") +
         '<br>🍽️ ' + difficultyText(entry.day) + '</div>' +
       '<div class="reward-list">' + rows + '</div>' +
       '<div class="close-row"><button class="big-btn green" id="rewardClaim">' +
@@ -6737,8 +6895,9 @@
      667799   : unlimited stamina + gems (finite values saved first)
      997766   : cancel unlimited, restore the saved finite values
                 (no record -> stamina 100, gems 10); 667799 can re-enable
-     我爱孟恒 : +100 stamina +100 gems, once per account, works while
-                unlimited too (credited to the saved finite values)
+     我爱孟恒 : +101 gems (4.2: the old +100 stamina part pays 1 gem;
+                no stamina rewards except mail), once per account, works
+                while unlimited too (credited to the saved finite values)
      (the red panda partner unlocks only via the 1% gacha) */
   function applyRedeemCode(code) {
     code = (code || "").trim();
@@ -6761,14 +6920,12 @@
     if (code === "我爱孟恒") {
       if (state.redeemedLove) return { ok: false, msg: "这个兑换码已经领取过啦，每个账号只能领一次" };
       state.redeemedLove = true;
-      state.stamina += 100;
-      state.gems += 100;
+      state.gems += 101; // 4.2: 100 gems + 1 gem for the old stamina part
       if (state.unlimited) {
         if (!state.preUnlimited) state.preUnlimited = { stamina: 100, gems: 10 };
-        state.preUnlimited.stamina += 100;
-        state.preUnlimited.gems += 100;
+        state.preUnlimited.gems += 101;
       }
-      return { ok: true, msg: "🎉 兑换成功！⚡ 体力 +100　💎 钻石 +100" };
+      return { ok: true, msg: "🎉 兑换成功！💎 钻石 +101" };
     }
     return { ok: false, msg: "兑换码不对，再检查一下吧" };
   }
@@ -7011,7 +7168,7 @@
         '</div>' +
       '<div class="set-section"><button type="button" class="restart-btn" id="settingsRestart">↺ 重新开始</button></div>' +
       '<div class="close-row"><button class="big-btn ghost" id="settingsClose">关 闭</button></div>' +
-      '<div class="settings-version">版本 4.1</div>'
+      '<div class="settings-version">版本 4.2</div>'
     );
     $("settingsClose").addEventListener("click", closeModal);
     $("settingsRestart").addEventListener("click", function () { sfx("click"); openRestart(); });
@@ -7812,6 +7969,697 @@
     }, 3600);
   }
 
+  /* ===== 4.2 闯关： bottom scene-band entry -> level map page.
+     Limited steps: tapping a generator costs 1 step (no stamina),
+     merging is free, tapping a glowing item delivers it. Stars by
+     steps left; star rewards pay gems (replay pays only the upgrade
+     difference). Progress lives in state.levels (cloud-synced). ===== */
+  var LEVEL_COUNT = 30, LEVEL_CELLS = 30; // 5 cols x 6 rows
+  var LEVEL_GEN = { veg: "prep", fruit: "fridge", bake: "oven", meat: "stove", sea: "sea" };
+  var LEVEL_CHAPTERS = [[1, "第一章 · 小试身手"], [11, "第二章 · 热火朝天"], [21, "第三章 · 龙宫盛宴"]];
+  function levelChains(n) {
+    if (n >= 15) return ["veg", "fruit", "bake", "meat", "sea"];
+    if (n >= 10) return ["veg", "fruit", "bake", "meat"];
+    if (n >= 6) return ["veg", "fruit", "bake"];
+    if (n >= 3) return ["veg", "fruit"];
+    return ["veg"];
+  }
+  function levelRng(seed) {
+    var a = seed >>> 0;
+    return function () {
+      a |= 0; a = a + 0x6D2B79F5 | 0;
+      var t = Math.imul(a ^ a >>> 15, 1 | a);
+      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+      return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    };
+  }
+  function levelConfig(n) {
+    var rng = levelRng(n * 2654435761);
+    var chains = levelChains(n);
+    var spawnBase = 1 + Math.floor((n - 1) / 8);
+    var count = n <= 5 ? 1 : n <= 15 ? 2 : 3;
+    var targets = [], need = 0;
+    for (var i = 0; i < count; i++) {
+      var lv = Math.min(12, spawnBase + 3 + (rng() < 0.35 ? 1 : 0) + (n % 10 === 0 ? 1 : 0));
+      targets.push({ chain: chains[Math.floor(rng() * chains.length)], lv: lv });
+      need += Math.pow(2, lv - spawnBase);
+    }
+    return { n: n, chains: chains, spawnBase: spawnBase, targets: targets,
+      steps: Math.ceil(need / 1.3) + 3 + count * 2 };
+  }
+  function levelGemReward(n, stars) {
+    return stars <= 0 ? 0 : stars * 2 + Math.floor((n - 1) / 10) * 2;
+  }
+  function levelStarsTotal() {
+    ensureFeatures(state);
+    var t = 0;
+    Object.keys(state.levels.stars).forEach(function (k) { t += state.levels.stars[k]; });
+    return t;
+  }
+  function renderNav() {
+    if (!state) return;
+    ensureFeatures(state);
+    var sub = $("levelEntrySub");
+    if (sub) sub.textContent = state.levels.unlocked > LEVEL_COUNT
+      ? "全部通关 ⭐" + levelStarsTotal()
+      : "第 " + state.levels.unlocked + " 关 ⭐" + levelStarsTotal();
+    var farmSub = $("navFarmSub");
+    if (farmSub) farmSub.textContent = state.day >= 15 ? "" : "🔒第15天";
+    var fishSub = $("navFishSub");
+    if (fishSub) fishSub.textContent = state.day >= 20 ? "" : "🔒第20天";
+    var active = $("levelPage").classList.contains("show") ? "level"
+      : $("farmPage").classList.contains("show") ? "farm"
+      : $("fishPage").classList.contains("show") ? "fish" : "home";
+    document.querySelectorAll("#mainNav [data-nav]").forEach(function (btn) {
+      btn.classList.toggle("active", btn.dataset.nav === active);
+    });
+  }
+  function showSubPage(id) {
+    ["levelPage", "farmPage", "fishPage"].forEach(function (pid) {
+      var el = $(pid);
+      el.classList.toggle("show", pid === id);
+      el.setAttribute("aria-hidden", pid === id ? "false" : "true");
+    });
+    renderNav();
+  }
+  function closeSubPages() {
+    stopFarmTick(); stopFishTimers();
+    showSubPage(null);
+    lvPlay = null;
+    renderAll();
+  }
+  var lvPlay = null;
+  function lvStarsHTML(stars) {
+    var h = "";
+    for (var i = 1; i <= 3; i++) h += i <= stars ? "★" : '<span class="off">★</span>';
+    return h;
+  }
+  function openLevelMap() {
+    ensureFeatures(state);
+    stopFarmTick(); stopFishTimers();
+    lvPlay = null;
+    var page = $("levelPage");
+    showSubPage("levelPage");
+    var offsets = [-72, -26, 26, 72, 26, -26];
+    var html = '<div class="lv-head"><button class="lv-back" id="lvBack">← 食堂</button>' +
+      '<div class="lv-title">🗺️ 闯关地图</div>' +
+      '<div class="lv-gems">💎 ' + (state.unlimited ? "∞" : state.gems) + '</div></div>' +
+      '<div class="lv-sub">共 30 关 · 限步合成交单，剩步越多星级越高<br>⭐ 总星数 ' +
+      levelStarsTotal() + ' / 90 · 星级奖励钻石，提升星级补发差额</div><div class="lv-path">';
+    for (var n = 1; n <= LEVEL_COUNT; n++) {
+      LEVEL_CHAPTERS.forEach(function (ch) {
+        if (ch[0] === n) html += '<div class="lv-chapter"><span>' + ch[1] + '</span></div>';
+      });
+      var stars = state.levels.stars[n] || 0;
+      var locked = n > state.levels.unlocked;
+      var cfg = levelConfig(n);
+      var preview = cfg.targets.map(function (t) {
+        return chainItem(t.chain, t.lv)[0] + t.lv + "级";
+      }).join(" ");
+      html += '<button type="button" class="lv-node' + (locked ? " locked" : stars ? " done" : "") +
+        (n === state.levels.unlocked ? " current" : "") + '" data-level="' + n + '"' +
+        (locked ? " disabled" : "") + ' style="transform:translateX(' + offsets[(n - 1) % 6] + 'px)"' +
+        ' aria-label="第 ' + n + ' 关' + (locked ? "，未解锁" : "，目标 " + preview + "，" + cfg.steps + " 步") + '">' +
+        '<span class="lv-num">' + (locked ? "🔒" : n) + '</span>' +
+        '<span class="lv-stars">' + lvStarsHTML(stars) + '</span></button>';
+    }
+    html += '</div>';
+    $("levelInner").innerHTML = html;
+    page.scrollTop = 0;
+    $("lvBack").addEventListener("click", closeLevelPage);
+    $("levelInner").querySelectorAll("[data-level]").forEach(function (btn) {
+      btn.addEventListener("click", function () { sfx("click"); startLevel(+btn.dataset.level); });
+    });
+    var cur = $("levelInner").querySelector(".lv-node.current");
+    if (cur && state.levels.unlocked > 4) cur.scrollIntoView({ block: "center" });
+  }
+  function closeLevelPage() { closeSubPages(); }
+  function startLevel(n) {
+    ensureFeatures(state);
+    if (n > state.levels.unlocked || n > LEVEL_COUNT) return;
+    var cfg = levelConfig(n);
+    var board = new Array(LEVEL_CELLS).fill(null);
+    // a few starter items so the first merges come quickly
+    for (var i = 0; i < 4; i++) {
+      var chain = cfg.chains[i % cfg.chains.length];
+      board[i * 7 % LEVEL_CELLS] = item(chain, cfg.spawnBase);
+    }
+    lvPlay = { n: n, cfg: cfg, board: board, stepsLeft: cfg.steps,
+      targets: cfg.targets.map(function (t) { return { chain: t.chain, lv: t.lv, done: false }; }),
+      selected: -1, over: null, result: null };
+    renderLevelPlay();
+    $("levelPage").scrollTop = 0;
+  }
+  function lvTargetReady(t) {
+    return lvPlay.board.some(function (c) { return c && c.chain === t.chain && c.lv === t.lv; });
+  }
+  function renderLevelPlay() {
+    if (!lvPlay) return;
+    var cfg = lvPlay.cfg;
+    var pct = Math.max(0, Math.round(lvPlay.stepsLeft / cfg.steps * 100));
+    var html = '<div class="lv-head"><button class="lv-back" id="lvToMap">← 地图</button>' +
+      '<div class="lv-title">第 ' + lvPlay.n + ' 关</div>' +
+      '<div class="lv-gems">💎 ' + (state.unlimited ? "∞" : state.gems) + '</div></div>' +
+      '<div class="lv-steps"><span class="lv-steps-num' + (lvPlay.stepsLeft <= 5 ? " low" : "") +
+      '">👣 剩余 ' + lvPlay.stepsLeft + ' / ' + cfg.steps + ' 步</span>' +
+      '<div class="lv-steps-track"><div class="lv-steps-fill" style="width:' + pct + '%"></div></div></div>' +
+      '<div class="lv-targets">' + lvPlay.targets.map(function (t) {
+        var info = chainItem(t.chain, t.lv);
+        return '<div class="lv-target' + (t.done ? " done" : lvTargetReady(t) ? " ready" : "") + '">' +
+          '<span class="t-check">✓</span><div class="t-emoji">' + info[0] + '</div>' +
+          '<div class="t-name">' + info[1] + '</div><span class="t-lv">' + t.lv + ' 级</span></div>';
+      }).join("") + '</div>' +
+      '<div class="lv-gens" style="grid-template-columns:repeat(' + cfg.chains.length + ',minmax(0,1fr))">' +
+      cfg.chains.map(function (chain) {
+        var g = GENS[LEVEL_GEN[chain]];
+        return '<button type="button" class="lv-gen ' + g.cls + '" data-lvgen="' + chain +
+          '" aria-label="' + g.name + '，花 1 步产' + CHAINS[chain].name + '食材 ' +
+          cfg.spawnBase + ' 到 ' + (cfg.spawnBase + 1) + ' 级">' +
+          '<span class="g-emoji">' + g.emoji + '</span><span class="g-name">' + g.name + ' · 1步</span></button>';
+      }).join("") + '</div><div class="lv-board">';
+    lvPlay.board.forEach(function (c, idx) {
+      var ready = c && lvPlay.targets.some(function (t) {
+        return !t.done && t.chain === c.chain && t.lv === c.lv;
+      });
+      html += '<div class="lv-cell' + (idx === lvPlay.selected ? " selected" : ready ? " ready" : "") +
+        '" data-lvcell="' + idx + '" role="button" aria-label="' +
+        (c ? chainItem(c.chain, c.lv)[1] + " " + c.lv + "级" + (ready ? "，点它交单" : "") : "空格") + '">' +
+        (ready ? '<span class="lv-deliver">交单</span>' : "") +
+        (c ? '<div class="item ' + CHAINS[c.chain].cls + ' t' + tierOf(c.lv) + '">' +
+          chainItem(c.chain, c.lv)[0] + '<span class="lv">' + c.lv + '</span></div>' : "") +
+        '</div>';
+    });
+    html += '</div>' +
+      '<div class="lv-hint">点生成器产食材花 1 步（不花体力）· 先后点两个相同食材合成<br>合出目标食材后，点发光的它交单 · 剩步越多星级越高</div>' +
+      '<div class="lv-actions"><button class="big-btn ghost" id="lvTrash">🗑️ 丢弃选中</button>' +
+      '<button class="big-btn ghost" id="lvRestart">↻ 重玩本关</button></div>';
+    if (lvPlay.over === "win" && lvPlay.result) {
+      var r = lvPlay.result;
+      html += '<div class="lv-result"><div class="r-stars">' + lvStarsHTML(r.stars) + '</div>' +
+        '<div class="r-title">🎉 过关啦！</div><div class="r-desc">剩余 ' + lvPlay.stepsLeft + ' 步 · ' +
+        (r.delta > 0 ? "星级奖励 💎 +" + r.delta + " 已到账" : "星级没提升，这次不发钻石") + '</div>' +
+        '<div class="lv-actions"><button class="big-btn ghost" data-lvact="map">返回地图</button>' +
+        (lvPlay.n < LEVEL_COUNT
+          ? '<button class="big-btn green" data-lvact="next">下一关 →</button>'
+          : '<button class="big-btn green" data-lvact="map">🏆 全部通关</button>') +
+        '</div></div>';
+    } else if (lvPlay.over === "fail") {
+      html += '<div class="lv-result fail"><div class="r-title">😢 步数不够啦</div>' +
+        '<div class="r-desc">还差目标没交齐，再试一次吧<br>小窍门：只产目标需要的链，少产无关食材</div>' +
+        '<div class="lv-actions"><button class="big-btn ghost" data-lvact="map">返回地图</button>' +
+        '<button class="big-btn green" data-lvact="retry">↻ 再试一次</button></div></div>';
+    }
+    $("levelInner").innerHTML = html;
+    $("lvToMap").addEventListener("click", function () { sfx("click"); openLevelMap(); });
+    $("lvTrash").addEventListener("click", levelTrash);
+    $("lvRestart").addEventListener("click", function () { sfx("click"); startLevel(lvPlay.n); });
+    $("levelInner").querySelectorAll("[data-lvgen]").forEach(function (btn) {
+      btn.addEventListener("click", function () { levelSpawn(btn.dataset.lvgen); });
+    });
+    $("levelInner").querySelectorAll("[data-lvcell]").forEach(function (cell) {
+      cell.addEventListener("click", function () { levelTapCell(+cell.dataset.lvcell); });
+    });
+    $("levelInner").querySelectorAll("[data-lvact]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        sfx("click");
+        if (btn.dataset.lvact === "next") startLevel(lvPlay.n + 1);
+        else if (btn.dataset.lvact === "retry") startLevel(lvPlay.n);
+        else openLevelMap();
+      });
+    });
+  }
+  function levelSpawn(chain) {
+    if (!lvPlay || lvPlay.over) return;
+    if (lvPlay.stepsLeft <= 0) { toast("👣 步数用完啦"); sfx("error"); return; }
+    var empties = [];
+    lvPlay.board.forEach(function (c, i) { if (!c) empties.push(i); });
+    if (!empties.length) { toast("棋盘满啦，先合成或丢弃腾格子"); sfx("error"); vibrate(50); return; }
+    lvPlay.stepsLeft--;
+    empties.sort(function (a, b) {
+      return (Math.floor(a / 5) + Math.random() * 2.2) - (Math.floor(b / 5) + Math.random() * 2.2);
+    });
+    var lv = lvPlay.cfg.spawnBase + (Math.random() < 0.3 ? 1 : 0);
+    lvPlay.board[empties[0]] = item(chain, lv);
+    lvPlay.selected = -1;
+    sfx("produce");
+    renderLevelPlay();
+    levelCheckEnd();
+  }
+  function levelTapCell(idx) {
+    if (!lvPlay || lvPlay.over) return;
+    var c = lvPlay.board[idx];
+    // glowing exact-match item: tap to deliver
+    if (c) {
+      var ti = -1;
+      lvPlay.targets.forEach(function (t, i) {
+        if (ti < 0 && !t.done && t.chain === c.chain && t.lv === c.lv) ti = i;
+      });
+      if (ti >= 0) {
+        lvPlay.targets[ti].done = true;
+        lvPlay.board[idx] = null;
+        lvPlay.selected = -1;
+        sfx("gem"); vibrate([30, 40, 30]);
+        toast("✅ 交单成功：" + chainItem(c.chain, c.lv)[1] + "！");
+        renderLevelPlay();
+        levelCheckEnd();
+        return;
+      }
+    }
+    if (lvPlay.selected < 0) {
+      if (c) { lvPlay.selected = idx; sfx("click"); renderLevelPlay(); }
+      return;
+    }
+    if (lvPlay.selected === idx) { lvPlay.selected = -1; renderLevelPlay(); return; }
+    var a = lvPlay.board[lvPlay.selected];
+    if (!a) { lvPlay.selected = c ? idx : -1; renderLevelPlay(); return; }
+    if (!c) {
+      lvPlay.board[idx] = a; lvPlay.board[lvPlay.selected] = null;
+      lvPlay.selected = idx; sfx("click"); renderLevelPlay(); return;
+    }
+    if (a.chain === c.chain && a.lv === c.lv) {
+      lvPlay.board[lvPlay.selected] = null;
+      lvPlay.board[idx] = item(c.chain, Math.min(MAX_LV, c.lv + 1));
+      lvPlay.selected = idx;
+      sfx("merge"); vibrate(35);
+      renderLevelPlay();
+      levelCheckEnd();
+      return;
+    }
+    lvPlay.selected = idx; sfx("click"); renderLevelPlay();
+  }
+  function levelTrash() {
+    if (!lvPlay || lvPlay.over) return;
+    if (lvPlay.selected < 0 || !lvPlay.board[lvPlay.selected]) {
+      toast("先点选一个不要的食材，再丢弃"); sfx("error"); return;
+    }
+    lvPlay.board[lvPlay.selected] = null;
+    lvPlay.selected = -1;
+    sfx("click");
+    renderLevelPlay();
+    levelCheckEnd();
+  }
+  function lvCanStillWin() {
+    var board = lvPlay.board;
+    var hasEmpty = board.some(function (c) { return !c; });
+    var seen = {}, mergeable = false, matching = false;
+    board.forEach(function (c) {
+      if (!c) return;
+      var k = c.chain + ":" + c.lv;
+      if (seen[k]) mergeable = true;
+      seen[k] = true;
+      if (lvPlay.targets.some(function (t) { return !t.done && t.chain === c.chain && t.lv === c.lv; })) matching = true;
+    });
+    if (lvPlay.stepsLeft > 0) return hasEmpty || mergeable || matching;
+    // no steps left: remaining targets must be formable from board items
+    var counts = {};
+    board.forEach(function (c) {
+      if (!c) return;
+      counts[c.chain] = counts[c.chain] || {};
+      counts[c.chain][c.lv] = (counts[c.chain][c.lv] || 0) + 1;
+    });
+    function consume(chain, lv) {
+      var m = counts[chain] || {};
+      if (m[lv] > 0) { m[lv]--; return true; }
+      if (lv <= 1) return false;
+      var snapshot = JSON.stringify(m);
+      if (consume(chain, lv - 1) && consume(chain, lv - 1)) return true;
+      counts[chain] = JSON.parse(snapshot);
+      return false;
+    }
+    return lvPlay.targets.filter(function (t) { return !t.done; })
+      .sort(function (x, y) { return x.lv - y.lv; })
+      .every(function (t) { return consume(t.chain, t.lv); });
+  }
+  function levelCheckEnd() {
+    if (!lvPlay || lvPlay.over) return;
+    if (lvPlay.targets.every(function (t) { return t.done; })) {
+      var ratio = lvPlay.stepsLeft / lvPlay.cfg.steps;
+      var stars = ratio >= 0.25 ? 3 : ratio >= 0.1 ? 2 : 1;
+      ensureFeatures(state);
+      var old = state.levels.stars[lvPlay.n] || 0;
+      var delta = Math.max(0, levelGemReward(lvPlay.n, stars) - levelGemReward(lvPlay.n, old));
+      if (stars > old) state.levels.stars[lvPlay.n] = stars;
+      state.levels.unlocked = Math.max(state.levels.unlocked, Math.min(LEVEL_COUNT + 1, lvPlay.n + 1));
+      if (delta > 0) {
+        state.gems += delta;
+        if (state.stats) state.stats.gemsEarned += delta;
+      }
+      lvPlay.over = "win";
+      lvPlay.result = { stars: stars, delta: delta };
+      save(); renderAll(); renderLevelPlay();
+      sfx("day"); vibrate([40, 60, 40, 60, 80]);
+      particles(innerWidth / 2, innerHeight * 0.35);
+      return;
+    }
+    if (!lvCanStillWin()) {
+      lvPlay.over = "fail";
+      renderLevelPlay();
+      sfx("error"); vibrate(60);
+    }
+  }
+
+  /* ===== 4.2 农场 (day 15) + 钓鱼 (day 20): harvest/catch goes
+     straight into the main board; skins/themes apply via .sub-page ===== */
+  // seeds bought with gems (10起缓涨）, every crop matures in 30 minutes
+  var FARM_CROPS = [
+    { lv: 3, sec: 1800, cost: 10 }, { lv: 4, sec: 1800, cost: 14 },
+    { lv: 5, sec: 1800, cost: 18 }, { lv: 6, sec: 1800, cost: 22 },
+    { lv: 7, sec: 1800, cost: 26 }
+  ];
+  var farmSelLv = 3, farmTick = null;
+  function farmCrop(lv) {
+    return FARM_CROPS.filter(function (c) { return c.lv === lv; })[0] || FARM_CROPS[0];
+  }
+  function fmtRemain(sec) {
+    sec = Math.max(0, Math.ceil(sec));
+    return Math.floor(sec / 60) + ":" + ("0" + sec % 60).slice(-2);
+  }
+  function openFarm() {
+    ensureFeatures(state);
+    stopFishTimers(); lvPlay = null;
+    showSubPage("farmPage");
+    renderFarm();
+    $("farmPage").scrollTop = 0;
+    stopFarmTick();
+    if (state.day >= 15) farmTick = setInterval(renderFarm, 1000);
+  }
+  function stopFarmTick() { if (farmTick) { clearInterval(farmTick); farmTick = null; } }
+  function renderFarm() {
+    if (!$("farmPage").classList.contains("show")) return;
+    ensureFeatures(state);
+    var head = '<div class="lv-head"><button class="lv-back" id="farmBack">← 食堂</button>' +
+      '<div class="lv-title">🌾 农场</div>' +
+      '<div class="lv-gems">💎 ' + (state.unlimited ? "∞" : state.gems) + '</div></div>';
+    if (state.day < 15) {
+      $("farmInner").innerHTML = head +
+        '<div class="sub-lock"><div class="lock-emoji">🌾🔒</div>' +
+        '<div class="lock-title">农场第 15 天解锁</div>' +
+        '<div class="lock-desc">现在是第 ' + state.day + ' 天，还差 ' + (15 - state.day) + ' 天<br>' +
+        '解锁后种胡萝卜、番茄、玉米、黄瓜、茄子<br>长大收获直接进棋盘！</div></div>';
+      $("farmBack").addEventListener("click", function () { sfx("click"); closeSubPages(); });
+      return;
+    }
+    var now = Date.now();
+    farmChickenTick(now);
+    var ch = state.farm.chicken;
+    var eggRemain = ch.owned ? (ch.nextEggAt - now) / 1000 : 0;
+    var coop = '<div class="farm-coop"><span class="coop-emoji">' + (ch.owned ? "🐔" : "🐣") + '</span>' +
+      '<div class="coop-info"><div class="coop-name">农场鸡' + (ch.owned ? "" : " · 还没买") + '</div>' +
+      '<div class="coop-desc">' + (!ch.owned
+        ? "50钻买一只，每30分钟下1个鸡蛋🥚直接进棋盘<br>喂棋盘上的蔬菜能加速下蛋"
+        : eggRemain <= 0
+          ? "🥚 鸡蛋下好啦，棋盘满了放不下<br>腾个空格，鸡蛋会自动进棋盘"
+          : "🥚 下一个鸡蛋还剩 " + fmtRemain(eggRemain) + "<br>喂蔬菜加速：每级蔬菜快3分钟") +
+      '</div></div><div class="coop-btns">' +
+      (!ch.owned
+        ? '<button type="button" class="coop-btn" id="buyChicken">💎50 买鸡</button>'
+        : '<button type="button" class="coop-btn feed" id="feedChicken">🥬 喂菜加速</button>') +
+      '</div></div>';
+    var html = head + coop +
+      '<div class="lv-sub">选种子 → 点空地种下（钻石买种子，10钻起）→ 30分钟成熟点它收获进棋盘<br>离线也会继续长，等级越高的种子越贵</div>' +
+      '<div class="farm-crops">' + FARM_CROPS.map(function (c) {
+        var info = chainItem("veg", c.lv);
+        return '<button type="button" class="farm-crop' + (c.lv === farmSelLv ? " sel" : "") +
+          '" data-crop="' + c.lv + '" aria-label="选' + info[1] + '种子，' + c.lv + '级，' + c.cost + '钻石，30分钟成熟">' +
+          '<span class="c-emoji">' + info[0] + '</span><span class="c-name">' + info[1] + ' ' + c.lv + '级</span>' +
+          '<span class="c-meta">💎' + c.cost + ' · 30分钟</span></button>';
+      }).join("") + '</div><div class="farm-plots">';
+    state.farm.plots.forEach(function (pl, idx) {
+      if (!pl) {
+        var sel = chainItem("veg", farmSelLv);
+        html += '<button type="button" class="farm-plot" data-plot="' + idx +
+          '" aria-label="空地，点这里种' + sel[1] + '">' +
+          '<span class="p-emoji">🕳️</span><span class="p-name">空地</span>' +
+          '<span class="p-meta">点我种' + sel[1] + '</span></button>';
+        return;
+      }
+      var info = chainItem("veg", pl.lv);
+      var remain = pl.sec - (now - pl.at) / 1000;
+      if (remain <= 0) {
+        html += '<button type="button" class="farm-plot mature" data-plot="' + idx +
+          '" aria-label="' + info[1] + '成熟了，点这里收获进棋盘">' +
+          '<span class="p-emoji">' + info[0] + '</span><span class="p-name">' + info[1] + ' ' + pl.lv + '级</span>' +
+          '<span class="p-meta">✨ 成熟啦，点我收获</span></button>';
+      } else {
+        var pct = Math.min(100, Math.round((1 - remain / pl.sec) * 100));
+        html += '<button type="button" class="farm-plot" data-plot="' + idx +
+          '" aria-label="' + info[1] + '生长中，还剩' + fmtRemain(remain) + '">' +
+          '<span class="p-emoji">' + (pct < 50 ? "🌱" : "🌿") + '</span>' +
+          '<span class="p-name">' + info[1] + ' ' + pl.lv + '级</span>' +
+          '<span class="p-meta">还剩 ' + fmtRemain(remain) + '</span>' +
+          '<span class="p-track"><span class="p-fill" style="display:block;width:' + pct + '%"></span></span></button>';
+      }
+    });
+    html += '</div><div class="lv-hint">收获的蔬菜直接落进食堂棋盘空格，棋盘满了就先腾格子再收</div>';
+    $("farmInner").innerHTML = html;
+    $("farmBack").addEventListener("click", function () { sfx("click"); closeSubPages(); });
+    $("farmInner").querySelectorAll("[data-crop]").forEach(function (btn) {
+      btn.addEventListener("click", function () { farmSelLv = +btn.dataset.crop; sfx("click"); renderFarm(); });
+    });
+    $("farmInner").querySelectorAll("[data-plot]").forEach(function (btn) {
+      btn.addEventListener("click", function () { farmTapPlot(+btn.dataset.plot); });
+    });
+    var buyBtn = $("buyChicken");
+    if (buyBtn) buyBtn.addEventListener("click", buyChicken);
+    var feedBtn = $("feedChicken");
+    if (feedBtn) feedBtn.addEventListener("click", feedChicken);
+  }
+  function farmTapPlot(idx) {
+    ensureFeatures(state);
+    var pl = state.farm.plots[idx];
+    if (!pl) {
+      var crop = farmCrop(farmSelLv);
+      if (!state.unlimited && state.gems < crop.cost) {
+        toast("💎 钻石不够啦，" + chainItem("veg", crop.lv)[1] + "种子要 " + crop.cost + " 钻");
+        sfx("error"); return;
+      }
+      if (!state.unlimited) state.gems -= crop.cost;
+      state.farm.plots[idx] = { lv: crop.lv, at: Date.now(), sec: crop.sec };
+      save(); renderAll(); renderFarm();
+      sfx("produce"); vibrate(25);
+      toast("🌱 种下" + chainItem("veg", crop.lv)[1] + "啦，30分钟后收获");
+      return;
+    }
+    var remain = pl.sec - (Date.now() - pl.at) / 1000;
+    if (remain > 0) {
+      toast("🌿 " + chainItem("veg", pl.lv)[1] + "还在长，还剩 " + fmtRemain(remain));
+      sfx("click"); return;
+    }
+    var empties = emptyCells();
+    if (!empties.length) {
+      toast("棋盘满啦！先回食堂合成或出售腾格子，再来收获");
+      sfx("error"); vibrate(50); return;
+    }
+    var spot = empties[Math.floor(Math.random() * empties.length)];
+    state.board[spot] = item("veg", pl.lv);
+    noteDiscovered("veg", pl.lv);
+    state.farm.plots[idx] = null;
+    save(); renderAll(spot); renderFarm();
+    sfx("gem"); vibrate([30, 40, 30]);
+    toast("🎉 收获" + chainItem("veg", pl.lv)[0] + chainItem("veg", pl.lv)[1] + "（" + pl.lv + "级），已进棋盘！");
+  }
+  function farmChickenTick(now) {
+    var ch = state.farm && state.farm.chicken;
+    if (!ch || !ch.owned || !ch.nextEggAt || now < ch.nextEggAt) return;
+    var empties = emptyCells();
+    if (!empties.length) return; // egg waits until a cell frees up
+    var spot = empties[Math.floor(Math.random() * empties.length)];
+    state.board[spot] = item("meat", 1); // 鸡蛋
+    noteDiscovered("meat", 1);
+    ch.nextEggAt = now + 30 * 60 * 1000;
+    save(); renderAll(spot);
+    toast("🐔 农场鸡下蛋啦！🥚 鸡蛋已进棋盘");
+    sfx("gem");
+  }
+  function buyChicken() {
+    ensureFeatures(state);
+    if (state.farm.chicken.owned) return;
+    if (!state.unlimited && state.gems < 50) {
+      toast("💎 钻石不够啦，农场鸡要 50 钻");
+      sfx("error"); return;
+    }
+    if (!state.unlimited) state.gems -= 50;
+    state.farm.chicken.owned = true;
+    state.farm.chicken.nextEggAt = Date.now() + 30 * 60 * 1000;
+    save(); renderAll(); renderFarm();
+    sfx("day"); vibrate([40, 50, 40]);
+    toast("🐔 农场鸡买好啦！30分钟后下第一个鸡蛋");
+  }
+  function feedChicken() {
+    ensureFeatures(state);
+    var ch = state.farm.chicken;
+    if (!ch.owned) return;
+    // feed the lowest-level veg item sitting on the main board
+    var best = -1;
+    state.board.forEach(function (c, idx) {
+      if (c && c.t === "item" && c.chain === "veg" &&
+          (best < 0 || c.lv < state.board[best].lv)) best = idx;
+    });
+    if (best < 0) {
+      toast("棋盘上没有蔬菜啦，先种菜或产一点蔬菜再喂鸡");
+      sfx("error"); return;
+    }
+    var fed = state.board[best];
+    state.board[best] = null;
+    var cutMin = fed.lv * 3;
+    ch.nextEggAt = Math.max(Date.now() + 5000, ch.nextEggAt - cutMin * 60 * 1000);
+    save(); renderAll(); renderFarm();
+    sfx("pop"); vibrate(30);
+    toast("🐔 鸡吃了" + chainItem("veg", fed.lv)[1] + "（" + fed.lv + "级），下蛋快了 " + cutMin + " 分钟！");
+  }
+  // fishing: raw sea-chain catch only （小虾..蓝鲸； no 寿司/饭团/鱼板/盛宴）
+  var FISH_LVS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 13, 14];
+  var FISH_WEIGHTS = [30, 25, 18, 12, 7, 4, 2, 1.2, 0.5, 0.2, 0.1];
+  var fishPlay = { phase: "idle", catchLv: 0 };
+  var fishTimers = [];
+  function stopFishTimers() {
+    fishTimers.forEach(clearTimeout); fishTimers = [];
+    if (fishPlay.phase === "waiting" || fishPlay.phase === "bite") fishPlay.phase = "idle";
+  }
+  function rollFishLv() {
+    var total = FISH_WEIGHTS.reduce(function (a, b) { return a + b; }, 0);
+    var r = Math.random() * total;
+    for (var i = 0; i < FISH_LVS.length; i++) {
+      r -= FISH_WEIGHTS[i];
+      if (r <= 0) return FISH_LVS[i];
+    }
+    return 1;
+  }
+  function openFish() {
+    ensureFeatures(state);
+    stopFarmTick(); lvPlay = null;
+    showSubPage("fishPage");
+    renderFish();
+    $("fishPage").scrollTop = 0;
+  }
+  function renderFish() {
+    if (!$("fishPage").classList.contains("show")) return;
+    ensureFeatures(state);
+    var head = '<div class="lv-head"><button class="lv-back" id="fishBack">← 食堂</button>' +
+      '<div class="lv-title">🎣 钓鱼</div>' +
+      '<div class="lv-gems">⚡ ' + (state.unlimited ? "∞" : state.stamina) + '</div></div>';
+    var grid = '<div class="fish-grid">' + FISH_LVS.map(function (lv) {
+      var info = chainItem("sea", lv);
+      var cnt = state.fish.caught[lv] || 0;
+      return '<div class="fish-cell' + (cnt ? "" : " locked") + '">' +
+        '<div class="f-emoji">' + info[0] + '</div>' +
+        '<div class="f-name">' + (cnt ? info[1] : "???") + ' ' + lv + '级</div>' +
+        '<div class="f-count">' + (cnt ? "钓到 " + cnt + " 次" : "还没钓到") + '</div></div>';
+    }).join("") + '</div>';
+    if (state.day < 20) {
+      $("fishInner").innerHTML = head +
+        '<div class="sub-lock"><div class="lock-emoji">🎣🔒</div>' +
+        '<div class="lock-title">钓鱼第 20 天解锁</div>' +
+        '<div class="lock-desc">和海鲜池同一天，现在是第 ' + state.day + ' 天，还差 ' + (20 - state.day) + ' 天<br>' +
+        '解锁后钓小虾、大虾、螃蟹、龙虾、生蚝、章鱼、鱿鱼、鲜鱼、热带鱼、河豚、蓝鲸<br>' +
+        '钓到的生鲜直接进棋盘（做熟的寿司、饭团钓不到哦）</div></div>' + grid;
+      $("fishBack").addEventListener("click", function () { sfx("click"); closeSubPages(); });
+      return;
+    }
+    var cost = genCost();
+    var pondEmoji = "🎣", pondText = "", btnText = "", btnDisabled = false;
+    if (fishPlay.phase === "waiting") {
+      pondEmoji = "🫧"; pondText = "鱼漂在动…等鱼上钩<br>现在收竿会把鱼吓跑！";
+      btnText = "等待中…（别急着收竿）";
+    } else if (fishPlay.phase === "bite") {
+      pondEmoji = "❗🐟"; pondText = "鱼上钩啦！快点收竿！";
+      btnText = "🎣 收竿！";
+    } else if (fishPlay.phase === "caught") {
+      var info = chainItem("sea", fishPlay.catchLv);
+      pondEmoji = info[0];
+      pondText = "钓到" + info[1] + "（" + fishPlay.catchLv + "级）！<br>已经放进食堂棋盘啦";
+      btnText = "🎣 再抛一竿（⚡" + cost + "）";
+    } else if (fishPlay.phase === "escaped") {
+      pondEmoji = "💨🐟"; pondText = "哎呀，鱼跑掉啦…<br>再抛一竿试试";
+      btnText = "🎣 再抛一竿（⚡" + cost + "）";
+    } else {
+      pondText = "抛竿花 ⚡" + cost + " 体力，鱼上钩时点收竿<br>钓到的生鲜直接进棋盘，越稀有等级越高";
+      btnText = "🎣 抛竿（⚡" + cost + "）";
+    }
+    $("fishInner").innerHTML = head +
+      '<div class="lv-sub">已抛竿 ' + state.fish.casts + ' 次 · 只钓生鲜：小虾到蓝鲸<br>寿司、饭团、鱼板、龙宫盛宴是做熟的，钓不到</div>' +
+      '<div class="fish-pond' + (fishPlay.phase === "bite" ? " bite" : "") + '">' +
+      '<span class="pond-emoji">' + pondEmoji + '</span>' +
+      '<div class="pond-text">' + pondText + '</div></div>' +
+      '<div class="lv-actions"><button class="big-btn green" id="fishBtn"' +
+      (btnDisabled ? " disabled" : "") + '>' + btnText + '</button></div>' + grid;
+    $("fishBack").addEventListener("click", function () { sfx("click"); closeSubPages(); });
+    $("fishBtn").addEventListener("click", fishTap);
+  }
+  function fishTap() {
+    ensureFeatures(state);
+    if (state.day < 20) return;
+    if (fishPlay.phase === "waiting") {
+      stopFishTimers();
+      fishPlay.phase = "escaped";
+      sfx("error"); vibrate(50);
+      toast("💨 收竿太早，鱼被吓跑啦");
+      renderFish();
+      return;
+    }
+    if (fishPlay.phase === "bite") {
+      stopFishTimers();
+      var empties = emptyCells();
+      if (!empties.length) {
+        fishPlay.phase = "escaped";
+        toast("棋盘满啦，鱼没地方放，跑掉啦！先腾格子");
+        sfx("error"); renderFish(); return;
+      }
+      var lv = rollFishLv();
+      var spot = empties[Math.floor(Math.random() * empties.length)];
+      state.board[spot] = item("sea", lv);
+      noteDiscovered("sea", lv);
+      state.fish.caught[lv] = (state.fish.caught[lv] || 0) + 1;
+      fishPlay.phase = "caught";
+      fishPlay.catchLv = lv;
+      save(); renderAll(spot); renderFish();
+      sfx("gem"); vibrate([40, 50, 40]);
+      particles(innerWidth / 2, innerHeight * 0.35);
+      toast("🎉 钓到" + chainItem("sea", lv)[0] + chainItem("sea", lv)[1] + "（" + lv + "级），已进棋盘！");
+      return;
+    }
+    // idle / caught / escaped: cast
+    if (!emptyCells().length) {
+      toast("棋盘满啦！先回食堂合成或出售腾格子，再来钓鱼");
+      sfx("error"); vibrate(50); return;
+    }
+    var cost = genCost();
+    if (!state.unlimited && state.stamina < cost) {
+      toast("⚡ 体力不够啦，抛一竿要 " + cost + " 点体力");
+      sfx("error"); return;
+    }
+    if (!state.unlimited) state.stamina -= cost;
+    state.fish.casts++;
+    fishPlay.phase = "waiting";
+    save(); renderAll(); renderFish();
+    sfx("produce");
+    fishTimers.push(setTimeout(function () {
+      if (fishPlay.phase !== "waiting") return;
+      fishPlay.phase = "bite";
+      sfx("pop"); vibrate([60, 40, 60]);
+      renderFish();
+      fishTimers.push(setTimeout(function () {
+        if (fishPlay.phase !== "bite") return;
+        fishPlay.phase = "escaped";
+        sfx("error");
+        toast("💨 收竿太慢，鱼跑掉啦");
+        renderFish();
+      }, 1600));
+    }, 1200 + Math.random() * 1400));
+  }
+  document.querySelectorAll("#mainNav [data-nav]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      sfx("click");
+      var nav = btn.dataset.nav;
+      if (nav === "home") closeSubPages();
+      else if (nav === "farm") openFarm();
+      else if (nav === "fish") openFish();
+      else openLevelMap();
+    });
+  });
+
+
+
   applyTheme(state.theme);
   renderAll();
   buildSplashAndAuth();
@@ -7827,6 +8675,9 @@
       openBigOfferModal: openBigOfferModal, openBigDetailModal: openBigDetailModal,
       openSignin: openSignin, openActivity: openActivity, openAffection: openAffection,
       openShop: openShop, openAtlas: openAtlas, openRecharge: openRecharge, openTasks: openTasks,
+      openLevelMap: openLevelMap, startLevel: startLevel, levelConfig: levelConfig,
+      openFarm: openFarm, openFish: openFish, rollFishLv: rollFishLv,
+      getLvPlay: function () { return lvPlay; },
       cellUnlocked: cellUnlocked, rowUnlockDay: rowUnlockDay, nextRowUnlockDay: nextRowUnlockDay,
       unlockedCellCount: unlockedCellCount, emptyCells: emptyCells,
       rollGachaPrize: rollGachaPrize, achievementClaimable: achievementClaimable,
