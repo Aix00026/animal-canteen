@@ -53,6 +53,11 @@
   html:has(body.skin-pochacco) { background-color: #7ed492; }
   html:has(body.skin-mymelody) { background-color: #ffb3cc; }
   html:has(body.skin-linabell) { background-color: #ffb08a; }
+  html:has(body.skin-mintchoco) { background-color: #8fe3c8; }
+  html:has(body.skin-lavender) { background-color: #c4aef5; }
+  html:has(body.skin-seasalt) { background-color: #7adcd8; }
+  html:has(body.skin-caramel) { background-color: #eec088; }
+  html:has(body.skin-galaxy) { background-color: #8a97e8; }
   body {
     margin: 0;
     font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
@@ -709,7 +714,7 @@
   .big-order.locked .bo-sub{color:#b3541e}
   .big-order.locked .bo-reward{color:#8a7a5c;border-color:#b8b0a0}
   .big-order.locked:active{box-shadow:0 1px 0 rgba(120,110,90,.45)}
-  body.skin-kitty .big-order.locked,body.skin-kuromi .big-order.locked,body.skin-cinnamoroll .big-order.locked,body.skin-pompompurin .big-order.locked,body.skin-pochacco .big-order.locked,body.skin-mymelody .big-order.locked,body.skin-linabell .big-order.locked{color:#4f4636;background:linear-gradient(180deg,#e9e5dc,#c9c2b2);border-color:#8f8672}
+  body.skin-kitty .big-order.locked,body.skin-kuromi .big-order.locked,body.skin-cinnamoroll .big-order.locked,body.skin-pompompurin .big-order.locked,body.skin-pochacco .big-order.locked,body.skin-mymelody .big-order.locked,body.skin-linabell .big-order.locked,body.skin-mintchoco .big-order.locked,body.skin-lavender .big-order.locked,body.skin-seasalt .big-order.locked,body.skin-caramel .big-order.locked,body.skin-galaxy .big-order.locked{color:#4f4636;background:linear-gradient(180deg,#e9e5dc,#c9c2b2);border-color:#8f8672}
   .big-order.drag-want{border-color:#51cf66;box-shadow:0 0 0 3px rgba(81,207,102,.7),0 0 18px 4px rgba(81,207,102,.55)}
   .big-order.drag-over-want{border-color:#2f9e44;transform:scale(1.02);box-shadow:0 0 0 3.5px rgba(47,158,68,.9),0 0 24px 7px rgba(81,207,102,.8)}
   .big-order.drag-dim{opacity:.55}
@@ -780,6 +785,11 @@
   .gacha-chip.pochacco{color:#0f5c2c;background:linear-gradient(180deg,#35b558,#1e8a43);border-color:#fff;box-shadow:0 3px 9px rgba(46,160,90,.55)}
   .gacha-chip.mymelody{color:#ffffff;background:linear-gradient(180deg,#ff8fb5,#e7548c);border-color:#fff;box-shadow:0 3px 9px rgba(231,84,140,.55)}
   .gacha-chip.linabell{color:#ffffff;background:linear-gradient(180deg,#ff9e7d,#e86a92);border-color:#fff;box-shadow:0 3px 9px rgba(232,106,146,.55)}
+  .gacha-chip.mintchoco{color:#ffffff;background:linear-gradient(180deg,#5fd3b3,#2a9d8f);border-color:#fff;box-shadow:0 3px 9px rgba(42,157,143,.55)}
+  .gacha-chip.lavender{color:#ffffff;background:linear-gradient(180deg,#b79ced,#8b5cf6);border-color:#fff;box-shadow:0 3px 9px rgba(139,92,246,.55)}
+  .gacha-chip.seasalt{color:#ffffff;background:linear-gradient(180deg,#38c6c0,#1b8fb5);border-color:#fff;box-shadow:0 3px 9px rgba(27,143,181,.55)}
+  .gacha-chip.caramel{color:#ffffff;background:linear-gradient(180deg,#e0a458,#b06a2c);border-color:#fff;box-shadow:0 3px 9px rgba(176,106,44,.55)}
+  .gacha-chip.galaxy{color:#ffffff;background:linear-gradient(180deg,#5a6ee0,#7c3aed);border-color:#fff;box-shadow:0 3px 9px rgba(90,80,220,.55)}
   /* ---- 4.1 blind boxes: six printed 动物食堂 boxes, tap one to open ---- */
   .blind-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:2px 0 10px}
   .blind-box{position:relative;border:2.5px solid rgba(255,255,255,.95);border-radius:16px;padding:20px 4px 10px;cursor:pointer;font-family:inherit;color:#7a4512;box-shadow:0 6px 14px rgba(160,90,20,.28),inset 0 2px 3px rgba(255,255,255,.9);transition:transform .15s,filter .15s;overflow:hidden}
@@ -935,6 +945,96 @@
   .skin-card.linabell .skin-buy{color:#9c4468;border-color:#ffe6d9;background:linear-gradient(180deg,#fff,#ffe6d9);box-shadow:0 3px 0 rgba(232,106,146,.45)}
   .skin-card.linabell .skin-buy.equipped{color:#e86a92;border-color:#ff9e7d;background:linear-gradient(180deg,#fff,#ffe6d9)}
   .skin-card.linabell .skin-buy.locked{color:#fff;border-color:#fff;background:linear-gradient(180deg,#b39a8d,#8d7264);box-shadow:0 3px 0 rgba(90,80,80,.55)}
+  /* decor shop: 薄荷巧克力 skin card (4.6; skin gacha 1% to unlock) */
+  .skin-card.mintchoco{border-color:#b8ecd9;background:linear-gradient(180deg,#f4fff9,#e2f7ee);box-shadow:0 8px 20px rgba(42,157,143,.35),inset 0 2px 3px #fff}
+  .skin-card.mintchoco .skin-preview{background:radial-gradient(circle at 18% 22%,rgba(255,255,255,.95) 0 5px,transparent 6px),radial-gradient(circle at 82% 16%,rgba(255,255,255,.9) 0 4px,transparent 5px),radial-gradient(circle at 64% 88%,rgba(255,255,255,.85) 0 5px,transparent 6px),linear-gradient(160deg,#e2f7ee,#b8ecd9 58%,#5fd3b3)}
+  .skin-card.mintchoco .sp-day{background:linear-gradient(180deg,#5fd3b3,#2a9d8f);border-color:#fff}
+  .skin-card.mintchoco .sp-res{background:rgba(255,255,255,.95);border-color:#b8ecd9;color:#5a3a22}
+  .skin-card.mintchoco .sp-pill{background:linear-gradient(180deg,#fff,#e2f7ee);border-color:#5fd3b3;color:#5a3a22}
+  .skin-card.mintchoco .sp-order{background:rgba(255,255,255,.95);border-color:#b8ecd9}
+  .skin-card.mintchoco .sp-order small{color:#2a9d8f}
+  .skin-card.mintchoco .sp-board{background:rgba(255,255,255,.55);border-color:#fff}
+  .skin-card.mintchoco .sp-cell{background:linear-gradient(180deg,#fff,#e2f7ee);box-shadow:inset 0 1px 3px rgba(42,157,143,.35)}
+  .skin-card.mintchoco .sp-kitty{width:92px;filter:drop-shadow(0 6px 10px rgba(42,157,143,.45))}
+  .skin-card.mintchoco .skin-lock{border-color:#5fd3b3;box-shadow:0 5px 12px rgba(42,157,143,.45)}
+  .skin-card.mintchoco .sk-name{color:#5a3a22}
+  .skin-card.mintchoco .sk-desc{color:#8a6a4a}
+  .skin-card.mintchoco .skin-badge{background:linear-gradient(180deg,#5fd3b3,#2a9d8f);color:#fff}
+  .skin-card.mintchoco .skin-buy{color:#5a3a22;border-color:#e2f7ee;background:linear-gradient(180deg,#fff,#e2f7ee);box-shadow:0 3px 0 rgba(42,157,143,.45)}
+  .skin-card.mintchoco .skin-buy.equipped{color:#2a9d8f;border-color:#5fd3b3;background:linear-gradient(180deg,#fff,#e2f7ee)}
+  .skin-card.mintchoco .skin-buy.locked{color:#fff;border-color:#fff;background:linear-gradient(180deg,#b39a8d,#8d7264);box-shadow:0 3px 0 rgba(90,80,80,.55)}
+  /* decor shop: 薰衣草梦境 skin card (4.6; skin gacha 1% to unlock) */
+  .skin-card.lavender{border-color:#ddd0ff;background:linear-gradient(180deg,#faf7ff,#efe9ff);box-shadow:0 8px 20px rgba(139,92,246,.35),inset 0 2px 3px #fff}
+  .skin-card.lavender .skin-preview{background:radial-gradient(circle at 18% 22%,rgba(255,255,255,.95) 0 5px,transparent 6px),radial-gradient(circle at 82% 16%,rgba(255,255,255,.9) 0 4px,transparent 5px),radial-gradient(circle at 64% 88%,rgba(255,255,255,.85) 0 5px,transparent 6px),linear-gradient(160deg,#efe9ff,#ddd0ff 58%,#b79ced)}
+  .skin-card.lavender .sp-day{background:linear-gradient(180deg,#b79ced,#8b5cf6);border-color:#fff}
+  .skin-card.lavender .sp-res{background:rgba(255,255,255,.95);border-color:#ddd0ff;color:#5b3a8a}
+  .skin-card.lavender .sp-pill{background:linear-gradient(180deg,#fff,#efe9ff);border-color:#b79ced;color:#5b3a8a}
+  .skin-card.lavender .sp-order{background:rgba(255,255,255,.95);border-color:#ddd0ff}
+  .skin-card.lavender .sp-order small{color:#8b5cf6}
+  .skin-card.lavender .sp-board{background:rgba(255,255,255,.55);border-color:#fff}
+  .skin-card.lavender .sp-cell{background:linear-gradient(180deg,#fff,#efe9ff);box-shadow:inset 0 1px 3px rgba(139,92,246,.35)}
+  .skin-card.lavender .sp-kitty{width:92px;filter:drop-shadow(0 6px 10px rgba(139,92,246,.45))}
+  .skin-card.lavender .skin-lock{border-color:#b79ced;box-shadow:0 5px 12px rgba(139,92,246,.45)}
+  .skin-card.lavender .sk-name{color:#5b3a8a}
+  .skin-card.lavender .sk-desc{color:#8a72b8}
+  .skin-card.lavender .skin-badge{background:linear-gradient(180deg,#b79ced,#8b5cf6);color:#fff}
+  .skin-card.lavender .skin-buy{color:#5b3a8a;border-color:#efe9ff;background:linear-gradient(180deg,#fff,#efe9ff);box-shadow:0 3px 0 rgba(139,92,246,.45)}
+  .skin-card.lavender .skin-buy.equipped{color:#8b5cf6;border-color:#b79ced;background:linear-gradient(180deg,#fff,#efe9ff)}
+  .skin-card.lavender .skin-buy.locked{color:#fff;border-color:#fff;background:linear-gradient(180deg,#b39a8d,#8d7264);box-shadow:0 3px 0 rgba(90,80,80,.55)}
+  /* decor shop: 海盐汽水 skin card (4.6; skin gacha 1% to unlock) */
+  .skin-card.seasalt{border-color:#a8ecec;background:linear-gradient(180deg,#f2ffff,#dcf7f7);box-shadow:0 8px 20px rgba(27,143,181,.35),inset 0 2px 3px #fff}
+  .skin-card.seasalt .skin-preview{background:radial-gradient(circle at 18% 22%,rgba(255,255,255,.95) 0 5px,transparent 6px),radial-gradient(circle at 82% 16%,rgba(255,255,255,.9) 0 4px,transparent 5px),radial-gradient(circle at 64% 88%,rgba(255,255,255,.85) 0 5px,transparent 6px),linear-gradient(160deg,#dcf7f7,#a8ecec 58%,#38c6c0)}
+  .skin-card.seasalt .sp-day{background:linear-gradient(180deg,#38c6c0,#1b8fb5);border-color:#fff}
+  .skin-card.seasalt .sp-res{background:rgba(255,255,255,.95);border-color:#a8ecec;color:#146b7a}
+  .skin-card.seasalt .sp-pill{background:linear-gradient(180deg,#fff,#dcf7f7);border-color:#38c6c0;color:#146b7a}
+  .skin-card.seasalt .sp-order{background:rgba(255,255,255,.95);border-color:#a8ecec}
+  .skin-card.seasalt .sp-order small{color:#1b8fb5}
+  .skin-card.seasalt .sp-board{background:rgba(255,255,255,.55);border-color:#fff}
+  .skin-card.seasalt .sp-cell{background:linear-gradient(180deg,#fff,#dcf7f7);box-shadow:inset 0 1px 3px rgba(27,143,181,.35)}
+  .skin-card.seasalt .sp-kitty{width:92px;filter:drop-shadow(0 6px 10px rgba(27,143,181,.45))}
+  .skin-card.seasalt .skin-lock{border-color:#38c6c0;box-shadow:0 5px 12px rgba(27,143,181,.45)}
+  .skin-card.seasalt .sk-name{color:#146b7a}
+  .skin-card.seasalt .sk-desc{color:#5a9aa8}
+  .skin-card.seasalt .skin-badge{background:linear-gradient(180deg,#38c6c0,#1b8fb5);color:#fff}
+  .skin-card.seasalt .skin-buy{color:#146b7a;border-color:#dcf7f7;background:linear-gradient(180deg,#fff,#dcf7f7);box-shadow:0 3px 0 rgba(27,143,181,.45)}
+  .skin-card.seasalt .skin-buy.equipped{color:#1b8fb5;border-color:#38c6c0;background:linear-gradient(180deg,#fff,#dcf7f7)}
+  .skin-card.seasalt .skin-buy.locked{color:#fff;border-color:#fff;background:linear-gradient(180deg,#b39a8d,#8d7264);box-shadow:0 3px 0 rgba(90,80,80,.55)}
+  /* decor shop: 焦糖拿铁 skin card (4.6; skin gacha 1% to unlock) */
+  .skin-card.caramel{border-color:#f2d3a8;background:linear-gradient(180deg,#fffaf2,#fbeed9);box-shadow:0 8px 20px rgba(176,106,44,.35),inset 0 2px 3px #fff}
+  .skin-card.caramel .skin-preview{background:radial-gradient(circle at 18% 22%,rgba(255,255,255,.95) 0 5px,transparent 6px),radial-gradient(circle at 82% 16%,rgba(255,255,255,.9) 0 4px,transparent 5px),radial-gradient(circle at 64% 88%,rgba(255,255,255,.85) 0 5px,transparent 6px),linear-gradient(160deg,#fbeed9,#f2d3a8 58%,#e0a458)}
+  .skin-card.caramel .sp-day{background:linear-gradient(180deg,#e0a458,#b06a2c);border-color:#fff}
+  .skin-card.caramel .sp-res{background:rgba(255,255,255,.95);border-color:#f2d3a8;color:#7a4a1e}
+  .skin-card.caramel .sp-pill{background:linear-gradient(180deg,#fff,#fbeed9);border-color:#e0a458;color:#7a4a1e}
+  .skin-card.caramel .sp-order{background:rgba(255,255,255,.95);border-color:#f2d3a8}
+  .skin-card.caramel .sp-order small{color:#b06a2c}
+  .skin-card.caramel .sp-board{background:rgba(255,255,255,.55);border-color:#fff}
+  .skin-card.caramel .sp-cell{background:linear-gradient(180deg,#fff,#fbeed9);box-shadow:inset 0 1px 3px rgba(176,106,44,.35)}
+  .skin-card.caramel .sp-kitty{width:92px;filter:drop-shadow(0 6px 10px rgba(176,106,44,.45))}
+  .skin-card.caramel .skin-lock{border-color:#e0a458;box-shadow:0 5px 12px rgba(176,106,44,.45)}
+  .skin-card.caramel .sk-name{color:#7a4a1e}
+  .skin-card.caramel .sk-desc{color:#a87f52}
+  .skin-card.caramel .skin-badge{background:linear-gradient(180deg,#e0a458,#b06a2c);color:#fff}
+  .skin-card.caramel .skin-buy{color:#7a4a1e;border-color:#fbeed9;background:linear-gradient(180deg,#fff,#fbeed9);box-shadow:0 3px 0 rgba(176,106,44,.45)}
+  .skin-card.caramel .skin-buy.equipped{color:#b06a2c;border-color:#e0a458;background:linear-gradient(180deg,#fff,#fbeed9)}
+  .skin-card.caramel .skin-buy.locked{color:#fff;border-color:#fff;background:linear-gradient(180deg,#b39a8d,#8d7264);box-shadow:0 3px 0 rgba(90,80,80,.55)}
+  /* decor shop: 星空银河 skin card (4.6; skin gacha 1% to unlock) */
+  .skin-card.galaxy{border-color:#a8b4f0;background:linear-gradient(180deg,#f4f6ff,#dde2ff);box-shadow:0 8px 20px rgba(90,80,220,.35),inset 0 2px 3px #fff}
+  .skin-card.galaxy .skin-preview{background:radial-gradient(circle at 18% 22%,rgba(255,255,255,.95) 0 5px,transparent 6px),radial-gradient(circle at 82% 16%,rgba(255,255,255,.9) 0 4px,transparent 5px),radial-gradient(circle at 64% 88%,rgba(255,255,255,.85) 0 5px,transparent 6px),linear-gradient(160deg,#dde2ff,#a8b4f0 58%,#5a6ee0)}
+  .skin-card.galaxy .sp-day{background:linear-gradient(180deg,#5a6ee0,#7c3aed);border-color:#fff}
+  .skin-card.galaxy .sp-res{background:rgba(255,255,255,.95);border-color:#a8b4f0;color:#2e3570}
+  .skin-card.galaxy .sp-pill{background:linear-gradient(180deg,#fff,#dde2ff);border-color:#5a6ee0;color:#2e3570}
+  .skin-card.galaxy .sp-order{background:rgba(255,255,255,.95);border-color:#a8b4f0}
+  .skin-card.galaxy .sp-order small{color:#7c3aed}
+  .skin-card.galaxy .sp-board{background:rgba(255,255,255,.55);border-color:#fff}
+  .skin-card.galaxy .sp-cell{background:linear-gradient(180deg,#fff,#dde2ff);box-shadow:inset 0 1px 3px rgba(90,80,220,.35)}
+  .skin-card.galaxy .sp-kitty{width:92px;filter:drop-shadow(0 6px 10px rgba(90,80,220,.45))}
+  .skin-card.galaxy .skin-lock{border-color:#5a6ee0;box-shadow:0 5px 12px rgba(90,80,220,.45)}
+  .skin-card.galaxy .sk-name{color:#2e3570}
+  .skin-card.galaxy .sk-desc{color:#6a72a8}
+  .skin-card.galaxy .skin-badge{background:linear-gradient(180deg,#5a6ee0,#7c3aed);color:#fff}
+  .skin-card.galaxy .skin-buy{color:#2e3570;border-color:#dde2ff;background:linear-gradient(180deg,#fff,#dde2ff);box-shadow:0 3px 0 rgba(90,80,220,.45)}
+  .skin-card.galaxy .skin-buy.equipped{color:#7c3aed;border-color:#5a6ee0;background:linear-gradient(180deg,#fff,#dde2ff)}
+  .skin-card.galaxy .skin-buy.locked{color:#fff;border-color:#fff;background:linear-gradient(180deg,#b39a8d,#8d7264);box-shadow:0 3px 0 rgba(90,80,80,.55)}
   .skin-card + .skin-card{margin-top:12px}
   .ach-title-chip{display:inline-block;font-size:12px;font-weight:900;color:#8a4d08;background:linear-gradient(180deg,#fff3b0,#ffd93d);border:2px solid #ffb703;border-radius:999px;padding:2px 11px}
   .season-box{border:2.5px solid #a9d4f2;background:linear-gradient(160deg,rgba(255,255,255,.85),rgba(214,236,253,.75));border-radius:17px;padding:11px 12px;margin:12px 0 4px}
@@ -1645,6 +1745,221 @@
   body.skin-linabell #auth{background:#ffe9dc}
   body.skin-linabell .auth-card{background:linear-gradient(180deg,#fff7f2,#ffe6d9);border-color:#ffc4a8}
   body.skin-linabell .auth-submit{background:linear-gradient(180deg,#ff9e7d,#e86a92);box-shadow:0 4px 0 rgba(232,106,146,.55)}
+  /* ---- 4.6 薄荷巧克力 skin: full-interface reskin ---- */
+  body.skin-mintchoco{background:#eafaf3;color:#5a3a22}
+  body.skin-mintchoco .day-plaque{background:linear-gradient(180deg,#5fd3b3,#2a9d8f);border-color:#e2f7ee;box-shadow:0 3px 0 rgba(42,157,143,.55),0 6px 12px rgba(42,157,143,.4),inset 0 2px 3px rgba(255,255,255,.75)}
+  body.skin-mintchoco .res-box{background:linear-gradient(180deg,rgba(255,255,255,.97),#e2f7ee);border-color:#5fd3b3;box-shadow:inset 0 2px 3px #fff,0 3px 6px rgba(42,157,143,.32)}
+  body.skin-mintchoco .res-row + .res-row{border-top-color:#b8ecd9}
+  body.skin-mintchoco .res-val{color:#5a3a22}
+  body.skin-mintchoco .res-plus{background:linear-gradient(180deg,#5fd3b3,#2a9d8f);box-shadow:0 2px 0 rgba(42,157,143,.55)}
+  body.skin-mintchoco .activity-pill,body.skin-mintchoco .shop-pill,body.skin-mintchoco .icon-btn{background:linear-gradient(180deg,#fff,#e2f7ee);border-color:#5fd3b3;color:#5a3a22;box-shadow:inset 0 2px 3px #fff,0 3px 6px rgba(42,157,143,.32)}
+  body.skin-mintchoco .order{background:linear-gradient(180deg,#f4fff9,#e2f7ee);border-color:#b8ecd9;box-shadow:inset 0 3px 0 #fff,0 4px 8px rgba(42,157,143,.28)}
+  body.skin-mintchoco .order .cust-name{color:#5a3a22}
+  body.skin-mintchoco .order .want-item{background:rgba(255,255,255,.92);border-color:#e2f7ee}
+  body.skin-mintchoco .order .want .w-name{color:#5a3a22}
+  body.skin-mintchoco .order .reward{color:#2a9d8f}
+  body.skin-mintchoco .big-order{background:linear-gradient(180deg,#f4fff9,#e2f7ee);border-color:#5fd3b3}
+  body.skin-mintchoco .progress-wrap{background:rgba(255,255,255,.9);border-color:#b8ecd9}
+  body.skin-mintchoco .progress-track{background:#e2f7ee}
+  body.skin-mintchoco .progress-fill{background:repeating-linear-gradient(45deg,#5fd3b3 0 10px,#b8ecd9 10px 20px)}
+  body.skin-mintchoco .progress-text{color:#5a3a22}
+  body.skin-mintchoco .tool-btn{background:linear-gradient(180deg,#fff,#e2f7ee);border-color:#b8ecd9;color:#5a3a22;box-shadow:inset 0 2px 3px #fff,0 3px 6px rgba(42,157,143,.32)}
+  body.skin-mintchoco .tool-btn.partner-entry{border-color:#5fd3b3;color:#5a3a22;background:linear-gradient(180deg,#f4fff9,#e2f7ee);box-shadow:0 3px 0 rgba(42,157,143,.5)}
+  body.skin-mintchoco .tool-btn.trash-entry{background:linear-gradient(180deg,#e2f7ee,#b8ecd9);border-color:#2a9d8f;color:#5a3a22}
+  body.skin-mintchoco .gen-btn{background:linear-gradient(180deg,#f4fff9,#e2f7ee);border-color:#fff;box-shadow:0 4px 0 rgba(42,157,143,.5),inset 0 -6px 9px rgba(42,157,143,.16),inset 0 4px 6px rgba(255,255,255,.95)}
+  body.skin-mintchoco .gen-btn .g-name{background:linear-gradient(180deg,#fff,#e2f7ee);border-color:#5fd3b3;color:#5a3a22}
+  body.skin-mintchoco .gen-btn .g-lv{background:linear-gradient(180deg,#5fd3b3,#2a9d8f)}
+  body.skin-mintchoco .gen-btn .g-cost{border-color:#b8ecd9;color:#5a3a22}
+  body.skin-mintchoco .board-frame{background:linear-gradient(180deg,#e2f7ee,#b8ecd9);border-color:#f4fff9;box-shadow:0 -4px 18px rgba(42,157,143,.4),inset 0 6px 0 rgba(255,255,255,.95),inset 0 -6px 12px rgba(42,157,143,.35)}
+  body.skin-mintchoco .cell{background:linear-gradient(180deg,#ffffff,#e2f7ee);box-shadow:inset 0 2px 5px rgba(42,157,143,.3),inset 0 -2px 3px rgba(255,255,255,.95)}
+  body.skin-mintchoco .flower-band .vine{background:linear-gradient(180deg,#5fd3b3,#2a9d8f)}
+  body.skin-mintchoco .fb-flower{filter:drop-shadow(0 2px 2px rgba(42,157,143,.45))}
+  body.skin-mintchoco .modal{background:linear-gradient(180deg,#f4fff9,#e2f7ee);border-color:#b8ecd9;color:#5a3a22}
+  body.skin-mintchoco .modal h2{color:#2a9d8f}
+  body.skin-mintchoco .modal .sub{color:#8a6a4a}
+  body.skin-mintchoco .shop-tab{background:rgba(255,255,255,.8);border-color:#e2f7ee;color:#8a6a4a}
+  body.skin-mintchoco .shop-tab.active{background:linear-gradient(180deg,#5fd3b3,#2a9d8f);border-color:#fff;color:#fff;box-shadow:0 3px 0 rgba(42,157,143,.55)}
+  body.skin-mintchoco .shop-item,body.skin-mintchoco .task-row{background:rgba(255,255,255,.78);border-color:#e2f7ee}
+  body.skin-mintchoco .buy-btn{background:linear-gradient(180deg,#5fd3b3,#2a9d8f);box-shadow:0 3px 0 rgba(42,157,143,.55)}
+  body.skin-mintchoco .big-btn{background:linear-gradient(180deg,#5fd3b3,#2a9d8f);box-shadow:0 4px 0 rgba(42,157,143,.55)}
+  body.skin-mintchoco .big-btn.ghost{background:linear-gradient(180deg,#fff,#e2f7ee);color:#5a3a22;box-shadow:0 4px 0 rgba(42,157,143,.5)}
+  body.skin-mintchoco .toast{background:rgba(42,157,143,.95);border-color:#e2f7ee;color:#fff}
+  body.skin-mintchoco #seasonDecor .mintchoco-decor svg{width:100%;height:auto}
+  body.skin-mintchoco #auth{background:#eafaf3}
+  body.skin-mintchoco .auth-card{background:linear-gradient(180deg,#f4fff9,#e2f7ee);border-color:#b8ecd9}
+  body.skin-mintchoco .auth-submit{background:linear-gradient(180deg,#5fd3b3,#2a9d8f);box-shadow:0 4px 0 rgba(42,157,143,.55)}
+  /* ---- 4.6 薰衣草梦境 skin: full-interface reskin ---- */
+  body.skin-lavender{background:#f3efff;color:#5b3a8a}
+  body.skin-lavender .day-plaque{background:linear-gradient(180deg,#b79ced,#8b5cf6);border-color:#efe9ff;box-shadow:0 3px 0 rgba(139,92,246,.55),0 6px 12px rgba(139,92,246,.4),inset 0 2px 3px rgba(255,255,255,.75)}
+  body.skin-lavender .res-box{background:linear-gradient(180deg,rgba(255,255,255,.97),#efe9ff);border-color:#b79ced;box-shadow:inset 0 2px 3px #fff,0 3px 6px rgba(139,92,246,.32)}
+  body.skin-lavender .res-row + .res-row{border-top-color:#ddd0ff}
+  body.skin-lavender .res-val{color:#5b3a8a}
+  body.skin-lavender .res-plus{background:linear-gradient(180deg,#b79ced,#8b5cf6);box-shadow:0 2px 0 rgba(139,92,246,.55)}
+  body.skin-lavender .activity-pill,body.skin-lavender .shop-pill,body.skin-lavender .icon-btn{background:linear-gradient(180deg,#fff,#efe9ff);border-color:#b79ced;color:#5b3a8a;box-shadow:inset 0 2px 3px #fff,0 3px 6px rgba(139,92,246,.32)}
+  body.skin-lavender .order{background:linear-gradient(180deg,#faf7ff,#efe9ff);border-color:#ddd0ff;box-shadow:inset 0 3px 0 #fff,0 4px 8px rgba(139,92,246,.28)}
+  body.skin-lavender .order .cust-name{color:#5b3a8a}
+  body.skin-lavender .order .want-item{background:rgba(255,255,255,.92);border-color:#efe9ff}
+  body.skin-lavender .order .want .w-name{color:#5b3a8a}
+  body.skin-lavender .order .reward{color:#8b5cf6}
+  body.skin-lavender .big-order{background:linear-gradient(180deg,#faf7ff,#efe9ff);border-color:#b79ced}
+  body.skin-lavender .progress-wrap{background:rgba(255,255,255,.9);border-color:#ddd0ff}
+  body.skin-lavender .progress-track{background:#efe9ff}
+  body.skin-lavender .progress-fill{background:repeating-linear-gradient(45deg,#b79ced 0 10px,#ddd0ff 10px 20px)}
+  body.skin-lavender .progress-text{color:#5b3a8a}
+  body.skin-lavender .tool-btn{background:linear-gradient(180deg,#fff,#efe9ff);border-color:#ddd0ff;color:#5b3a8a;box-shadow:inset 0 2px 3px #fff,0 3px 6px rgba(139,92,246,.32)}
+  body.skin-lavender .tool-btn.partner-entry{border-color:#b79ced;color:#5b3a8a;background:linear-gradient(180deg,#faf7ff,#efe9ff);box-shadow:0 3px 0 rgba(139,92,246,.5)}
+  body.skin-lavender .tool-btn.trash-entry{background:linear-gradient(180deg,#efe9ff,#ddd0ff);border-color:#8b5cf6;color:#5b3a8a}
+  body.skin-lavender .gen-btn{background:linear-gradient(180deg,#faf7ff,#efe9ff);border-color:#fff;box-shadow:0 4px 0 rgba(139,92,246,.5),inset 0 -6px 9px rgba(139,92,246,.16),inset 0 4px 6px rgba(255,255,255,.95)}
+  body.skin-lavender .gen-btn .g-name{background:linear-gradient(180deg,#fff,#efe9ff);border-color:#b79ced;color:#5b3a8a}
+  body.skin-lavender .gen-btn .g-lv{background:linear-gradient(180deg,#b79ced,#8b5cf6)}
+  body.skin-lavender .gen-btn .g-cost{border-color:#ddd0ff;color:#5b3a8a}
+  body.skin-lavender .board-frame{background:linear-gradient(180deg,#efe9ff,#ddd0ff);border-color:#faf7ff;box-shadow:0 -4px 18px rgba(139,92,246,.4),inset 0 6px 0 rgba(255,255,255,.95),inset 0 -6px 12px rgba(139,92,246,.35)}
+  body.skin-lavender .cell{background:linear-gradient(180deg,#ffffff,#efe9ff);box-shadow:inset 0 2px 5px rgba(139,92,246,.3),inset 0 -2px 3px rgba(255,255,255,.95)}
+  body.skin-lavender .flower-band .vine{background:linear-gradient(180deg,#b79ced,#8b5cf6)}
+  body.skin-lavender .fb-flower{filter:drop-shadow(0 2px 2px rgba(139,92,246,.45))}
+  body.skin-lavender .modal{background:linear-gradient(180deg,#faf7ff,#efe9ff);border-color:#ddd0ff;color:#5b3a8a}
+  body.skin-lavender .modal h2{color:#8b5cf6}
+  body.skin-lavender .modal .sub{color:#8a72b8}
+  body.skin-lavender .shop-tab{background:rgba(255,255,255,.8);border-color:#efe9ff;color:#8a72b8}
+  body.skin-lavender .shop-tab.active{background:linear-gradient(180deg,#b79ced,#8b5cf6);border-color:#fff;color:#fff;box-shadow:0 3px 0 rgba(139,92,246,.55)}
+  body.skin-lavender .shop-item,body.skin-lavender .task-row{background:rgba(255,255,255,.78);border-color:#efe9ff}
+  body.skin-lavender .buy-btn{background:linear-gradient(180deg,#b79ced,#8b5cf6);box-shadow:0 3px 0 rgba(139,92,246,.55)}
+  body.skin-lavender .big-btn{background:linear-gradient(180deg,#b79ced,#8b5cf6);box-shadow:0 4px 0 rgba(139,92,246,.55)}
+  body.skin-lavender .big-btn.ghost{background:linear-gradient(180deg,#fff,#efe9ff);color:#5b3a8a;box-shadow:0 4px 0 rgba(139,92,246,.5)}
+  body.skin-lavender .toast{background:rgba(139,92,246,.95);border-color:#efe9ff;color:#fff}
+  body.skin-lavender #seasonDecor .lavender-decor svg{width:100%;height:auto}
+  body.skin-lavender #auth{background:#f3efff}
+  body.skin-lavender .auth-card{background:linear-gradient(180deg,#faf7ff,#efe9ff);border-color:#ddd0ff}
+  body.skin-lavender .auth-submit{background:linear-gradient(180deg,#b79ced,#8b5cf6);box-shadow:0 4px 0 rgba(139,92,246,.55)}
+  /* ---- 4.6 海盐汽水 skin: full-interface reskin ---- */
+  body.skin-seasalt{background:#e6fbfb;color:#146b7a}
+  body.skin-seasalt .day-plaque{background:linear-gradient(180deg,#38c6c0,#1b8fb5);border-color:#dcf7f7;box-shadow:0 3px 0 rgba(27,143,181,.55),0 6px 12px rgba(27,143,181,.4),inset 0 2px 3px rgba(255,255,255,.75)}
+  body.skin-seasalt .res-box{background:linear-gradient(180deg,rgba(255,255,255,.97),#dcf7f7);border-color:#38c6c0;box-shadow:inset 0 2px 3px #fff,0 3px 6px rgba(27,143,181,.32)}
+  body.skin-seasalt .res-row + .res-row{border-top-color:#a8ecec}
+  body.skin-seasalt .res-val{color:#146b7a}
+  body.skin-seasalt .res-plus{background:linear-gradient(180deg,#38c6c0,#1b8fb5);box-shadow:0 2px 0 rgba(27,143,181,.55)}
+  body.skin-seasalt .activity-pill,body.skin-seasalt .shop-pill,body.skin-seasalt .icon-btn{background:linear-gradient(180deg,#fff,#dcf7f7);border-color:#38c6c0;color:#146b7a;box-shadow:inset 0 2px 3px #fff,0 3px 6px rgba(27,143,181,.32)}
+  body.skin-seasalt .order{background:linear-gradient(180deg,#f2ffff,#dcf7f7);border-color:#a8ecec;box-shadow:inset 0 3px 0 #fff,0 4px 8px rgba(27,143,181,.28)}
+  body.skin-seasalt .order .cust-name{color:#146b7a}
+  body.skin-seasalt .order .want-item{background:rgba(255,255,255,.92);border-color:#dcf7f7}
+  body.skin-seasalt .order .want .w-name{color:#146b7a}
+  body.skin-seasalt .order .reward{color:#1b8fb5}
+  body.skin-seasalt .big-order{background:linear-gradient(180deg,#f2ffff,#dcf7f7);border-color:#38c6c0}
+  body.skin-seasalt .progress-wrap{background:rgba(255,255,255,.9);border-color:#a8ecec}
+  body.skin-seasalt .progress-track{background:#dcf7f7}
+  body.skin-seasalt .progress-fill{background:repeating-linear-gradient(45deg,#38c6c0 0 10px,#a8ecec 10px 20px)}
+  body.skin-seasalt .progress-text{color:#146b7a}
+  body.skin-seasalt .tool-btn{background:linear-gradient(180deg,#fff,#dcf7f7);border-color:#a8ecec;color:#146b7a;box-shadow:inset 0 2px 3px #fff,0 3px 6px rgba(27,143,181,.32)}
+  body.skin-seasalt .tool-btn.partner-entry{border-color:#38c6c0;color:#146b7a;background:linear-gradient(180deg,#f2ffff,#dcf7f7);box-shadow:0 3px 0 rgba(27,143,181,.5)}
+  body.skin-seasalt .tool-btn.trash-entry{background:linear-gradient(180deg,#dcf7f7,#a8ecec);border-color:#1b8fb5;color:#146b7a}
+  body.skin-seasalt .gen-btn{background:linear-gradient(180deg,#f2ffff,#dcf7f7);border-color:#fff;box-shadow:0 4px 0 rgba(27,143,181,.5),inset 0 -6px 9px rgba(27,143,181,.16),inset 0 4px 6px rgba(255,255,255,.95)}
+  body.skin-seasalt .gen-btn .g-name{background:linear-gradient(180deg,#fff,#dcf7f7);border-color:#38c6c0;color:#146b7a}
+  body.skin-seasalt .gen-btn .g-lv{background:linear-gradient(180deg,#38c6c0,#1b8fb5)}
+  body.skin-seasalt .gen-btn .g-cost{border-color:#a8ecec;color:#146b7a}
+  body.skin-seasalt .board-frame{background:linear-gradient(180deg,#dcf7f7,#a8ecec);border-color:#f2ffff;box-shadow:0 -4px 18px rgba(27,143,181,.4),inset 0 6px 0 rgba(255,255,255,.95),inset 0 -6px 12px rgba(27,143,181,.35)}
+  body.skin-seasalt .cell{background:linear-gradient(180deg,#ffffff,#dcf7f7);box-shadow:inset 0 2px 5px rgba(27,143,181,.3),inset 0 -2px 3px rgba(255,255,255,.95)}
+  body.skin-seasalt .flower-band .vine{background:linear-gradient(180deg,#38c6c0,#1b8fb5)}
+  body.skin-seasalt .fb-flower{filter:drop-shadow(0 2px 2px rgba(27,143,181,.45))}
+  body.skin-seasalt .modal{background:linear-gradient(180deg,#f2ffff,#dcf7f7);border-color:#a8ecec;color:#146b7a}
+  body.skin-seasalt .modal h2{color:#1b8fb5}
+  body.skin-seasalt .modal .sub{color:#5a9aa8}
+  body.skin-seasalt .shop-tab{background:rgba(255,255,255,.8);border-color:#dcf7f7;color:#5a9aa8}
+  body.skin-seasalt .shop-tab.active{background:linear-gradient(180deg,#38c6c0,#1b8fb5);border-color:#fff;color:#fff;box-shadow:0 3px 0 rgba(27,143,181,.55)}
+  body.skin-seasalt .shop-item,body.skin-seasalt .task-row{background:rgba(255,255,255,.78);border-color:#dcf7f7}
+  body.skin-seasalt .buy-btn{background:linear-gradient(180deg,#38c6c0,#1b8fb5);box-shadow:0 3px 0 rgba(27,143,181,.55)}
+  body.skin-seasalt .big-btn{background:linear-gradient(180deg,#38c6c0,#1b8fb5);box-shadow:0 4px 0 rgba(27,143,181,.55)}
+  body.skin-seasalt .big-btn.ghost{background:linear-gradient(180deg,#fff,#dcf7f7);color:#146b7a;box-shadow:0 4px 0 rgba(27,143,181,.5)}
+  body.skin-seasalt .toast{background:rgba(27,143,181,.95);border-color:#dcf7f7;color:#fff}
+  body.skin-seasalt #seasonDecor .seasalt-decor svg{width:100%;height:auto}
+  body.skin-seasalt #auth{background:#e6fbfb}
+  body.skin-seasalt .auth-card{background:linear-gradient(180deg,#f2ffff,#dcf7f7);border-color:#a8ecec}
+  body.skin-seasalt .auth-submit{background:linear-gradient(180deg,#38c6c0,#1b8fb5);box-shadow:0 4px 0 rgba(27,143,181,.55)}
+  /* ---- 4.6 焦糖拿铁 skin: full-interface reskin ---- */
+  body.skin-caramel{background:#fdf3e3;color:#7a4a1e}
+  body.skin-caramel .day-plaque{background:linear-gradient(180deg,#e0a458,#b06a2c);border-color:#fbeed9;box-shadow:0 3px 0 rgba(176,106,44,.55),0 6px 12px rgba(176,106,44,.4),inset 0 2px 3px rgba(255,255,255,.75)}
+  body.skin-caramel .res-box{background:linear-gradient(180deg,rgba(255,255,255,.97),#fbeed9);border-color:#e0a458;box-shadow:inset 0 2px 3px #fff,0 3px 6px rgba(176,106,44,.32)}
+  body.skin-caramel .res-row + .res-row{border-top-color:#f2d3a8}
+  body.skin-caramel .res-val{color:#7a4a1e}
+  body.skin-caramel .res-plus{background:linear-gradient(180deg,#e0a458,#b06a2c);box-shadow:0 2px 0 rgba(176,106,44,.55)}
+  body.skin-caramel .activity-pill,body.skin-caramel .shop-pill,body.skin-caramel .icon-btn{background:linear-gradient(180deg,#fff,#fbeed9);border-color:#e0a458;color:#7a4a1e;box-shadow:inset 0 2px 3px #fff,0 3px 6px rgba(176,106,44,.32)}
+  body.skin-caramel .order{background:linear-gradient(180deg,#fffaf2,#fbeed9);border-color:#f2d3a8;box-shadow:inset 0 3px 0 #fff,0 4px 8px rgba(176,106,44,.28)}
+  body.skin-caramel .order .cust-name{color:#7a4a1e}
+  body.skin-caramel .order .want-item{background:rgba(255,255,255,.92);border-color:#fbeed9}
+  body.skin-caramel .order .want .w-name{color:#7a4a1e}
+  body.skin-caramel .order .reward{color:#b06a2c}
+  body.skin-caramel .big-order{background:linear-gradient(180deg,#fffaf2,#fbeed9);border-color:#e0a458}
+  body.skin-caramel .progress-wrap{background:rgba(255,255,255,.9);border-color:#f2d3a8}
+  body.skin-caramel .progress-track{background:#fbeed9}
+  body.skin-caramel .progress-fill{background:repeating-linear-gradient(45deg,#e0a458 0 10px,#f2d3a8 10px 20px)}
+  body.skin-caramel .progress-text{color:#7a4a1e}
+  body.skin-caramel .tool-btn{background:linear-gradient(180deg,#fff,#fbeed9);border-color:#f2d3a8;color:#7a4a1e;box-shadow:inset 0 2px 3px #fff,0 3px 6px rgba(176,106,44,.32)}
+  body.skin-caramel .tool-btn.partner-entry{border-color:#e0a458;color:#7a4a1e;background:linear-gradient(180deg,#fffaf2,#fbeed9);box-shadow:0 3px 0 rgba(176,106,44,.5)}
+  body.skin-caramel .tool-btn.trash-entry{background:linear-gradient(180deg,#fbeed9,#f2d3a8);border-color:#b06a2c;color:#7a4a1e}
+  body.skin-caramel .gen-btn{background:linear-gradient(180deg,#fffaf2,#fbeed9);border-color:#fff;box-shadow:0 4px 0 rgba(176,106,44,.5),inset 0 -6px 9px rgba(176,106,44,.16),inset 0 4px 6px rgba(255,255,255,.95)}
+  body.skin-caramel .gen-btn .g-name{background:linear-gradient(180deg,#fff,#fbeed9);border-color:#e0a458;color:#7a4a1e}
+  body.skin-caramel .gen-btn .g-lv{background:linear-gradient(180deg,#e0a458,#b06a2c)}
+  body.skin-caramel .gen-btn .g-cost{border-color:#f2d3a8;color:#7a4a1e}
+  body.skin-caramel .board-frame{background:linear-gradient(180deg,#fbeed9,#f2d3a8);border-color:#fffaf2;box-shadow:0 -4px 18px rgba(176,106,44,.4),inset 0 6px 0 rgba(255,255,255,.95),inset 0 -6px 12px rgba(176,106,44,.35)}
+  body.skin-caramel .cell{background:linear-gradient(180deg,#ffffff,#fbeed9);box-shadow:inset 0 2px 5px rgba(176,106,44,.3),inset 0 -2px 3px rgba(255,255,255,.95)}
+  body.skin-caramel .flower-band .vine{background:linear-gradient(180deg,#e0a458,#b06a2c)}
+  body.skin-caramel .fb-flower{filter:drop-shadow(0 2px 2px rgba(176,106,44,.45))}
+  body.skin-caramel .modal{background:linear-gradient(180deg,#fffaf2,#fbeed9);border-color:#f2d3a8;color:#7a4a1e}
+  body.skin-caramel .modal h2{color:#b06a2c}
+  body.skin-caramel .modal .sub{color:#a87f52}
+  body.skin-caramel .shop-tab{background:rgba(255,255,255,.8);border-color:#fbeed9;color:#a87f52}
+  body.skin-caramel .shop-tab.active{background:linear-gradient(180deg,#e0a458,#b06a2c);border-color:#fff;color:#fff;box-shadow:0 3px 0 rgba(176,106,44,.55)}
+  body.skin-caramel .shop-item,body.skin-caramel .task-row{background:rgba(255,255,255,.78);border-color:#fbeed9}
+  body.skin-caramel .buy-btn{background:linear-gradient(180deg,#e0a458,#b06a2c);box-shadow:0 3px 0 rgba(176,106,44,.55)}
+  body.skin-caramel .big-btn{background:linear-gradient(180deg,#e0a458,#b06a2c);box-shadow:0 4px 0 rgba(176,106,44,.55)}
+  body.skin-caramel .big-btn.ghost{background:linear-gradient(180deg,#fff,#fbeed9);color:#7a4a1e;box-shadow:0 4px 0 rgba(176,106,44,.5)}
+  body.skin-caramel .toast{background:rgba(176,106,44,.95);border-color:#fbeed9;color:#fff}
+  body.skin-caramel #seasonDecor .caramel-decor svg{width:100%;height:auto}
+  body.skin-caramel #auth{background:#fdf3e3}
+  body.skin-caramel .auth-card{background:linear-gradient(180deg,#fffaf2,#fbeed9);border-color:#f2d3a8}
+  body.skin-caramel .auth-submit{background:linear-gradient(180deg,#e0a458,#b06a2c);box-shadow:0 4px 0 rgba(176,106,44,.55)}
+  /* ---- 4.6 星空银河 skin: full-interface reskin ---- */
+  body.skin-galaxy{background:#e8ebff;color:#2e3570}
+  body.skin-galaxy .day-plaque{background:linear-gradient(180deg,#5a6ee0,#7c3aed);border-color:#dde2ff;box-shadow:0 3px 0 rgba(90,80,220,.55),0 6px 12px rgba(90,80,220,.4),inset 0 2px 3px rgba(255,255,255,.75)}
+  body.skin-galaxy .res-box{background:linear-gradient(180deg,rgba(255,255,255,.97),#dde2ff);border-color:#5a6ee0;box-shadow:inset 0 2px 3px #fff,0 3px 6px rgba(90,80,220,.32)}
+  body.skin-galaxy .res-row + .res-row{border-top-color:#a8b4f0}
+  body.skin-galaxy .res-val{color:#2e3570}
+  body.skin-galaxy .res-plus{background:linear-gradient(180deg,#5a6ee0,#7c3aed);box-shadow:0 2px 0 rgba(90,80,220,.55)}
+  body.skin-galaxy .activity-pill,body.skin-galaxy .shop-pill,body.skin-galaxy .icon-btn{background:linear-gradient(180deg,#fff,#dde2ff);border-color:#5a6ee0;color:#2e3570;box-shadow:inset 0 2px 3px #fff,0 3px 6px rgba(90,80,220,.32)}
+  body.skin-galaxy .order{background:linear-gradient(180deg,#f4f6ff,#dde2ff);border-color:#a8b4f0;box-shadow:inset 0 3px 0 #fff,0 4px 8px rgba(90,80,220,.28)}
+  body.skin-galaxy .order .cust-name{color:#2e3570}
+  body.skin-galaxy .order .want-item{background:rgba(255,255,255,.92);border-color:#dde2ff}
+  body.skin-galaxy .order .want .w-name{color:#2e3570}
+  body.skin-galaxy .order .reward{color:#7c3aed}
+  body.skin-galaxy .big-order{background:linear-gradient(180deg,#f4f6ff,#dde2ff);border-color:#5a6ee0}
+  body.skin-galaxy .progress-wrap{background:rgba(255,255,255,.9);border-color:#a8b4f0}
+  body.skin-galaxy .progress-track{background:#dde2ff}
+  body.skin-galaxy .progress-fill{background:repeating-linear-gradient(45deg,#5a6ee0 0 10px,#a8b4f0 10px 20px)}
+  body.skin-galaxy .progress-text{color:#2e3570}
+  body.skin-galaxy .tool-btn{background:linear-gradient(180deg,#fff,#dde2ff);border-color:#a8b4f0;color:#2e3570;box-shadow:inset 0 2px 3px #fff,0 3px 6px rgba(90,80,220,.32)}
+  body.skin-galaxy .tool-btn.partner-entry{border-color:#5a6ee0;color:#2e3570;background:linear-gradient(180deg,#f4f6ff,#dde2ff);box-shadow:0 3px 0 rgba(90,80,220,.5)}
+  body.skin-galaxy .tool-btn.trash-entry{background:linear-gradient(180deg,#dde2ff,#a8b4f0);border-color:#7c3aed;color:#2e3570}
+  body.skin-galaxy .gen-btn{background:linear-gradient(180deg,#f4f6ff,#dde2ff);border-color:#fff;box-shadow:0 4px 0 rgba(90,80,220,.5),inset 0 -6px 9px rgba(90,80,220,.16),inset 0 4px 6px rgba(255,255,255,.95)}
+  body.skin-galaxy .gen-btn .g-name{background:linear-gradient(180deg,#fff,#dde2ff);border-color:#5a6ee0;color:#2e3570}
+  body.skin-galaxy .gen-btn .g-lv{background:linear-gradient(180deg,#5a6ee0,#7c3aed)}
+  body.skin-galaxy .gen-btn .g-cost{border-color:#a8b4f0;color:#2e3570}
+  body.skin-galaxy .board-frame{background:linear-gradient(180deg,#dde2ff,#a8b4f0);border-color:#f4f6ff;box-shadow:0 -4px 18px rgba(90,80,220,.4),inset 0 6px 0 rgba(255,255,255,.95),inset 0 -6px 12px rgba(90,80,220,.35)}
+  body.skin-galaxy .cell{background:linear-gradient(180deg,#ffffff,#dde2ff);box-shadow:inset 0 2px 5px rgba(90,80,220,.3),inset 0 -2px 3px rgba(255,255,255,.95)}
+  body.skin-galaxy .flower-band .vine{background:linear-gradient(180deg,#5a6ee0,#7c3aed)}
+  body.skin-galaxy .fb-flower{filter:drop-shadow(0 2px 2px rgba(90,80,220,.45))}
+  body.skin-galaxy .modal{background:linear-gradient(180deg,#f4f6ff,#dde2ff);border-color:#a8b4f0;color:#2e3570}
+  body.skin-galaxy .modal h2{color:#7c3aed}
+  body.skin-galaxy .modal .sub{color:#6a72a8}
+  body.skin-galaxy .shop-tab{background:rgba(255,255,255,.8);border-color:#dde2ff;color:#6a72a8}
+  body.skin-galaxy .shop-tab.active{background:linear-gradient(180deg,#5a6ee0,#7c3aed);border-color:#fff;color:#fff;box-shadow:0 3px 0 rgba(90,80,220,.55)}
+  body.skin-galaxy .shop-item,body.skin-galaxy .task-row{background:rgba(255,255,255,.78);border-color:#dde2ff}
+  body.skin-galaxy .buy-btn{background:linear-gradient(180deg,#5a6ee0,#7c3aed);box-shadow:0 3px 0 rgba(90,80,220,.55)}
+  body.skin-galaxy .big-btn{background:linear-gradient(180deg,#5a6ee0,#7c3aed);box-shadow:0 4px 0 rgba(90,80,220,.55)}
+  body.skin-galaxy .big-btn.ghost{background:linear-gradient(180deg,#fff,#dde2ff);color:#2e3570;box-shadow:0 4px 0 rgba(90,80,220,.5)}
+  body.skin-galaxy .toast{background:rgba(90,80,220,.95);border-color:#dde2ff;color:#fff}
+  body.skin-galaxy #seasonDecor .galaxy-decor svg{width:100%;height:auto}
+  body.skin-galaxy #auth{background:#e8ebff}
+  body.skin-galaxy .auth-card{background:linear-gradient(180deg,#f4f6ff,#dde2ff);border-color:#a8b4f0}
+  body.skin-galaxy .auth-submit{background:linear-gradient(180deg,#5a6ee0,#7c3aed);box-shadow:0 4px 0 rgba(90,80,220,.55)}
 
   /* ---- 3.0 performance + touch fixes ----
      Animations run on requestAnimationFrame / CSS transform+opacity so
@@ -1928,10 +2243,12 @@
   var SAVE_KEY = "merge-kitchen-public-v1";
   // bump GAME_VERSION + UPDATE_NOTES on every release: the settings page
   // shows it and entering the game pops the announcement once per version
-  var GAME_VERSION = "4.5";
+  var GAME_VERSION = "4.6";
   var UPDATE_NOTES = [
-    "🎀 邮箱定向补发：指定账号的游戏邮箱有一封 Hello Kitty 皮肤补发邮件，领取即可永久解锁（已拥有自动换 💎+30，不能重复领取）",
-    "📬 其他账号看不到这封定向补发邮件，布丁狗皮肤邮箱免费领保持不变"
+    "🐾 新增 5 只伙伴：绵绵自动按备菜台、咕咕自动按烤箱、跳跳自动按冰箱、皮皮自动按灶台、章章自动按海鲜池，伙伴盲盒各 1%，照常花体力，棋盘满/体力不足会乖乖等待",
+    "🎨 新增 5 款皮肤上架：薄荷巧克力、薰衣草梦境、海盐汽水、焦糖拿铁、星空银河，皮肤盲盒各 1%，已拥有的不会重复抽到",
+    "🐊 小鳄鱼加强：行动间隔 11 秒改 10 秒，升一级减少 1 秒，10 级只要 1 秒；合成不再限等级，多少级都能合",
+    "⭐ 新伙伴同样花钻升级 1-10 级（间隔 12 秒起，升一级 -1 秒）、有饥饿值、能拖拽，宠物只能带一个"
   ];
   var STAMINA_CAP = 120;
 
@@ -2204,8 +2521,8 @@
      fractions. Tapping it on the board only interacts — the
      partner page opens from the top partner entry only. */
   var PARTNER_SYSTEM_VERSION = 2; // 4.4 roster; older saves reset partners
-  var PARTNER_IDS = ["xiaozhu", "xiaoqie", "xiaogou", "xiaoniu", "xiaomi", "xiaoxueren", "xiaoeyu"];
-  var PARTNER_GACHA_IDS = PARTNER_IDS.slice(); // all seven are in the box
+  var PARTNER_IDS = ["xiaozhu", "xiaoqie", "xiaogou", "xiaoniu", "xiaomi", "xiaoxueren", "xiaoeyu", "mianmian", "gugu", "tiaotiao", "pipi", "zhangzhang"];
+  var PARTNER_GACHA_IDS = PARTNER_IDS.slice(); // all twelve are in the box
   function partnerVisibleInPanel(id) { return PARTNER_IDS.indexOf(id) >= 0; }
   var PARTNER_DEFS = {
     xiaozhu: { id: "xiaozhu", name: "小猪", species: "备菜台", emoji: "🐷", chance: 0.01,
@@ -2233,9 +2550,29 @@
       skill: "自动提交订单：棋盘上有能满足订单（含大胃王大单）的物品时，跑到订单面前帮你提交。",
       desc: "圆滚滚的小雪人，不合成，专门跑腿把做好的菜送到订单面前。" },
     xiaoeyu: { id: "xiaoeyu", name: "小鳄鱼", species: "全能", emoji: "🐊", chance: 0.005,
-      chain: "all", baseInterval: 11, canSubmit: true,
-      skill: "全能伙伴：自动合成所有链（合低于各链最高已解锁等级 3 级及以下的同级对），还会帮你提交订单，间隔比其他伙伴快 1 秒。",
-      desc: "稀有的小鳄鱼，什么链都能合，还会跑腿提交订单。" }
+      chain: "all", baseInterval: 10, canSubmit: true,
+      skill: "全能伙伴：自动合成所有链，不限物品等级、多少级都能合，还会帮你提交订单，间隔 10 秒起、比其他伙伴快 2 秒。",
+      desc: "稀有的小鳄鱼，什么链都能合，还会跑腿提交订单。" },
+    mianmian: { id: "mianmian", name: "绵绵", species: "备菜台", emoji: "🐑", chance: 0.01,
+      chain: null, gen: "prep", baseInterval: 12, canSubmit: false,
+      skill: "自动按备菜台：每隔一段时间帮你点一下备菜台产蔬菜，照常花体力；棋盘满或体力不足时乖乖等待。",
+      desc: "软乎乎的小羊绵绵，顶着一头卷毛，守在备菜台边帮你备菜。" },
+    gugu: { id: "gugu", name: "咕咕", species: "烤箱", emoji: "🦉", chance: 0.01,
+      chain: null, gen: "oven", baseInterval: 12, canSubmit: false,
+      skill: "自动按烤箱：每隔一段时间帮你点一下烤箱产烘焙食材，照常花体力；棋盘满或体力不足时乖乖等待。",
+      desc: "圆眼睛的小猫头鹰咕咕，戴着隔热手套，守着烤箱等面包出炉。" },
+    tiaotiao: { id: "tiaotiao", name: "跳跳", species: "冰箱", emoji: "🐸", chance: 0.01,
+      chain: null, gen: "fridge", baseInterval: 12, canSubmit: false,
+      skill: "自动按冰箱：每隔一段时间帮你点一下冰箱产水果，照常花体力；棋盘满或体力不足时乖乖等待。",
+      desc: "蹦蹦跳跳的小青蛙跳跳，最爱冰箱里的冰冰凉凉。" },
+    pipi: { id: "pipi", name: "皮皮", species: "灶台", emoji: "🐵", chance: 0.01,
+      chain: null, gen: "stove", baseInterval: 12, canSubmit: false,
+      skill: "自动按灶台：每隔一段时间帮你点一下灶台产肉食食材，照常花体力；棋盘满或体力不足时乖乖等待。",
+      desc: "机灵的小猴子皮皮，尾巴卷着香蕉，守着灶台火候正好。" },
+    zhangzhang: { id: "zhangzhang", name: "章章", species: "海鲜池", emoji: "🐙", chance: 0.01,
+      chain: null, gen: "sea", baseInterval: 12, canSubmit: false,
+      skill: "自动按海鲜池：每隔一段时间帮你点一下海鲜池捞海鲜，照常花体力；棋盘满或体力不足时乖乖等待。",
+      desc: "粉粉的小章鱼章章，触手多、动作快，海鲜池交给它准没错。" }
   };
   var PARTNER_MAX_LV = 10;
   // gems to go from Lv.n to Lv.n+1 (index n-1); later levels cost more
@@ -2277,8 +2614,8 @@
     var pct = partnerDef(id).chance * 100;
     return (Math.round(pct * 10) / 10) + "%";
   }
-  // base action interval in seconds: 12s (crocodile 11s) at Lv.1,
-  // -1s per level, so Lv.10 is 3s (crocodile 2s); never below 1s
+  // base action interval in seconds: 12s (crocodile 10s) at Lv.1,
+  // -1s per level, so Lv.10 is 3s (crocodile 1s); never below 1s
   function partnerBaseIntervalSec(id, lv) {
     id = id || activePartnerId();
     lv = (typeof lv === "number") ? lv : partnerLevel(id);
@@ -2355,7 +2692,12 @@
       xiaogou: { bg: "#fff0d6", halo: "#fff8ea", label: "小狗" },
       xiaoniu: { bg: "#e9f5dc", halo: "#f6fbef", label: "小牛" },
       xiaoxueren: { bg: "#e6f4ff", halo: "#ffffff", label: "小雪人" },
-      xiaoeyu: { bg: "#e3f7e3", halo: "#f2fff2", label: "小鳄鱼" }
+      xiaoeyu: { bg: "#e3f7e3", halo: "#f2fff2", label: "小鳄鱼" },
+      mianmian: { bg: "#eef7e6", halo: "#ffffff", label: "小羊绵绵" },
+      gugu: { bg: "#f3e8d8", halo: "#fff8ea", label: "小猫头鹰咕咕" },
+      tiaotiao: { bg: "#e2f7e9", halo: "#f2fff5", label: "小青蛙跳跳" },
+      pipi: { bg: "#fff0d6", halo: "#fff8ea", label: "小猴子皮皮" },
+      zhangzhang: { bg: "#ffe8f2", halo: "#fff5fa", label: "小章鱼章章" }
     }[id] || { bg: "#ffe8d9", halo: "#fff3e2", label: "伙伴" };
     var body = "", head = "", extra = "";
     var feet = function (c) {
@@ -2447,6 +2789,75 @@
         '<rect x="28" y="-2" width="16" height="10" rx="2" fill="#35425a"/>' +
         '<path d="M23 46 Q36 51.5 49 46 L49 51 Q36 56.5 23 51Z" fill="#e0455a"/>' +
         '<rect x="44" y="50" width="6.5" height="12" rx="3" fill="#c92a42" transform="rotate(-8 47 56)"/>';
+    } else if (id === "mianmian") {
+      body = feet("#8a6a4a") +
+        '<ellipse cx="36" cy="58" rx="17" ry="14.5" fill="#ffffff"/>' +
+        '<circle cx="24" cy="52" r="7" fill="#fff"/><circle cx="48" cy="52" r="7" fill="#fff"/>' +
+        '<circle cx="30" cy="64" r="7" fill="#fff"/><circle cx="43" cy="64" r="7" fill="#fff"/>' +
+        '<ellipse cx="36" cy="60" rx="9" ry="8" fill="#fdf3e3"/>' +
+        '<ellipse cx="19" cy="56" rx="4.4" ry="8" fill="#f7ead2" transform="rotate(18 19 56)"/>' +
+        '<ellipse cx="53" cy="56" rx="4.4" ry="8" fill="#f7ead2" transform="rotate(-18 53 56)"/>';
+      head = '<ellipse cx="15" cy="28" rx="7" ry="4.6" fill="#e8c39a" transform="rotate(-26 15 28)"/>' +
+        '<ellipse cx="57" cy="28" rx="7" ry="4.6" fill="#e8c39a" transform="rotate(26 57 28)"/>' +
+        '<ellipse cx="36" cy="33" rx="14.5" ry="15" fill="#f7ead2"/>' +
+        '<g fill="#ffffff"><circle cx="23" cy="20" r="7.5"/><circle cx="32" cy="14" r="8.5"/><circle cx="42" cy="14" r="8.5"/><circle cx="50" cy="20" r="7.5"/><circle cx="36" cy="19" r="8"/></g>' + eyes() +
+        '<ellipse cx="36" cy="39" rx="6.5" ry="5" fill="#ffe3ec"/>' +
+        '<path d="M33.5 37.5 Q36 39.5 38.5 37.5 M36 39.5 Q36 42 33.8 42.4 M36 39.5 Q36 42 38.2 42.4" fill="none" stroke="#b56a7a" stroke-width="1.5" stroke-linecap="round"/>' + blush;
+      extra = '<path d="M56 44 q8 -3 9 4 q-6 4 -10 -1Z" fill="#7ed492"/><path d="M57 47 q5 -2 8 1" fill="none" stroke="#2f9e44" stroke-width="1.6"/>' +
+        '<circle cx="36" cy="50" r="3.8" fill="#ffd93d" stroke="#d9a40f" stroke-width="1.3"/>';
+    } else if (id === "gugu") {
+      body = '<ellipse cx="27" cy="72" rx="6.5" ry="3.2" fill="#f59e0b"/><ellipse cx="45" cy="72" rx="6.5" ry="3.2" fill="#f59e0b"/>' +
+        '<ellipse cx="36" cy="52" rx="18" ry="21" fill="#a9744f"/><ellipse cx="36" cy="58" rx="11.5" ry="14.5" fill="#f7ead2"/>' +
+        '<path d="M28 52 q4 3 8 0 M28 59 q4 3 8 0 M36 52 q4 3 8 0 M36 59 q4 3 8 0" fill="none" stroke="#d9b98a" stroke-width="1.8" stroke-linecap="round"/>' +
+        '<ellipse cx="18.5" cy="52" rx="5" ry="11" fill="#8a5a30" transform="rotate(14 18.5 52)"/>' +
+        '<ellipse cx="53.5" cy="52" rx="5" ry="11" fill="#8a5a30" transform="rotate(-14 53.5 52)"/>';
+      head = '<path d="M21 18 L17 6 L29 12Z" fill="#8a5a30"/><path d="M51 18 L55 6 L43 12Z" fill="#8a5a30"/>' +
+        '<ellipse cx="36" cy="29" rx="17" ry="16" fill="#b07a45"/>' +
+        '<circle cx="28.5" cy="29" r="7.6" fill="#fdf3e3"/><circle cx="43.5" cy="29" r="7.6" fill="#fdf3e3"/>' +
+        '<circle cx="28.5" cy="29.5" r="3.4" fill="#3a2418"/><circle cx="43.5" cy="29.5" r="3.4" fill="#3a2418"/>' +
+        '<circle cx="29.7" cy="28.2" r="1.15" fill="#fff"/><circle cx="44.7" cy="28.2" r="1.15" fill="#fff"/>' +
+        '<path d="M32.8 36.5 Q36 34.8 39.2 36.5 Q37.6 40.2 36 40.2 Q34.4 40.2 32.8 36.5Z" fill="#f59e0b"/>' + blush;
+      extra = '<g transform="rotate(-14 58 62)"><path d="M52 52 h11 v9 a5.5 5.5 0 0 1 -11 0Z" fill="#e0455a"/><rect x="52" y="52" width="11" height="4" fill="#fff"/></g>';
+    } else if (id === "tiaotiao") {
+      body = '<ellipse cx="22" cy="70" rx="9" ry="4.2" fill="#2f9e44"/><ellipse cx="50" cy="70" rx="9" ry="4.2" fill="#2f9e44"/>' +
+        '<ellipse cx="36" cy="58" rx="17" ry="14.5" fill="#57c785"/><ellipse cx="36" cy="61.5" rx="10" ry="9.5" fill="#eaffd9"/>' +
+        '<ellipse cx="20" cy="56" rx="4.4" ry="8" fill="#3cb56b" transform="rotate(18 20 56)"/>' +
+        '<ellipse cx="52" cy="56" rx="4.4" ry="8" fill="#3cb56b" transform="rotate(-18 52 56)"/>';
+      head = '<circle cx="25" cy="15" r="7" fill="#57c785"/><circle cx="47" cy="15" r="7" fill="#57c785"/>' +
+        '<circle cx="25" cy="15" r="4.6" fill="#ffffff"/><circle cx="47" cy="15" r="4.6" fill="#ffffff"/>' +
+        '<circle cx="25" cy="15.5" r="2.4" fill="#1e3a24"/><circle cx="47" cy="15.5" r="2.4" fill="#1e3a24"/>' +
+        '<circle cx="26" cy="14.4" r="0.9" fill="#fff"/><circle cx="48" cy="14.4" r="0.9" fill="#fff"/>' +
+        '<ellipse cx="36" cy="33" rx="19" ry="16" fill="#69db7c"/>' +
+        '<path d="M24 38 Q36 47 48 38" fill="none" stroke="#1e6b30" stroke-width="2" stroke-linecap="round"/>' +
+        '<ellipse cx="30" cy="26" rx="1.6" ry="1.1" fill="#2f9e44"/><ellipse cx="42" cy="26" rx="1.6" ry="1.1" fill="#2f9e44"/>' + blush;
+      extra = '<g transform="rotate(10 59 58)"><rect x="53" y="50" width="12" height="12" rx="3" fill="#bfe7ff" stroke="#7ec8f7" stroke-width="1.6"/><path d="M56 53 l6 6 M62 53 l-6 6" stroke="#ffffff" stroke-width="1.6"/></g>';
+    } else if (id === "pipi") {
+      body = '<path d="M52 64 Q68 62 66 48 Q65 40 58 41" fill="none" stroke="#a9744f" stroke-width="5" stroke-linecap="round"/>' +
+        feet("#8a5a30") +
+        '<ellipse cx="36" cy="58" rx="16.5" ry="14.5" fill="#b07a45"/><ellipse cx="36" cy="61.5" rx="9.5" ry="9.5" fill="#f7ead2"/>' +
+        '<ellipse cx="20.5" cy="56" rx="4.4" ry="8" fill="#a9744f" transform="rotate(18 20.5 56)"/>' +
+        '<ellipse cx="51.5" cy="56" rx="4.4" ry="8" fill="#a9744f" transform="rotate(-18 51.5 56)"/>';
+      head = '<circle cx="16" cy="29" r="7.5" fill="#b07a45"/><circle cx="56" cy="29" r="7.5" fill="#b07a45"/>' +
+        '<circle cx="16" cy="29" r="4" fill="#f2c9a0"/><circle cx="56" cy="29" r="4" fill="#f2c9a0"/>' +
+        '<circle cx="36" cy="30" r="18.5" fill="#b07a45"/>' +
+        '<ellipse cx="36" cy="33" rx="14.5" ry="13.5" fill="#f7ead2"/>' +
+        '<path d="M31 14 q5 -6 10 0 q-5 2.6 -10 0Z" fill="#8a5a30"/>' + eyes() +
+        '<ellipse cx="36" cy="38.5" rx="8.5" ry="6" fill="#ffe9c9"/>' +
+        '<ellipse cx="33.4" cy="36.8" rx="1.5" ry="1.1" fill="#a9744f"/><ellipse cx="38.6" cy="36.8" rx="1.5" ry="1.1" fill="#a9744f"/>' +
+        '<path d="M31.5 41.5 Q36 44.5 40.5 41.5" fill="none" stroke="#8a5a30" stroke-width="1.7" stroke-linecap="round"/>' + blush;
+      extra = '<path d="M52 58 Q62 52 66 60 Q60 68 52 65 Q56 61 52 58Z" fill="#ffd93d" stroke="#e8b93d" stroke-width="1.4"/>';
+    } else if (id === "zhangzhang") {
+      body = '<g fill="#ff8fab"><ellipse cx="20" cy="68" rx="5.5" ry="7"/><ellipse cx="30" cy="71" rx="5.5" ry="6"/><ellipse cx="42" cy="71" rx="5.5" ry="6"/><ellipse cx="52" cy="68" rx="5.5" ry="7"/></g>' +
+        '<path d="M19 50 Q14 66 22 70 M53 50 Q58 66 50 70" fill="none" stroke="#f2799f" stroke-width="7" stroke-linecap="round"/>' +
+        '<path d="M18 38 a18 20 0 0 1 36 0 l0 16 q-4.5 5 -9 0 q-4.5 5 -9 0 q-4.5 5 -9 0 q-4.5 5 -9 0Z" fill="#ffa8c5"/>';
+      head = '<circle cx="27" cy="24" r="3" fill="#ffc2d6"/><circle cx="45" cy="20" r="2.4" fill="#ffc2d6"/><circle cx="49" cy="30" r="2" fill="#ffc2d6"/>' +
+        '<circle cx="28" cy="36" r="3.2" fill="#3a1a2a"/><circle cx="44" cy="36" r="3.2" fill="#3a1a2a"/>' +
+        '<circle cx="29.1" cy="34.9" r="1.1" fill="#fff"/><circle cx="45.1" cy="34.9" r="1.1" fill="#fff"/>' +
+        '<ellipse cx="36" cy="43" rx="3.6" ry="2.8" fill="#e0457a"/>' +
+        '<ellipse cx="21" cy="44" rx="3.8" ry="2.3" fill="#ff7fa5" opacity=".9"/><ellipse cx="51" cy="44" rx="3.8" ry="2.3" fill="#ff7fa5" opacity=".9"/>';
+      extra = '<circle cx="59" cy="26" r="5" fill="rgba(191,231,255,.75)" stroke="#7ec8f7" stroke-width="1.5"/>' +
+        '<circle cx="64" cy="15" r="3.4" fill="rgba(191,231,255,.75)" stroke="#7ec8f7" stroke-width="1.3"/>' +
+        '<circle cx="12" cy="18" r="3" fill="rgba(191,231,255,.75)" stroke="#7ec8f7" stroke-width="1.3"/>';
     } else { // xiaoeyu
       body = '<path d="M48 66 Q68 68 70 54 Q64 60 54 58Z" fill="#57c785"/>' +
         '<path d="M56 63 L59 57 M63 64 L65 58" stroke="#2f9e44" stroke-width="2.4" stroke-linecap="round"/>' +
@@ -2542,9 +2953,25 @@
     if (!s.linabellSkin || typeof s.linabellSkin !== "object") s.linabellSkin = { owned: false, equipped: false };
     s.linabellSkin.owned = !!s.linabellSkin.owned;
     s.linabellSkin.equipped = !!s.linabellSkin.equipped && s.linabellSkin.owned;
+    if (!s.mintchocoSkin || typeof s.mintchocoSkin !== "object") s.mintchocoSkin = { owned: false, equipped: false };
+    s.mintchocoSkin.owned = !!s.mintchocoSkin.owned;
+    s.mintchocoSkin.equipped = !!s.mintchocoSkin.equipped && s.mintchocoSkin.owned;
+    if (!s.lavenderSkin || typeof s.lavenderSkin !== "object") s.lavenderSkin = { owned: false, equipped: false };
+    s.lavenderSkin.owned = !!s.lavenderSkin.owned;
+    s.lavenderSkin.equipped = !!s.lavenderSkin.equipped && s.lavenderSkin.owned;
+    if (!s.seasaltSkin || typeof s.seasaltSkin !== "object") s.seasaltSkin = { owned: false, equipped: false };
+    s.seasaltSkin.owned = !!s.seasaltSkin.owned;
+    s.seasaltSkin.equipped = !!s.seasaltSkin.equipped && s.seasaltSkin.owned;
+    if (!s.caramelSkin || typeof s.caramelSkin !== "object") s.caramelSkin = { owned: false, equipped: false };
+    s.caramelSkin.owned = !!s.caramelSkin.owned;
+    s.caramelSkin.equipped = !!s.caramelSkin.equipped && s.caramelSkin.owned;
+    if (!s.galaxySkin || typeof s.galaxySkin !== "object") s.galaxySkin = { owned: false, equipped: false };
+    s.galaxySkin.owned = !!s.galaxySkin.owned;
+    s.galaxySkin.equipped = !!s.galaxySkin.equipped && s.galaxySkin.owned;
     // the gacha skins are mutually exclusive: never more than one equipped
     var skinStateKeys = ["kittySkin", "kuromiSkin", "cinnamorollSkin", "pompompurinSkin",
-      "pochaccoSkin", "mymelodySkin", "linabellSkin"];
+      "pochaccoSkin", "mymelodySkin", "linabellSkin", "mintchocoSkin", "lavenderSkin",
+      "seasaltSkin", "caramelSkin", "galaxySkin"];
     var equippedSkinKeys = skinStateKeys.filter(function (k) { return s[k].equipped; });
     equippedSkinKeys.slice(1).forEach(function (k) { s[k].equipped = false; });
     // warehouse UI is retired: s.warehouse is now only a hidden stash
@@ -2734,7 +3161,7 @@
       ],
       discovered: { veg: 2, bake: 0, fruit: 0, meat: 0, sea: 0 },
       tasks: makeDailyTasks(1), pendingRewards: [],
-      sound: true, volume: 80, theme: "spring", kittySkin: { owned: false, equipped: false }, kuromiSkin: { owned: false, equipped: false }, cinnamorollSkin: { owned: false, equipped: false }, pompompurinSkin: { owned: false, equipped: false }, pochaccoSkin: { owned: false, equipped: false }, mymelodySkin: { owned: false, equipped: false }, linabellSkin: { owned: false, equipped: false }, seenGuide: false, seenVersion: "", unlimited: false,
+      sound: true, volume: 80, theme: "spring", kittySkin: { owned: false, equipped: false }, kuromiSkin: { owned: false, equipped: false }, cinnamorollSkin: { owned: false, equipped: false }, pompompurinSkin: { owned: false, equipped: false }, pochaccoSkin: { owned: false, equipped: false }, mymelodySkin: { owned: false, equipped: false }, linabellSkin: { owned: false, equipped: false }, mintchocoSkin: { owned: false, equipped: false }, lavenderSkin: { owned: false, equipped: false }, seasaltSkin: { owned: false, equipped: false }, caramelSkin: { owned: false, equipped: false }, galaxySkin: { owned: false, equipped: false }, seenGuide: false, seenVersion: "", unlimited: false,
       redeemedLove: false, preUnlimited: null, mailRead: {}, mailClaimed: {}, lastRegen: Date.now(),
       affection: {}, affectionGifted: {},
       warehouse: [],
@@ -2751,7 +3178,12 @@
         xiaoniu: { unlocked: false, fx: 0.5, fy: 0.95, fed: 0, stolen: 0, hunger: 100, hungerAt: Date.now(), stealAt: 0, level: 1 },
         xiaomi: { unlocked: false, fx: 0.5, fy: 0.95, fed: 0, stolen: 0, hunger: 100, hungerAt: Date.now(), stealAt: 0, level: 1 },
         xiaoxueren: { unlocked: false, fx: 0.5, fy: 0.95, fed: 0, stolen: 0, hunger: 100, hungerAt: Date.now(), stealAt: 0, level: 1 },
-        xiaoeyu: { unlocked: false, fx: 0.5, fy: 0.95, fed: 0, stolen: 0, hunger: 100, hungerAt: Date.now(), stealAt: 0, level: 1 }
+        xiaoeyu: { unlocked: false, fx: 0.5, fy: 0.95, fed: 0, stolen: 0, hunger: 100, hungerAt: Date.now(), stealAt: 0, level: 1 },
+        mianmian: { unlocked: false, fx: 0.5, fy: 0.95, fed: 0, stolen: 0, hunger: 100, hungerAt: Date.now(), stealAt: 0, level: 1 },
+        gugu: { unlocked: false, fx: 0.5, fy: 0.95, fed: 0, stolen: 0, hunger: 100, hungerAt: Date.now(), stealAt: 0, level: 1 },
+        tiaotiao: { unlocked: false, fx: 0.5, fy: 0.95, fed: 0, stolen: 0, hunger: 100, hungerAt: Date.now(), stealAt: 0, level: 1 },
+        pipi: { unlocked: false, fx: 0.5, fy: 0.95, fed: 0, stolen: 0, hunger: 100, hungerAt: Date.now(), stealAt: 0, level: 1 },
+        zhangzhang: { unlocked: false, fx: 0.5, fy: 0.95, fed: 0, stolen: 0, hunger: 100, hungerAt: Date.now(), stealAt: 0, level: 1 }
       },
       partnerSystemVersion: PARTNER_SYSTEM_VERSION,
       activePartner: "xiaozhu", partnerMet: false,
@@ -4279,7 +4711,7 @@
       partnerBtn.innerHTML = (unlocked ? PARTNER.emoji : "🔒") + " 伙伴" + '<span class="db-dot"></span>';
       partnerBtn.setAttribute("aria-label", unlocked
         ? "伙伴" + PARTNER.name + "，饥饿值 " + Math.round(state.partner.hunger || 0) + "，点开喂食，或把食材拖到这里喂它"
-        : "伙伴未解锁，伙伴盲盒六只各 1%、小鳄鱼 0.5%，点开看看");
+        : "伙伴未解锁，伙伴盲盒十一只各 1%、小鳄鱼 0.5%，点开看看");
     }
   }
   // partner figure at its idle spot (only rebuilt when the saved
@@ -4574,7 +5006,12 @@
     pompompurin: ["🍮", "🐾", "⭐", "💛", "🍮", "🐾", "💛", "⭐", "🍮"],
     pochacco: ["💚", "🐾", "⭐", "🌿", "💚", "🐾", "🌿", "⭐", "💚"],
     mymelody: ["🌸", "🎀", "💗", "🌸", "⭐", "🎀", "💗", "🌸", "🎀"],
-    linabell: ["🦊", "🌸", "💜", "⭐", "🦊", "🌸", "💗", "⭐", "🦊"]
+    linabell: ["🦊", "🌸", "💜", "⭐", "🦊", "🌸", "💗", "⭐", "🦊"],
+    mintchoco: ["🍫", "🌿", "⭐", "🍃", "🍫", "🌿", "💚", "⭐", "🍫"],
+    lavender: ["🪻", "💜", "⭐", "🌸", "🪻", "💜", "✨", "⭐", "🪻"],
+    seasalt: ["🫧", "🐚", "⭐", "🌊", "🫧", "🐚", "💙", "⭐", "🫧"],
+    caramel: ["☕", "🍯", "⭐", "🍪", "☕", "🍯", "🤎", "⭐", "☕"],
+    galaxy: ["🌌", "⭐", "🌙", "✨", "🌌", "⭐", "💜", "✨", "🌌"]
   };
   function renderFlowerBands() {
     var el = $("flowerBands");
@@ -5618,15 +6055,35 @@
   function linabellEquipped() {
     return !!(state && state.linabellSkin && state.linabellSkin.owned && state.linabellSkin.equipped);
   }
+  function mintchocoEquipped() {
+    return !!(state && state.mintchocoSkin && state.mintchocoSkin.owned && state.mintchocoSkin.equipped);
+  }
+  function lavenderEquipped() {
+    return !!(state && state.lavenderSkin && state.lavenderSkin.owned && state.lavenderSkin.equipped);
+  }
+  function seasaltEquipped() {
+    return !!(state && state.seasaltSkin && state.seasaltSkin.owned && state.seasaltSkin.equipped);
+  }
+  function caramelEquipped() {
+    return !!(state && state.caramelSkin && state.caramelSkin.owned && state.caramelSkin.equipped);
+  }
+  function galaxyEquipped() {
+    return !!(state && state.galaxySkin && state.galaxySkin.owned && state.galaxySkin.equipped);
+  }
   function equippedSkin() {
     return kittyEquipped() ? "kitty" : kuromiEquipped() ? "kuromi" :
       cinnamorollEquipped() ? "cinnamoroll" :
       pompompurinEquipped() ? "pompompurin" :
       pochaccoEquipped() ? "pochacco" :
       mymelodyEquipped() ? "mymelody" :
-      linabellEquipped() ? "linabell" : null;
+      linabellEquipped() ? "linabell" :
+      mintchocoEquipped() ? "mintchoco" :
+      lavenderEquipped() ? "lavender" :
+      seasaltEquipped() ? "seasalt" :
+      caramelEquipped() ? "caramel" :
+      galaxyEquipped() ? "galaxy" : null;
   }
-  var SKIN_KEYS = { kitty: "kittySkin", kuromi: "kuromiSkin", cinnamoroll: "cinnamorollSkin", pompompurin: "pompompurinSkin", pochacco: "pochaccoSkin", mymelody: "mymelodySkin", linabell: "linabellSkin" };
+  var SKIN_KEYS = { kitty: "kittySkin", kuromi: "kuromiSkin", cinnamoroll: "cinnamorollSkin", pompompurin: "pompompurinSkin", pochacco: "pochaccoSkin", mymelody: "mymelodySkin", linabell: "linabellSkin", mintchoco: "mintchocoSkin", lavender: "lavenderSkin", seasalt: "seasaltSkin", caramel: "caramelSkin", galaxy: "galaxySkin" };
   function kittySVG() {
     return '<svg viewBox="0 0 100 92" role="img" aria-label="Hello Kitty">' +
       '<path d="M24 34 L18 10 L42 20 Z" fill="#fff" stroke="#f2c4d4" stroke-width="2.5" stroke-linejoin="round"/>' +
@@ -5751,6 +6208,97 @@
       '<ellipse cx="32" cy="66" rx="6" ry="3.6" fill="#ff8fab" opacity=".85"/><ellipse cx="80" cy="66" rx="6" ry="3.6" fill="#ff8fab" opacity=".85"/>' +
       '</svg>';
   }
+
+  function mintchocoSVG() {
+    // mint-chocolate: glossy chocolate bar with a bite, mint leaves, drip
+    return '<svg viewBox="0 0 112 92" role="img" aria-label="薄荷巧克力">' +
+      '<g transform="rotate(-7 56 50)">' +
+      '<rect x="26" y="16" width="60" height="64" rx="11" fill="#7a4a2b" stroke="#5a3420" stroke-width="2.5"/>' +
+      '<rect x="26" y="16" width="60" height="20" rx="10" fill="#5fd3b3"/>' +
+      '<path d="M26 34 q8 9 15 1 q7 9 15 1 q7 9 15 1 q8 7 15 -1 l0 -8 -60 0Z" fill="#5fd3b3"/>' +
+      '<g fill="#8a5a34" stroke="#5a3420" stroke-width="1.6">' +
+      '<rect x="33" y="44" width="19" height="14" rx="4"/><rect x="60" y="44" width="19" height="14" rx="4"/>' +
+      '<rect x="33" y="63" width="19" height="13" rx="4"/><rect x="60" y="63" width="19" height="13" rx="4"/></g>' +
+      '<g fill="rgba(255,255,255,.35)"><rect x="36" y="47" width="7" height="3.4" rx="1.7"/><rect x="63" y="47" width="7" height="3.4" rx="1.7"/></g></g>' +
+      '<g transform="translate(88 18) rotate(24)"><path d="M0 0 q14 -12 24 -4 q-3 14 -16 15 q-8 0 -8 -11Z" fill="#3ec6a7"/><path d="M2 2 q10 -4 19 -5" fill="none" stroke="#1e7a63" stroke-width="1.8"/></g>' +
+      '<g transform="translate(14 66) rotate(-30)"><path d="M0 0 q12 -10 21 -3 q-3 12 -14 13 q-7 0 -7 -10Z" fill="#7fe0c3"/><path d="M2 2 q8 -3 16 -4" fill="none" stroke="#2a9d8f" stroke-width="1.6"/></g>' +
+      '<ellipse cx="46" cy="27" rx="3" ry="4.4" fill="#3a2418"/><ellipse cx="66" cy="27" rx="3" ry="4.4" fill="#3a2418"/>' +
+      '<circle cx="47" cy="25.4" r="1.05" fill="#fff"/><circle cx="67" cy="25.4" r="1.05" fill="#fff"/>' +
+      '<path d="M51 33 q5 4 10 0" fill="none" stroke="#5a3420" stroke-width="2" stroke-linecap="round"/>' +
+      '<ellipse cx="36" cy="33" rx="5" ry="3" fill="#ffb7cd" opacity=".9"/><ellipse cx="76" cy="33" rx="5" ry="3" fill="#ffb7cd" opacity=".9"/>' +
+      '<g fill="#ffd93d"><path d="M18 22 l1.6 3.4 3.8.5 -2.7 2.6.6 3.8 -3.3-1.8 -3.4 1.8.7-3.8 -2.8-2.6 3.8-.5Z"/></g>' +
+      '</svg>';
+  }
+  function lavenderSVG() {
+    // lavender dream: three sprigs in a ribbon bow, dreamy sparkles
+    return '<svg viewBox="0 0 112 92" role="img" aria-label="薰衣草梦境">' +
+      '<g stroke="#5a8a5e" stroke-width="3" stroke-linecap="round"><path d="M56 86 Q54 58 50 34"/><path d="M56 86 Q58 56 66 32"/><path d="M56 86 Q56 60 56 30"/></g>' +
+      '<g><path d="M52 66 q-16 -4 -20 -18 q14 0 20 10Z" fill="#7ec98f"/><path d="M60 70 q16 -4 20 -18 q-14 0 -20 10Z" fill="#5fb878"/></g>' +
+      '<g fill="#8b5cf6">' +
+      '<ellipse cx="49" cy="16" rx="5" ry="8"/><ellipse cx="43" cy="24" rx="4.6" ry="7"/><ellipse cx="55" cy="24" rx="4.6" ry="7"/><ellipse cx="46" cy="33" rx="4.2" ry="6.4"/><ellipse cx="53" cy="33" rx="4.2" ry="6.4"/>' +
+      '<ellipse cx="67" cy="14" rx="5" ry="8"/><ellipse cx="61" cy="22" rx="4.6" ry="7"/><ellipse cx="73" cy="22" rx="4.6" ry="7"/><ellipse cx="64" cy="31" rx="4.2" ry="6.4"/><ellipse cx="70" cy="31" rx="4.2" ry="6.4"/>' +
+      '<ellipse cx="56" cy="10" rx="5.4" ry="8.6" fill="#a67ef0"/><ellipse cx="49" cy="18" rx="4.6" ry="7" fill="#a67ef0"/><ellipse cx="63" cy="18" rx="4.6" ry="7" fill="#a67ef0"/></g>' +
+      '<g fill="#c4aef5"><circle cx="49" cy="15" r="1.8"/><circle cx="67" cy="13" r="1.8"/><circle cx="56" cy="9" r="2"/></g>' +
+      '<g transform="translate(56 78)"><ellipse cx="-13" cy="0" rx="13" ry="7.5" fill="#b79ced" transform="rotate(-20)"/><ellipse cx="13" cy="0" rx="13" ry="7.5" fill="#b79ced" transform="rotate(20)"/><circle r="5.4" fill="#8b5cf6"/><circle cx="-1.6" cy="-1.6" r="1.7" fill="#ddd0ff"/></g>' +
+      '<g fill="#ffd93d"><path d="M18 30 l1.8 3.8 4.2.6 -3 3 .7 4.2 -3.7-2 -3.7 2 .7-4.2 -3-3 4.2-.6Z"/><path d="M92 40 l1.5 3.2 3.5.5 -2.5 2.5.6 3.5 -3.1-1.7 -3.1 1.7.6-3.5 -2.5-2.5 3.5-.5Z"/></g>' +
+      '<circle cx="26" cy="56" r="2.4" fill="#ddd0ff"/><circle cx="88" cy="62" r="2.8" fill="#ddd0ff"/>' +
+      '</svg>';
+  }
+  function seasaltSVG() {
+    // sea-salt soda: fizzy glass, straw, shell, bubbles, wave
+    return '<svg viewBox="0 0 112 92" role="img" aria-label="海盐汽水">' +
+      '<path d="M66 8 L54 34" stroke="#ff8fab" stroke-width="7" stroke-linecap="round"/>' +
+      '<path d="M66 8 L54 34" stroke="#ffd9e8" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="5 6"/>' +
+      '<path d="M32 30 h48 l-5 52 a7 7 0 0 1 -7 6 h-24 a7 7 0 0 1 -7 -6Z" fill="rgba(220,247,247,.85)" stroke="#a8ecec" stroke-width="2.5"/>' +
+      '<path d="M35 44 q10 -7 21 0 q11 7 21 0 l-3.4 38 a6 6 0 0 1 -6 5 h-23.2 a6 6 0 0 1 -6 -5Z" fill="#5fd8d2"/>' +
+      '<path d="M35 44 q10 -7 21 0 q11 7 21 0 l-.8 9 q-10 6 -20.2 0 q-10.2 6 -20.2 0Z" fill="#a8ecec"/>' +
+      '<g fill="rgba(255,255,255,.85)"><circle cx="46" cy="66" r="3.4"/><circle cx="60" cy="74" r="2.6"/><circle cx="66" cy="60" r="2.2"/><circle cx="52" cy="56" r="1.9"/><circle cx="44" cy="78" r="2.2"/></g>' +
+      '<ellipse cx="49" cy="64" rx="2.9" ry="4.2" fill="#123c46"/><ellipse cx="65" cy="64" rx="2.9" ry="4.2" fill="#123c46"/>' +
+      '<circle cx="50" cy="62.4" r="1" fill="#fff"/><circle cx="66" cy="62.4" r="1" fill="#fff"/>' +
+      '<path d="M52 71 q5 4 10 0" fill="none" stroke="#146b7a" stroke-width="2" stroke-linecap="round"/>' +
+      '<ellipse cx="40" cy="70" rx="4.6" ry="2.8" fill="#ffb7cd" opacity=".9"/><ellipse cx="74" cy="70" rx="4.6" ry="2.8" fill="#ffb7cd" opacity=".9"/>' +
+      '<g transform="translate(88 62)"><path d="M0 12 a14 13 0 0 1 24 -8 a14 13 0 0 1 -4 16 q-10 5 -20 -8Z" fill="#ffe3ec" stroke="#ffb7cd" stroke-width="2"/><path d="M4 12 q8 -8 16 -6 M6 17 q7 -5 14 -4" fill="none" stroke="#ff9ebb" stroke-width="1.8"/></g>' +
+      '<g fill="none" stroke="#7adcd8" stroke-width="1.8"><circle cx="20" cy="26" r="5"/><circle cx="28" cy="14" r="3.4"/><circle cx="90" cy="24" r="4.2"/></g>' +
+      '<circle cx="18.4" cy="24.2" r="1.4" fill="#fff"/><circle cx="88.6" cy="22.4" r="1.2" fill="#fff"/>' +
+      '</svg>';
+  }
+  function caramelSVG() {
+    // caramel latte: takeaway cup, latte-art heart, caramel drizzle, beans
+    return '<svg viewBox="0 0 112 92" role="img" aria-label="焦糖拿铁">' +
+      '<path d="M34 26 h44 l-4.5 54 a8 8 0 0 1 -8 7 h-19 a8 8 0 0 1 -8 -7Z" fill="#fff7ea" stroke="#e8cfa8" stroke-width="2.5"/>' +
+      '<path d="M36.5 46 h39 l-2.2 26 a7 7 0 0 1 -7 6 h-20.6 a7 7 0 0 1 -7 -6Z" fill="#d99a52"/>' +
+      '<path d="M36.5 46 q7 8 13 1 q6 8 13 1 q6.5 7 13 -1 l-.6 8 q-19 6 -38.4 0Z" fill="#b06a2c"/>' +
+      '<rect x="30" y="18" width="52" height="11" rx="5.5" fill="#8a5a34"/><rect x="42" y="11" width="28" height="9" rx="4.5" fill="#a9744f"/>' +
+      '<path d="M56 68 c-7 -8 -20 -2 -12 8 l12 9 12 -9 c8 -10 -5 -16 -12 -8Z" fill="#fff3dd"/>' +
+      '<ellipse cx="48" cy="56" rx="2.8" ry="4" fill="#4a2c14"/><ellipse cx="64" cy="56" rx="2.8" ry="4" fill="#4a2c14"/>' +
+      '<circle cx="49" cy="54.4" r="1" fill="#fff"/><circle cx="65" cy="54.4" r="1" fill="#fff"/>' +
+      '<ellipse cx="40" cy="62" rx="4.4" ry="2.7" fill="#ffb7cd" opacity=".9"/><ellipse cx="72" cy="62" rx="4.4" ry="2.7" fill="#ffb7cd" opacity=".9"/>' +
+      '<g><ellipse cx="20" cy="74" rx="7" ry="9.5" fill="#8a5a34" transform="rotate(-24 20 74)"/><path d="M16 66 q6 8 8 16" fill="none" stroke="#5a3420" stroke-width="2.2"/>' +
+      '<ellipse cx="92" cy="70" rx="7" ry="9.5" fill="#a9744f" transform="rotate(22 92 70)"/><path d="M88 62 q6 8 8 16" fill="none" stroke="#6b4423" stroke-width="2.2"/></g>' +
+      '<path d="M24 34 q-4 -8 2 -13 M88 34 q4 -8 -2 -13" fill="none" stroke="#e8cfa8" stroke-width="3" stroke-linecap="round"/>' +
+      '<g fill="#ffd93d"><path d="M14 44 l1.5 3.2 3.5.5 -2.5 2.5.6 3.5 -3.1-1.7 -3.1 1.7.6-3.5 -2.5-2.5 3.5-.5Z"/></g>' +
+      '</svg>';
+  }
+  function galaxySVG() {
+    // galaxy: crescent moon, planet with ring, stars, comet
+    return '<svg viewBox="0 0 112 92" role="img" aria-label="星空银河">' +
+      '<circle cx="56" cy="46" r="38" fill="#2e3570"/>' +
+      '<circle cx="56" cy="46" r="38" fill="none" stroke="#a8b4f0" stroke-width="2.5"/>' +
+      '<path d="M66 20 a27 27 0 1 0 14 38 a21 21 0 1 1 -14 -38Z" fill="#ffd93d"/>' +
+      '<ellipse cx="72" cy="62" rx="13" ry="11" fill="#8b7cf0"/>' +
+      '<path d="M60 58 q12 6 24 0 M61 66 q11 5 22 0" fill="none" stroke="#c4b5fd" stroke-width="2.4"/>' +
+      '<ellipse cx="72" cy="63" rx="21" ry="5.4" fill="none" stroke="#ffd93d" stroke-width="3" transform="rotate(-14 72 63)"/>' +
+      '<g fill="#ffffff"><circle cx="34" cy="30" r="2"/><circle cx="44" cy="20" r="1.6"/><circle cx="30" cy="52" r="1.8"/><circle cx="84" cy="30" r="1.7"/><circle cx="40" cy="70" r="1.6"/><circle cx="88" cy="48" r="1.5"/></g>' +
+      '<g fill="#ffe89a"><path d="M36 40 l2 4.2 4.6.6 -3.3 3.2.8 4.6 -4.1-2.2 -4.1 2.2.8-4.6 -3.3-3.2 4.6-.6Z"/>' +
+      '<path d="M82 16 l1.5 3.2 3.5.5 -2.5 2.5.6 3.5 -3.1-1.7 -3.1 1.7.6-3.5 -2.5-2.5 3.5-.5Z"/></g>' +
+      '<path d="M14 72 Q34 62 50 66" fill="none" stroke="#a8b4f0" stroke-width="3" stroke-linecap="round"/>' +
+      '<circle cx="52" cy="66" r="3.6" fill="#ffffff"/>' +
+      '<ellipse cx="48" cy="46" rx="2.7" ry="3.9" fill="#2e3570"/><ellipse cx="62" cy="46" rx="2.7" ry="3.9" fill="#2e3570"/>' +
+      '<circle cx="49" cy="44.4" r="0.95" fill="#fff"/><circle cx="63" cy="44.4" r="0.95" fill="#fff"/>' +
+      '<path d="M51 52 q4 3.4 8 0" fill="none" stroke="#2e3570" stroke-width="1.9" stroke-linecap="round"/>' +
+      '<ellipse cx="41" cy="52" rx="4.2" ry="2.6" fill="#ffb7cd" opacity=".9"/><ellipse cx="69" cy="52" rx="4.2" ry="2.6" fill="#ffb7cd" opacity=".9"/>' +
+      '</svg>';
+  }
   var SKIN_DEFS = {
     kitty: { idBase: "skinKitty", cardCls: "", deco: "🎀", deco2: "🎀", svg: kittySVG,
       name: "🎀 Hello Kitty 皮肤", short: "Hello Kitty",
@@ -5809,6 +6357,47 @@
       toast: "🦊 已装备玲娜贝儿皮肤，粉橙小狐狸！",
       cells: ["🦊", "", "🌸", "", "🧁", "", "💜", "", "🥦", "", "⭐", "", "🍒", "",
               "💗", "", "", "🍋", "", "", "🦊", "", "🌸", "", "", "🍰", "", ""] }
+,
+    mintchoco: { idBase: "skinMintchoco", cardCls: " mintchoco", deco: "🍫", deco2: "🌿", svg: mintchocoSVG,
+      name: "🍫 薄荷巧克力皮肤", short: "薄荷巧克力",
+      equippedDesc: "装备中：全界面薄荷绿巧克力，点「卸下」恢复四季主题，存档进度不变。",
+      ownedDesc: "已解锁！点「装备」换上薄荷绿巧克力全界面皮肤（与其他皮肤互斥，存档互通）。",
+      lockedDesc: "上锁中🔒 只能通过皮肤盲盒获取：每开 1 个 1% 概率开出薄荷巧克力皮肤，抽中永久解锁，可装备/卸下（薄荷绿巧克力全界面，存档互通）。",
+      toast: "🍫 已装备薄荷巧克力皮肤，清凉又甜！",
+      cells: ["🍫", "", "🌿", "", "🧁", "", "⭐", "", "🥦", "", "🍃", "", "🍒", "",
+              "🌿", "", "", "🍋", "", "", "🍫", "", "⭐", "", "", "🍰", "", ""] },
+    lavender: { idBase: "skinLavender", cardCls: " lavender", deco: "🪻", deco2: "💜", svg: lavenderSVG,
+      name: "🪻 薰衣草梦境皮肤", short: "薰衣草梦境",
+      equippedDesc: "装备中：全界面薰衣草紫梦境，点「卸下」恢复四季主题，存档进度不变。",
+      ownedDesc: "已解锁！点「装备」换上薰衣草紫梦境全界面皮肤（与其他皮肤互斥，存档互通）。",
+      lockedDesc: "上锁中🔒 只能通过皮肤盲盒获取：每开 1 个 1% 概率开出薰衣草梦境皮肤，抽中永久解锁，可装备/卸下（薰衣草紫梦境全界面，存档互通）。",
+      toast: "🪻 已装备薰衣草梦境皮肤，梦幻紫！",
+      cells: ["🪻", "", "💜", "", "🧁", "", "⭐", "", "🥦", "", "🌸", "", "🍒", "",
+              "💜", "", "", "🍋", "", "", "🪻", "", "⭐", "", "", "🍰", "", ""] },
+    seasalt: { idBase: "skinSeasalt", cardCls: " seasalt", deco: "🫧", deco2: "🐚", svg: seasaltSVG,
+      name: "🫧 海盐汽水皮肤", short: "海盐汽水",
+      equippedDesc: "装备中：全界面海盐青汽水，点「卸下」恢复四季主题，存档进度不变。",
+      ownedDesc: "已解锁！点「装备」换上海盐青汽水全界面皮肤（与其他皮肤互斥，存档互通）。",
+      lockedDesc: "上锁中🔒 只能通过皮肤盲盒获取：每开 1 个 1% 概率开出海盐汽水皮肤，抽中永久解锁，可装备/卸下（海盐青汽水全界面，存档互通）。",
+      toast: "🫧 已装备海盐汽水皮肤，清清凉凉！",
+      cells: ["🫧", "", "🐚", "", "🧁", "", "⭐", "", "🥦", "", "🌊", "", "🍒", "",
+              "🐚", "", "", "🍋", "", "", "🫧", "", "⭐", "", "", "🍰", "", ""] },
+    caramel: { idBase: "skinCaramel", cardCls: " caramel", deco: "☕", deco2: "🍯", svg: caramelSVG,
+      name: "☕ 焦糖拿铁皮肤", short: "焦糖拿铁",
+      equippedDesc: "装备中：全界面焦糖奶茶棕，点「卸下」恢复四季主题，存档进度不变。",
+      ownedDesc: "已解锁！点「装备」换上焦糖奶茶棕全界面皮肤（与其他皮肤互斥，存档互通）。",
+      lockedDesc: "上锁中🔒 只能通过皮肤盲盒获取：每开 1 个 1% 概率开出焦糖拿铁皮肤，抽中永久解锁，可装备/卸下（焦糖奶茶棕全界面，存档互通）。",
+      toast: "☕ 已装备焦糖拿铁皮肤，暖暖的！",
+      cells: ["☕", "", "🍯", "", "🧁", "", "⭐", "", "🥦", "", "🍪", "", "🍒", "",
+              "🍯", "", "", "🍋", "", "", "☕", "", "⭐", "", "", "🍰", "", ""] },
+    galaxy: { idBase: "skinGalaxy", cardCls: " galaxy", deco: "🌌", deco2: "⭐", svg: galaxySVG,
+      name: "🌌 星空银河皮肤", short: "星空银河",
+      equippedDesc: "装备中：全界面星空银河蓝紫，点「卸下」恢复四季主题，存档进度不变。",
+      ownedDesc: "已解锁！点「装备」换上星空银河蓝紫全界面皮肤（与其他皮肤互斥，存档互通）。",
+      lockedDesc: "上锁中🔒 只能通过皮肤盲盒获取：每开 1 个 1% 概率开出星空银河皮肤，抽中永久解锁，可装备/卸下（星空银河蓝紫全界面，存档互通）。",
+      toast: "🌌 已装备星空银河皮肤，闪闪发光！",
+      cells: ["🌌", "", "⭐", "", "🧁", "", "🌙", "", "🥦", "", "✨", "", "🍒", "",
+              "⭐", "", "", "🍋", "", "", "🌌", "", "⭐", "", "", "🍰", "", ""] }
   };
   function skinCardHTML(kind) {
     var def = SKIN_DEFS[kind];
@@ -5844,11 +6433,15 @@
     ensureFeatures(state);
     return skinCardHTML("kitty") + skinCardHTML("kuromi") + skinCardHTML("cinnamoroll") + skinCardHTML("pompompurin") +
       skinCardHTML("pochacco") + skinCardHTML("mymelody") + skinCardHTML("linabell") +
-      '<div class="sub" style="margin-top:12px">七款皮肤互斥装备，卸下恢复四季主题；换皮肤不换存档，进度、订单、棋盘全部互通 🎨</div>';
+      skinCardHTML("mintchoco") + skinCardHTML("lavender") + skinCardHTML("seasalt") +
+      skinCardHTML("caramel") + skinCardHTML("galaxy") +
+      '<div class="sub" style="margin-top:12px">十二款皮肤互斥装备，卸下恢复四季主题；换皮肤不换存档，进度、订单、棋盘全部互通 🎨</div>';
   }
   function bindSkinCard() {
     [["kitty", "skinKitty"], ["kuromi", "skinKuromi"], ["cinnamoroll", "skinCinnamoroll"], ["pompompurin", "skinPompompurin"],
-     ["pochacco", "skinPochacco"], ["mymelody", "skinMymelody"], ["linabell", "skinLinabell"]].forEach(function (pair) {
+     ["pochacco", "skinPochacco"], ["mymelody", "skinMymelody"], ["linabell", "skinLinabell"],
+     ["mintchoco", "skinMintchoco"], ["lavender", "skinLavender"], ["seasalt", "skinSeasalt"],
+     ["caramel", "skinCaramel"], ["galaxy", "skinGalaxy"]].forEach(function (pair) {
       var kind = pair[0], card = $(pair[1] + "Card");
       if (!card) return;
       var name = SKIN_DEFS[kind].short;
@@ -6208,12 +6801,18 @@
       runPartnerSteal();
     }
   }
-  /* auto action: one action per interval (base 12s, crocodile 11s,
+  /* auto action: one action per interval (base 12s, crocodile 10s,
      -1s per level; hunger slows it x1/x2/x3/x4). Chain partners
      merge a pair at level <= that chain's highest discovered - 3;
-     the snowman submits order-ready items; the crocodile does
-     both (submit first). Pauses while the player drags, a panel
-     is open, or the tab is hidden. */
+     the crocodile has NO level cap (any level pair, up to the
+     game's own 15 cap); the snowman submits order-ready items;
+     the crocodile does
+     both (submit first); the five 4.6 partners auto-press their
+     generator (绵绵 prep / 咕咕 oven / 跳跳 fridge / 皮皮 stove /
+     章章 sea), paying stamina as usual and waiting quietly while
+     the board is full, stamina is short, or the generator is
+     still locked. Pauses while the player drags, a panel is
+     open, or the tab is hidden. */
   function partnerChains(id) {
     var d = partnerDef(id || activePartnerId());
     if (!d.chain) return [];
@@ -6221,6 +6820,9 @@
   }
   function partnerChainCap(chain) {
     if (partnerChains().indexOf(chain) < 0) return 0;
+    // 小鳄鱼： no item-level limit at all — any same-level pair
+    // merges (14 is the highest mergeable level; 15 is the cap)
+    if (activePartnerId() === "xiaoeyu") return MAX_LV - 1;
     var maxLv = (state.discovered && state.discovered[chain]) || 0;
     return maxLv - 3;
   }
@@ -6366,6 +6968,38 @@
       });
     });
   }
+  function partnerGenId() {
+    var d = partnerDef(activePartnerId());
+    return d.gen || null;
+  }
+  function partnerGenReady() {
+    var genId = partnerGenId();
+    if (!genId || !partnerUnlocked()) return false;
+    if (!genUnlocked(genId)) return false;
+    if (!emptyCells().length) return false;
+    if (!state.unlimited && state.stamina < genCost()) return false;
+    return true;
+  }
+  function runPartnerGenTrip() {
+    var genId = partnerGenId();
+    if (!genId) return;
+    partnerBusy = true;
+    var token = ++partnerTripToken;
+    var btn = document.querySelector('[data-gen="' + genId + '"]');
+    var br = btn ? btn.getBoundingClientRect() : null;
+    var dest = br ? { x: br.left + br.width / 2, y: br.top + br.height / 2 }
+                  : partnerHomePos();
+    movePartnerTo(dest.x, dest.y, function () {
+      if (token !== partnerTripToken) return;
+      // re-check quietly: produce() would toast / open the shop on
+      // a full board or short stamina, which an auto-press must not
+      if (partnerGenReady()) {
+        produce(genId);
+        floater(dest.x, dest.y - 34, PARTNER.emoji + " " + PARTNER.name + "帮你按了" + GENS[genId].name + "！", "#2a9d8f");
+      }
+      setTimeout(function () { partnerNextAction(token); }, 340);
+    });
+  }
   setInterval(function () {
     if (!currentUser || !partnerUnlocked()) return;
     if (document.visibilityState === "hidden") return;
@@ -6376,13 +7010,15 @@
     if (Date.now() < partnerNextMergeAt) return;
     var submitTarget = findPartnerOrderTarget();
     var pair = submitTarget ? null : findPartnerPair();
-    if (!submitTarget && !pair) {
+    var genReady = (!submitTarget && !pair) ? partnerGenReady() : false;
+    if (!submitTarget && !pair && !genReady) {
       partnerNextMergeAt = Date.now() + 700; // nothing to do, recheck soon
       return;
     }
     partnerNextMergeAt = Date.now() + partnerActionIntervalMs();
     if (submitTarget) runPartnerSubmitTrip(submitTarget);
-    else runPartnerTrip();
+    else if (pair) runPartnerTrip();
+    else runPartnerGenTrip();
   }, 300);
   /* drag the partner anywhere; a tap only interacts (bubble +
      hearts) and never opens the partner page — that opens from
@@ -6620,9 +7256,9 @@
           '<div class="p-xp">' + d.desc + '<br>' + d.skill + '</div></div></div>';
       }).join("");
       openModal('<h2>🐾 伙伴</h2>' + lockedHeroes +
-        '<div class="partner-status">🎁 <b>解锁方式</b>：去商店「伙伴盲盒」开盒，<b>小猪、小企鹅、小狗、小牛、小咪、小雪人各 1%，小鳄鱼 0.5%</b>，抽中永久解锁；已拥有的伙伴不会再重复抽到（该格改为大奖钻石）。<br>' +
-        '🔀 解锁后它会站在棋盘外（可以拖动换位置、会动；点它只互动，进伙伴页面点顶部「伙伴」入口）。前五只各负责一条链自动合成，小雪人自动提交订单，小鳄鱼合成所有链还会提交订单。<br>' +
-        '⭐ <b>花钻石升级</b>：1-10 级，越往后越贵；间隔 12 秒（小鳄鱼 11 秒），升一级间隔 -1 秒，10 级间隔 3 秒（小鳄鱼 2 秒）并满级发光。<br>' +
+        '<div class="partner-status">🎁 <b>解锁方式</b>：去商店「伙伴盲盒」开盒，<b>小猪、小企鹅、小狗、小牛、小咪、小雪人、绵绵、咕咕、跳跳、皮皮、章章各 1%，小鳄鱼 0.5%</b>，抽中永久解锁；已拥有的伙伴不会再重复抽到（该格改为大奖钻石）。<br>' +
+        '🔀 解锁后它会站在棋盘外（可以拖动换位置、会动；点它只互动，进伙伴页面点顶部「伙伴」入口）。前五只各负责一条链自动合成，小雪人自动提交订单，小鳄鱼合成所有链不限等级、多少级都能合，还会提交订单；绵绵、咕咕、跳跳、皮皮、章章分别自动按备菜台、烤箱、冰箱、灶台、海鲜池（照常花体力，棋盘满/体力不足会等待）。<br>' +
+        '⭐ <b>花钻石升级</b>：1-10 级，越往后越贵；间隔 12 秒（小鳄鱼 10 秒），升一级间隔 -1 秒，10 级间隔 3 秒（小鳄鱼 1 秒）并满级发光。<br>' +
         '🍖 它们有饥饿值（100，每分钟约 -5，等级越高掉越慢），饿了动作变慢，要喂食材恢复饥饿；20 及以下会偷吃棋盘上的低级食材，喂一点抬回 20 以上就不偷啦。<br>' +
         '🐾 <b>宠物只能带一个</b>，解锁多只后在伙伴页面里切换带哪只。</div>' +
         '<div class="close-row"><button class="big-btn green" id="partnerGoGacha">🎁 去开伙伴盲盒</button></div>');
@@ -6634,6 +7270,8 @@
       .map(function (k) {
         var maxLv = (state.discovered && state.discovered[k]) || 0;
         var cap = partnerChainCap(k);
+        if (activePartnerId() === "xiaoeyu")
+          return CHAINS[k].name + "最高 " + maxLv + " 级 → 不限等级，多少级都能合";
         return CHAINS[k].name + "最高 " + maxLv + " 级 → " +
           (cap >= 1 ? "自动合 ≤" + cap + " 级" : "最高等级再高一点就开始帮忙");
       }).join("<br>");
@@ -6669,7 +7307,7 @@
           '<br>下一级费用 💎' + partnerUpgradeCost() + '（越往后越贵，满级共 ' +
           PARTNER_UPGRADE_COSTS.reduce(function (a, b) { return a + b; }, 0) + ' 钻）</div>' +
           '<button type="button" class="pu-btn" id="partnerUpgradeBtn">⬆️ 升级 💎' + partnerUpgradeCost() + '</button></div>') +
-      '<div class="partner-status">🐾 <b>宠物只能带一个</b>，点上面按钮切换带哪只（没解锁的点它去开伙伴盲盒，六只各 1%、小鳄鱼 0.5%）。<br>' +
+      '<div class="partner-status">🐾 <b>宠物只能带一个</b>，点上面按钮切换带哪只（没解锁的点它去开伙伴盲盒，十一只各 1%、小鳄鱼 0.5%）。<br>' +
       PARTNER.emoji + ' <b>' + PARTNER.name + '专属</b>：' + partnerSkillText(activePartnerId()) + '<br>' +
       '⏱️ <b>行动间隔</b>：基础每 ' + partnerBaseIntervalSec(activePartnerId()) + ' 秒一次' +
       (partnerLevel() >= PARTNER_MAX_LV ? '（已满级）' : '，下一级每 ' + partnerBaseIntervalSec(activePartnerId(), partnerLevel() + 1) + ' 秒一次') +
@@ -6729,8 +7367,8 @@
       '<div class="guide-step"><div class="g-emoji">🐰</div><div class="g-text"><b>拖动提交订单</b><br>把做好的菜品从棋盘拖到上方订单卡上松手提交，拖对了订单会收走并打勾变亮，拖错会弹回来；多件订单一样一样拖上去，全部提交完就发钻石奖励。天数越高小动物一次要的样数越多（后面最多 6 样）、等级越高、奖励越丰厚；交满当天订单数（进度条 x/所需，第 1 天 3 单、之后越来越多）进入下一天领随机奖励，大胃王大单也算 1 单；点左上角「天数」做每日任务，第 10、20、30…天还有大礼包！</div></div>' +
       '<div class="guide-step"><div class="g-emoji">💎📦</div><div class="g-text"><b>泡泡和木箱</b><br>钻石泡泡点一下领 1 颗钻石，合成偶尔也会掉 1 颗；木箱多点几次能开出奖励。不想要的物品拖到上方红色小垃圾桶🗑️，松手就能卖钻石；先点选物品再点垃圾桶也可以卖。</div></div>' +
       '<div class="guide-step"><div class="g-emoji">🔓❤️</div><div class="g-text"><b>棋盘解锁与好感</b><br>棋盘一开始只有上面 3 行能用，之后第 3、5、8、11、15 天各解锁一行，第 20 天 9 行全开，不用花钻石买格子。常给同一只小动物交单会涨好感，在「图鉴」的「好感」页签里看。合成还有 5% 概率暴击跳 2 级！</div></div>' +
-      '<div class="guide-step"><div class="g-emoji">🍖🎉</div><div class="g-text"><b>盲盒与活动</b><br>订单奖励固定，卡上写多少钻交完就给多少，不会因为交得慢变少。大胃王限时大单常驻顶栏不会动：刷新时原地亮起、不用点开接单，10 分钟内直接把食材拖到限时单横条上交齐拿奖励；做完或超时后它会变灰锁住并倒计时，2-5 分钟后刷新新单。商店分体力、皮肤盲盒、伙伴盲盒、装修四栏：<b>皮肤盲盒</b>只出皮肤（Hello Kitty、库洛米、大耳狗、帕恰狗、美乐蒂、玲娜贝儿各 1%；布丁狗皮肤不在盲盒里，去游戏邮箱免费领），<b>伙伴盲盒</b>只出伙伴（小猪、小企鹅、小狗、小牛、小咪、小雪人各 1%，小鳄鱼 0.5%），已拥有的不会再重复抽到。两种盲盒都是六个盒子，点哪个开哪个，开 1 个 100 钻、开 6 个 600 钻（六个全开并展示汇总）。装修页七款皮肤上锁，六款靠皮肤盲盒开出、布丁狗去游戏邮箱免费领，永久解锁可装备/卸下，七款互斥、卸下恢复四季主题，换皮肤存档互通进度不变；棋盘两边的花带会跟着设置里的四季主题变样；每天点顶栏「活动」签到和做季节活动，每日任务里有 1 个高奖励挑战任务，图鉴里还有成就和称号可以领！顶栏左边小格子里是体力和钻石，体力旁边的 + 号去商店体力页。</div></div>' +
-      '<div class="guide-step"><div class="g-emoji">🐾</div><div class="g-text"><b>七只伙伴</b><br>商店「伙伴盲盒」：小猪（备菜台）、小企鹅（冰箱）、小狗（烤箱）、小牛（灶台）、小咪（海鲜池）各负责一条链自动合成，合低于该链最高已解锁等级 3 级及以下的同级对；小雪人自动跑到订单面前提交订单；小鳄鱼合成所有链还会提交订单。概率小猪、小企鹅、小狗、小牛、小咪、小雪人各 1%，小鳄鱼 0.5%，抽中永久解锁，已拥有的不会再重复抽到。<b>宠物只能带一个</b>，点顶部「伙伴」入口进伙伴页面切换、看等级技能和花钻升级；点棋盘上的伙伴只互动，不会进页面。它可以拖动换位置，位置会保存。⭐ <b>花钻石升级</b> 1-10 级，越往后越贵：间隔 12 秒（小鳄鱼 11 秒），升一级间隔 -1 秒，10 级间隔 3 秒（小鳄鱼 2 秒）并满级发光。它有饥饿值（100，头顶小条显示），饿了动作变慢，拖食材喂它（拖到它身上或「伙伴」按钮上）按等级恢复饥饿；低于 30 会喊饿，20 及以下会每 30 秒偷吃一个低级食材，喂一点抬回 20 以上就不偷、速度也变快。</div></div>' +
+      '<div class="guide-step"><div class="g-emoji">🍖🎉</div><div class="g-text"><b>盲盒与活动</b><br>订单奖励固定，卡上写多少钻交完就给多少，不会因为交得慢变少。大胃王限时大单常驻顶栏不会动：刷新时原地亮起、不用点开接单，10 分钟内直接把食材拖到限时单横条上交齐拿奖励；做完或超时后它会变灰锁住并倒计时，2-5 分钟后刷新新单。商店分体力、皮肤盲盒、伙伴盲盒、装修四栏：<b>皮肤盲盒</b>只出皮肤（Hello Kitty、库洛米、大耳狗、帕恰狗、美乐蒂、玲娜贝儿、薄荷巧克力、薰衣草梦境、海盐汽水、焦糖拿铁、星空银河各 1%；布丁狗皮肤不在盲盒里，去游戏邮箱免费领），<b>伙伴盲盒</b>只出伙伴（小猪、小企鹅、小狗、小牛、小咪、小雪人、绵绵、咕咕、跳跳、皮皮、章章各 1%，小鳄鱼 0.5%），已拥有的不会再重复抽到。两种盲盒都是六个盒子，点哪个开哪个，开 1 个 100 钻、开 6 个 600 钻（六个全开并展示汇总）。装修页十二款皮肤上锁，十一款靠皮肤盲盒开出、布丁狗去游戏邮箱免费领，永久解锁可装备/卸下，十二款互斥、卸下恢复四季主题，换皮肤存档互通进度不变；棋盘两边的花带会跟着设置里的四季主题变样；每天点顶栏「活动」签到和做季节活动，每日任务里有 1 个高奖励挑战任务，图鉴里还有成就和称号可以领！顶栏左边小格子里是体力和钻石，体力旁边的 + 号去商店体力页。</div></div>' +
+      '<div class="guide-step"><div class="g-emoji">🐾</div><div class="g-text"><b>十二只伙伴</b><br>商店「伙伴盲盒」：小猪（备菜台）、小企鹅（冰箱）、小狗（烤箱）、小牛（灶台）、小咪（海鲜池）各负责一条链自动合成，合低于该链最高已解锁等级 3 级及以下的同级对；小雪人自动跑到订单面前提交订单；小鳄鱼合成所有链不限等级、多少级都能合，还会提交订单；绵绵自动按备菜台、咕咕自动按烤箱、跳跳自动按冰箱、皮皮自动按灶台、章章自动按海鲜池，照常花体力产食材，棋盘满或体力不足时会乖乖等待。概率十一只各 1%，小鳄鱼 0.5%，抽中永久解锁，已拥有的不会再重复抽到。<b>宠物只能带一个</b>，点顶部「伙伴」入口进伙伴页面切换、看等级技能和花钻升级；点棋盘上的伙伴只互动，不会进页面。它可以拖动换位置，位置会保存。⭐ <b>花钻石升级</b> 1-10 级，越往后越贵：间隔 12 秒（小鳄鱼 10 秒），升一级间隔 -1 秒，10 级间隔 3 秒（小鳄鱼 1 秒）并满级发光。它有饥饿值（100，头顶小条显示），饿了动作变慢，拖食材喂它（拖到它身上或「伙伴」按钮上）按等级恢复饥饿；低于 30 会喊饿，20 及以下会每 30 秒偷吃一个低级食材，喂一点抬回 20 以上就不偷、速度也变快。</div></div>' +
       '<div class="close-row" style="position:sticky;bottom:-14px;padding:10px 0 14px;margin-top:8px"><button class="big-btn green" id="guideStart">开始做菜！</button></div>'
     );
     $("guideStart").addEventListener("click", function () {
@@ -6794,7 +7432,12 @@
     { id: "cinnamoroll", key: "cinnamorollSkin", emoji: "☁️", name: "大耳狗皮肤" },
     { id: "pochacco", key: "pochaccoSkin", emoji: "💚", name: "帕恰狗皮肤" },
     { id: "mymelody", key: "mymelodySkin", emoji: "🌸", name: "美乐蒂皮肤" },
-    { id: "linabell", key: "linabellSkin", emoji: "🦊", name: "玲娜贝儿皮肤" }
+    { id: "linabell", key: "linabellSkin", emoji: "🦊", name: "玲娜贝儿皮肤" },
+    { id: "mintchoco", key: "mintchocoSkin", emoji: "🍫", name: "薄荷巧克力皮肤" },
+    { id: "lavender", key: "lavenderSkin", emoji: "🪻", name: "薰衣草梦境皮肤" },
+    { id: "seasalt", key: "seasaltSkin", emoji: "🫧", name: "海盐汽水皮肤" },
+    { id: "caramel", key: "caramelSkin", emoji: "☕", name: "焦糖拿铁皮肤" },
+    { id: "galaxy", key: "galaxySkin", emoji: "🌌", name: "星空银河皮肤" }
   ];
   function gachaSectionHTML(kind) {
     kind = kind === "skin" ? "skin" : "partner";
@@ -6826,8 +7469,8 @@
       '<div class="gacha-prizes">🎁 ' + title + '奖池（开 1 个 💎100 · 开 6 个 💎600）：<br>' + lines +
       '🍽️ 已解锁食材 1-5 级（40%）· 💎 钻石 +1（25%）· 💎 钻石 2-6（其余）<br>' +
       '食材会落进棋盘空格，棋盘满时自动转成 1 颗钻石；每个盒子独立判定，' +
-      (kind === "skin" ? "六款皮肤各 1%，已拥有的皮肤不会再重复抽到（改为大奖钻石）；布丁狗皮肤不在盲盒里，去游戏邮箱免费领"
-                       : "七只伙伴：六只各 1%、小鳄鱼 0.5%，已拥有的伙伴不会再重复抽到（改为大奖钻石），宠物只能带一个，在顶部伙伴入口的伙伴页面切换") +
+      (kind === "skin" ? "十一款皮肤各 1%，已拥有的皮肤不会再重复抽到（改为大奖钻石）；布丁狗皮肤不在盲盒里，去游戏邮箱免费领"
+                       : "十二只伙伴：十一只各 1%、小鳄鱼 0.5%，已拥有的伙伴不会再重复抽到（改为大奖钻石），宠物只能带一个，在顶部伙伴入口的伙伴页面切换") +
       '；开 6 个就是把六个盒子全开，直接展示 6 样东西汇总</div>' +
       '<div class="gacha-btns">' +
       '<button class="big-btn green" id="gachaBtn"' + (afford1 ? "" : " disabled") + '>' +
@@ -6836,7 +7479,8 @@
       (afford6 ? "🎁 开 6 个 💎" + GACHA_SIX_COST : "💎 不够（要 " + GACHA_SIX_COST + "）") + '</button></div>';
   }
   // roll + apply one gacha prize from the skin or partner pool.
-  // Each skin is 1%; partners are 1% each except the crocodile at
+  // Each skin is 1% (eleven skins); partners are 1% each (eleven
+  // of them) except the crocodile at
   // 0.5%. An already-owned one never drops again (its slot pays a
   // big gem prize instead), including within the same 6-pull
   // because unlocks apply immediately.
@@ -7827,6 +8471,11 @@
         if (state.pochaccoSkin) state.pochaccoSkin.equipped = false;
         if (state.mymelodySkin) state.mymelodySkin.equipped = false;
         if (state.linabellSkin) state.linabellSkin.equipped = false;
+        if (state.mintchocoSkin) state.mintchocoSkin.equipped = false;
+        if (state.lavenderSkin) state.lavenderSkin.equipped = false;
+        if (state.seasaltSkin) state.seasaltSkin.equipped = false;
+        if (state.caramelSkin) state.caramelSkin.equipped = false;
+        if (state.galaxySkin) state.galaxySkin.equipped = false;
         save();
         applyTheme(id);
         modal.querySelectorAll("[data-theme-pick]").forEach(function (b) {
@@ -7963,6 +8612,51 @@
       '<g fill="#ffffff"><ellipse cx="96" cy="55" rx="32" ry="8"/><ellipse cx="252" cy="56" rx="36" ry="8"/></g>' +
       '<g fill="rgba(255,255,255,.9)"><circle cx="40" cy="18" r="2.4"/><circle cx="180" cy="14" r="2"/><circle cx="272" cy="16" r="2.4"/></g>' +
       close;
+    if (theme === "mintchoco") return open +
+      '<path d="M0 32 Q60 10 130 24 Q205 38 275 20 Q338 7 390 26 L390 62 L0 62Z" fill="#e2f7ee"/>' +
+      '<path d="M0 38 Q80 24 170 34 Q270 44 390 34 L390 62 L0 62Z" fill="#b8ecd9"/>' +
+      '<g fill="#2a9d8f"><path d="M118 38 c-5-7-16-1-8 7 l8 6 8-6 c8-8-3-14-8-7Z"/><path d="M258 42 c-4-6-13-1-7 6 l7 5 7-5 c6-7-3-12-7-6Z"/></g>' +
+      '<g><circle cx="86" cy="50" r="4.4" fill="#ffffff"/><circle cx="86" cy="50" r="1.7" fill="#2a9d8f"/><circle cx="238" cy="51" r="4.4" fill="#ffffff"/><circle cx="238" cy="51" r="1.7" fill="#2a9d8f"/><circle cx="348" cy="54" r="3.8" fill="#f4fff9"/><circle cx="348" cy="54" r="1.5" fill="#5fd3b3"/></g>' +
+      '<path d="M0 48 Q100 38 200 46 Q300 54 390 44 L390 62 L0 62Z" fill="#5fd3b3"/>' +
+      '<g fill="#ffffff"><ellipse cx="96" cy="55" rx="32" ry="8"/><ellipse cx="252" cy="56" rx="36" ry="8"/></g>' +
+      '<g fill="rgba(255,255,255,.9)"><circle cx="40" cy="18" r="2.4"/><circle cx="180" cy="14" r="2"/><circle cx="272" cy="16" r="2.4"/></g>' +
+      close;
+    if (theme === "lavender") return open +
+      '<path d="M0 32 Q60 10 130 24 Q205 38 275 20 Q338 7 390 26 L390 62 L0 62Z" fill="#efe9ff"/>' +
+      '<path d="M0 38 Q80 24 170 34 Q270 44 390 34 L390 62 L0 62Z" fill="#ddd0ff"/>' +
+      '<g fill="#8b5cf6"><path d="M118 38 c-5-7-16-1-8 7 l8 6 8-6 c8-8-3-14-8-7Z"/><path d="M258 42 c-4-6-13-1-7 6 l7 5 7-5 c6-7-3-12-7-6Z"/></g>' +
+      '<g><circle cx="86" cy="50" r="4.4" fill="#ffffff"/><circle cx="86" cy="50" r="1.7" fill="#8b5cf6"/><circle cx="238" cy="51" r="4.4" fill="#ffffff"/><circle cx="238" cy="51" r="1.7" fill="#8b5cf6"/><circle cx="348" cy="54" r="3.8" fill="#faf7ff"/><circle cx="348" cy="54" r="1.5" fill="#b79ced"/></g>' +
+      '<path d="M0 48 Q100 38 200 46 Q300 54 390 44 L390 62 L0 62Z" fill="#b79ced"/>' +
+      '<g fill="#ffffff"><ellipse cx="96" cy="55" rx="32" ry="8"/><ellipse cx="252" cy="56" rx="36" ry="8"/></g>' +
+      '<g fill="rgba(255,255,255,.9)"><circle cx="40" cy="18" r="2.4"/><circle cx="180" cy="14" r="2"/><circle cx="272" cy="16" r="2.4"/></g>' +
+      close;
+    if (theme === "seasalt") return open +
+      '<path d="M0 32 Q60 10 130 24 Q205 38 275 20 Q338 7 390 26 L390 62 L0 62Z" fill="#dcf7f7"/>' +
+      '<path d="M0 38 Q80 24 170 34 Q270 44 390 34 L390 62 L0 62Z" fill="#a8ecec"/>' +
+      '<g fill="#1b8fb5"><path d="M118 38 c-5-7-16-1-8 7 l8 6 8-6 c8-8-3-14-8-7Z"/><path d="M258 42 c-4-6-13-1-7 6 l7 5 7-5 c6-7-3-12-7-6Z"/></g>' +
+      '<g><circle cx="86" cy="50" r="4.4" fill="#ffffff"/><circle cx="86" cy="50" r="1.7" fill="#1b8fb5"/><circle cx="238" cy="51" r="4.4" fill="#ffffff"/><circle cx="238" cy="51" r="1.7" fill="#1b8fb5"/><circle cx="348" cy="54" r="3.8" fill="#f2ffff"/><circle cx="348" cy="54" r="1.5" fill="#38c6c0"/></g>' +
+      '<path d="M0 48 Q100 38 200 46 Q300 54 390 44 L390 62 L0 62Z" fill="#38c6c0"/>' +
+      '<g fill="#ffffff"><ellipse cx="96" cy="55" rx="32" ry="8"/><ellipse cx="252" cy="56" rx="36" ry="8"/></g>' +
+      '<g fill="rgba(255,255,255,.9)"><circle cx="40" cy="18" r="2.4"/><circle cx="180" cy="14" r="2"/><circle cx="272" cy="16" r="2.4"/></g>' +
+      close;
+    if (theme === "caramel") return open +
+      '<path d="M0 32 Q60 10 130 24 Q205 38 275 20 Q338 7 390 26 L390 62 L0 62Z" fill="#fbeed9"/>' +
+      '<path d="M0 38 Q80 24 170 34 Q270 44 390 34 L390 62 L0 62Z" fill="#f2d3a8"/>' +
+      '<g fill="#b06a2c"><path d="M118 38 c-5-7-16-1-8 7 l8 6 8-6 c8-8-3-14-8-7Z"/><path d="M258 42 c-4-6-13-1-7 6 l7 5 7-5 c6-7-3-12-7-6Z"/></g>' +
+      '<g><circle cx="86" cy="50" r="4.4" fill="#ffffff"/><circle cx="86" cy="50" r="1.7" fill="#b06a2c"/><circle cx="238" cy="51" r="4.4" fill="#ffffff"/><circle cx="238" cy="51" r="1.7" fill="#b06a2c"/><circle cx="348" cy="54" r="3.8" fill="#fffaf2"/><circle cx="348" cy="54" r="1.5" fill="#e0a458"/></g>' +
+      '<path d="M0 48 Q100 38 200 46 Q300 54 390 44 L390 62 L0 62Z" fill="#e0a458"/>' +
+      '<g fill="#ffffff"><ellipse cx="96" cy="55" rx="32" ry="8"/><ellipse cx="252" cy="56" rx="36" ry="8"/></g>' +
+      '<g fill="rgba(255,255,255,.9)"><circle cx="40" cy="18" r="2.4"/><circle cx="180" cy="14" r="2"/><circle cx="272" cy="16" r="2.4"/></g>' +
+      close;
+    if (theme === "galaxy") return open +
+      '<path d="M0 32 Q60 10 130 24 Q205 38 275 20 Q338 7 390 26 L390 62 L0 62Z" fill="#dde2ff"/>' +
+      '<path d="M0 38 Q80 24 170 34 Q270 44 390 34 L390 62 L0 62Z" fill="#a8b4f0"/>' +
+      '<g fill="#7c3aed"><path d="M118 38 c-5-7-16-1-8 7 l8 6 8-6 c8-8-3-14-8-7Z"/><path d="M258 42 c-4-6-13-1-7 6 l7 5 7-5 c6-7-3-12-7-6Z"/></g>' +
+      '<g><circle cx="86" cy="50" r="4.4" fill="#ffffff"/><circle cx="86" cy="50" r="1.7" fill="#7c3aed"/><circle cx="238" cy="51" r="4.4" fill="#ffffff"/><circle cx="238" cy="51" r="1.7" fill="#7c3aed"/><circle cx="348" cy="54" r="3.8" fill="#f4f6ff"/><circle cx="348" cy="54" r="1.5" fill="#5a6ee0"/></g>' +
+      '<path d="M0 48 Q100 38 200 46 Q300 54 390 44 L390 62 L0 62Z" fill="#5a6ee0"/>' +
+      '<g fill="#ffffff"><ellipse cx="96" cy="55" rx="32" ry="8"/><ellipse cx="252" cy="56" rx="36" ry="8"/></g>' +
+      '<g fill="rgba(255,255,255,.9)"><circle cx="40" cy="18" r="2.4"/><circle cx="180" cy="14" r="2"/><circle cx="272" cy="16" r="2.4"/></g>' +
+      close;
     if (theme === "spring") return open +
       '<path d="M0 30 Q60 6 130 22 Q200 36 270 18 Q335 4 390 24 L390 62 L0 62Z" fill="#b5e7a0"/>' +
       '<g><path d="M96 34 L99 16 L102 34Z" fill="#8a5a30"/><circle cx="99" cy="13" r="11" fill="#ffb7cd"/><circle cx="90" cy="19" r="7" fill="#ffd9e8"/><circle cx="108" cy="19" r="7" fill="#ff9ebb"/></g>' +
@@ -8042,6 +8736,21 @@
     } else if (theme === "linabell") {
       html += '<div class="decor d-bl" style="left:2px;bottom:2px;font-size:32px;line-height:1.15">🦊🌸</div>' +
              '<div class="decor d-br linabell-decor" style="right:0;bottom:0;width:140px">' + linabellSVG() + '</div>';
+    } else if (theme === "mintchoco") {
+      html += '<div class="decor d-bl" style="left:2px;bottom:2px;font-size:32px;line-height:1.15">🍫🌿</div>' +
+             '<div class="decor d-br mintchoco-decor" style="right:0;bottom:0;width:140px">' + mintchocoSVG() + '</div>';
+    } else if (theme === "lavender") {
+      html += '<div class="decor d-bl" style="left:2px;bottom:2px;font-size:32px;line-height:1.15">🪻💜</div>' +
+             '<div class="decor d-br lavender-decor" style="right:0;bottom:0;width:140px">' + lavenderSVG() + '</div>';
+    } else if (theme === "seasalt") {
+      html += '<div class="decor d-bl" style="left:2px;bottom:2px;font-size:32px;line-height:1.15">🫧🐚</div>' +
+             '<div class="decor d-br seasalt-decor" style="right:0;bottom:0;width:140px">' + seasaltSVG() + '</div>';
+    } else if (theme === "caramel") {
+      html += '<div class="decor d-bl" style="left:2px;bottom:2px;font-size:32px;line-height:1.15">☕🍯</div>' +
+             '<div class="decor d-br caramel-decor" style="right:0;bottom:0;width:140px">' + caramelSVG() + '</div>';
+    } else if (theme === "galaxy") {
+      html += '<div class="decor d-bl" style="left:2px;bottom:2px;font-size:32px;line-height:1.15">🌌⭐</div>' +
+             '<div class="decor d-br galaxy-decor" style="right:0;bottom:0;width:140px">' + galaxySVG() + '</div>';
     } else if (theme === "spring") {
       html += '<div class="decor d-bl">' + treeSVG("spring") + '</div>' +
              '<div class="decor d-br">' + bushSVG("spring") + '</div>';
@@ -8082,7 +8791,7 @@
     var p = { x: Math.random() * w, y: anywhere ? Math.random() * h : -24,
       rot: Math.random() * Math.PI * 2, vr: (Math.random() - 0.5) * 1.6,
       phase: Math.random() * Math.PI * 2, sway: 14 + Math.random() * 26 };
-    if (theme === "kitty" || theme === "kuromi" || theme === "cinnamoroll" || theme === "pompompurin" || theme === "pochacco" || theme === "mymelody" || theme === "linabell") {
+    if (theme === "kitty" || theme === "kuromi" || theme === "cinnamoroll" || theme === "pompompurin" || theme === "pochacco" || theme === "mymelody" || theme === "linabell" || theme === "mintchoco" || theme === "lavender" || theme === "seasalt" || theme === "caramel" || theme === "galaxy") {
       p.size = 5 + Math.random() * 6; p.vy = 13 + Math.random() * 17; p.vx = 4 + Math.random() * 8;
       p.color = (theme === "kitty"
         ? ["#ff8fab", "#ffb7cd", "#ffd9e8", "#ffffff", "#ff6fa5"]
@@ -8096,6 +8805,16 @@
         ? ["#ff8fb5", "#ffc2d6", "#ffffff", "#ffe0ec", "#e7548c"]
         : theme === "linabell"
         ? ["#ff9e7d", "#ffc4a8", "#ffffff", "#e86a92", "#c86dd7"]
+        : theme === "mintchoco"
+        ? ["#5fd3b3", "#b8ecd9", "#ffffff", "#2a9d8f", "#c98d5e"]
+        : theme === "lavender"
+        ? ["#b79ced", "#ddd0ff", "#ffffff", "#8b5cf6", "#ffb7cd"]
+        : theme === "seasalt"
+        ? ["#38c6c0", "#a8ecec", "#ffffff", "#1b8fb5", "#bfe7ff"]
+        : theme === "caramel"
+        ? ["#e0a458", "#f2d3a8", "#ffffff", "#b06a2c", "#ffd93d"]
+        : theme === "galaxy"
+        ? ["#5a6ee0", "#a8b4f0", "#ffffff", "#7c3aed", "#ffd93d"]
         : ["#c084fc", "#ff8fab", "#e9d5ff", "#7c3aed", "#ffb7cd"])[Math.floor(Math.random() * 5)];
       p.petal = true;
     } else if (theme === "spring") {
@@ -8115,7 +8834,7 @@
     return p;
   }
   function seedParticles(theme) {
-    var counts = { spring: 20, summer: 52, autumn: 24, winter: 42, kitty: 24, kuromi: 24, cinnamoroll: 24, pompompurin: 24, pochacco: 24, mymelody: 24, linabell: 24 };
+    var counts = { spring: 20, summer: 52, autumn: 24, winter: 42, kitty: 24, kuromi: 24, cinnamoroll: 24, pompompurin: 24, pochacco: 24, mymelody: 24, linabell: 24, mintchoco: 24, lavender: 24, seasalt: 24, caramel: 24, galaxy: 24 };
     season.parts = [];
     season.ripples = [];
     for (var i = 0; i < (counts[theme] || 20); i++) season.parts.push(newParticle(theme, true));
@@ -8210,12 +8929,17 @@
     document.body.classList.toggle("skin-pochacco", skin === "pochacco");
     document.body.classList.toggle("skin-mymelody", skin === "mymelody");
     document.body.classList.toggle("skin-linabell", skin === "linabell");
+    document.body.classList.toggle("skin-mintchoco", skin === "mintchoco");
+    document.body.classList.toggle("skin-lavender", skin === "lavender");
+    document.body.classList.toggle("skin-seasalt", skin === "seasalt");
+    document.body.classList.toggle("skin-caramel", skin === "caramel");
+    document.body.classList.toggle("skin-galaxy", skin === "galaxy");
     var meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.setAttribute("content",
-      skin === "kitty" ? "#ffd0e0" : skin === "kuromi" ? "#2a1638" : skin === "cinnamoroll" ? "#cdeeff" : skin === "pompompurin" ? "#fff0b8" : skin === "pochacco" ? "#dcf7e4" : skin === "mymelody" ? "#ffe4ef" : skin === "linabell" ? "#ffe9dc" :
+      skin === "kitty" ? "#ffd0e0" : skin === "kuromi" ? "#2a1638" : skin === "cinnamoroll" ? "#cdeeff" : skin === "pompompurin" ? "#fff0b8" : skin === "pochacco" ? "#dcf7e4" : skin === "mymelody" ? "#ffe4ef" : skin === "linabell" ? "#ffe9dc" : skin === "mintchoco" ? "#e2f7ee" : skin === "lavender" ? "#efe9ff" : skin === "seasalt" ? "#dcf7f7" : skin === "caramel" ? "#fbeed9" : skin === "galaxy" ? "#dde2ff" :
       theme === "summer" ? "#a5e3f5" : theme === "autumn" ? "#ffcf8f" : theme === "winter" ? "#cfe9fb" : "#c9f0ae");
     document.documentElement.style.backgroundColor =
-      skin === "kitty" ? "#ff9eb8" : skin === "kuromi" ? "#170a24" : skin === "cinnamoroll" ? "#7ec8f7" : skin === "pompompurin" ? "#ffd95e" : skin === "pochacco" ? "#7ed492" : skin === "mymelody" ? "#ffb3cc" : skin === "linabell" ? "#ffb08a" :
+      skin === "kitty" ? "#ff9eb8" : skin === "kuromi" ? "#170a24" : skin === "cinnamoroll" ? "#7ec8f7" : skin === "pompompurin" ? "#ffd95e" : skin === "pochacco" ? "#7ed492" : skin === "mymelody" ? "#ffb3cc" : skin === "linabell" ? "#ffb08a" : skin === "mintchoco" ? "#8fe3c8" : skin === "lavender" ? "#c4aef5" : skin === "seasalt" ? "#7adcd8" : skin === "caramel" ? "#eec088" : skin === "galaxy" ? "#8a97e8" :
       theme === "summer" ? "#5fb8ad" : theme === "autumn" ? "#c96f2e" : theme === "winter" ? "#7fb6e0" : "#a9e29a";
     buildSeasonDecor(skin || theme);
     var fb = $("flowerBands");
@@ -8350,7 +9074,7 @@
       state.partnerMet = true;
       save();
       setTimeout(function () {
-        toast("🐾 商店伙伴盲盒：小猪、小企鹅、小狗、小牛、小咪、小雪人各 1%，小鳄鱼 0.5%！");
+        toast("🐾 商店伙伴盲盒：十一只伙伴各 1%，小鳄鱼 0.5%！");
       }, 2600);
     }
   }
@@ -8689,6 +9413,7 @@
       partnerBaseIntervalSec: partnerBaseIntervalSec,
       partnerActionIntervalMs: partnerActionIntervalMs,
       partnerChanceText: partnerChanceText, partnerChains: partnerChains,
+      partnerGenId: partnerGenId, partnerGenReady: partnerGenReady, SKIN_DEFS: SKIN_DEFS, equippedSkin: equippedSkin,
       cloudStatus: function () { return cloudStatus; },
       cloudSession: function () {
         return cloudSession && { key: cloudSession.key,
