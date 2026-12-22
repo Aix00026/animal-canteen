@@ -50,6 +50,9 @@
   html:has(body.skin-kuromi) { background-color: #170a24; }
   html:has(body.skin-cinnamoroll) { background-color: #7ec8f7; }
   html:has(body.skin-pompompurin) { background-color: #ffd95e; }
+  html:has(body.skin-pochacco) { background-color: #7ed492; }
+  html:has(body.skin-mymelody) { background-color: #ffb3cc; }
+  html:has(body.skin-linabell) { background-color: #ffb08a; }
   body {
     margin: 0;
     font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
@@ -706,7 +709,7 @@
   .big-order.locked .bo-sub{color:#b3541e}
   .big-order.locked .bo-reward{color:#8a7a5c;border-color:#b8b0a0}
   .big-order.locked:active{box-shadow:0 1px 0 rgba(120,110,90,.45)}
-  body.skin-kitty .big-order.locked,body.skin-kuromi .big-order.locked,body.skin-cinnamoroll .big-order.locked,body.skin-pompompurin .big-order.locked{color:#4f4636;background:linear-gradient(180deg,#e9e5dc,#c9c2b2);border-color:#8f8672}
+  body.skin-kitty .big-order.locked,body.skin-kuromi .big-order.locked,body.skin-cinnamoroll .big-order.locked,body.skin-pompompurin .big-order.locked,body.skin-pochacco .big-order.locked,body.skin-mymelody .big-order.locked,body.skin-linabell .big-order.locked{color:#4f4636;background:linear-gradient(180deg,#e9e5dc,#c9c2b2);border-color:#8f8672}
   .big-order.drag-want{border-color:#51cf66;box-shadow:0 0 0 3px rgba(81,207,102,.7),0 0 18px 4px rgba(81,207,102,.55)}
   .big-order.drag-over-want{border-color:#2f9e44;transform:scale(1.02);box-shadow:0 0 0 3.5px rgba(47,158,68,.9),0 0 24px 7px rgba(81,207,102,.8)}
   .big-order.drag-dim{opacity:.55}
@@ -774,6 +777,9 @@
   .gacha-chip.kuromi{color:#fff;background:linear-gradient(180deg,#7c3aed,#2a1638);border-color:#ff8fab;box-shadow:0 3px 9px rgba(90,40,160,.6)}
   .gacha-chip.cinnamoroll{color:#fff;background:linear-gradient(180deg,#5db9f5,#1b7fc1);border-color:#fff;box-shadow:0 3px 9px rgba(27,127,193,.55)}
   .gacha-chip.pompompurin{color:#7a4a12;background:linear-gradient(180deg,#ffe89a,#f2b705);border-color:#fff;box-shadow:0 3px 9px rgba(217,154,0,.55)}
+  .gacha-chip.pochacco{color:#0f5c2c;background:linear-gradient(180deg,#35b558,#1e8a43);border-color:#fff;box-shadow:0 3px 9px rgba(46,160,90,.55)}
+  .gacha-chip.mymelody{color:#ffffff;background:linear-gradient(180deg,#ff8fb5,#e7548c);border-color:#fff;box-shadow:0 3px 9px rgba(231,84,140,.55)}
+  .gacha-chip.linabell{color:#ffffff;background:linear-gradient(180deg,#ff9e7d,#e86a92);border-color:#fff;box-shadow:0 3px 9px rgba(232,106,146,.55)}
   /* ---- 4.1 blind boxes: six printed 动物食堂 boxes, tap one to open ---- */
   .blind-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:2px 0 10px}
   .blind-box{position:relative;border:2.5px solid rgba(255,255,255,.95);border-radius:16px;padding:20px 4px 10px;cursor:pointer;font-family:inherit;color:#7a4512;box-shadow:0 6px 14px rgba(160,90,20,.28),inset 0 2px 3px rgba(255,255,255,.9);transition:transform .15s,filter .15s;overflow:hidden}
@@ -857,7 +863,7 @@
   .skin-card.cinnamoroll .skin-buy{color:#14679e;border-color:#bfe7ff;background:linear-gradient(180deg,#fff,#d9f1ff);box-shadow:0 3px 0 rgba(56,168,232,.45)}
   .skin-card.cinnamoroll .skin-buy.equipped{color:#1b7fc1;border-color:#5db9f5;background:linear-gradient(180deg,#fff,#bfe7ff)}
   .skin-card.cinnamoroll .skin-buy.locked{color:#fff;border-color:#fff;background:linear-gradient(180deg,#93a9b8,#6d8799);box-shadow:0 3px 0 rgba(70,100,120,.55)}
-  /* decor shop: Pompompurin （布丁狗） skin card (locked; skin gacha 1% to unlock) */
+  /* decor shop: Pompompurin （布丁狗） skin card (locked; free via mailbox gift, not in gacha) */
   .skin-card.pompompurin{border-color:#f2c94c;background:linear-gradient(180deg,#fffdf2,#fff3c4);box-shadow:0 8px 20px rgba(217,154,0,.35),inset 0 2px 3px #fff}
   .skin-card.pompompurin .skin-preview{background:radial-gradient(circle at 18% 22%,rgba(255,255,255,.95) 0 5px,transparent 6px),radial-gradient(circle at 82% 16%,rgba(255,255,255,.9) 0 4px,transparent 5px),radial-gradient(circle at 64% 88%,rgba(255,255,255,.85) 0 5px,transparent 6px),linear-gradient(160deg,#fff3c4,#ffd95e 58%,#f2b705)}
   .skin-card.pompompurin .sp-day{background:linear-gradient(180deg,#f2b705,#d99a00);border-color:#fff}
@@ -875,6 +881,60 @@
   .skin-card.pompompurin .skin-buy{color:#8a5a00;border-color:#ffe89a;background:linear-gradient(180deg,#fff,#fff3c4);box-shadow:0 3px 0 rgba(217,154,0,.45)}
   .skin-card.pompompurin .skin-buy.equipped{color:#b07a00;border-color:#f2b705;background:linear-gradient(180deg,#fff,#ffe89a)}
   .skin-card.pompompurin .skin-buy.locked{color:#fff;border-color:#fff;background:linear-gradient(180deg,#b3a284,#8d7c5c);box-shadow:0 3px 0 rgba(110,90,50,.55)}
+  /* decor shop: 帕恰狗 skin card (locked; skin gacha 1% to unlock) */
+  .skin-card.pochacco{border-color:#8fe3ae;background:linear-gradient(180deg,#f2fff6,#d9f7e3);box-shadow:0 8px 20px rgba(46,160,90,.35),inset 0 2px 3px #fff}
+  .skin-card.pochacco .skin-preview{background:radial-gradient(circle at 18% 22%,rgba(255,255,255,.95) 0 5px,transparent 6px),radial-gradient(circle at 82% 16%,rgba(255,255,255,.9) 0 4px,transparent 5px),radial-gradient(circle at 64% 88%,rgba(255,255,255,.85) 0 5px,transparent 6px),linear-gradient(160deg,#d9f7e3,#8fe3ae 58%,#35b558)}
+  .skin-card.pochacco .sp-day{background:linear-gradient(180deg,#35b558,#1e8a43);border-color:#fff}
+  .skin-card.pochacco .sp-res{background:rgba(255,255,255,.95);border-color:#8fe3ae;color:#146b36}
+  .skin-card.pochacco .sp-pill{background:linear-gradient(180deg,#fff,#d9f7e3);border-color:#35b558;color:#146b36}
+  .skin-card.pochacco .sp-order{background:rgba(255,255,255,.95);border-color:#8fe3ae}
+  .skin-card.pochacco .sp-order small{color:#1e8a43}
+  .skin-card.pochacco .sp-board{background:rgba(255,255,255,.55);border-color:#fff}
+  .skin-card.pochacco .sp-cell{background:linear-gradient(180deg,#fff,#d9f7e3);box-shadow:inset 0 1px 3px rgba(46,160,90,.35)}
+  .skin-card.pochacco .sp-kitty{width:92px;filter:drop-shadow(0 6px 10px rgba(46,160,90,.45))}
+  .skin-card.pochacco .skin-lock{border-color:#35b558;box-shadow:0 5px 12px rgba(46,160,90,.45)}
+  .skin-card.pochacco .sk-name{color:#146b36}
+  .skin-card.pochacco .sk-desc{color:#4c9464}
+  .skin-card.pochacco .skin-badge{background:linear-gradient(180deg,#35b558,#1e8a43);color:#fff}
+  .skin-card.pochacco .skin-buy{color:#146b36;border-color:#d9f7e3;background:linear-gradient(180deg,#fff,#d9f7e3);box-shadow:0 3px 0 rgba(46,160,90,.45)}
+  .skin-card.pochacco .skin-buy.equipped{color:#1e8a43;border-color:#35b558;background:linear-gradient(180deg,#fff,#d9f7e3)}
+  .skin-card.pochacco .skin-buy.locked{color:#fff;border-color:#fff;background:linear-gradient(180deg,#7d9b87,#5d7d68);box-shadow:0 3px 0 rgba(90,80,80,.55)}
+  /* decor shop: 美乐蒂 skin card (locked; skin gacha 1% to unlock) */
+  .skin-card.mymelody{border-color:#ffc2d6;background:linear-gradient(180deg,#fff5f8,#ffe0ec);box-shadow:0 8px 20px rgba(231,84,140,.35),inset 0 2px 3px #fff}
+  .skin-card.mymelody .skin-preview{background:radial-gradient(circle at 18% 22%,rgba(255,255,255,.95) 0 5px,transparent 6px),radial-gradient(circle at 82% 16%,rgba(255,255,255,.9) 0 4px,transparent 5px),radial-gradient(circle at 64% 88%,rgba(255,255,255,.85) 0 5px,transparent 6px),linear-gradient(160deg,#ffe0ec,#ffc2d6 58%,#ff8fb5)}
+  .skin-card.mymelody .sp-day{background:linear-gradient(180deg,#ff8fb5,#e7548c);border-color:#fff}
+  .skin-card.mymelody .sp-res{background:rgba(255,255,255,.95);border-color:#ffc2d6;color:#a83a67}
+  .skin-card.mymelody .sp-pill{background:linear-gradient(180deg,#fff,#ffe0ec);border-color:#ff8fb5;color:#a83a67}
+  .skin-card.mymelody .sp-order{background:rgba(255,255,255,.95);border-color:#ffc2d6}
+  .skin-card.mymelody .sp-order small{color:#e7548c}
+  .skin-card.mymelody .sp-board{background:rgba(255,255,255,.55);border-color:#fff}
+  .skin-card.mymelody .sp-cell{background:linear-gradient(180deg,#fff,#ffe0ec);box-shadow:inset 0 1px 3px rgba(231,84,140,.35)}
+  .skin-card.mymelody .sp-kitty{width:92px;filter:drop-shadow(0 6px 10px rgba(231,84,140,.45))}
+  .skin-card.mymelody .skin-lock{border-color:#ff8fb5;box-shadow:0 5px 12px rgba(231,84,140,.45)}
+  .skin-card.mymelody .sk-name{color:#a83a67}
+  .skin-card.mymelody .sk-desc{color:#c96a8f}
+  .skin-card.mymelody .skin-badge{background:linear-gradient(180deg,#ff8fb5,#e7548c);color:#fff}
+  .skin-card.mymelody .skin-buy{color:#a83a67;border-color:#ffe0ec;background:linear-gradient(180deg,#fff,#ffe0ec);box-shadow:0 3px 0 rgba(231,84,140,.45)}
+  .skin-card.mymelody .skin-buy.equipped{color:#e7548c;border-color:#ff8fb5;background:linear-gradient(180deg,#fff,#ffe0ec)}
+  .skin-card.mymelody .skin-buy.locked{color:#fff;border-color:#fff;background:linear-gradient(180deg,#b89aa6,#8d7280);box-shadow:0 3px 0 rgba(90,80,80,.55)}
+  /* decor shop: 玲娜贝儿 skin card (locked; skin gacha 1% to unlock) */
+  .skin-card.linabell{border-color:#ffc4a8;background:linear-gradient(180deg,#fff7f2,#ffe6d9);box-shadow:0 8px 20px rgba(232,106,146,.35),inset 0 2px 3px #fff}
+  .skin-card.linabell .skin-preview{background:radial-gradient(circle at 18% 22%,rgba(255,255,255,.95) 0 5px,transparent 6px),radial-gradient(circle at 82% 16%,rgba(255,255,255,.9) 0 4px,transparent 5px),radial-gradient(circle at 64% 88%,rgba(255,255,255,.85) 0 5px,transparent 6px),linear-gradient(160deg,#ffe6d9,#ffc4a8 58%,#ff9e7d)}
+  .skin-card.linabell .sp-day{background:linear-gradient(180deg,#ff9e7d,#e86a92);border-color:#fff}
+  .skin-card.linabell .sp-res{background:rgba(255,255,255,.95);border-color:#ffc4a8;color:#9c4468}
+  .skin-card.linabell .sp-pill{background:linear-gradient(180deg,#fff,#ffe6d9);border-color:#ff9e7d;color:#9c4468}
+  .skin-card.linabell .sp-order{background:rgba(255,255,255,.95);border-color:#ffc4a8}
+  .skin-card.linabell .sp-order small{color:#e86a92}
+  .skin-card.linabell .sp-board{background:rgba(255,255,255,.55);border-color:#fff}
+  .skin-card.linabell .sp-cell{background:linear-gradient(180deg,#fff,#ffe6d9);box-shadow:inset 0 1px 3px rgba(232,106,146,.35)}
+  .skin-card.linabell .sp-kitty{width:92px;filter:drop-shadow(0 6px 10px rgba(232,106,146,.45))}
+  .skin-card.linabell .skin-lock{border-color:#ff9e7d;box-shadow:0 5px 12px rgba(232,106,146,.45)}
+  .skin-card.linabell .sk-name{color:#9c4468}
+  .skin-card.linabell .sk-desc{color:#c47a8f}
+  .skin-card.linabell .skin-badge{background:linear-gradient(180deg,#ff9e7d,#e86a92);color:#fff}
+  .skin-card.linabell .skin-buy{color:#9c4468;border-color:#ffe6d9;background:linear-gradient(180deg,#fff,#ffe6d9);box-shadow:0 3px 0 rgba(232,106,146,.45)}
+  .skin-card.linabell .skin-buy.equipped{color:#e86a92;border-color:#ff9e7d;background:linear-gradient(180deg,#fff,#ffe6d9)}
+  .skin-card.linabell .skin-buy.locked{color:#fff;border-color:#fff;background:linear-gradient(180deg,#b39a8d,#8d7264);box-shadow:0 3px 0 rgba(90,80,80,.55)}
   .skin-card + .skin-card{margin-top:12px}
   .ach-title-chip{display:inline-block;font-size:12px;font-weight:900;color:#8a4d08;background:linear-gradient(180deg,#fff3b0,#ffd93d);border:2px solid #ffb703;border-radius:999px;padding:2px 11px}
   .season-box{border:2.5px solid #a9d4f2;background:linear-gradient(160deg,rgba(255,255,255,.85),rgba(214,236,253,.75));border-radius:17px;padding:11px 12px;margin:12px 0 4px}
@@ -1451,6 +1511,141 @@
   body.skin-pompompurin .auth-card{background:linear-gradient(180deg,#fffdf2,#fff3c4);border-color:#f2c94c}
   body.skin-pompompurin .auth-submit{background:linear-gradient(180deg,#f2b705,#d99a00);box-shadow:0 4px 0 rgba(160,110,0,.55)}
 
+  /* ===== 帕恰狗 skin (equipped from decor): overrides whichever
+     season theme is underneath. Pure reskin: save data is shared. ===== */
+  body.skin-pochacco{background:#dcf7e4;color:#146b36}
+  body.skin-pochacco .day-plaque{background:linear-gradient(180deg,#35b558,#1e8a43);border-color:#d9f7e3;box-shadow:0 3px 0 rgba(46,160,90,.55),0 6px 12px rgba(46,160,90,.4),inset 0 2px 3px rgba(255,255,255,.75)}
+  body.skin-pochacco .res-box{background:linear-gradient(180deg,rgba(255,255,255,.97),#d9f7e3);border-color:#35b558;box-shadow:inset 0 2px 3px #fff,0 3px 6px rgba(46,160,90,.32)}
+  body.skin-pochacco .res-row + .res-row{border-top-color:#8fe3ae}
+  body.skin-pochacco .res-val{color:#146b36}
+  body.skin-pochacco .res-plus{background:linear-gradient(180deg,#35b558,#1e8a43);box-shadow:0 2px 0 rgba(46,160,90,.55)}
+  body.skin-pochacco .activity-pill,body.skin-pochacco .shop-pill,body.skin-pochacco .icon-btn{background:linear-gradient(180deg,#fff,#d9f7e3);border-color:#35b558;color:#146b36;box-shadow:inset 0 2px 3px #fff,0 3px 6px rgba(46,160,90,.32)}
+  body.skin-pochacco .order{background:linear-gradient(180deg,#f2fff6,#d9f7e3);border-color:#8fe3ae;box-shadow:inset 0 3px 0 #fff,0 4px 8px rgba(46,160,90,.28)}
+  body.skin-pochacco .order .cust-name{color:#146b36}
+  body.skin-pochacco .order .want-item{background:rgba(255,255,255,.92);border-color:#d9f7e3}
+  body.skin-pochacco .order .want .w-name{color:#146b36}
+  body.skin-pochacco .order .reward{color:#1e8a43}
+  body.skin-pochacco .big-order{background:linear-gradient(180deg,#f2fff6,#d9f7e3);border-color:#35b558}
+  body.skin-pochacco .progress-wrap{background:rgba(255,255,255,.9);border-color:#8fe3ae}
+  body.skin-pochacco .progress-track{background:#d9f7e3}
+  body.skin-pochacco .progress-fill{background:repeating-linear-gradient(45deg,#35b558 0 10px,#8fe3ae 10px 20px)}
+  body.skin-pochacco .progress-text{color:#146b36}
+  body.skin-pochacco .tool-btn{background:linear-gradient(180deg,#fff,#d9f7e3);border-color:#8fe3ae;color:#146b36;box-shadow:inset 0 2px 3px #fff,0 3px 6px rgba(46,160,90,.32)}
+  body.skin-pochacco .tool-btn.partner-entry{border-color:#35b558;color:#146b36;background:linear-gradient(180deg,#f2fff6,#d9f7e3);box-shadow:0 3px 0 rgba(46,160,90,.5)}
+  body.skin-pochacco .tool-btn.trash-entry{background:linear-gradient(180deg,#d9f7e3,#8fe3ae);border-color:#1e8a43;color:#146b36}
+  body.skin-pochacco .gen-btn{background:linear-gradient(180deg,#f2fff6,#d9f7e3);border-color:#fff;box-shadow:0 4px 0 rgba(46,160,90,.5),inset 0 -6px 9px rgba(46,160,90,.16),inset 0 4px 6px rgba(255,255,255,.95)}
+  body.skin-pochacco .gen-btn .g-name{background:linear-gradient(180deg,#fff,#d9f7e3);border-color:#35b558;color:#146b36}
+  body.skin-pochacco .gen-btn .g-lv{background:linear-gradient(180deg,#35b558,#1e8a43)}
+  body.skin-pochacco .gen-btn .g-cost{border-color:#8fe3ae;color:#146b36}
+  body.skin-pochacco .board-frame{background:linear-gradient(180deg,#d9f7e3,#8fe3ae);border-color:#f2fff6;box-shadow:0 -4px 18px rgba(46,160,90,.4),inset 0 6px 0 rgba(255,255,255,.95),inset 0 -6px 12px rgba(46,160,90,.35)}
+  body.skin-pochacco .cell{background:linear-gradient(180deg,#ffffff,#d9f7e3);box-shadow:inset 0 2px 5px rgba(46,160,90,.3),inset 0 -2px 3px rgba(255,255,255,.95)}
+  body.skin-pochacco .flower-band .vine{background:linear-gradient(180deg,#35b558,#1e8a43)}
+  body.skin-pochacco .fb-flower{filter:drop-shadow(0 2px 2px rgba(46,160,90,.45))}
+  body.skin-pochacco .modal{background:linear-gradient(180deg,#f2fff6,#d9f7e3);border-color:#8fe3ae;color:#146b36}
+  body.skin-pochacco .modal h2{color:#1e8a43}
+  body.skin-pochacco .modal .sub{color:#4c9464}
+  body.skin-pochacco .shop-tab{background:rgba(255,255,255,.8);border-color:#d9f7e3;color:#4c9464}
+  body.skin-pochacco .shop-tab.active{background:linear-gradient(180deg,#35b558,#1e8a43);border-color:#fff;color:#fff;box-shadow:0 3px 0 rgba(46,160,90,.55)}
+  body.skin-pochacco .shop-item,body.skin-pochacco .task-row{background:rgba(255,255,255,.78);border-color:#d9f7e3}
+  body.skin-pochacco .buy-btn{background:linear-gradient(180deg,#35b558,#1e8a43);box-shadow:0 3px 0 rgba(46,160,90,.55)}
+  body.skin-pochacco .big-btn{background:linear-gradient(180deg,#35b558,#1e8a43);box-shadow:0 4px 0 rgba(46,160,90,.55)}
+  body.skin-pochacco .big-btn.ghost{background:linear-gradient(180deg,#fff,#d9f7e3);color:#146b36;box-shadow:0 4px 0 rgba(46,160,90,.5)}
+  body.skin-pochacco .toast{background:rgba(46,160,90,.95);border-color:#d9f7e3;color:#fff}
+  body.skin-pochacco #seasonDecor .pochacco-decor svg{width:100%;height:auto}
+  body.skin-pochacco #auth{background:#dcf7e4}
+  body.skin-pochacco .auth-card{background:linear-gradient(180deg,#f2fff6,#d9f7e3);border-color:#8fe3ae}
+  body.skin-pochacco .auth-submit{background:linear-gradient(180deg,#35b558,#1e8a43);box-shadow:0 4px 0 rgba(46,160,90,.55)}
+
+  /* ===== 美乐蒂 skin (equipped from decor): overrides whichever
+     season theme is underneath. Pure reskin: save data is shared. ===== */
+  body.skin-mymelody{background:#ffe4ef;color:#a83a67}
+  body.skin-mymelody .day-plaque{background:linear-gradient(180deg,#ff8fb5,#e7548c);border-color:#ffe0ec;box-shadow:0 3px 0 rgba(231,84,140,.55),0 6px 12px rgba(231,84,140,.4),inset 0 2px 3px rgba(255,255,255,.75)}
+  body.skin-mymelody .res-box{background:linear-gradient(180deg,rgba(255,255,255,.97),#ffe0ec);border-color:#ff8fb5;box-shadow:inset 0 2px 3px #fff,0 3px 6px rgba(231,84,140,.32)}
+  body.skin-mymelody .res-row + .res-row{border-top-color:#ffc2d6}
+  body.skin-mymelody .res-val{color:#a83a67}
+  body.skin-mymelody .res-plus{background:linear-gradient(180deg,#ff8fb5,#e7548c);box-shadow:0 2px 0 rgba(231,84,140,.55)}
+  body.skin-mymelody .activity-pill,body.skin-mymelody .shop-pill,body.skin-mymelody .icon-btn{background:linear-gradient(180deg,#fff,#ffe0ec);border-color:#ff8fb5;color:#a83a67;box-shadow:inset 0 2px 3px #fff,0 3px 6px rgba(231,84,140,.32)}
+  body.skin-mymelody .order{background:linear-gradient(180deg,#fff5f8,#ffe0ec);border-color:#ffc2d6;box-shadow:inset 0 3px 0 #fff,0 4px 8px rgba(231,84,140,.28)}
+  body.skin-mymelody .order .cust-name{color:#a83a67}
+  body.skin-mymelody .order .want-item{background:rgba(255,255,255,.92);border-color:#ffe0ec}
+  body.skin-mymelody .order .want .w-name{color:#a83a67}
+  body.skin-mymelody .order .reward{color:#e7548c}
+  body.skin-mymelody .big-order{background:linear-gradient(180deg,#fff5f8,#ffe0ec);border-color:#ff8fb5}
+  body.skin-mymelody .progress-wrap{background:rgba(255,255,255,.9);border-color:#ffc2d6}
+  body.skin-mymelody .progress-track{background:#ffe0ec}
+  body.skin-mymelody .progress-fill{background:repeating-linear-gradient(45deg,#ff8fb5 0 10px,#ffc2d6 10px 20px)}
+  body.skin-mymelody .progress-text{color:#a83a67}
+  body.skin-mymelody .tool-btn{background:linear-gradient(180deg,#fff,#ffe0ec);border-color:#ffc2d6;color:#a83a67;box-shadow:inset 0 2px 3px #fff,0 3px 6px rgba(231,84,140,.32)}
+  body.skin-mymelody .tool-btn.partner-entry{border-color:#ff8fb5;color:#a83a67;background:linear-gradient(180deg,#fff5f8,#ffe0ec);box-shadow:0 3px 0 rgba(231,84,140,.5)}
+  body.skin-mymelody .tool-btn.trash-entry{background:linear-gradient(180deg,#ffe0ec,#ffc2d6);border-color:#e7548c;color:#a83a67}
+  body.skin-mymelody .gen-btn{background:linear-gradient(180deg,#fff5f8,#ffe0ec);border-color:#fff;box-shadow:0 4px 0 rgba(231,84,140,.5),inset 0 -6px 9px rgba(231,84,140,.16),inset 0 4px 6px rgba(255,255,255,.95)}
+  body.skin-mymelody .gen-btn .g-name{background:linear-gradient(180deg,#fff,#ffe0ec);border-color:#ff8fb5;color:#a83a67}
+  body.skin-mymelody .gen-btn .g-lv{background:linear-gradient(180deg,#ff8fb5,#e7548c)}
+  body.skin-mymelody .gen-btn .g-cost{border-color:#ffc2d6;color:#a83a67}
+  body.skin-mymelody .board-frame{background:linear-gradient(180deg,#ffe0ec,#ffc2d6);border-color:#fff5f8;box-shadow:0 -4px 18px rgba(231,84,140,.4),inset 0 6px 0 rgba(255,255,255,.95),inset 0 -6px 12px rgba(231,84,140,.35)}
+  body.skin-mymelody .cell{background:linear-gradient(180deg,#ffffff,#ffe0ec);box-shadow:inset 0 2px 5px rgba(231,84,140,.3),inset 0 -2px 3px rgba(255,255,255,.95)}
+  body.skin-mymelody .flower-band .vine{background:linear-gradient(180deg,#ff8fb5,#e7548c)}
+  body.skin-mymelody .fb-flower{filter:drop-shadow(0 2px 2px rgba(231,84,140,.45))}
+  body.skin-mymelody .modal{background:linear-gradient(180deg,#fff5f8,#ffe0ec);border-color:#ffc2d6;color:#a83a67}
+  body.skin-mymelody .modal h2{color:#e7548c}
+  body.skin-mymelody .modal .sub{color:#c96a8f}
+  body.skin-mymelody .shop-tab{background:rgba(255,255,255,.8);border-color:#ffe0ec;color:#c96a8f}
+  body.skin-mymelody .shop-tab.active{background:linear-gradient(180deg,#ff8fb5,#e7548c);border-color:#fff;color:#fff;box-shadow:0 3px 0 rgba(231,84,140,.55)}
+  body.skin-mymelody .shop-item,body.skin-mymelody .task-row{background:rgba(255,255,255,.78);border-color:#ffe0ec}
+  body.skin-mymelody .buy-btn{background:linear-gradient(180deg,#ff8fb5,#e7548c);box-shadow:0 3px 0 rgba(231,84,140,.55)}
+  body.skin-mymelody .big-btn{background:linear-gradient(180deg,#ff8fb5,#e7548c);box-shadow:0 4px 0 rgba(231,84,140,.55)}
+  body.skin-mymelody .big-btn.ghost{background:linear-gradient(180deg,#fff,#ffe0ec);color:#a83a67;box-shadow:0 4px 0 rgba(231,84,140,.5)}
+  body.skin-mymelody .toast{background:rgba(231,84,140,.95);border-color:#ffe0ec;color:#fff}
+  body.skin-mymelody #seasonDecor .mymelody-decor svg{width:100%;height:auto}
+  body.skin-mymelody #auth{background:#ffe4ef}
+  body.skin-mymelody .auth-card{background:linear-gradient(180deg,#fff5f8,#ffe0ec);border-color:#ffc2d6}
+  body.skin-mymelody .auth-submit{background:linear-gradient(180deg,#ff8fb5,#e7548c);box-shadow:0 4px 0 rgba(231,84,140,.55)}
+
+  /* ===== 玲娜贝儿 skin (equipped from decor): overrides whichever
+     season theme is underneath. Pure reskin: save data is shared. ===== */
+  body.skin-linabell{background:#ffe9dc;color:#9c4468}
+  body.skin-linabell .day-plaque{background:linear-gradient(180deg,#ff9e7d,#e86a92);border-color:#ffe6d9;box-shadow:0 3px 0 rgba(232,106,146,.55),0 6px 12px rgba(232,106,146,.4),inset 0 2px 3px rgba(255,255,255,.75)}
+  body.skin-linabell .res-box{background:linear-gradient(180deg,rgba(255,255,255,.97),#ffe6d9);border-color:#ff9e7d;box-shadow:inset 0 2px 3px #fff,0 3px 6px rgba(232,106,146,.32)}
+  body.skin-linabell .res-row + .res-row{border-top-color:#ffc4a8}
+  body.skin-linabell .res-val{color:#9c4468}
+  body.skin-linabell .res-plus{background:linear-gradient(180deg,#ff9e7d,#e86a92);box-shadow:0 2px 0 rgba(232,106,146,.55)}
+  body.skin-linabell .activity-pill,body.skin-linabell .shop-pill,body.skin-linabell .icon-btn{background:linear-gradient(180deg,#fff,#ffe6d9);border-color:#ff9e7d;color:#9c4468;box-shadow:inset 0 2px 3px #fff,0 3px 6px rgba(232,106,146,.32)}
+  body.skin-linabell .order{background:linear-gradient(180deg,#fff7f2,#ffe6d9);border-color:#ffc4a8;box-shadow:inset 0 3px 0 #fff,0 4px 8px rgba(232,106,146,.28)}
+  body.skin-linabell .order .cust-name{color:#9c4468}
+  body.skin-linabell .order .want-item{background:rgba(255,255,255,.92);border-color:#ffe6d9}
+  body.skin-linabell .order .want .w-name{color:#9c4468}
+  body.skin-linabell .order .reward{color:#e86a92}
+  body.skin-linabell .big-order{background:linear-gradient(180deg,#fff7f2,#ffe6d9);border-color:#ff9e7d}
+  body.skin-linabell .progress-wrap{background:rgba(255,255,255,.9);border-color:#ffc4a8}
+  body.skin-linabell .progress-track{background:#ffe6d9}
+  body.skin-linabell .progress-fill{background:repeating-linear-gradient(45deg,#ff9e7d 0 10px,#ffc4a8 10px 20px)}
+  body.skin-linabell .progress-text{color:#9c4468}
+  body.skin-linabell .tool-btn{background:linear-gradient(180deg,#fff,#ffe6d9);border-color:#ffc4a8;color:#9c4468;box-shadow:inset 0 2px 3px #fff,0 3px 6px rgba(232,106,146,.32)}
+  body.skin-linabell .tool-btn.partner-entry{border-color:#ff9e7d;color:#9c4468;background:linear-gradient(180deg,#fff7f2,#ffe6d9);box-shadow:0 3px 0 rgba(232,106,146,.5)}
+  body.skin-linabell .tool-btn.trash-entry{background:linear-gradient(180deg,#ffe6d9,#ffc4a8);border-color:#e86a92;color:#9c4468}
+  body.skin-linabell .gen-btn{background:linear-gradient(180deg,#fff7f2,#ffe6d9);border-color:#fff;box-shadow:0 4px 0 rgba(232,106,146,.5),inset 0 -6px 9px rgba(232,106,146,.16),inset 0 4px 6px rgba(255,255,255,.95)}
+  body.skin-linabell .gen-btn .g-name{background:linear-gradient(180deg,#fff,#ffe6d9);border-color:#ff9e7d;color:#9c4468}
+  body.skin-linabell .gen-btn .g-lv{background:linear-gradient(180deg,#ff9e7d,#e86a92)}
+  body.skin-linabell .gen-btn .g-cost{border-color:#ffc4a8;color:#9c4468}
+  body.skin-linabell .board-frame{background:linear-gradient(180deg,#ffe6d9,#ffc4a8);border-color:#fff7f2;box-shadow:0 -4px 18px rgba(232,106,146,.4),inset 0 6px 0 rgba(255,255,255,.95),inset 0 -6px 12px rgba(232,106,146,.35)}
+  body.skin-linabell .cell{background:linear-gradient(180deg,#ffffff,#ffe6d9);box-shadow:inset 0 2px 5px rgba(232,106,146,.3),inset 0 -2px 3px rgba(255,255,255,.95)}
+  body.skin-linabell .flower-band .vine{background:linear-gradient(180deg,#ff9e7d,#e86a92)}
+  body.skin-linabell .fb-flower{filter:drop-shadow(0 2px 2px rgba(232,106,146,.45))}
+  body.skin-linabell .modal{background:linear-gradient(180deg,#fff7f2,#ffe6d9);border-color:#ffc4a8;color:#9c4468}
+  body.skin-linabell .modal h2{color:#e86a92}
+  body.skin-linabell .modal .sub{color:#c47a8f}
+  body.skin-linabell .shop-tab{background:rgba(255,255,255,.8);border-color:#ffe6d9;color:#c47a8f}
+  body.skin-linabell .shop-tab.active{background:linear-gradient(180deg,#ff9e7d,#e86a92);border-color:#fff;color:#fff;box-shadow:0 3px 0 rgba(232,106,146,.55)}
+  body.skin-linabell .shop-item,body.skin-linabell .task-row{background:rgba(255,255,255,.78);border-color:#ffe6d9}
+  body.skin-linabell .buy-btn{background:linear-gradient(180deg,#ff9e7d,#e86a92);box-shadow:0 3px 0 rgba(232,106,146,.55)}
+  body.skin-linabell .big-btn{background:linear-gradient(180deg,#ff9e7d,#e86a92);box-shadow:0 4px 0 rgba(232,106,146,.55)}
+  body.skin-linabell .big-btn.ghost{background:linear-gradient(180deg,#fff,#ffe6d9);color:#9c4468;box-shadow:0 4px 0 rgba(232,106,146,.5)}
+  body.skin-linabell .toast{background:rgba(232,106,146,.95);border-color:#ffe6d9;color:#fff}
+  body.skin-linabell #seasonDecor .linabell-decor svg{width:100%;height:auto}
+  body.skin-linabell #auth{background:#ffe9dc}
+  body.skin-linabell .auth-card{background:linear-gradient(180deg,#fff7f2,#ffe6d9);border-color:#ffc4a8}
+  body.skin-linabell .auth-submit{background:linear-gradient(180deg,#ff9e7d,#e86a92);box-shadow:0 4px 0 rgba(232,106,146,.55)}
+
   /* ---- 3.0 performance + touch fixes ----
      Animations run on requestAnimationFrame / CSS transform+opacity so
      they follow the screen refresh rate (120Hz screens run at 120fps,
@@ -1629,6 +1824,12 @@
   body.skin-cinnamoroll .big-order.locked .bo-name{color:#14679e}
   body.skin-pompompurin .big-order.locked{background:linear-gradient(180deg,#fff8dc,#ffe89a);border-color:#f2b705;color:#8a5a00}
   body.skin-pompompurin .big-order.locked .bo-name{color:#8a5a00}
+  body.skin-pochacco .big-order.locked{background:linear-gradient(180deg,#f2fff6,#d9f7e3);border-color:#35b558;color:#146b36}
+  body.skin-pochacco .big-order.locked .bo-name{color:#146b36}
+  body.skin-mymelody .big-order.locked{background:linear-gradient(180deg,#fff5f8,#ffe0ec);border-color:#ff8fb5;color:#a83a67}
+  body.skin-mymelody .big-order.locked .bo-name{color:#a83a67}
+  body.skin-linabell .big-order.locked{background:linear-gradient(180deg,#fff7f2,#ffe6d9);border-color:#ff9e7d;color:#9c4468}
+  body.skin-linabell .big-order.locked .bo-name{color:#9c4468}
   body[data-theme="spring"] .modal .shop-item,body[data-theme="spring"] .modal .task-row,body[data-theme="spring"] .modal .guide-step{background:rgba(255,255,255,.72);border-color:#b5e39a}
   body[data-theme="summer"] .modal .shop-item,body[data-theme="summer"] .modal .task-row,body[data-theme="summer"] .modal .guide-step{background:rgba(255,255,255,.72);border-color:#a9dfe8}
   body[data-theme="autumn"] .modal .shop-item,body[data-theme="autumn"] .modal .task-row,body[data-theme="autumn"] .modal .guide-step{background:rgba(255,255,255,.65);border-color:#eec27f}
@@ -1725,6 +1926,15 @@
   // rows 1-3 day 1, then +1 row on days 3 / 5 / 8 / 11 / 15, all 9 rows day 20
   var ROW_UNLOCK_DAY = [1, 1, 1, 3, 5, 8, 11, 15, 20];
   var SAVE_KEY = "merge-kitchen-public-v1";
+  // bump GAME_VERSION + UPDATE_NOTES on every release: the settings page
+  // shows it and entering the game pops the announcement once per version
+  var GAME_VERSION = "4.3";
+  var UPDATE_NOTES = [
+    "🍮 布丁狗皮肤免费送！不在皮肤盲盒里抽了，去游戏邮箱领取「回馈老玩家」邮件即可永久解锁",
+    "🎀 新增帕恰狗、美乐蒂、玲娜贝儿三款皮肤，上架皮肤盲盒（每款 1%，抽过的不重复出）",
+    "🎁 皮肤盲盒和伙伴盲盒分开啦：开 1 个 100 钻、开 6 个 600 钻，伙伴和皮肤各 1%",
+    "🐾 宠物可以花钻石升级（1-10 级），新伙伴团子、布丁、雪球、桃桃加入伙伴盲盒"
+  ];
   var STAMINA_CAP = 120;
 
   var CHAINS = {
@@ -2282,6 +2492,7 @@
     // (and therefore in cloud save_data) so a reward can never be
     // claimed twice, even on another device
     delete s.email; // retired binding experiment, never shipped to players
+    if (typeof s.seenVersion !== "string") s.seenVersion = "";
     if (!s.mailRead || typeof s.mailRead !== "object" || Array.isArray(s.mailRead)) s.mailRead = {};
     if (!s.mailClaimed || typeof s.mailClaimed !== "object" || Array.isArray(s.mailClaimed)) s.mailClaimed = {};
     // board rows unlock by day now (ROW_UNLOCK_DAY); unlockedCells only
@@ -2317,10 +2528,20 @@
     if (!s.pompompurinSkin || typeof s.pompompurinSkin !== "object") s.pompompurinSkin = { owned: false, equipped: false };
     s.pompompurinSkin.owned = !!s.pompompurinSkin.owned;
     s.pompompurinSkin.equipped = !!s.pompompurinSkin.equipped && s.pompompurinSkin.owned;
+    if (!s.pochaccoSkin || typeof s.pochaccoSkin !== "object") s.pochaccoSkin = { owned: false, equipped: false };
+    s.pochaccoSkin.owned = !!s.pochaccoSkin.owned;
+    s.pochaccoSkin.equipped = !!s.pochaccoSkin.equipped && s.pochaccoSkin.owned;
+    if (!s.mymelodySkin || typeof s.mymelodySkin !== "object") s.mymelodySkin = { owned: false, equipped: false };
+    s.mymelodySkin.owned = !!s.mymelodySkin.owned;
+    s.mymelodySkin.equipped = !!s.mymelodySkin.equipped && s.mymelodySkin.owned;
+    if (!s.linabellSkin || typeof s.linabellSkin !== "object") s.linabellSkin = { owned: false, equipped: false };
+    s.linabellSkin.owned = !!s.linabellSkin.owned;
+    s.linabellSkin.equipped = !!s.linabellSkin.equipped && s.linabellSkin.owned;
     // the gacha skins are mutually exclusive: never more than one equipped
-    if (s.kittySkin.equipped) { s.kuromiSkin.equipped = false; s.cinnamorollSkin.equipped = false; s.pompompurinSkin.equipped = false; }
-    else if (s.kuromiSkin.equipped) { s.cinnamorollSkin.equipped = false; s.pompompurinSkin.equipped = false; }
-    else if (s.cinnamorollSkin.equipped) s.pompompurinSkin.equipped = false;
+    var skinStateKeys = ["kittySkin", "kuromiSkin", "cinnamorollSkin", "pompompurinSkin",
+      "pochaccoSkin", "mymelodySkin", "linabellSkin"];
+    var equippedSkinKeys = skinStateKeys.filter(function (k) { return s[k].equipped; });
+    equippedSkinKeys.slice(1).forEach(function (k) { s[k].equipped = false; });
     // warehouse UI is retired: s.warehouse is now only a hidden stash
     // for items from old saves that do not fit on the board yet.
     // Keep every valid item (no cap slicing) so nothing is ever lost;
@@ -2502,7 +2723,7 @@
       ],
       discovered: { veg: 2, bake: 0, fruit: 0, meat: 0, sea: 0 },
       tasks: makeDailyTasks(1), pendingRewards: [],
-      sound: true, volume: 80, theme: "spring", kittySkin: { owned: false, equipped: false }, kuromiSkin: { owned: false, equipped: false }, cinnamorollSkin: { owned: false, equipped: false }, pompompurinSkin: { owned: false, equipped: false }, seenGuide: false, unlimited: false,
+      sound: true, volume: 80, theme: "spring", kittySkin: { owned: false, equipped: false }, kuromiSkin: { owned: false, equipped: false }, cinnamorollSkin: { owned: false, equipped: false }, pompompurinSkin: { owned: false, equipped: false }, pochaccoSkin: { owned: false, equipped: false }, mymelodySkin: { owned: false, equipped: false }, linabellSkin: { owned: false, equipped: false }, seenGuide: false, seenVersion: "", unlimited: false,
       redeemedLove: false, preUnlimited: null, mailRead: {}, mailClaimed: {}, lastRegen: Date.now(),
       affection: {}, affectionGifted: {},
       warehouse: [],
@@ -2679,6 +2900,23 @@
      only, so RLS returns broadcast + own mail; unbound/offline sessions
      simply show 暂无邮件. */
   var mailCache = [], mailLoaded = false, mailFetching = false, mailFetchedAt = 0;
+  // 4.3 回馈老玩家：布丁狗皮肤不进盲盒，免费送进游戏邮箱。This is a
+  // built-in local mail (not a game_mails row) so every account gets it,
+  // bound or offline; claiming unlocks the skin and the claim is recorded
+  // in the save (mailClaimed) so it can never be claimed twice.
+  var POMPOMPURIN_MAIL_ID = "local-pompompurin-gift-4.3";
+  function localGiftMails() {
+    return [{
+      id: POMPOMPURIN_MAIL_ID,
+      title: "回馈老玩家：布丁狗皮肤免费送 🍮",
+      body: "感谢你一直陪动物食堂长大！\n布丁狗皮肤不上架皮肤盲盒，免费送给你：点下面「一键领取」即可永久解锁，去商店「装修」页就能装备奶油黄布丁狗全界面皮肤啦。\n（已经拥有布丁狗皮肤的话，领取会自动换成 💎+30）",
+      gems: 0, stamina: 0, skin: "pompompurin", reward: true, at: 0
+    }];
+  }
+  function withLocalMails(rows) {
+    var rest = (rows || []).filter(function (m) { return m.id !== POMPOMPURIN_MAIL_ID; });
+    return localGiftMails().concat(rest);
+  }
   function cloudStatusText() {
     if (cloudStatus === "synced")
       return "☁️ 云同步：已同步" + (cloudLastSyncAt
@@ -4296,7 +4534,10 @@
     kitty: ["🎀", "🌸", "🎀", "💗", "🎀", "🌸", "🎀", "💗", "🎀"],
     kuromi: ["🖤", "💜", "💗", "🖤", "⭐", "💜", "🖤", "💗", "💜"],
     cinnamoroll: ["☁️", "💙", "⭐", "☁️", "💙", "☁️", "⭐", "💙", "☁️"],
-    pompompurin: ["🍮", "🐾", "⭐", "💛", "🍮", "🐾", "💛", "⭐", "🍮"]
+    pompompurin: ["🍮", "🐾", "⭐", "💛", "🍮", "🐾", "💛", "⭐", "🍮"],
+    pochacco: ["💚", "🐾", "⭐", "🌿", "💚", "🐾", "🌿", "⭐", "💚"],
+    mymelody: ["🌸", "🎀", "💗", "🌸", "⭐", "🎀", "💗", "🌸", "🎀"],
+    linabell: ["🦊", "🌸", "💜", "⭐", "🦊", "🌸", "💗", "⭐", "🦊"]
   };
   function renderFlowerBands() {
     var el = $("flowerBands");
@@ -5241,8 +5482,10 @@
   /* ---------- modals ---------- */
   var overlay = $("overlay"), modal = $("modal");
   var modalLocked = false;
+  var modalOnClose = null; // one-shot callback (version notice -> entry popups)
   function openModal(html) {
     modalLocked = false;
+    modalOnClose = null;
     modal.className = "modal";
     modal.innerHTML = html;
     modal.scrollTop = 0; // every panel/tab starts at the top
@@ -5253,6 +5496,28 @@
     modalLocked = false;
     overlay.classList.remove("show");
     document.body.classList.remove("modal-open");
+    var cb = modalOnClose; modalOnClose = null;
+    if (cb) setTimeout(cb, 350);
+  }
+  // update announcement: pops once per version when entering the game,
+  // then hands over to the usual guide / sign-in / pending-reward chain
+  function openVersionNotice(onDone) {
+    ensureFeatures(state);
+    state.seenVersion = GAME_VERSION; save();
+    openModal(
+      '<h2>📢 更新公告</h2><div class="sub">动物食堂已更新到版本 ' + GAME_VERSION + '</div>' +
+      UPDATE_NOTES.map(function (line) {
+        return '<div class="guide-step"><div class="g-text">' + line + '</div></div>';
+      }).join("") +
+      '<div class="close-row" style="margin-top:12px"><button class="big-btn green" id="versionOk">知道啦，开始玩！</button></div>'
+    );
+    modalOnClose = onDone || null;
+    $("versionOk").addEventListener("click", function () { sfx("pop"); closeModal(); });
+  }
+  function showEntryPopups() {
+    if (!state.seenGuide) openGuide();
+    else if (signinPending()) openSignin(true);
+    else if (state.pendingRewards && state.pendingRewards.length) showNextPendingReward();
   }
   overlay.addEventListener("click", function (e) { if (e.target === overlay) closeModal(); }); // no close buttons: tap outside to close
 
@@ -5286,13 +5551,15 @@
     return '<div class="sub">每交一单好感 +1；到 5 / 15 / 30 解锁专属台词和小礼物<br>点订单卡上的头像也能打开这里</div>' +
       '<div class="aff-grid">' + cards + '</div>';
   }
-  // decor tab: Hello Kitty + Kuromi + Cinnamoroll （大耳狗） + Pompompurin （布丁狗） skins are
+  // decor tab: Hello Kitty + Kuromi + Cinnamoroll （大耳狗） + Pompompurin （布丁狗）
+  // + Pochacco （帕恰狗） + My Melody （美乐蒂） + LinaBell （玲娜贝儿） skins are
   // locked; only the skin gacha (1% per pull each) unlocks them permanently,
   // then each can be equipped/unequipped here. The skins are mutually
   // exclusive: equipping one takes the others off, unequipping restores
   // the season theme. A skin is a pure reskin — board, orders and every
   // save field are shared, so progress carries over both ways.
-  // (state.kittySkin / state.kuromiSkin / state.cinnamorollSkin / state.pompompurinSkin, per account)
+  // (state.kittySkin / state.kuromiSkin / state.cinnamorollSkin / state.pompompurinSkin /
+  // state.pochaccoSkin / state.mymelodySkin / state.linabellSkin, per account)
   function kittyEquipped() {
     return !!(state && state.kittySkin && state.kittySkin.owned && state.kittySkin.equipped);
   }
@@ -5305,12 +5572,24 @@
   function pompompurinEquipped() {
     return !!(state && state.pompompurinSkin && state.pompompurinSkin.owned && state.pompompurinSkin.equipped);
   }
+  function pochaccoEquipped() {
+    return !!(state && state.pochaccoSkin && state.pochaccoSkin.owned && state.pochaccoSkin.equipped);
+  }
+  function mymelodyEquipped() {
+    return !!(state && state.mymelodySkin && state.mymelodySkin.owned && state.mymelodySkin.equipped);
+  }
+  function linabellEquipped() {
+    return !!(state && state.linabellSkin && state.linabellSkin.owned && state.linabellSkin.equipped);
+  }
   function equippedSkin() {
     return kittyEquipped() ? "kitty" : kuromiEquipped() ? "kuromi" :
       cinnamorollEquipped() ? "cinnamoroll" :
-      pompompurinEquipped() ? "pompompurin" : null;
+      pompompurinEquipped() ? "pompompurin" :
+      pochaccoEquipped() ? "pochacco" :
+      mymelodyEquipped() ? "mymelody" :
+      linabellEquipped() ? "linabell" : null;
   }
-  var SKIN_KEYS = { kitty: "kittySkin", kuromi: "kuromiSkin", cinnamoroll: "cinnamorollSkin", pompompurin: "pompompurinSkin" };
+  var SKIN_KEYS = { kitty: "kittySkin", kuromi: "kuromiSkin", cinnamoroll: "cinnamorollSkin", pompompurin: "pompompurinSkin", pochacco: "pochaccoSkin", mymelody: "mymelodySkin", linabell: "linabellSkin" };
   function kittySVG() {
     return '<svg viewBox="0 0 100 92" role="img" aria-label="Hello Kitty">' +
       '<path d="M24 34 L18 10 L42 20 Z" fill="#fff" stroke="#f2c4d4" stroke-width="2.5" stroke-linejoin="round"/>' +
@@ -5384,55 +5663,131 @@
       '<g fill="#fff3c4"><ellipse cx="36" cy="86" rx="13" ry="5.5"/><ellipse cx="76" cy="86" rx="13" ry="5.5"/></g>' +
       '</svg>';
   }
+  function pochaccoSVG() {
+    // white puppy with black floppy ears + green collar (green/white skin)
+    return '<svg viewBox="0 0 112 92" role="img" aria-label="帕恰狗">' +
+      '<ellipse cx="21" cy="52" rx="13" ry="24" fill="#2b2b33" transform="rotate(16 21 52)"/>' +
+      '<ellipse cx="91" cy="52" rx="13" ry="24" fill="#2b2b33" transform="rotate(-16 91 52)"/>' +
+      '<ellipse cx="56" cy="54" rx="37" ry="33" fill="#fff" stroke="#cfe8d8" stroke-width="2.5"/>' +
+      '<path d="M50 23 q6 -7 12 0 q-6 3 -12 0Z" fill="#2b2b33"/>' +
+      '<ellipse cx="43" cy="53" rx="3.2" ry="4.8" fill="#22242b"/><ellipse cx="69" cy="53" rx="3.2" ry="4.8" fill="#22242b"/>' +
+      '<circle cx="44.2" cy="51" r="1.1" fill="#fff"/><circle cx="70.2" cy="51" r="1.1" fill="#fff"/>' +
+      '<ellipse cx="56" cy="62" rx="4.4" ry="3.3" fill="#22242b"/>' +
+      '<path d="M48 70 q4 4 8 0 q4 4 8 0" fill="none" stroke="#5a6b60" stroke-width="2.1" stroke-linecap="round"/>' +
+      '<ellipse cx="33" cy="66" rx="6" ry="3.6" fill="#ffb7cd" opacity=".9"/><ellipse cx="79" cy="66" rx="6" ry="3.6" fill="#ffb7cd" opacity=".9"/>' +
+      '<path d="M34 82 q22 8 44 0 l-2 7 q-20 6 -40 0Z" fill="#35b558"/>' +
+      '<circle cx="56" cy="88" r="4" fill="#ffd93d" stroke="#e8b93d" stroke-width="1.2"/>' +
+      '</svg>';
+  }
+  function mymelodySVG() {
+    // pink-hood bunny: long hood ears down both sides, white face, flower
+    return '<svg viewBox="0 0 112 92" role="img" aria-label="美乐蒂">' +
+      '<ellipse cx="18" cy="56" rx="12" ry="30" fill="#ff8fb5" transform="rotate(10 18 56)"/>' +
+      '<ellipse cx="94" cy="56" rx="12" ry="30" fill="#ff8fb5" transform="rotate(-10 94 56)"/>' +
+      '<ellipse cx="20" cy="58" rx="6" ry="21" fill="#ffc2d6" transform="rotate(10 20 58)"/>' +
+      '<ellipse cx="92" cy="58" rx="6" ry="21" fill="#ffc2d6" transform="rotate(-10 92 58)"/>' +
+      '<ellipse cx="56" cy="50" rx="38" ry="34" fill="#ff8fb5"/>' +
+      '<ellipse cx="56" cy="56" rx="30" ry="26" fill="#fff"/>' +
+      '<g transform="translate(84 24)"><g fill="#fff"><circle cx="0" cy="-6" r="4.6"/><circle cx="5.7" cy="-1.9" r="4.6"/><circle cx="3.5" cy="4.9" r="4.6"/><circle cx="-3.5" cy="4.9" r="4.6"/><circle cx="-5.7" cy="-1.9" r="4.6"/></g><circle r="3.6" fill="#ffd93d"/></g>' +
+      '<ellipse cx="44" cy="54" rx="3.1" ry="4.7" fill="#3a2a30"/><ellipse cx="68" cy="54" rx="3.1" ry="4.7" fill="#3a2a30"/>' +
+      '<circle cx="45.1" cy="52.2" r="1.05" fill="#fff"/><circle cx="69.1" cy="52.2" r="1.05" fill="#fff"/>' +
+      '<ellipse cx="56" cy="62" rx="3.8" ry="2.8" fill="#ffd93d" stroke="#e8b93d" stroke-width="1.1"/>' +
+      '<path d="M50 69 q3 3.4 6 0 q3 3.4 6 0" fill="none" stroke="#c96a8f" stroke-width="2" stroke-linecap="round"/>' +
+      '<ellipse cx="35" cy="66" rx="5.6" ry="3.4" fill="#ffb7cd" opacity=".95"/><ellipse cx="77" cy="66" rx="5.6" ry="3.4" fill="#ffb7cd" opacity=".95"/>' +
+      '</svg>';
+  }
+  function linabellSVG() {
+    // pink fox: pointy ears, cream muzzle, purple orchid on one ear
+    return '<svg viewBox="0 0 112 92" role="img" aria-label="玲娜贝儿">' +
+      '<path d="M28 36 L20 6 L48 20 Z" fill="#ff9e7d" stroke="#f28a68" stroke-width="2.5" stroke-linejoin="round"/>' +
+      '<path d="M84 36 L92 6 L64 20 Z" fill="#ff9e7d" stroke="#f28a68" stroke-width="2.5" stroke-linejoin="round"/>' +
+      '<path d="M30 30 L26 14 L42 22 Z" fill="#fff1e8"/>' +
+      '<path d="M82 30 L86 14 L70 22 Z" fill="#fff1e8"/>' +
+      '<ellipse cx="56" cy="54" rx="37" ry="32" fill="#ffb08a" stroke="#f28a68" stroke-width="2.5"/>' +
+      '<path d="M26 58 q6 24 30 26 q24 -2 30 -26 q-14 9 -30 9 q-16 0 -30 -9Z" fill="#fff7f2"/>' +
+      '<g transform="translate(88 18)"><g fill="#c86dd7"><ellipse cx="0" cy="-6.5" rx="4.4" ry="6"/><ellipse cx="6.2" cy="-2" rx="4.4" ry="6" transform="rotate(72 6.2 -2)"/><ellipse cx="3.8" cy="5.3" rx="4.4" ry="6" transform="rotate(144 3.8 5.3)"/><ellipse cx="-3.8" cy="5.3" rx="4.4" ry="6" transform="rotate(216 -3.8 5.3)"/><ellipse cx="-6.2" cy="-2" rx="4.4" ry="6" transform="rotate(288 -6.2 -2)"/></g><circle r="3.4" fill="#ffd93d"/></g>' +
+      '<ellipse cx="43" cy="52" rx="3.6" ry="5.2" fill="#3d7ea6"/><ellipse cx="69" cy="52" rx="3.6" ry="5.2" fill="#3d7ea6"/>' +
+      '<circle cx="44.3" cy="50" r="1.25" fill="#fff"/><circle cx="70.3" cy="50" r="1.25" fill="#fff"/>' +
+      '<path d="M36 43 q6 -4 12 -1 M64 42 q6 -3 12 1" fill="none" stroke="#d97a5a" stroke-width="2.2" stroke-linecap="round"/>' +
+      '<ellipse cx="56" cy="66" rx="4.6" ry="3.4" fill="#8a4a3a"/>' +
+      '<path d="M48 74 q4 4 8 0 q4 4 8 0" fill="none" stroke="#b05a44" stroke-width="2.1" stroke-linecap="round"/>' +
+      '<ellipse cx="32" cy="66" rx="6" ry="3.6" fill="#ff8fab" opacity=".85"/><ellipse cx="80" cy="66" rx="6" ry="3.6" fill="#ff8fab" opacity=".85"/>' +
+      '</svg>';
+  }
+  var SKIN_DEFS = {
+    kitty: { idBase: "skinKitty", cardCls: "", deco: "🎀", deco2: "🎀", svg: kittySVG,
+      name: "🎀 Hello Kitty 皮肤", short: "Hello Kitty",
+      equippedDesc: "装备中：全界面粉白蝴蝶结，点「卸下」恢复四季主题。",
+      ownedDesc: "已解锁！点「装备」换上粉白蝴蝶结全界面皮肤（与其他皮肤互斥）。",
+      lockedDesc: "上锁中🔒 只能通过皮肤盲盒获取：每开 1 个 1% 概率开出 Hello Kitty 皮肤，抽中永久解锁，可装备/卸下（粉白蝴蝶结全界面）。",
+      toast: "🎀 已装备 Hello Kitty 皮肤，粉粉的！",
+      cells: ["🍓", "", "🎀", "", "🍰", "", "🌸", "", "🥦", "", "🎀", "", "🍒", "",
+              "🌸", "", "", "🍋", "", "", "🎀", "", "🎀", "", "", "🧁", "", ""] },
+    kuromi: { idBase: "skinKuromi", cardCls: " kuromi", deco: "🖤", deco2: "💜", svg: kuromiSVG,
+      name: "🖤 库洛米皮肤", short: "库洛米",
+      equippedDesc: "装备中：全界面黑紫粉小恶魔风，点「卸下」恢复四季主题。",
+      ownedDesc: "已解锁！点「装备」换上黑紫粉小恶魔全界面皮肤（与其他皮肤互斥）。",
+      lockedDesc: "上锁中🔒 只能通过皮肤盲盒获取：每开 1 个 1% 概率开出库洛米皮肤，抽中永久解锁，可装备/卸下（黑紫粉小恶魔全界面）。",
+      toast: "🖤 已装备库洛米皮肤，黑紫粉小恶魔风！",
+      cells: ["🍇", "", "🖤", "", "🧁", "", "💜", "", "🍓", "", "⭐", "", "🍒", "",
+              "💗", "", "", "🍋", "", "", "🖤", "", "💜", "", "", "🍰", "", ""] },
+    cinnamoroll: { idBase: "skinCinnamoroll", cardCls: " cinnamoroll", deco: "☁️", deco2: "💙", svg: cinnamorollSVG,
+      name: "☁️ 大耳狗皮肤", short: "大耳狗",
+      equippedDesc: "装备中：全界面天空蓝白云朵长耳小狗，点「卸下」恢复四季主题，存档进度不变。",
+      ownedDesc: "已解锁！点「装备」换上天空蓝白云朵大耳狗全界面皮肤（与其他皮肤互斥，存档互通）。",
+      lockedDesc: "上锁中🔒 只能通过皮肤盲盒获取：每开 1 个 1% 概率开出大耳狗皮肤，抽中永久解锁，可装备/卸下（天空蓝白云朵长耳小狗全界面，存档互通）。",
+      toast: "☁️ 已装备大耳狗皮肤，天空蓝白云朵！",
+      cells: ["🍓", "", "☁️", "", "🧁", "", "⭐", "", "🥦", "", "💙", "", "🍒", "",
+              "☁️", "", "", "🍋", "", "", "☁️", "", "⭐", "", "", "🍰", "", ""] },
+    pompompurin: { idBase: "skinPompompurin", cardCls: " pompompurin", deco: "🍮", deco2: "💛", svg: pompompurinSVG,
+      name: "🍮 布丁狗皮肤", short: "布丁狗",
+      equippedDesc: "装备中：全界面奶油黄布丁狗，点「卸下」恢复四季主题，存档进度不变。",
+      ownedDesc: "已解锁！点「装备」换上奶油黄布丁狗全界面皮肤（与其他皮肤互斥，存档互通）。",
+      lockedDesc: "上锁中🔒 布丁狗皮肤不上架盲盒，回馈老玩家免费送：去游戏邮箱领取「回馈老玩家」邮件即可永久解锁，可装备/卸下（奶油黄布丁狗全界面，存档互通）。",
+      lockedBadge: "🔒 上锁 · 邮箱免费领", lockedBtn: "📬 去邮箱领取",
+      toast: "🍮 已装备布丁狗皮肤，奶油黄软乎乎！",
+      cells: ["🍮", "", "⭐", "", "🧁", "", "💛", "", "🥦", "", "🐾", "", "🍒", "",
+              "💛", "", "", "🍋", "", "", "🍮", "", "⭐", "", "", "🍰", "", ""] },
+    pochacco: { idBase: "skinPochacco", cardCls: " pochacco", deco: "💚", deco2: "🌿", svg: pochaccoSVG,
+      name: "💚 帕恰狗皮肤", short: "帕恰狗",
+      equippedDesc: "装备中：全界面绿白帕恰狗，点「卸下」恢复四季主题，存档进度不变。",
+      ownedDesc: "已解锁！点「装备」换上绿白帕恰狗全界面皮肤（与其他皮肤互斥，存档互通）。",
+      lockedDesc: "上锁中🔒 只能通过皮肤盲盒获取：每开 1 个 1% 概率开出帕恰狗皮肤，抽中永久解锁，可装备/卸下（绿白帕恰狗全界面，存档互通）。",
+      toast: "💚 已装备帕恰狗皮肤，绿白清清爽爽！",
+      cells: ["💚", "", "⭐", "", "🧁", "", "🌿", "", "🥦", "", "🐾", "", "🍒", "",
+              "🌿", "", "", "🍋", "", "", "💚", "", "⭐", "", "", "🍰", "", ""] },
+    mymelody: { idBase: "skinMymelody", cardCls: " mymelody", deco: "🌸", deco2: "🎀", svg: mymelodySVG,
+      name: "🌸 美乐蒂皮肤", short: "美乐蒂",
+      equippedDesc: "装备中：全界面粉色美乐蒂，点「卸下」恢复四季主题，存档进度不变。",
+      ownedDesc: "已解锁！点「装备」换上粉色美乐蒂全界面皮肤（与其他皮肤互斥，存档互通）。",
+      lockedDesc: "上锁中🔒 只能通过皮肤盲盒获取：每开 1 个 1% 概率开出美乐蒂皮肤，抽中永久解锁，可装备/卸下（粉色美乐蒂全界面，存档互通）。",
+      toast: "🌸 已装备美乐蒂皮肤，粉粉软软的！",
+      cells: ["🌸", "", "🎀", "", "🧁", "", "💗", "", "🥦", "", "⭐", "", "🍒", "",
+              "💗", "", "", "🍋", "", "", "🌸", "", "🎀", "", "", "🍰", "", ""] },
+    linabell: { idBase: "skinLinabell", cardCls: " linabell", deco: "🦊", deco2: "💜", svg: linabellSVG,
+      name: "🦊 玲娜贝儿皮肤", short: "玲娜贝儿",
+      equippedDesc: "装备中：全界面粉橙玲娜贝儿，点「卸下」恢复四季主题，存档进度不变。",
+      ownedDesc: "已解锁！点「装备」换上粉橙玲娜贝儿全界面皮肤（与其他皮肤互斥，存档互通）。",
+      lockedDesc: "上锁中🔒 只能通过皮肤盲盒获取：每开 1 个 1% 概率开出玲娜贝儿皮肤，抽中永久解锁，可装备/卸下（粉橙玲娜贝儿全界面，存档互通）。",
+      toast: "🦊 已装备玲娜贝儿皮肤，粉橙小狐狸！",
+      cells: ["🦊", "", "🌸", "", "🧁", "", "💜", "", "🥦", "", "⭐", "", "🍒", "",
+              "💗", "", "", "🍋", "", "", "🦊", "", "🌸", "", "", "🍰", "", ""] }
+  };
   function skinCardHTML(kind) {
-    var isKitty = kind === "kitty", isCinn = kind === "cinnamoroll", isPomp = kind === "pompompurin";
+    var def = SKIN_DEFS[kind];
     var sk = state[SKIN_KEYS[kind]];
-    var badge = sk.equipped ? "装备中" : sk.owned ? "已拥有" : "🔒 上锁 · 皮肤盲盒1%获取";
-    var btnText = sk.equipped ? "卸下" : sk.owned ? "装备" : "🔒 去开皮肤盲盒";
+    var badge = sk.equipped ? "装备中" : sk.owned ? "已拥有" : (def.lockedBadge || "🔒 上锁 · 皮肤盲盒1%获取");
+    var btnText = sk.equipped ? "卸下" : sk.owned ? "装备" : (def.lockedBtn || "🔒 去开皮肤盲盒");
     var btnCls = "skin-buy" + (sk.equipped ? " equipped" : sk.owned ? "" : " locked");
-    var name = isKitty ? "🎀 Hello Kitty 皮肤" : isCinn ? "☁️ 大耳狗皮肤" : isPomp ? "🍮 布丁狗皮肤" : "🖤 库洛米皮肤";
-    var desc = sk.equipped
-      ? (isKitty ? "装备中：全界面粉白蝴蝶结，点「卸下」恢复四季主题。"
-                 : isCinn ? "装备中：全界面天空蓝白云朵长耳小狗，点「卸下」恢复四季主题，存档进度不变。"
-                 : isPomp ? "装备中：全界面奶油黄布丁狗，点「卸下」恢复四季主题，存档进度不变。"
-                 : "装备中：全界面黑紫粉小恶魔风，点「卸下」恢复四季主题。")
-      : sk.owned
-      ? (isKitty ? "已解锁！点「装备」换上粉白蝴蝶结全界面皮肤（与其他皮肤互斥）。"
-                 : isCinn ? "已解锁！点「装备」换上天空蓝白云朵大耳狗全界面皮肤（与其他皮肤互斥，存档互通）。"
-                 : isPomp ? "已解锁！点「装备」换上奶油黄布丁狗全界面皮肤（与其他皮肤互斥，存档互通）。"
-                 : "已解锁！点「装备」换上黑紫粉小恶魔全界面皮肤（与其他皮肤互斥）。")
-      : (isKitty ? "上锁中🔒 只能通过皮肤盲盒获取：每开 1 个 1% 概率开出 Hello Kitty 皮肤，抽中永久解锁，可装备/卸下（粉白蝴蝶结全界面）。"
-                 : isCinn ? "上锁中🔒 只能通过皮肤盲盒获取：每开 1 个 1% 概率开出大耳狗皮肤，抽中永久解锁，可装备/卸下（天空蓝白云朵长耳小狗全界面，存档互通）。"
-                 : isPomp ? "上锁中🔒 只能通过皮肤盲盒获取：每开 1 个 1% 概率开出布丁狗皮肤，抽中永久解锁，可装备/卸下（奶油黄布丁狗全界面，存档互通）。"
-                 : "上锁中🔒 只能通过皮肤盲盒获取：每开 1 个 1% 概率开出库洛米皮肤，抽中永久解锁，可装备/卸下（黑紫粉小恶魔全界面）。");
-    var cells = (isKitty
-      ? ["🍓", "", "🎀", "", "🍰", "", "🌸",
-         "", "🥦", "", "🎀", "", "🍒", "",
-         "🌸", "", "", "🍋", "", "", "🎀",
-         "", "🎀", "", "", "🧁", "", ""]
-      : isCinn
-      ? ["🍓", "", "☁️", "", "🧁", "", "⭐",
-         "", "🥦", "", "💙", "", "🍒", "",
-         "☁️", "", "", "🍋", "", "", "☁️",
-         "", "⭐", "", "", "🍰", "", ""]
-      : isPomp
-      ? ["🍮", "", "⭐", "", "🧁", "", "💛",
-         "", "🥦", "", "🐾", "", "🍒", "",
-         "💛", "", "", "🍋", "", "", "🍮",
-         "", "⭐", "", "", "🍰", "", ""]
-      : ["🍇", "", "🖤", "", "🧁", "", "💜",
-         "", "🍓", "", "⭐", "", "🍒", "",
-         "💗", "", "", "🍋", "", "", "🖤",
-         "", "💜", "", "", "🍰", "", ""]).map(function (e) {
+    var desc = sk.equipped ? def.equippedDesc : sk.owned ? def.ownedDesc : def.lockedDesc;
+    var cells = def.cells.map(function (e) {
       return '<div class="sp-cell">' + e + '</div>';
     }).join("");
-    var idBase = isKitty ? "skinKitty" : isCinn ? "skinCinnamoroll" : isPomp ? "skinPompompurin" : "skinKuromi";
-    var deco = isKitty ? "🎀" : isCinn ? "☁️" : isPomp ? "🍮" : "🖤";
-    return '<div class="skin-card' + (isKitty ? "" : isCinn ? " cinnamoroll" : isPomp ? " pompompurin" : " kuromi") + (sk.owned ? "" : " locked") +
-      '" id="' + idBase + 'Card" role="button" aria-label="' + name + "，" + badge + '">' +
+    return '<div class="skin-card' + def.cardCls + (sk.owned ? "" : " locked") +
+      '" id="' + def.idBase + 'Card" role="button" aria-label="' + def.name + "，" + badge + '">' +
       '<div class="skin-preview">' +
-      '<span class="sp-bow" style="left:6px;top:34px">' + deco + '</span>' +
-      '<span class="sp-bow" style="right:96px;top:6px;font-size:13px">' + (isKitty ? "🎀" : isCinn ? "💙" : isPomp ? "💛" : "💜") + '</span>' +
+      '<span class="sp-bow" style="left:6px;top:34px">' + def.deco + '</span>' +
+      '<span class="sp-bow" style="right:96px;top:6px;font-size:13px">' + def.deco2 + '</span>' +
       '<div class="sp-top"><div class="sp-day">day<br>5</div>' +
       '<div class="sp-res"><span>⚡ ∞</span><span>💎 ∞</span></div>' +
       '<div class="sp-pill">🎉 活动</div><div class="sp-pill">🏪 商店</div></div>' +
@@ -5442,29 +5797,37 @@
       '<div class="sp-order">🍇<small>葡萄串</small></div></div>' +
       '<div class="sp-board">' + cells + '</div>' +
       (sk.owned ? "" : '<span class="skin-lock">🔒</span>') +
-      '<div class="sp-kitty">' + (isKitty ? kittySVG() : isCinn ? cinnamorollSVG() : isPomp ? pompompurinSVG() : kuromiSVG()) + '</div></div>' +
+      '<div class="sp-kitty">' + def.svg() + '</div></div>' +
       '<div class="skin-info"><div style="flex:1;min-width:0">' +
-      '<div class="sk-name">' + name + '<span class="skin-badge">' + badge + '</span></div>' +
+      '<div class="sk-name">' + def.name + '<span class="skin-badge">' + badge + '</span></div>' +
       '<div class="sk-desc">' + desc + '</div></div>' +
-      '<button type="button" class="' + btnCls + '" id="' + idBase + 'Btn">' + btnText + '</button></div></div>';
+      '<button type="button" class="' + btnCls + '" id="' + def.idBase + 'Btn">' + btnText + '</button></div></div>';
   }
   function skinSectionHTML() {
     ensureFeatures(state);
     return skinCardHTML("kitty") + skinCardHTML("kuromi") + skinCardHTML("cinnamoroll") + skinCardHTML("pompompurin") +
-      '<div class="sub" style="margin-top:12px">四款皮肤互斥装备，卸下恢复四季主题；换皮肤不换存档，进度、订单、棋盘全部互通 🎨</div>';
+      skinCardHTML("pochacco") + skinCardHTML("mymelody") + skinCardHTML("linabell") +
+      '<div class="sub" style="margin-top:12px">七款皮肤互斥装备，卸下恢复四季主题；换皮肤不换存档，进度、订单、棋盘全部互通 🎨</div>';
   }
   function bindSkinCard() {
-    [["kitty", "skinKitty"], ["kuromi", "skinKuromi"], ["cinnamoroll", "skinCinnamoroll"], ["pompompurin", "skinPompompurin"]].forEach(function (pair) {
+    [["kitty", "skinKitty"], ["kuromi", "skinKuromi"], ["cinnamoroll", "skinCinnamoroll"], ["pompompurin", "skinPompompurin"],
+     ["pochacco", "skinPochacco"], ["mymelody", "skinMymelody"], ["linabell", "skinLinabell"]].forEach(function (pair) {
       var kind = pair[0], card = $(pair[1] + "Card");
       if (!card) return;
-      var isKitty = kind === "kitty", isCinn = kind === "cinnamoroll", isPomp = kind === "pompompurin";
-      var name = isKitty ? "Hello Kitty" : isCinn ? "大耳狗" : isPomp ? "布丁狗" : "库洛米";
+      var name = SKIN_DEFS[kind].short;
       function act(e) {
         if (e) e.stopPropagation();
         ensureFeatures(state);
         var sk = state[SKIN_KEYS[kind]];
         if (!sk.owned) {
-          // locked: no free claim, send them to the skin gacha (1% per pull)
+          if (kind === "pompompurin") {
+            // 4.3: not in the gacha — free via the mailbox gift mail
+            toast("🍮 布丁狗皮肤免费送，去游戏邮箱领取吧！");
+            sfx("click"); vibrate(15);
+            openMailbox();
+            return;
+          }
+          // locked: send them to the skin gacha (1% per pull)
           toast("🔒 " + name + " 皮肤上锁中，去开皮肤盲盒吧，每个 1% 概率！");
           sfx("click"); vibrate(15);
           openShop("skinGacha");
@@ -5474,7 +5837,7 @@
             if (k !== kind) state[SKIN_KEYS[k]].equipped = false;
           }); // mutually exclusive skins; save data untouched
           save(); applyTheme(state.theme); renderAll();
-          toast(isKitty ? "🎀 已装备 Hello Kitty 皮肤，粉粉的！" : isCinn ? "☁️ 已装备大耳狗皮肤，天空蓝白云朵！" : isPomp ? "🍮 已装备布丁狗皮肤，奶油黄软乎乎！" : "🖤 已装备库洛米皮肤，黑紫粉小恶魔风！");
+          toast(SKIN_DEFS[kind].toast);
           sfx("day"); vibrate([25, 40, 25]);
           openShop("decor");
           particles(innerWidth / 2, innerHeight * 0.35);
@@ -6346,7 +6709,7 @@
       '<div class="guide-step"><div class="g-emoji">🐰</div><div class="g-text"><b>拖动提交订单</b><br>把做好的菜品从棋盘拖到上方订单卡上松手提交，拖对了订单会收走并打勾变亮，拖错会弹回来；多件订单一样一样拖上去，全部提交完就发钻石奖励。天数越高小动物一次要的样数越多（后面最多 6 样）、等级越高、奖励越丰厚；交满当天订单数（进度条 x/所需，第 1 天 3 单、之后越来越多）进入下一天领随机奖励，大胃王大单也算 1 单；点左上角「天数」做每日任务，第 10、20、30…天还有大礼包！</div></div>' +
       '<div class="guide-step"><div class="g-emoji">💎📦</div><div class="g-text"><b>泡泡和木箱</b><br>钻石泡泡点一下领 1 颗钻石，合成偶尔也会掉 1 颗；木箱多点几次能开出奖励。不想要的物品拖到上方红色小垃圾桶🗑️，松手就能卖钻石；先点选物品再点垃圾桶也可以卖。</div></div>' +
       '<div class="guide-step"><div class="g-emoji">🔓❤️</div><div class="g-text"><b>棋盘解锁与好感</b><br>棋盘一开始只有上面 3 行能用，之后第 3、5、8、11、15 天各解锁一行，第 20 天 9 行全开，不用花钻石买格子。常给同一只小动物交单会涨好感，在「图鉴」的「好感」页签里看。合成还有 5% 概率暴击跳 2 级！</div></div>' +
-      '<div class="guide-step"><div class="g-emoji">🍖🎉</div><div class="g-text"><b>盲盒与活动</b><br>订单奖励固定，卡上写多少钻交完就给多少（带桃桃时还会加钻），不会因为交得慢变少。大胃王限时大单常驻顶栏不会动：刷新时原地亮起、不用点开接单，10 分钟内直接把食材拖到限时单横条上交齐拿奖励；做完或超时后它会变灰锁住并倒计时，2-5 分钟后刷新新单。商店分体力、皮肤盲盒、伙伴盲盒、装修四栏：<b>皮肤盲盒</b>只出皮肤（Hello Kitty、库洛米、大耳狗、布丁狗各 1%），<b>伙伴盲盒</b>只出宠物（红豆、团子、布丁、雪球、桃桃各 1%），已拥有的不会再重复抽到。两种盲盒都是六个盒子，点哪个开哪个，开 1 个 100 钻、开 6 个 600 钻（六个全开并展示汇总）。装修页四款皮肤上锁，只能靠皮肤盲盒开出，永久解锁可装备/卸下，四款互斥、卸下恢复四季主题，换皮肤存档互通进度不变；棋盘两边的花带会跟着设置里的四季主题变样；每天点顶栏「活动」签到和做季节活动，每日任务里有 1 个高奖励挑战任务，图鉴里还有成就和称号可以领！顶栏左边小格子里是体力和钻石，体力旁边的 + 号去商店体力页。</div></div>' +
+      '<div class="guide-step"><div class="g-emoji">🍖🎉</div><div class="g-text"><b>盲盒与活动</b><br>订单奖励固定，卡上写多少钻交完就给多少（带桃桃时还会加钻），不会因为交得慢变少。大胃王限时大单常驻顶栏不会动：刷新时原地亮起、不用点开接单，10 分钟内直接把食材拖到限时单横条上交齐拿奖励；做完或超时后它会变灰锁住并倒计时，2-5 分钟后刷新新单。商店分体力、皮肤盲盒、伙伴盲盒、装修四栏：<b>皮肤盲盒</b>只出皮肤（Hello Kitty、库洛米、大耳狗、帕恰狗、美乐蒂、玲娜贝儿各 1%；布丁狗皮肤不在盲盒里，去游戏邮箱免费领），<b>伙伴盲盒</b>只出宠物（红豆、团子、布丁、雪球、桃桃各 1%），已拥有的不会再重复抽到。两种盲盒都是六个盒子，点哪个开哪个，开 1 个 100 钻、开 6 个 600 钻（六个全开并展示汇总）。装修页七款皮肤上锁，六款靠皮肤盲盒开出、布丁狗去游戏邮箱免费领，永久解锁可装备/卸下，七款互斥、卸下恢复四季主题，换皮肤存档互通进度不变；棋盘两边的花带会跟着设置里的四季主题变样；每天点顶栏「活动」签到和做季节活动，每日任务里有 1 个高奖励挑战任务，图鉴里还有成就和称号可以领！顶栏左边小格子里是体力和钻石，体力旁边的 + 号去商店体力页。</div></div>' +
       '<div class="guide-step"><div class="g-emoji">🐾</div><div class="g-text"><b>五只宠物伙伴</b><br>商店「伙伴盲盒」每只宠物各 1%：红豆（小熊猫，自动合成更快、饥饿掉更慢）、团子（熊猫，自动点生成器备菜）、布丁（合成暴击翻倍）、雪球（企鹅，体力恢复加快）、桃桃（狐狸，订单奖励钻石 +20%）。抽中永久解锁，已拥有的不会再重复抽到。<b>宠物只能带一个</b>，在伙伴面板切换。它站在棋盘外（可以拖动换位置），自动把低级同级食材合成升级，速度随饥饿值和等级变。⭐ <b>花钻石升级</b> 1-10 级，越往后越贵：升级合成更快、饥饿掉更慢，3/5 级专属技能加强，10 级满级发光。它有饥饿值（100，头顶小条显示），拖食材喂它（拖到它身上或「伙伴」按钮上）按等级恢复饥饿；低于 30 会喊饿，20 及以下会每 30 秒偷吃一个低级食材，喂一点抬回 20 以上就不偷、速度也变快。</div></div>' +
       '<div class="close-row" style="position:sticky;bottom:-14px;padding:10px 0 14px;margin-top:8px"><button class="big-btn green" id="guideStart">开始做菜！</button></div>'
     );
@@ -6409,7 +6772,9 @@
     { id: "kitty", key: "kittySkin", emoji: "🎀", name: "Hello Kitty 皮肤" },
     { id: "kuromi", key: "kuromiSkin", emoji: "🖤", name: "库洛米皮肤" },
     { id: "cinnamoroll", key: "cinnamorollSkin", emoji: "☁️", name: "大耳狗皮肤" },
-    { id: "pompompurin", key: "pompompurinSkin", emoji: "🍮", name: "布丁狗皮肤" }
+    { id: "pochacco", key: "pochaccoSkin", emoji: "💚", name: "帕恰狗皮肤" },
+    { id: "mymelody", key: "mymelodySkin", emoji: "🌸", name: "美乐蒂皮肤" },
+    { id: "linabell", key: "linabellSkin", emoji: "🦊", name: "玲娜贝儿皮肤" }
   ];
   function gachaSectionHTML(kind) {
     kind = kind === "skin" ? "skin" : "partner";
@@ -6441,7 +6806,7 @@
       '<div class="gacha-prizes">🎁 ' + title + '奖池（开 1 个 💎100 · 开 6 个 💎600）：<br>' + lines +
       '🍽️ 已解锁食材 1-5 级（40%）· 💎 钻石 +1（25%）· 💎 钻石 2-6（其余）<br>' +
       '食材会落进棋盘空格，棋盘满时自动转成 1 颗钻石；每个盒子独立判定，' +
-      (kind === "skin" ? "四款皮肤各 1%，已拥有的皮肤不会再重复抽到（改为大奖钻石）"
+      (kind === "skin" ? "六款皮肤各 1%，已拥有的皮肤不会再重复抽到（改为大奖钻石）；布丁狗皮肤不在盲盒里，去游戏邮箱免费领"
                        : "五只宠物各 1%，已拥有的伙伴不会再重复抽到（改为大奖钻石），宠物只能带一个，在伙伴面板切换") +
       '；开 6 个就是把六个盒子全开，直接展示 6 样东西汇总</div>' +
       '<div class="gacha-btns">' +
@@ -6629,7 +6994,7 @@
         var summary = $("gachaSummary");
         if (summary) {
           summary.innerHTML = results.map(function (x, j) {
-            return '<span class="gacha-chip' + (x.partner ? " partner" : x.kitty ? " kitty" : x.kuromi ? " kuromi" : x.cinnamoroll ? " cinnamoroll" : x.pompompurin ? " pompompurin" : "") + '">' +
+            return '<span class="gacha-chip' + (x.partner ? " partner" : (x.kind && x.kind !== "gems" && x.kind !== "food") ? " " + x.kind : "") + '">' +
               (j + 1) + ". " + x.short + '</span>';
           }).join("");
         }
@@ -7150,7 +7515,8 @@
       title: String(row.title || "（无标题）"),
       body: String(row.body || row.content || ""),
       gems: gems, stamina: stamina,
-      reward: gems > 0 || stamina > 0,
+      skin: row.skin === "pompompurin" ? "pompompurin" : "",
+      reward: gems > 0 || stamina > 0 || row.skin === "pompompurin",
       at: row.created_at ? Date.parse(row.created_at) || 0 : 0
     };
   }
@@ -7159,7 +7525,7 @@
     if (!force && Date.now() - mailFetchedAt < 45000) return Promise.resolve(mailCache);
     if (!cloudSession || (!cloudSession.accessToken && !cloudSession.refreshToken)) {
       // no Auth session: mailbox is authenticated-read-only, show empty
-      mailCache = []; mailLoaded = true; mailFetchedAt = Date.now();
+      mailCache = withLocalMails([]); mailLoaded = true; mailFetchedAt = Date.now();
       renderResources();
       return Promise.resolve(mailCache);
     }
@@ -7178,15 +7544,15 @@
       mailFetching = false;
       mailFetchedAt = Date.now();
       // table not created yet / no permission / offline: 暂无邮件, no error
-      mailCache = (res.ok && Array.isArray(res.data))
-        ? res.data.map(normalizeMail).filter(Boolean) : [];
+      mailCache = withLocalMails((res.ok && Array.isArray(res.data))
+        ? res.data.map(normalizeMail).filter(Boolean) : []);
       mailLoaded = true;
       renderResources();
       return mailCache;
     }).catch(function () {
       mailFetching = false;
       mailFetchedAt = Date.now();
-      mailCache = [];
+      mailCache = withLocalMails([]);
       mailLoaded = true;
       renderResources();
       return mailCache;
@@ -7199,10 +7565,14 @@
   }
   function mailUnreadCount() {
     if (!currentUser) return 0;
-    return mailCache.filter(mailNeedsAttention).length;
+    var n = mailCache.filter(mailNeedsAttention).length;
+    var hasLocal = mailCache.some(function (m) { return m.id === POMPOMPURIN_MAIL_ID; });
+    if (!hasLocal && localGiftMails().some(mailNeedsAttention)) n++;
+    return n;
   }
   function mailRewardText(m) {
     var parts = [];
+    if (m.skin === "pompompurin") parts.push("🍮 布丁狗皮肤");
     if (m.gems) parts.push("💎 +" + m.gems);
     if (m.stamina) parts.push("⚡ +" + m.stamina);
     return parts.join("　");
@@ -7218,6 +7588,10 @@
     ensureFeatures(state);
     state.mailClaimed[m.id] = true; // recorded before crediting: never twice
     state.mailRead[m.id] = true;
+    if (m.skin === "pompompurin") {
+      if (!state.pompompurinSkin.owned) state.pompompurinSkin.owned = true;
+      else m.gems += 30; // already owned: 30 gems instead
+    }
     if (state.unlimited) {
       if (!state.preUnlimited) state.preUnlimited = { stamina: 100, gems: 10 };
       state.preUnlimited.gems += m.gems;
@@ -7231,6 +7605,7 @@
     return true;
   }
   function openMailbox() {
+    mailCache = withLocalMails(mailCache);
     var unclaimed = mailCache.filter(function (m) { return m.reward && !mailIsClaimed(m); });
     var rows = mailCache.map(function (m) {
       var read = mailIsRead(m), claimed = mailIsClaimed(m);
@@ -7267,12 +7642,13 @@
     });
     var claimAll = $("mailClaimAll");
     if (claimAll) claimAll.addEventListener("click", function () {
-      var gems = 0, stamina = 0, n = 0;
+      var gems = 0, stamina = 0, n = 0, gotSkin = false;
       unclaimed.forEach(function (m) {
-        if (claimMail(m)) { gems += m.gems; stamina += m.stamina; n++; }
+        if (claimMail(m)) { gems += m.gems; stamina += m.stamina; n++; if (m.skin) gotSkin = true; }
       });
       if (n) {
         toast("🎁 已领取 " + n + " 封邮件奖励" +
+          (gotSkin ? "　🍮 布丁狗皮肤" : "") +
           (gems ? "　💎 +" + gems : "") + (stamina ? "　⚡ +" + stamina : ""));
         sfx("day"); vibrate([30, 50, 30, 50, 60]);
         particles(innerWidth / 2, innerHeight * 0.32);
@@ -7368,7 +7744,7 @@
           '<button type="button" class="redeem-submit" id="redeemConfirm">兑 换</button></div>' +
         '<div class="redeem-error" id="redeemError"></div>' +
         '</div>' +
-      '<div class="settings-version">版本 4.2</div>'
+      '<div class="settings-version">版本 ' + GAME_VERSION + '</div>'
     );
     $("logoutBtn").addEventListener("click", function () { sfx("click"); logout(); });
     var slider = $("volumeSlider");
@@ -7410,6 +7786,9 @@
         if (state.kuromiSkin) state.kuromiSkin.equipped = false;
         if (state.cinnamorollSkin) state.cinnamorollSkin.equipped = false;
         if (state.pompompurinSkin) state.pompompurinSkin.equipped = false;
+        if (state.pochaccoSkin) state.pochaccoSkin.equipped = false;
+        if (state.mymelodySkin) state.mymelodySkin.equipped = false;
+        if (state.linabellSkin) state.linabellSkin.equipped = false;
         save();
         applyTheme(id);
         modal.querySelectorAll("[data-theme-pick]").forEach(function (b) {
@@ -7517,6 +7896,35 @@
       '<g fill="#ffffff"><ellipse cx="96" cy="55" rx="32" ry="8"/><ellipse cx="252" cy="56" rx="36" ry="8"/></g>' +
       '<g fill="rgba(255,255,255,.9)"><circle cx="40" cy="18" r="2.4"/><circle cx="180" cy="14" r="2"/><circle cx="272" cy="16" r="2.4"/></g>' +
       close;
+    if (theme === "pochacco") return open +
+      '<path d="M0 32 Q60 10 130 24 Q205 38 275 20 Q338 7 390 26 L390 62 L0 62Z" fill="#d9f7e3"/>' +
+      '<path d="M0 38 Q80 24 170 34 Q270 44 390 34 L390 62 L0 62Z" fill="#a9e8bf"/>' +
+      '<g fill="#1e8a43"><ellipse cx="150" cy="40" rx="6" ry="5"/><circle cx="141" cy="33" r="2.8"/><circle cx="148" cy="30" r="2.8"/><circle cx="156" cy="30" r="2.8"/><circle cx="162" cy="34" r="2.8"/></g>' +
+      '<g stroke="#35b558" stroke-width="2.4" stroke-linecap="round"><path d="M60 54 v-9 M240 54 v-9 M330 56 v-9"/></g>' +
+      '<g><circle cx="86" cy="44" r="4.4" fill="#ffffff"/><circle cx="86" cy="44" r="1.7" fill="#35b558"/><circle cx="300" cy="46" r="4.4" fill="#ffffff"/><circle cx="300" cy="46" r="1.7" fill="#35b558"/></g>' +
+      '<path d="M0 48 Q100 38 200 46 Q300 54 390 44 L390 62 L0 62Z" fill="#7ed492"/>' +
+      '<g fill="#ffffff"><ellipse cx="96" cy="55" rx="32" ry="8"/><ellipse cx="252" cy="56" rx="36" ry="8"/></g>' +
+      '<g fill="rgba(255,255,255,.9)"><circle cx="40" cy="18" r="2.4"/><circle cx="180" cy="14" r="2"/><circle cx="272" cy="16" r="2.4"/></g>' +
+      close;
+    if (theme === "mymelody") return open +
+      '<path d="M0 32 Q60 10 130 24 Q205 38 275 20 Q338 7 390 26 L390 62 L0 62Z" fill="#ffe0ec"/>' +
+      '<path d="M0 38 Q80 24 170 34 Q270 44 390 34 L390 62 L0 62Z" fill="#ffc2d6"/>' +
+      '<g fill="#ff8fb5"><path d="M118 38 c-5-7-16-1-8 7 l8 6 8-6 c8-8-3-14-8-7Z"/><path d="M258 42 c-4-6-13-1-7 6 l7 5 7-5 c6-7-3-12-7-6Z"/></g>' +
+      '<g><circle cx="86" cy="50" r="4.4" fill="#ffffff"/><circle cx="86" cy="50" r="1.7" fill="#e7548c"/><circle cx="238" cy="51" r="4.4" fill="#ffffff"/><circle cx="238" cy="51" r="1.7" fill="#e7548c"/><circle cx="348" cy="54" r="3.8" fill="#fff5f8"/><circle cx="348" cy="54" r="1.5" fill="#e7548c"/></g>' +
+      '<path d="M0 48 Q100 38 200 46 Q300 54 390 44 L390 62 L0 62Z" fill="#ffb3cc"/>' +
+      '<g fill="#ffffff"><ellipse cx="96" cy="55" rx="32" ry="8"/><ellipse cx="252" cy="56" rx="36" ry="8"/></g>' +
+      '<g fill="rgba(255,255,255,.9)"><circle cx="40" cy="18" r="2.4"/><circle cx="180" cy="14" r="2"/><circle cx="272" cy="16" r="2.4"/></g>' +
+      close;
+    if (theme === "linabell") return open +
+      '<path d="M0 32 Q60 10 130 24 Q205 38 275 20 Q338 7 390 26 L390 62 L0 62Z" fill="#ffe6d9"/>' +
+      '<path d="M0 38 Q80 24 170 34 Q270 44 390 34 L390 62 L0 62Z" fill="#ffc4a8"/>' +
+      '<g fill="#c86dd7"><circle cx="150" cy="36" r="4.6"/><circle cx="141" cy="42" r="3.6"/><circle cx="159" cy="42" r="3.6"/><circle cx="150" cy="44" r="2.2" fill="#ffd93d"/></g>' +
+      '<g fill="#e86a92"><path d="M258 42 c-4-6-13-1-7 6 l7 5 7-5 c6-7-3-12-7-6Z"/></g>' +
+      '<g><circle cx="86" cy="50" r="4.4" fill="#ffffff"/><circle cx="86" cy="50" r="1.7" fill="#e86a92"/><circle cx="320" cy="52" r="4" fill="#fff7f2"/><circle cx="320" cy="52" r="1.6" fill="#c86dd7"/></g>' +
+      '<path d="M0 48 Q100 38 200 46 Q300 54 390 44 L390 62 L0 62Z" fill="#ffb08a"/>' +
+      '<g fill="#ffffff"><ellipse cx="96" cy="55" rx="32" ry="8"/><ellipse cx="252" cy="56" rx="36" ry="8"/></g>' +
+      '<g fill="rgba(255,255,255,.9)"><circle cx="40" cy="18" r="2.4"/><circle cx="180" cy="14" r="2"/><circle cx="272" cy="16" r="2.4"/></g>' +
+      close;
     if (theme === "spring") return open +
       '<path d="M0 30 Q60 6 130 22 Q200 36 270 18 Q335 4 390 24 L390 62 L0 62Z" fill="#b5e7a0"/>' +
       '<g><path d="M96 34 L99 16 L102 34Z" fill="#8a5a30"/><circle cx="99" cy="13" r="11" fill="#ffb7cd"/><circle cx="90" cy="19" r="7" fill="#ffd9e8"/><circle cx="108" cy="19" r="7" fill="#ff9ebb"/></g>' +
@@ -7587,6 +7995,15 @@
     } else if (theme === "pompompurin") {
       html += '<div class="decor d-bl" style="left:2px;bottom:2px;font-size:32px;line-height:1.15">🍮🐾</div>' +
              '<div class="decor d-br pompompurin-decor" style="right:0;bottom:0;width:140px">' + pompompurinSVG() + '</div>';
+    } else if (theme === "pochacco") {
+      html += '<div class="decor d-bl" style="left:2px;bottom:2px;font-size:32px;line-height:1.15">💚🐾</div>' +
+             '<div class="decor d-br pochacco-decor" style="right:0;bottom:0;width:140px">' + pochaccoSVG() + '</div>';
+    } else if (theme === "mymelody") {
+      html += '<div class="decor d-bl" style="left:2px;bottom:2px;font-size:32px;line-height:1.15">🌸🎀</div>' +
+             '<div class="decor d-br mymelody-decor" style="right:0;bottom:0;width:140px">' + mymelodySVG() + '</div>';
+    } else if (theme === "linabell") {
+      html += '<div class="decor d-bl" style="left:2px;bottom:2px;font-size:32px;line-height:1.15">🦊🌸</div>' +
+             '<div class="decor d-br linabell-decor" style="right:0;bottom:0;width:140px">' + linabellSVG() + '</div>';
     } else if (theme === "spring") {
       html += '<div class="decor d-bl">' + treeSVG("spring") + '</div>' +
              '<div class="decor d-br">' + bushSVG("spring") + '</div>';
@@ -7627,7 +8044,7 @@
     var p = { x: Math.random() * w, y: anywhere ? Math.random() * h : -24,
       rot: Math.random() * Math.PI * 2, vr: (Math.random() - 0.5) * 1.6,
       phase: Math.random() * Math.PI * 2, sway: 14 + Math.random() * 26 };
-    if (theme === "kitty" || theme === "kuromi" || theme === "cinnamoroll" || theme === "pompompurin") {
+    if (theme === "kitty" || theme === "kuromi" || theme === "cinnamoroll" || theme === "pompompurin" || theme === "pochacco" || theme === "mymelody" || theme === "linabell") {
       p.size = 5 + Math.random() * 6; p.vy = 13 + Math.random() * 17; p.vx = 4 + Math.random() * 8;
       p.color = (theme === "kitty"
         ? ["#ff8fab", "#ffb7cd", "#ffd9e8", "#ffffff", "#ff6fa5"]
@@ -7635,6 +8052,12 @@
         ? ["#7ec8f7", "#bfe7ff", "#ffffff", "#5db9f5", "#ffb7cd"]
         : theme === "pompompurin"
         ? ["#ffd95e", "#ffe89a", "#ffffff", "#f2b705", "#ffb7cd"]
+        : theme === "pochacco"
+        ? ["#35b558", "#8fe3ae", "#ffffff", "#d9f7e3", "#ffb7cd"]
+        : theme === "mymelody"
+        ? ["#ff8fb5", "#ffc2d6", "#ffffff", "#ffe0ec", "#e7548c"]
+        : theme === "linabell"
+        ? ["#ff9e7d", "#ffc4a8", "#ffffff", "#e86a92", "#c86dd7"]
         : ["#c084fc", "#ff8fab", "#e9d5ff", "#7c3aed", "#ffb7cd"])[Math.floor(Math.random() * 5)];
       p.petal = true;
     } else if (theme === "spring") {
@@ -7654,7 +8077,7 @@
     return p;
   }
   function seedParticles(theme) {
-    var counts = { spring: 20, summer: 52, autumn: 24, winter: 42, kitty: 24, kuromi: 24, cinnamoroll: 24, pompompurin: 24 };
+    var counts = { spring: 20, summer: 52, autumn: 24, winter: 42, kitty: 24, kuromi: 24, cinnamoroll: 24, pompompurin: 24, pochacco: 24, mymelody: 24, linabell: 24 };
     season.parts = [];
     season.ripples = [];
     for (var i = 0; i < (counts[theme] || 20); i++) season.parts.push(newParticle(theme, true));
@@ -7746,12 +8169,15 @@
     document.body.classList.toggle("skin-kuromi", skin === "kuromi");
     document.body.classList.toggle("skin-cinnamoroll", skin === "cinnamoroll");
     document.body.classList.toggle("skin-pompompurin", skin === "pompompurin");
+    document.body.classList.toggle("skin-pochacco", skin === "pochacco");
+    document.body.classList.toggle("skin-mymelody", skin === "mymelody");
+    document.body.classList.toggle("skin-linabell", skin === "linabell");
     var meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.setAttribute("content",
-      skin === "kitty" ? "#ffd0e0" : skin === "kuromi" ? "#2a1638" : skin === "cinnamoroll" ? "#cdeeff" : skin === "pompompurin" ? "#fff0b8" :
+      skin === "kitty" ? "#ffd0e0" : skin === "kuromi" ? "#2a1638" : skin === "cinnamoroll" ? "#cdeeff" : skin === "pompompurin" ? "#fff0b8" : skin === "pochacco" ? "#dcf7e4" : skin === "mymelody" ? "#ffe4ef" : skin === "linabell" ? "#ffe9dc" :
       theme === "summer" ? "#a5e3f5" : theme === "autumn" ? "#ffcf8f" : theme === "winter" ? "#cfe9fb" : "#c9f0ae");
     document.documentElement.style.backgroundColor =
-      skin === "kitty" ? "#ff9eb8" : skin === "kuromi" ? "#170a24" : skin === "cinnamoroll" ? "#7ec8f7" : skin === "pompompurin" ? "#ffd95e" :
+      skin === "kitty" ? "#ff9eb8" : skin === "kuromi" ? "#170a24" : skin === "cinnamoroll" ? "#7ec8f7" : skin === "pompompurin" ? "#ffd95e" : skin === "pochacco" ? "#7ed492" : skin === "mymelody" ? "#ffb3cc" : skin === "linabell" ? "#ffb08a" :
       theme === "summer" ? "#5fb8ad" : theme === "autumn" ? "#c96f2e" : theme === "winter" ? "#7fb6e0" : "#a9e29a";
     buildSeasonDecor(skin || theme);
     var fb = $("flowerBands");
@@ -7877,9 +8303,10 @@
     setTimeout(function () { auth.classList.add("hidden"); }, 420);
     toast(isNew ? "🎉 注册成功，欢迎 " + name + "！" : "🐰 欢迎回来，" + name + "！");
     sfx("day"); vibrate([25, 40, 25]);
-    if (!state.seenGuide) setTimeout(openGuide, 450);
-    else if (signinPending()) setTimeout(function () { openSignin(true); }, 550);
-    else if (state.pendingRewards && state.pendingRewards.length) setTimeout(showNextPendingReward, 550);
+    mailCache = withLocalMails(mailCache); renderResources();
+    if (state.seenVersion !== GAME_VERSION)
+      setTimeout(function () { openVersionNotice(showEntryPopups); }, 450);
+    else setTimeout(showEntryPopups, 550);
     setTimeout(function () { maybeSpawnBigOrder(false); }, state.seenGuide ? 2200 : 5200);
     if (!state.partnerMet && !partnerUnlocked()) {
       state.partnerMet = true;
@@ -8207,7 +8634,9 @@
       gainAffection: gainAffection, doMerge: doMerge, completeOrder: completeOrder,
       openPartner: openPartner, feedPartnerCell: feedPartnerCell,
       openMailbox: openMailbox, fetchMails: fetchMails, mailUnreadCount: mailUnreadCount,
-      setMailCache: function (rows) { mailCache = rows.map(normalizeMail).filter(Boolean); mailLoaded = true; mailFetchedAt = Date.now(); renderResources(); return mailCache; },
+      GAME_VERSION: GAME_VERSION, UPDATE_NOTES: UPDATE_NOTES, openVersionNotice: openVersionNotice,
+      SKIN_GACHA_POOL: SKIN_GACHA_POOL, localGiftMails: localGiftMails, claimMail: claimMail,
+      setMailCache: function (rows) { mailCache = withLocalMails(rows.map(normalizeMail).filter(Boolean)); mailLoaded = true; mailFetchedAt = Date.now(); renderResources(); return mailCache; },
       findPartnerPair: findPartnerPair, partnerChainCap: partnerChainCap,
       unlockPartner: unlockPartner, showPartnerCelebration: showPartnerCelebration,
       partnerUnlocked: partnerUnlocked, switchPartner: switchPartner,
