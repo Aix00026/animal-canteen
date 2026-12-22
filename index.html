@@ -2304,9 +2304,9 @@
   var SAVE_KEY = "merge-kitchen-public-v1";
   // bump GAME_VERSION + UPDATE_NOTES on every release: the settings page
   // shows it and entering the game pops the announcement once per version
-  var GAME_VERSION = "5.2.9";
+  var GAME_VERSION = "5.3.0";
   var UPDATE_NOTES = [
-    "🐶 伙伴小狗改名大黄啦"
+    "🎁 棋盘合成偶尔掉的奖励改啦：随机给钻石或体力，各一半机会，合成等级越高给得越多"
   ];
   var STAMINA_CAP = 120;
 
@@ -5585,9 +5585,21 @@
     bumpTask("merge", newLv);
     checkAchievements();
     selected = toIdx;
-    // occasional bonus gem (4.1: was an energy bubble)
-    var bubbleIdx = -1;
-    if (Math.random() < 0.10) { state.gems += 1; bubbleIdx = toIdx; }
+    // occasional merge bonus (5.3.0): 10% chance, half gems / half stamina,
+    // amount grows a little with the merged level
+    var bonusText = null, bonusColor = "#e0459b";
+    if (Math.random() < 0.10) {
+      if (Math.random() < 0.5) {
+        var bonusGems = 1 + Math.floor(newLv / 5); // lv1-4:+1, 5-9:+2, 10-14:+3, 15:+4
+        state.gems += bonusGems;
+        bonusText = "💎+" + bonusGems;
+      } else {
+        var bonusStamina = 3 + Math.floor(newLv / 3); // lv1-2:+3 ... lv15:+8
+        state.stamina += bonusStamina;
+        bonusText = "⚡+" + bonusStamina;
+        bonusColor = "#f59e0b";
+      }
+    }
     save(); renderAll(toIdx);
     var c = cellCenter(toIdx);
     particles(c.x, c.y);
@@ -5613,9 +5625,9 @@
       setTimeout(function () { floater(c.x, c.y - 34, "✨ 进阶！", "#b26bf2"); }, 240);
       vibrate([30, 40, 30]);
     }
-    if (bubbleIdx >= 0) {
-      var bc = cellCenter(bubbleIdx);
-      floater(bc.x, bc.y - 34, "💎+1", "#e0459b");
+    if (bonusText) {
+      var bc = cellCenter(toIdx);
+      floater(bc.x, bc.y - 34, bonusText, bonusColor);
     }
     sfx("merge"); vibrate(35);
     return true;
@@ -7718,7 +7730,7 @@
       '<div class="guide-step"><div class="g-emoji">🔪</div><div class="g-text"><b>点上方生成器产食材</b><br>棋盘上方一排生成器，每点一次花体力产食材（第 1-9 天 1 点，之后每档 +1，第 45 天起 5 点封顶；天数越高越容易直接掉高等级食材），食材会飞进棋盘。备菜台第 1 天就能用，冰箱第 5 天、烤箱第 10 天、灶台第 15 天、海鲜池第 20 天陆续解锁，订单也只会要已解锁的食材。</div></div>' +
       '<div class="guide-step"><div class="g-emoji">🥬➕🥬</div><div class="g-text"><b>两个一样合成升级</b><br>把相同物品拖到一起，或先后点选两个，就能合成更高级的菜品。每条链最高 15 级封顶，等级越高光效越华丽！</div></div>' +
       '<div class="guide-step"><div class="g-emoji">🐰</div><div class="g-text"><b>拖动提交订单</b><br>把做好的菜品从棋盘拖到上方订单卡上松手提交，拖对了订单会收走并打勾变亮，拖错会弹回来；多件订单一样一样拖上去，全部提交完就发钻石奖励。天数越高小动物一次要的样数越多（后面最多 6 样）、等级越高、奖励越丰厚；交满当天订单数（进度条 x/所需，第 1 天 3 单、之后越来越多）进入下一天领随机奖励，大胃王大单也算 1 单；点左上角「天数」做每日任务，第 10、20、30…天还有大礼包！</div></div>' +
-      '<div class="guide-step"><div class="g-emoji">💎📦</div><div class="g-text"><b>泡泡和木箱</b><br>钻石泡泡点一下领 1 颗钻石，合成偶尔也会掉 1 颗；木箱多点几次能开出奖励。不想要的物品拖到上方红色小垃圾桶🗑️，松手就能卖钻石；先点选物品再点垃圾桶也可以卖。</div></div>' +
+      '<div class="guide-step"><div class="g-emoji">💎📦</div><div class="g-text"><b>泡泡和木箱</b><br>钻石泡泡点一下领 1 颗钻石，合成偶尔还会随机掉钻石或体力；木箱多点几次能开出奖励。不想要的物品拖到上方红色小垃圾桶🗑️，松手就能卖钻石；先点选物品再点垃圾桶也可以卖。</div></div>' +
       '<div class="guide-step"><div class="g-emoji">🔓❤️</div><div class="g-text"><b>棋盘解锁与好感</b><br>棋盘一开始只有上面 3 行能用，之后第 3、5、8、11、15 天各解锁一行，第 20 天 9 行全开，不用花钻石买格子。常给同一只小动物交单会涨好感，在「图鉴」的「好感」页签里看。合成还有 5% 概率暴击跳 2 级！</div></div>' +
       '<div class="guide-step"><div class="g-emoji">🍖🎉</div><div class="g-text"><b>盲盒与活动</b><br>订单奖励固定，卡上写多少钻交完就给多少，不会因为交得慢变少。大胃王限时大单常驻顶栏不会动：刷新时原地亮起、不用点开接单，10 分钟内直接把食材拖到限时单横条上交齐拿奖励；做完或超时后它会变灰锁住并倒计时，2-5 分钟后刷新新单。商店分体力、皮肤盲盒、伙伴盲盒三栏：<b>皮肤盲盒</b>只出皮肤（布丁狗皮肤不在盲盒里，去游戏邮箱免费领），<b>伙伴盲盒</b>只出伙伴，抽到重复的自动换成 💎+50。两种盲盒都是六个盒子，点哪个开哪个，开 1 个 100 钻、开 6 个 600 钻（六个全开并展示汇总）。皮肤在设置「皮肤」里装备/卸下，十二款互斥、卸下恢复四季主题，换皮肤存档互通进度不变；棋盘两边的花带会跟着设置里的四季主题变样；每天点顶栏「活动」签到、转每日抽奖大转盘和做季节活动，每日任务里有 1 个高奖励挑战任务，图鉴里还有成就和称号可以领！顶栏左边小格子里是体力和钻石，体力旁边的 + 号去商店体力页。</div></div>' +
       '<div class="guide-step"><div class="g-emoji">🐾</div><div class="g-text"><b>十二只伙伴</b><br>商店「伙伴盲盒」：猪猪侠（备菜台）、嘟嘟（冰箱）、大黄（烤箱）、牛来（灶台）、小咪（海鲜池）各负责一条链自动合成，合低于该链最高已解锁等级 3 级及以下的同级对；小白自动跑到订单面前提交订单；小鳄鱼？？？；绵绵自动按备菜台、图图自动按烤箱、跳跳自动按冰箱、蹦蹦自动按灶台、章鱼哥自动按海鲜池，照常花体力产食材，棋盘满或体力不足时会乖乖等待。抽中永久解锁，抽到重复的自动换成 💎+50。<b>宠物只能带一个</b>，点顶部「伙伴」入口进伙伴页面切换、看等级技能和花钻升级；点棋盘上的伙伴只互动，不会进页面。它可以拖动换位置，位置会保存。⭐ <b>花钻石升级</b> 1-10 级，越往后越贵：间隔 12 秒（小鳄鱼 9 秒），升一级间隔 -1 秒，10 级间隔 3 秒（小鳄鱼 1 秒）并满级发光。它有饥饿值（100，头顶小条显示），饿了动作变慢，棋盘下方空地中间有个盘子（跟着主题/皮肤变样），只有把食材拖到盘子里它才会吃，直接拖到伙伴身上不吃；盘子里有吃的时它会停下手上的活跑到盘子旁边吃饭，吃完按等级恢复饥饿再回去干活；低于 30 会喊饿，20 及以下会每 30 秒偷吃一个低级食材，喂一点抬回 20 以上就不偷、速度也变快。</div></div>' +
