@@ -121,7 +121,7 @@
   }
   .res-plus:active { transform: translateY(1px); box-shadow: none; }
   .activity-pill {
-    position: relative; flex: 0 0 auto; width: 60px; border-radius: 999px; cursor: pointer; padding: 0;
+    position: relative; flex: 0 0 auto; width: 56px; border-radius: 999px; cursor: pointer; padding: 0;
     border: 2px solid #ffd93d; font-family: inherit; font-size: 13.5px; font-weight: 900; color: #8a4d08;
     background: linear-gradient(180deg, #fff8d6, #ffe08a);
     box-shadow: 0 3px 0 rgba(200,140,20,.55), inset 0 2px 3px #fff; white-space: nowrap;
@@ -141,7 +141,7 @@
   }
   .icon-btn:active { transform: translateY(2px); box-shadow: none; }
   .shop-pill {
-    flex: 0 0 auto; width: 62px; border-radius: 999px; cursor: pointer; padding: 0;
+    flex: 0 0 auto; width: 58px; border-radius: 999px; cursor: pointer; padding: 0;
     border: 2px solid #ffc7d9; font-family: inherit; font-size: 13.5px; font-weight: 900; color: #b23a6d;
     background: linear-gradient(180deg, #fff5f8, #ffd9e8);
     box-shadow: 0 3px 0 rgba(220,120,160,.55), inset 0 2px 3px #fff; white-space: nowrap;
@@ -1410,6 +1410,45 @@
     background:linear-gradient(180deg,#8be06e,#43b02a);color:#fff;font-size:13px;font-weight:900;line-height:21px;
     border:2px solid #fff;box-shadow:0 2px 5px rgba(40,110,20,.5);display:none}
   .theme-card.selected .th-check{display:block}
+  .mail-btn{position:relative}
+  .mail-btn .db-dot{top:-5px;right:-5px}
+  .mail-entry{display:flex;align-items:center;gap:11px;width:100%;cursor:pointer;text-align:left;
+    border-radius:17px;padding:11px 13px;border:2.5px solid #f3d9ab;background:rgba(255,255,255,.7);
+    font-family:inherit;box-shadow:inset 0 2px 3px #fff}
+  .mail-entry:active{transform:translateY(2px)}
+  .mail-entry .me-ico{font-size:25px;line-height:1;flex:0 0 auto}
+  .mail-entry .me-text{flex:1;min-width:0;font-size:16px;font-weight:900;color:#7a4512;line-height:1.3}
+  .mail-entry .me-sub{display:block;font-size:11.5px;font-weight:700;color:#a06a28}
+  .mail-entry .me-badge{flex:0 0 auto;min-width:22px;text-align:center;border-radius:999px;padding:2px 7px;
+    background:linear-gradient(180deg,#ff8787,#e03131);color:#fff;font-size:12.5px;font-weight:900;
+    border:2px solid #fff;box-shadow:0 2px 5px rgba(180,20,20,.45)}
+  .mail-entry .me-arrow{flex:0 0 auto;font-size:22px;font-weight:900;color:#d8b98a}
+  .mail-list{display:flex;flex-direction:column;gap:9px}
+  .mail-row{display:flex;align-items:center;gap:11px;width:100%;cursor:pointer;text-align:left;
+    border-radius:16px;padding:11px 12px;border:2.5px solid #f3d9ab;background:rgba(255,255,255,.75);
+    font-family:inherit;box-shadow:inset 0 2px 3px #fff}
+  .mail-row:active{transform:translateY(2px)}
+  .mail-row.read{opacity:.72}
+  .mail-row .mr-ico{position:relative;font-size:26px;line-height:1;flex:0 0 auto}
+  .mail-row .mr-dot{position:absolute;top:-4px;right:-6px;width:11px;height:11px;border-radius:50%;
+    background:radial-gradient(circle at 35% 30%,#ff9a9a,#e03131 70%);border:2px solid #fff}
+  .mail-row .mr-main{flex:1;min-width:0}
+  .mail-row .mr-title{font-size:15px;font-weight:900;color:#7a4512;line-height:1.35;word-break:break-word}
+  .mail-row .mr-meta{font-size:11.5px;font-weight:700;color:#a06a28;margin-top:2px;line-height:1.45}
+  .mail-row .mr-tag{flex:0 0 auto;font-size:11.5px;font-weight:900;border-radius:999px;padding:3px 9px;white-space:nowrap}
+  .mail-row .mr-tag.claim{background:linear-gradient(180deg,#8be06e,#43b02a);color:#fff}
+  .mail-row .mr-tag.done{background:#e9f5e3;color:#2f9e44}
+  .mail-row .mr-tag.notice{background:#fff3d4;color:#b05e0e}
+  .mail-empty{text-align:center;padding:26px 10px 20px}
+  .mail-empty .me-big{font-size:52px;line-height:1.1}
+  .mail-empty .me-title{font-size:17px;font-weight:900;color:#7a4512;margin-top:6px}
+  .mail-empty .me-hint{font-size:12.5px;font-weight:700;color:#a06a28;margin-top:4px;line-height:1.5}
+  .mail-detail-body{font-size:14.5px;font-weight:700;color:#6b4a1e;line-height:1.65;white-space:pre-wrap;
+    word-break:break-word;border-radius:16px;padding:13px 14px;border:2.5px solid #f3d9ab;
+    background:rgba(255,255,255,.75);margin-bottom:12px;text-align:left}
+  .mail-reward{display:flex;align-items:center;justify-content:center;gap:14px;border-radius:16px;
+    padding:12px;border:2.5px dashed #f0bd76;background:#fff8e6;margin-bottom:12px;
+    font-size:19px;font-weight:900;color:#b05e0e}
   .settings-version{text-align:center;font-size:11.5px;font-weight:700;color:#b8a88f;margin-top:12px}
   .restart-btn{width:100%;border:2.5px solid #ffd9d9;cursor:pointer;border-radius:16px;padding:12px;
     font-family:inherit;font-size:16px;font-weight:900;color:#c92a2a;background:linear-gradient(180deg,#fff5f5,#ffe3e3);
@@ -1440,6 +1479,7 @@
     <button type="button" class="cloud-pill cloud-idle" id="cloudPill" aria-label="云同步：未登录" title="云同步（点一下立即同步）"><span class="cloud-ico">☁️</span><span class="cloud-label">未登录</span></button>
     <button class="activity-pill" id="activityBtn" aria-label="活动，每日签到在这里">🎉 活动<span class="db-dot"></span></button>
     <button class="shop-pill" id="shopBtn" aria-label="打开商店">🏪 商店</button>
+    <button class="icon-btn mail-btn" id="mailBtn" aria-label="打开游戏邮箱">📬<span class="db-dot"></span></button>
     <button class="icon-btn" id="settingsBtn" aria-label="打开设置">⚙️</button>
   </header>
 
@@ -1854,6 +1894,12 @@
   var CRIT_CHANCE = 0.05;
   var critForce = false; // test hook only (?test=1)
   function ensureFeatures(s) {
+    // in-game mailbox (3.3): read/claimed mail ids live in the save
+    // (and therefore in cloud save_data) so a reward can never be
+    // claimed twice, even after a restart or on another device
+    delete s.email; // retired binding experiment, never shipped to players
+    if (!s.mailRead || typeof s.mailRead !== "object" || Array.isArray(s.mailRead)) s.mailRead = {};
+    if (!s.mailClaimed || typeof s.mailClaimed !== "object" || Array.isArray(s.mailClaimed)) s.mailClaimed = {};
     // board rows unlock by day now (ROW_UNLOCK_DAY); unlockedCells only
     // remembers cells bought under the old shop system, which stay open
     // forever (never taken back). An occupied cell is never locked.
@@ -2032,7 +2078,7 @@
       discovered: { veg: 2, bake: 0, fruit: 0, meat: 0, sea: 0 },
       tasks: makeDailyTasks(1), pendingRewards: [],
       sound: true, volume: 80, theme: "spring", kittySkin: { owned: false, equipped: false }, kuromiSkin: { owned: false, equipped: false }, seenGuide: false, unlimited: false,
-      redeemedLove: false, preUnlimited: null, lastRegen: Date.now(),
+      redeemedLove: false, preUnlimited: null, mailRead: {}, mailClaimed: {}, lastRegen: Date.now(),
       affection: {}, affectionGifted: {},
       warehouse: [],
       atlasClaimed: {}, signin: { lastDate: "", streak: 0 },
@@ -2094,6 +2140,13 @@
   var cloudDirty = false, cloudDirtySince = 0, cloudSyncing = false, cloudTimer = 0;
   var cloudStatus = "idle"; // idle | unbound | syncing | synced | offline | conflict
   var cloudLastSyncAt = 0, saveCounter = 0, enteredAt = 0, enteredSaveCounter = 0;
+  /* in-game mailbox (3.3): admin mails live in Supabase table
+     game_mails(id, title, body, gems, stamina, target, created_at,
+     expires_at). target empty/'all' = every player, otherwise the
+     lowercase username it is addressed to (定向补发). gems/stamina
+     > 0 makes it a reward mail. If the table does not exist yet (or
+     the network is down) the mailbox simply shows 暂无邮件. */
+  var mailCache = [], mailLoaded = false, mailFetching = false, mailFetchedAt = 0;
   function cloudStatusText() {
     if (cloudStatus === "synced")
       return "☁️ 云同步：已同步" + (cloudLastSyncAt
@@ -2520,6 +2573,7 @@
     }).catch(function () {});
   }
   setInterval(function () { cloudCheckNow(false); }, 20000);
+  setInterval(function () { if (currentUser) fetchMails(false); }, 60000);
   window.addEventListener("online", function () { cloudCheckNow(true); });
   window.addEventListener("offline", function () {
     if (cloudSession) setCloudStatus("offline");
@@ -3305,6 +3359,13 @@
     var activityBtn = $("activityBtn");
     if (activityBtn) activityBtn.classList.toggle("has-claim",
       signinPending() || seasonClaimableTiers().length > 0);
+    var mailBtn = $("mailBtn");
+    if (mailBtn) {
+      var unread = mailUnreadCount();
+      mailBtn.classList.toggle("has-claim", unread > 0);
+      mailBtn.setAttribute("aria-label", unread > 0
+        ? "游戏邮箱，有 " + unread + " 封未读或待领取邮件" : "打开游戏邮箱");
+    }
     var partnerBtn = $("partnerBtn");
     if (partnerBtn) {
       var unlocked = partnerUnlocked();
@@ -5860,10 +5921,12 @@
     $("restartYes").addEventListener("click", function () {
       var volume = state.volume, theme = state.theme, unlimited = state.unlimited;
       var redeemedLove = state.redeemedLove, preUnlimited = state.preUnlimited;
+      var mailRead = state.mailRead || {}, mailClaimed = state.mailClaimed || {}; // keep: no re-claiming mail rewards after a restart
       state = freshState();
       state.volume = volume; state.sound = volume > 0; state.theme = theme;
       state.unlimited = unlimited;
       state.redeemedLove = redeemedLove; state.preUnlimited = preUnlimited;
+      state.mailRead = mailRead; state.mailClaimed = mailClaimed;
       state.seenGuide = true;
       selected = -1; selectedGen = null;
       save(); closeModal(); renderAll();
@@ -6169,6 +6232,7 @@
   $("atlasBtn").addEventListener("click", function () { sfx("click"); openAtlas(); });
   $("dayPlaque").addEventListener("click", function () { sfx("click"); openTasks(); });
   $("settingsBtn").addEventListener("click", function () { sfx("click"); openSettings(); });
+  $("mailBtn").addEventListener("click", function () { sfx("click"); openMailbox(); });
   $("cloudPill").addEventListener("click", function () {
     sfx("click");
     if (!cloudSession) { toast(cloudStatusText()); return; }
@@ -6223,6 +6287,187 @@
     return { ok: false, msg: "兑换码不对，再检查一下吧" };
   }
 
+
+  /* ---------- in-game mailbox ---------- */
+  function normalizeMail(row) {
+    if (!row || row.id === undefined || row.id === null) return null;
+    var gems = Math.max(0, Math.min(100000, Math.floor(+row.gems) || 0));
+    var stamina = Math.max(0, Math.min(100000, Math.floor(+row.stamina) || 0));
+    var target = String(row.target || row.target_username || "").trim().toLowerCase();
+    var expires = row.expires_at ? Date.parse(row.expires_at) : 0;
+    if (expires && expires <= Date.now()) return null;
+    if (target && target !== "all" &&
+        (!currentUser || target !== currentUser.name.toLowerCase())) return null;
+    return {
+      id: String(row.id),
+      title: String(row.title || "（无标题）"),
+      body: String(row.body || row.content || ""),
+      gems: gems, stamina: stamina,
+      reward: gems > 0 || stamina > 0,
+      at: row.created_at ? Date.parse(row.created_at) || 0 : 0
+    };
+  }
+  function fetchMails(force) {
+    if (mailFetching) return Promise.resolve(mailCache);
+    if (!force && Date.now() - mailFetchedAt < 45000) return Promise.resolve(mailCache);
+    mailFetching = true;
+    // ask the server only for broadcast + my own mail (client filter
+    // in normalizeMail stays as a second line of defence)
+    var me = currentUser ? currentUser.name.toLowerCase().replace(/["\\]/g, "") : "";
+    var orFilter = "(target.is.null,target.eq.all" +
+      (me ? ',target.eq."' + me + '"' : "") + ")";
+    return cloudFetch("/rest/v1/game_mails?select=*&order=created_at.desc&limit=100&or=" +
+      encodeURIComponent(orFilter))
+      .then(function (res) {
+        mailFetching = false;
+        mailFetchedAt = Date.now();
+        // table not created yet / no permission / offline: 暂无邮件, no error
+        mailCache = (res.ok && Array.isArray(res.data))
+          ? res.data.map(normalizeMail).filter(Boolean) : [];
+        mailLoaded = true;
+        renderResources();
+        return mailCache;
+      })
+      .catch(function () {
+        mailFetching = false;
+        mailFetchedAt = Date.now();
+        mailCache = [];
+        mailLoaded = true;
+        renderResources();
+        return mailCache;
+      });
+  }
+  function mailIsRead(m) { return !!(state.mailRead && state.mailRead[m.id]); }
+  function mailIsClaimed(m) { return !!(state.mailClaimed && state.mailClaimed[m.id]); }
+  function mailNeedsAttention(m) {
+    return !mailIsRead(m) || (m.reward && !mailIsClaimed(m));
+  }
+  function mailUnreadCount() {
+    if (!currentUser) return 0;
+    return mailCache.filter(mailNeedsAttention).length;
+  }
+  function mailRewardText(m) {
+    var parts = [];
+    if (m.gems) parts.push("💎 +" + m.gems);
+    if (m.stamina) parts.push("⚡ +" + m.stamina);
+    return parts.join("　");
+  }
+  function mailDateText(at) {
+    if (!at) return "";
+    var d = new Date(at);
+    return d.getFullYear() + "年" + (d.getMonth() + 1) + "月" + d.getDate() + "日 " +
+      String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0");
+  }
+  function claimMail(m) {
+    if (!m.reward || mailIsClaimed(m)) return false;
+    ensureFeatures(state);
+    state.mailClaimed[m.id] = true; // recorded before crediting: never twice
+    state.mailRead[m.id] = true;
+    if (state.unlimited) {
+      if (!state.preUnlimited) state.preUnlimited = { stamina: 100, gems: 10 };
+      state.preUnlimited.gems += m.gems;
+      state.preUnlimited.stamina += m.stamina;
+    } else {
+      state.gems += m.gems;
+      state.stamina += m.stamina;
+    }
+    if (state.stats) state.stats.gemsEarned = (state.stats.gemsEarned || 0) + m.gems;
+    save(); renderAll();
+    return true;
+  }
+  function openMailbox() {
+    var unclaimed = mailCache.filter(function (m) { return m.reward && !mailIsClaimed(m); });
+    var rows = mailCache.map(function (m) {
+      var read = mailIsRead(m), claimed = mailIsClaimed(m);
+      var tag = m.reward
+        ? (claimed ? '<span class="mr-tag done">已领取</span>' : '<span class="mr-tag claim">待领取</span>')
+        : '<span class="mr-tag notice">公告</span>';
+      var meta = [mailDateText(m.at), m.reward ? mailRewardText(m) : ""]
+        .filter(Boolean).join(" · ");
+      return '<button type="button" class="mail-row' + (read && (!m.reward || claimed) ? " read" : "") +
+        '" data-mail-open="' + escHtml(m.id) + '">' +
+        '<span class="mr-ico">' + (m.reward ? "🎁" : "📢") +
+        (mailNeedsAttention(m) ? '<span class="mr-dot"></span>' : "") + '</span>' +
+        '<span class="mr-main"><span class="mr-title">' + escHtml(m.title) + '</span>' +
+        (meta ? '<span class="mr-meta" style="display:block">' + escHtml(meta) + '</span>' : "") +
+        '</span>' + tag + '</button>';
+    }).join("");
+    openModal(
+      '<h2>📬 游戏邮箱</h2><div class="sub">公告和奖励邮件都在这里，奖励记得领取</div>' +
+      (!mailLoaded
+        ? '<div class="mail-empty"><div class="me-big">📬</div><div class="me-title">正在收取邮件…</div></div>'
+        : mailCache.length
+          ? '<div class="mail-list">' + rows + '</div>' +
+            (unclaimed.length > 1
+              ? '<div class="close-row" style="margin-top:12px"><button class="big-btn green" id="mailClaimAll">🎁 全部领取（' + unclaimed.length + ' 封）</button></div>'
+              : "")
+          : '<div class="mail-empty"><div class="me-big">📭</div><div class="me-title">暂无邮件</div>' +
+            '<div class="me-hint">管理员发公告或补发奖励时，邮件会出现在这里。</div></div>') +
+      '<div class="close-row"><button class="big-btn ghost" id="mailClose">关 闭</button></div>'
+    );
+    $("mailClose").addEventListener("click", closeModal);
+    modal.querySelectorAll("[data-mail-open]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var m = mailCache.filter(function (x) { return x.id === btn.dataset.mailOpen; })[0];
+        if (m) { sfx("click"); openMailDetail(m); }
+      });
+    });
+    var claimAll = $("mailClaimAll");
+    if (claimAll) claimAll.addEventListener("click", function () {
+      var gems = 0, stamina = 0, n = 0;
+      unclaimed.forEach(function (m) {
+        if (claimMail(m)) { gems += m.gems; stamina += m.stamina; n++; }
+      });
+      if (n) {
+        toast("🎁 已领取 " + n + " 封邮件奖励" +
+          (gems ? "　💎 +" + gems : "") + (stamina ? "　⚡ +" + stamina : ""));
+        sfx("day"); vibrate([30, 50, 30, 50, 60]);
+        particles(innerWidth / 2, innerHeight * 0.32);
+      }
+      openMailbox();
+    });
+    // refresh in the background; re-render only if the list is still open
+    if (Date.now() - mailFetchedAt > 15000) {
+      fetchMails(true).then(function () {
+        if (overlay.classList.contains("show") && $("mailClose")) openMailbox();
+      });
+    }
+  }
+  function openMailDetail(m) {
+    ensureFeatures(state);
+    if (!state.mailRead[m.id]) { state.mailRead[m.id] = true; save(); renderResources(); }
+    var claimed = mailIsClaimed(m);
+    openModal(
+      '<h2>' + (m.reward ? "🎁" : "📢") + ' ' + escHtml(m.title) + '</h2>' +
+      (m.at ? '<div class="sub">' + mailDateText(m.at) + '</div>' : "") +
+      '<div class="mail-detail-body">' + escHtml(m.body || "（没有正文）") + '</div>' +
+      (m.reward ? '<div class="mail-reward">' + mailRewardText(m) + '</div>' : "") +
+      '<div class="close-row">' +
+        '<button class="big-btn ghost" id="mailBack">‹ 返回列表</button>' +
+        (m.reward
+          ? (claimed
+              ? '<button class="big-btn" disabled>✓ 已领取</button>'
+              : '<button class="big-btn green" id="mailClaim">🎁 一键领取</button>')
+          : '<button class="big-btn green" id="mailOk">知道啦</button>') +
+      '</div>'
+    );
+    $("mailBack").addEventListener("click", function () { sfx("click"); openMailbox(); });
+    var ok = $("mailOk");
+    if (ok) ok.addEventListener("click", function () { sfx("click"); openMailbox(); });
+    var claim = $("mailClaim");
+    if (claim) claim.addEventListener("click", function () {
+      if (claimMail(m)) {
+        toast("🎁 领取成功　" + mailRewardText(m));
+        sfx("day"); vibrate([30, 50, 30, 50, 60]);
+        particles(innerWidth / 2, innerHeight * 0.32);
+      } else {
+        toast("这封邮件的奖励已经领取过啦");
+        sfx("error");
+      }
+      openMailDetail(m);
+    });
+  }
+
   /* ---------- settings ---------- */
   var THEMES = [
     { id: "spring", emoji: "🌸", name: "春天", desc: "飘叶长树" },
@@ -6252,6 +6497,11 @@
         '<div class="ac-meta">注册于 ' + createdText + '<br>厨房进度：第 ' + state.day + ' 天 · 已交付 ' + state.ordersTotal + ' 单' + (state.unlimited ? ' · ⚡💎 无限' : '') +
         '<br><span id="cloudStatusLine">' + escHtml(cloudStatusText()) + '</span></div></div>' +
         '<button type="button" class="logout-btn" id="logoutBtn">退出登录</button></div></div>' +
+      '<div class="set-section"><button type="button" class="mail-entry" id="settingsMail">' +
+        '<span class="me-ico">📬</span><span class="me-text">游戏邮箱' +
+        '<span class="me-sub">' + (mailUnreadCount() > 0 ? mailUnreadCount() + " 封未读/待领取" : "公告和奖励邮件都在这里") + '</span></span>' +
+        (mailUnreadCount() > 0 ? '<span class="me-badge num">' + mailUnreadCount() + '</span>' : '') +
+        '<span class="me-arrow">›</span></button></div>' +
       '<div class="set-section"><div class="set-title">🔊 音量</div>' +
         '<div class="volume-row"><span class="v-ico" id="volumeIco">' + (state.volume === 0 ? "🔇" : state.volume < 50 ? "🔉" : "🔊") + '</span>' +
         '<input type="range" id="volumeSlider" min="0" max="100" step="1" value="' + state.volume + '" aria-label="音量" />' +
@@ -6267,7 +6517,7 @@
         '</div>' +
       '<div class="set-section"><button type="button" class="restart-btn" id="settingsRestart">↺ 重新开始</button></div>' +
       '<div class="close-row"><button class="big-btn ghost" id="settingsClose">关 闭</button></div>' +
-      '<div class="settings-version">版本 3.2 · 云同步防覆盖</div>'
+      '<div class="settings-version">版本 3.3 · 游戏内邮箱</div>'
     );
     $("settingsClose").addEventListener("click", closeModal);
     $("settingsRestart").addEventListener("click", function () { sfx("click"); openRestart(); });
@@ -6281,6 +6531,7 @@
       save();
     });
     slider.addEventListener("change", function () { if (state.volume > 0) sfx("pop"); });
+    $("settingsMail").addEventListener("click", function () { sfx("click"); openMailbox(); });
     var redeemInput = $("redeemInput");
     var submitRedeem = function () {
       var res = applyRedeemCode(redeemInput.value || "");
@@ -6718,6 +6969,7 @@
     }
     applyTheme(state.theme);
     renderAll();
+    fetchMails(true); // mailbox red dot right after login
     var auth = $("auth");
     auth.classList.remove("show");
     setTimeout(function () { auth.classList.add("hidden"); }, 420);
@@ -6740,6 +6992,7 @@
     cloudFlushKeepalive();
     if (cloudDirty) cloudSyncNow(); // final upload before the session ends
     clearTimeout(cloudTimer);
+    mailCache = []; mailLoaded = false; mailFetchedAt = 0;
     cloudSession = null;
     cloudDirty = false;
     setCloudStatus("idle");
@@ -6932,6 +7185,8 @@
       renderFlowerBands: renderFlowerBands, makeDailyTasks: makeDailyTasks,
       gainAffection: gainAffection, doMerge: doMerge, completeOrder: completeOrder,
       openPartner: openPartner, feedPartnerCell: feedPartnerCell,
+      openMailbox: openMailbox, fetchMails: fetchMails, mailUnreadCount: mailUnreadCount,
+      setMailCache: function (rows) { mailCache = rows.map(normalizeMail).filter(Boolean); mailLoaded = true; mailFetchedAt = Date.now(); renderResources(); return mailCache; },
       findPartnerPair: findPartnerPair, partnerChainCap: partnerChainCap,
       unlockPartner: unlockPartner, showPartnerCelebration: showPartnerCelebration,
       partnerUnlocked: partnerUnlocked,
