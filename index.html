@@ -2405,10 +2405,11 @@
   var SAVE_KEY = "merge-kitchen-public-v1";
   // bump GAME_VERSION + UPDATE_NOTES on every release: the settings page
   // shows it and entering the game pops the announcement once per version
-  var GAME_VERSION = "5.5.2";
+  var GAME_VERSION = "5.5.3";
   var UPDATE_NOTES = [
-    "🛁 浴缸和小床的颜色修好啦：和盘子一样跟随每个皮肤和四季主题",
-    "🎨 粉色皮肤下浴缸小床也是粉色的，不再是黄色的啦"
+    "🎀 新伙伴 Hello Kitty 来啦：伙伴盲盒 0.5% 开出，粉色蝴蝶结小猫，穿着厨师围裙",
+    "🍀 带 Hello Kitty 时合成奖励概率翻倍：5% 变 10%（自己合成和伙伴自动合成都算），通用碎片升级每升一级再 +1%，满级 10 级有 19%",
+    "🔋 精力离线不掉啦：只在游戏开着的时候慢慢掉，关掉游戏回来还是原来的精力；洗澡睡觉离线照常结算补精力"
   ];
   var STAMINA_CAP = 120;
 
@@ -2683,8 +2684,8 @@
      fractions. Tapping it on the board only interacts — the
      partner page opens from the top partner entry only. */
   var PARTNER_SYSTEM_VERSION = 2; // 4.4 roster; older saves reset partners
-  var PARTNER_IDS = ["xiaozhu", "xiaoqie", "xiaogou", "xiaoniu", "xiaomi", "xiaoxueren", "xiaoeyu", "mianmian", "gugu", "tiaotiao", "pipi", "zhangzhang"];
-  var PARTNER_GACHA_IDS = PARTNER_IDS.slice(); // all twelve are in the box
+  var PARTNER_IDS = ["xiaozhu", "xiaoqie", "xiaogou", "xiaoniu", "xiaomi", "xiaoxueren", "xiaoeyu", "mianmian", "gugu", "tiaotiao", "pipi", "zhangzhang", "hellokitty"];
+  var PARTNER_GACHA_IDS = PARTNER_IDS.slice(); // all thirteen are in the box
   function partnerVisibleInPanel(id) { return PARTNER_IDS.indexOf(id) >= 0; }
   var PARTNER_DEFS = {
     xiaozhu: { id: "xiaozhu", name: "猪猪侠", species: "备菜台", emoji: "🐷", chance: 0.01,
@@ -2734,7 +2735,15 @@
     zhangzhang: { id: "zhangzhang", name: "章鱼哥", species: "海鲜池", emoji: "🐙", chance: 0.01,
       chain: null, gen: "sea", baseInterval: 12, canSubmit: false,
       skill: "自动按海鲜池：每隔一段时间帮你点一下海鲜池捞海鲜，照常花体力；棋盘满或体力不足时乖乖等待。",
-      desc: "粉粉的小章鱼章鱼哥，触手多、动作快，海鲜池交给它准没错。" }
+      desc: "粉粉的小章鱼章鱼哥，触手多、动作快，海鲜池交给它准没错。" },
+    // 5.5.3: passive luck partner — no auto-merge / submit /
+    // generator; while she is the one brought out, the merge
+    // bonus chance doubles and grows +1% per level (see
+    // mergeBonusChance). Upgrades use the shared shard pool.
+    hellokitty: { id: "hellokitty", name: "Hello Kitty", species: "幸运", emoji: "🎀", chance: 0.005,
+      chain: null, baseInterval: 12, canSubmit: false,
+      skill: "幸运蝴蝶结：带她时合成奖励概率翻倍（5%→10%，自己合成和伙伴自动合成都算）；通用碎片升级每升一级概率再 +1%，满级 10 级有 19%。",
+      desc: "戴着粉色蝴蝶结的小猫，穿着厨师围裙，站在旁边就好运满满。" }
   };
   var PARTNER_MAX_LV = 10;
   // 5.4.8: partner shards to go from Lv.n to Lv.n+1 (index n-1):
@@ -2815,8 +2824,22 @@
   function critChance() { return CRIT_CHANCE; }
   function staminaRegenMs() { return 45000; }
   function orderGemMultiplier() { return 1; }
+  // 5.5.3 merge bonus chance: base 5%; while Hello Kitty is
+  // the partner brought out it doubles to 10% at Lv.1 and
+  // grows +1% per level (Lv.10 = 19%). Manual merges and
+  // partner auto-merges both roll in doMerge, so both count.
+  var MERGE_BONUS_CHANCE = 0.05;
+  function mergeBonusChance() {
+    if (activePartnerId() === "hellokitty" && partnerOwned("hellokitty"))
+      return 0.10 + (partnerLevel("hellokitty") - 1) * 0.01;
+    return MERGE_BONUS_CHANCE;
+  }
   function partnerSkillText(id) {
     var d = partnerDef(id), lv = partnerLevel(id);
+    if (d.id === "hellokitty") return "幸运蝴蝶结：带她时合成奖励概率 " +
+      Math.round((10 + (lv - 1)) * 10) / 10 + "%（基础 5% 翻倍起步，自己合成和伙伴自动合成都算；" +
+      (lv >= PARTNER_MAX_LV ? "已满级" : "通用碎片升级每升一级 +1%，满级 10 级有 19%") +
+      "，当前 Lv." + lv + "）";
     if (d.id === "xiaoeyu") return "？？？（当前 Lv." + lv + "，间隔 " +
       partnerBaseIntervalSec(id, lv) + " 秒" +
       (lv >= PARTNER_MAX_LV ? "，已满级" :
@@ -2840,6 +2863,12 @@
   var PARTNER_SLEEP_ENERGY = 100; // over the whole sleep (more)
   var PARTNER_BATH_BUFF_MS = 10 * 60 * 1000;  // hunger half-rate
   var PARTNER_SLEEP_BUFF_MS = 15 * 60 * 1000; // energy half-rate
+  // 5.5.3: energy only drains while the game is open. The
+  // partner tick calls ensureFeatures every 300ms while the
+  // page is visible, so a gap over 10s between calls means
+  // the game was closed / backgrounded / asleep: that stretch
+  // drains nothing. Bath/sleep gains still settle offline.
+  var partnerEnergySeenAt = 0; // last ensureFeatures time, this session
   function partnerEnergyDecayMs(id) {
     return PARTNER_ENERGY_DECAY_MS * (1 + (partnerLevel(id) - 1) * 0.08);
   }
@@ -2898,7 +2927,8 @@
       gugu: { bg: "#f3e8d8", halo: "#fff8ea", label: "小猫头鹰图图" },
       tiaotiao: { bg: "#e2f7e9", halo: "#f2fff5", label: "小青蛙跳跳" },
       pipi: { bg: "#fff0d6", halo: "#fff8ea", label: "小猴子蹦蹦" },
-      zhangzhang: { bg: "#ffe8f2", halo: "#fff5fa", label: "小章鱼章鱼哥" }
+      zhangzhang: { bg: "#ffe8f2", halo: "#fff5fa", label: "小章鱼章鱼哥" },
+      hellokitty: { bg: "#ffe3ec", halo: "#fff7fa", label: "Hello Kitty" }
     }[id] || { bg: "#ffe8d9", halo: "#fff3e2", label: "伙伴" };
     var body = "", head = "", extra = "";
     var feet = function (c) {
@@ -3059,6 +3089,28 @@
       extra = '<circle cx="59" cy="26" r="5" fill="rgba(191,231,255,.75)" stroke="#7ec8f7" stroke-width="1.5"/>' +
         '<circle cx="64" cy="15" r="3.4" fill="rgba(191,231,255,.75)" stroke="#7ec8f7" stroke-width="1.3"/>' +
         '<circle cx="12" cy="18" r="3" fill="rgba(191,231,255,.75)" stroke="#7ec8f7" stroke-width="1.3"/>';
+    } else if (id === "hellokitty") {
+      // white kitten, pink bow on her right ear, pink dress +
+      // white chef apron, whiskers, yellow nose
+      body = '<path d="M52 64 Q66 62 65 50" fill="none" stroke="#f2d7e0" stroke-width="6" stroke-linecap="round"/>' +
+        feet("#ff8fab") +
+        '<path d="M23 47 Q36 42 49 47 L53 68 Q36 74 19 68Z" fill="#ffabc4"/>' +
+        '<path d="M27 50 Q36 47 45 50 L47 66 Q36 70 25 66Z" fill="#ffffff"/>' +
+        '<path d="M27 50 Q36 54 45 50" fill="none" stroke="#ffc2d4" stroke-width="2.2"/>' +
+        '<circle cx="36" cy="58" r="3" fill="#ff8fab"/>' +
+        '<ellipse cx="19.5" cy="54" rx="4.4" ry="8" fill="#ffffff" transform="rotate(18 19.5 54)"/>' +
+        '<ellipse cx="52.5" cy="54" rx="4.4" ry="8" fill="#ffffff" transform="rotate(-18 52.5 54)"/>';
+      head = '<path d="M18 22 L14 5 L30 11Z" fill="#ffffff"/><path d="M54 22 L58 5 L42 11Z" fill="#ffffff"/>' +
+        '<path d="M19.5 18 L17 9.5 L26 13Z" fill="#ffb7cd"/><path d="M52.5 18 L55 9.5 L46 13Z" fill="#ffb7cd"/>' +
+        '<ellipse cx="36" cy="31" rx="20" ry="18" fill="#ffffff"/>' +
+        '<ellipse cx="28" cy="30" rx="2.2" ry="3.2" fill="#3a2418"/>' +
+        '<ellipse cx="44" cy="30" rx="2.2" ry="3.2" fill="#3a2418"/>' +
+        '<ellipse cx="36" cy="35.5" rx="3" ry="2.2" fill="#ffd93d"/>' +
+        '<path d="M36 37.7 Q36 40 33.6 40.4 M36 37.7 Q36 40 38.4 40.4" fill="none" stroke="#b56a7a" stroke-width="1.4" stroke-linecap="round"/>' +
+        '<path d="M12 33 L20 34.5 M13 39 L20.5 37.5 M60 33 L52 34.5 M59 39 L51.5 37.5" stroke="#d9b8c4" stroke-width="1.7" stroke-linecap="round"/>' + blush;
+      extra = '<g transform="rotate(14 54 13)"><ellipse cx="46" cy="13" rx="7" ry="4.6" fill="#ff6b9d" transform="rotate(-24 46 13)"/>' +
+        '<ellipse cx="62" cy="13" rx="7" ry="4.6" fill="#ff6b9d" transform="rotate(24 62 13)"/>' +
+        '<circle cx="54" cy="13" r="3.6" fill="#e0457a"/></g>';
     } else { // xiaoeyu
       body = '<path d="M48 66 Q68 68 70 54 Q64 60 54 58Z" fill="#57c785"/>' +
         '<path d="M56 63 L59 57 M63 64 L65 58" stroke="#2f9e44" stroke-width="2.4" stroke-linecap="round"/>' +
@@ -3304,6 +3356,8 @@
     }
     var wantActive = PARTNER_DEFS[s.activePartner] ? s.activePartner : "xiaozhu";
     var pNow = Date.now();
+    var energySeenPrev = partnerEnergySeenAt;
+    partnerEnergySeenAt = pNow;
     var cleanPartners = {};
     var legacyShards = 0;
     PARTNER_IDS.forEach(function (pid) {
@@ -3324,9 +3378,11 @@
       var hungerBuffUntil = (typeof src.hungerBuffUntil === "number" && src.hungerBuffUntil > 0) ? src.hungerBuffUntil : 0;
       var energyBuffUntil = (typeof src.energyBuffUntil === "number" && src.energyBuffUntil > 0) ? src.energyBuffUntil : 0;
       if (src.unlocked === true && pid === wantActive) {
-        // only the brought-out pet gets hungry / tired over time
-        // (incl. offline); higher level drains slower. Bathing
-        // halves hunger drain; the post-bath buff does too.
+        // only the brought-out pet gets hungry over time (incl.
+        // offline) and tired while the game is open (5.5.3:
+        // offline energy does not drain); higher level drains
+        // slower. Bathing halves hunger drain; the post-bath
+        // buff does too.
         var restDur = restKind === "bath" ? PARTNER_BATH_MS
           : restKind === "sleep" ? PARTNER_SLEEP_MS : 0;
         var restStart = restEndsAt ? restEndsAt - restDur : 0;
@@ -3346,16 +3402,26 @@
         }
         if (pNow > energyAt) {
           var eDecayMs = PARTNER_ENERGY_DECAY_MS * (1 + (pLevel - 1) * 0.08);
+          // bath/sleep gains settle over the whole stretch,
+          // including time away (offline rest still counts)
           var gainMs = restKind ? overlap(energyAt, pNow, restStart, restEndsAt) : 0;
           if (gainMs > 0) {
             var gainTotal = restKind === "bath" ? PARTNER_BATH_ENERGY : PARTNER_SLEEP_ENERGY;
             energy = Math.min(PARTNER_ENERGY_MAX,
               energy + gainTotal * gainMs / restDur);
           }
-          var drainMs = (pNow - energyAt) - gainMs;
-          if (energyBuffUntil > energyAt)
-            drainMs -= 0.5 * overlap(energyAt, pNow,
-              Math.max(energyAt, energyBuffUntil - PARTNER_SLEEP_BUFF_MS), energyBuffUntil);
+          // 5.5.3: drain only the stretch the game was open —
+          // from the previous ensureFeatures call in this
+          // session, and only if that was moments ago (the
+          // 300ms partner tick); a longer gap was offline /
+          // background time and drains nothing
+          var drainFrom = (energySeenPrev && pNow - energySeenPrev <= 10000)
+            ? Math.max(energyAt, energySeenPrev) : pNow;
+          var drainMs = Math.max(0, pNow - drainFrom);
+          if (restKind) drainMs -= overlap(drainFrom, pNow, restStart, restEndsAt);
+          if (energyBuffUntil > drainFrom)
+            drainMs -= 0.5 * overlap(drainFrom, pNow,
+              Math.max(drainFrom, energyBuffUntil - PARTNER_SLEEP_BUFF_MS), energyBuffUntil);
           energy = Math.max(0, energy - Math.max(0, drainMs) / eDecayMs);
           energyAt = pNow;
         }
@@ -3499,7 +3565,8 @@
         gugu: { unlocked: false, fx: 0.84, fy: 0.85, fed: 0, stolen: 0, hunger: 100, hungerAt: Date.now(), energy: 100, energyAt: Date.now(), restKind: "", restEndsAt: 0, hungerBuffUntil: 0, energyBuffUntil: 0, stealAt: 0, level: 1 },
         tiaotiao: { unlocked: false, fx: 0.84, fy: 0.85, fed: 0, stolen: 0, hunger: 100, hungerAt: Date.now(), energy: 100, energyAt: Date.now(), restKind: "", restEndsAt: 0, hungerBuffUntil: 0, energyBuffUntil: 0, stealAt: 0, level: 1 },
         pipi: { unlocked: false, fx: 0.84, fy: 0.85, fed: 0, stolen: 0, hunger: 100, hungerAt: Date.now(), energy: 100, energyAt: Date.now(), restKind: "", restEndsAt: 0, hungerBuffUntil: 0, energyBuffUntil: 0, stealAt: 0, level: 1 },
-        zhangzhang: { unlocked: false, fx: 0.84, fy: 0.85, fed: 0, stolen: 0, hunger: 100, hungerAt: Date.now(), energy: 100, energyAt: Date.now(), restKind: "", restEndsAt: 0, hungerBuffUntil: 0, energyBuffUntil: 0, stealAt: 0, level: 1 }
+        zhangzhang: { unlocked: false, fx: 0.84, fy: 0.85, fed: 0, stolen: 0, hunger: 100, hungerAt: Date.now(), energy: 100, energyAt: Date.now(), restKind: "", restEndsAt: 0, hungerBuffUntil: 0, energyBuffUntil: 0, stealAt: 0, level: 1 },
+        hellokitty: { unlocked: false, fx: 0.84, fy: 0.85, fed: 0, stolen: 0, hunger: 100, hungerAt: Date.now(), energy: 100, energyAt: Date.now(), restKind: "", restEndsAt: 0, hungerBuffUntil: 0, energyBuffUntil: 0, stealAt: 0, level: 1 }
       },
       partnerSystemVersion: PARTNER_SYSTEM_VERSION,
       activePartner: "xiaozhu", partnerMet: false, partnerPlate: [], partnerShards: 0,
@@ -5984,12 +6051,15 @@
     bumpTask("merge", newLv);
     checkAchievements();
     selected = toIdx;
-    // occasional merge bonus (5.3.2): 5% chance, half gems / half stamina,
-    // minimum 10 either way, amount grows a little with the merged level.
-    // doMerge is the ONLY merge path — manual drag, tap-merge and partner
-    // auto-merge (runPartnerTrip) all come through here, so all of them roll.
+    // occasional merge bonus (5.3.2): 5% chance (5.5.3: 10%+
+    // while Hello Kitty is brought out, +1% per her level),
+    // half gems / half stamina, minimum 10 either way, amount
+    // grows a little with the merged level. doMerge is the
+    // ONLY merge path — manual drag, tap-merge and partner
+    // auto-merge (runPartnerTrip) all come through here, so
+    // all of them roll.
     var bonusText = null, bonusColor = "#e0459b";
-    if (Math.random() < 0.05) {
+    if (Math.random() < mergeBonusChance()) {
       var bonusAmt = 10 + Math.floor((newLv - 1) / 5) * 5; // lv1-5:+10, 6-10:+15, 11-15:+20
       if (Math.random() < 0.5) {
         state.gems += bonusAmt;
@@ -8323,8 +8393,12 @@
       '<div class="pc-inner"><div class="pc-panda">' + partnerSVGFor(id, false) + '</div>' +
       '<div class="pc-title">' + (title || ("🎉 抽中" + def.name + "啦！")) + '</div>' +
       '<div class="pc-sub">' + (subText || ("「" + def.name + "」成为你的伙伴<br>" +
-      def.skill + "<br>间隔 " + partnerBaseIntervalSec(id, 1) + " 秒一次，记得喂它吃东西，别让它饿到偷吃<br>" +
-      "伙伴升级不用钻石：抽到任何重复伙伴给 20 通用碎片，能升任何伙伴（1-10 级，升一级间隔 -1 秒），宠物只能带一个，可在顶部伙伴入口的伙伴页面切换")) + '</div>' +
+      def.skill + "<br>" + (id === "hellokitty"
+        ? "记得喂它吃东西，别让它饿到偷吃<br>"
+        : "间隔 " + partnerBaseIntervalSec(id, 1) + " 秒一次，记得喂它吃东西，别让它饿到偷吃<br>") +
+      "伙伴升级不用钻石：抽到任何重复伙伴给 20 通用碎片，能升任何伙伴（1-10 级" +
+      (id === "hellokitty" ? "，升一级合成奖励概率 +1%" : "，升一级间隔 -1 秒") +
+      "），宠物只能带一个，可在顶部伙伴入口的伙伴页面切换")) + '</div>' +
       '<button class="pc-btn" id="partnerCelebrationBtn">太好啦！</button></div>';
     el.classList.add("show");
     heartBurst(innerWidth / 2, innerHeight * 0.4);
@@ -8372,10 +8446,10 @@
       }).join("");
       openModal('<h2>🐾 伙伴</h2>' + lockedHeroes +
         '<div class="partner-status">🎁 <b>解锁方式</b>：去商店「伙伴盲盒」开盒，抽中永久解锁；抽到已拥有的伙伴，给 🧩+20 通用碎片（能升任何伙伴）。<br>' +
-        '🔀 解锁后它会站在棋盘外（可以拖动换位置、会动；点它只互动，进伙伴页面点顶部「伙伴」入口）。前五只各负责一条链自动合成，小白自动提交订单，小鳄鱼？？？；绵绵、图图、跳跳、蹦蹦、章鱼哥分别自动按备菜台、烤箱、冰箱、灶台、海鲜池（照常花体力，棋盘满/体力不足会等待）。<br>' +
+        '🔀 解锁后它会站在棋盘外（可以拖动换位置、会动；点它只互动，进伙伴页面点顶部「伙伴」入口）。前五只各负责一条链自动合成，小白自动提交订单，小鳄鱼？？？；绵绵、图图、跳跳、蹦蹦、章鱼哥分别自动按备菜台、烤箱、冰箱、灶台、海鲜池（照常花体力，棋盘满/体力不足会等待）；Hello Kitty 是幸运伙伴，带她时合成奖励概率翻倍（5%→10%，升级每级 +1%，满级 19%）。<br>' +
         '⭐ <b>通用碎片升级（不用钻石）</b>：1 升 2 要 20 碎片、2 升 3 要 40 碎片，每升一级多要 20，最高 10 级；间隔 12 秒（小鳄鱼 9 秒），升一级间隔 -1 秒，10 级间隔 3 秒（小鳄鱼 1 秒）并满级发光。<br>' +
         '🍖 它们有饥饿值（100，每分钟约 -5，等级越高掉越慢），饿了动作变慢，把食材拖到棋盘下方中间的盘子里恢复饥饿（直接拖到伙伴身上不吃；只吃 1-4 级物品，5 级以上太高了、不能放进盘子）；20 及以下会偷吃棋盘上的低级食材，喂一点抬回 20 以上就不偷啦。<br>' +
-        '🔋 它们还有精力值（100，慢慢掉），没精力就干不动活；盘子左边有浴缸、右边有小床，随时拖它去浴缸洗澡 2 分钟补精力、拖去床上睡觉 5 分钟补更多精力，洗澡睡觉时不干活、拖走就中断。<br>' +
+        '🔋 它们还有精力值（100，游戏开着时慢慢掉、离线不掉），没精力就干不动活；盘子左边有浴缸、右边有小床，随时拖它去浴缸洗澡 2 分钟补精力、拖去床上睡觉 5 分钟补更多精力，洗澡睡觉时不干活、拖走就中断。<br>' +
         '🐾 <b>宠物只能带一个</b>，解锁多只后在伙伴页面里切换带哪只。</div>' +
         '<div class="close-row"><button class="big-btn green" id="partnerGoGacha">🎁 去开伙伴盲盒</button></div>');
       $("partnerGoGacha").addEventListener("click", function () { sfx("click"); openShop("partnerGacha"); });
@@ -8408,6 +8482,7 @@
         '<div class="f-emoji">' + info[0] + '</div><div class="f-name">' + info[1] + '</div>' +
         '<div class="f-xp">' + (partnerCanEat(g) ? '🍖+' + partnerFeedHunger(g.lv) : '🙅太高级不吃') + '</div></button>';
     }).join("");
+    var kittyActive = activePartnerId() === "hellokitty";
     openModal('<h2>🐾 伙伴</h2>' +
       '<div class="partner-hero"><div class="p-avatar' + (partnerLevel() >= PARTNER_MAX_LV ? " partner-max" : "") + '">' + partnerSVG(true) + '</div>' +
       '<div class="p-info"><div class="p-name">' + PARTNER.name +
@@ -8415,10 +8490,12 @@
       '<div class="p-xp">' + PARTNER.desc + '<br>⭐ ' + partnerSkillText(activePartnerId()) + '</div></div></div>' +
       partnerSwitchHTML() +
       (partnerUpgradeCost() === null
-        ? '<div class="partner-upgrade"><div class="pu-info">⭐ 已满级 Lv.10，外观发光，间隔 ' + partnerBaseIntervalSec(activePartnerId(), 10) + ' 秒最快啦！<br>🧩 通用碎片：' + partnerShards() + '（能升其他伙伴）</div>' +
+        ? '<div class="partner-upgrade"><div class="pu-info">⭐ 已满级 Lv.10，外观发光，' + (kittyActive ? '合成奖励概率 19% 拉满啦！' : '间隔 ' + partnerBaseIntervalSec(activePartnerId(), 10) + ' 秒最快啦！') + '<br>🧩 通用碎片：' + partnerShards() + '（能升其他伙伴）</div>' +
           '<button type="button" class="pu-btn" disabled>满级 ✨</button></div>'
         : '<div class="partner-upgrade"><div class="pu-info">⭐ <b>通用碎片升级（不用钻石）</b> Lv.' + partnerLevel() + ' → Lv.' + (partnerLevel() + 1) +
-          '：间隔 ' + partnerBaseIntervalSec(activePartnerId()) + ' 秒 → ' + partnerBaseIntervalSec(activePartnerId(), partnerLevel() + 1) + ' 秒、饥饿掉更慢' + (partnerLevel() + 1 === 10 ? '、<b>满级发光</b>' : '') +
+          '：' + (kittyActive
+            ? '合成奖励概率 ' + (9 + partnerLevel()) + '% → ' + (10 + partnerLevel()) + '%、饥饿掉更慢'
+            : '间隔 ' + partnerBaseIntervalSec(activePartnerId()) + ' 秒 → ' + partnerBaseIntervalSec(activePartnerId(), partnerLevel() + 1) + ' 秒、饥饿掉更慢') + (partnerLevel() + 1 === 10 ? '、<b>满级发光</b>' : '') +
           '<br>🧩 通用碎片：<b>' + partnerShards() + '</b> / 下一级要 ' + partnerUpgradeCost() +
           ' 碎片' + (partnerShards() >= partnerUpgradeCost() ? '，够啦！' : '（还差 ' + (partnerUpgradeCost() - partnerShards()) + '，抽到任何重复伙伴给 20 通用碎片）') +
           '<br>每升一级多要 20 碎片（20→40→60…→180），满级共 ' +
@@ -8426,10 +8503,12 @@
           '<button type="button" class="pu-btn" id="partnerUpgradeBtn"' + (partnerShards() >= partnerUpgradeCost() ? '' : ' disabled') + '>⬆️ 升级 🧩' + partnerUpgradeCost() + '</button></div>') +
       '<div class="partner-status">🐾 <b>宠物只能带一个</b>，点上面按钮切换带哪只（没解锁的点它去开伙伴盲盒）。<br>' +
       PARTNER.emoji + ' <b>' + PARTNER.name + '专属</b>：' + partnerSkillText(activePartnerId()) + '<br>' +
-      '⏱️ <b>行动间隔</b>：基础每 ' + partnerBaseIntervalSec(activePartnerId()) + ' 秒一次' +
-      (partnerLevel() >= PARTNER_MAX_LV ? '（已满级）' : '，下一级每 ' + partnerBaseIntervalSec(activePartnerId(), partnerLevel() + 1) + ' 秒一次') +
-      '；饥饿值越低越慢（51-100 正常、31-50 慢一倍、21-30 慢两倍、20 及以下慢三倍还会偷吃），当前实际每 ' +
-      Math.round(partnerActionIntervalMs() / 1000) + ' 秒一次。<br>' +
+      (kittyActive
+        ? '🎀 <b>幸运被动</b>：她不自动合成/提交/按生成器，带她时合成奖励概率 ' + (9 + partnerLevel()) + '%（自己合成和伙伴自动合成都算），通用碎片升级每升一级 +1%，满级 10 级有 19%。<br>'
+        : '⏱️ <b>行动间隔</b>：基础每 ' + partnerBaseIntervalSec(activePartnerId()) + ' 秒一次' +
+          (partnerLevel() >= PARTNER_MAX_LV ? '（已满级）' : '，下一级每 ' + partnerBaseIntervalSec(activePartnerId(), partnerLevel() + 1) + ' 秒一次') +
+          '；饥饿值越低越慢（51-100 正常、31-50 慢一倍、21-30 慢两倍、20 及以下慢三倍还会偷吃），当前实际每 ' +
+          Math.round(partnerActionIntervalMs() / 1000) + ' 秒一次。<br>') +
       (capLines ? capLines + '<br>' : '') +
       '👆 可以直接拖动' + PARTNER.name + '，让它站在你喜欢的位置（底部、侧边都可以），位置会保存；点它只互动，进伙伴页面点顶部「伙伴」入口。</div>' +
       '<div class="partner-hunger" id="partnerPanelHunger">' +
@@ -8437,15 +8516,16 @@
       Math.round(state.partner.hunger) + ' / ' + PARTNER_HUNGER_MAX + '</span></div>' +
       '<div class="ph-track"><div class="ph-fill" id="partnerPanelHungerFill" style="transform:scaleX(' +
       (state.partner.hunger / PARTNER_HUNGER_MAX).toFixed(3) + ')"></div></div>' +
-      '<div class="ph-note">每分钟约 -' + (60 / (partnerHungerDecayMs(activePartnerId()) / 1000)).toFixed(1) + '（等级越高掉越慢），盘子下面也能看到。<b>行动间隔随饥饿值变</b>（当前实际每 ' +
-      Math.round(partnerActionIntervalMs() / 1000) + ' 秒一次）。低于 30 它会喊饿；<b>20 及以下会每 30 秒偷吃一个棋盘上的低级食材</b>（优先 1-3 级），不用喂满，喂一点把饥饿值抬回 20 以上就不偷吃、速度也变快。</div></div>' +
+      '<div class="ph-note">每分钟约 -' + (60 / (partnerHungerDecayMs(activePartnerId()) / 1000)).toFixed(1) + '（等级越高掉越慢），盘子下面也能看到。' +
+      (kittyActive ? '' : '<b>行动间隔随饥饿值变</b>（当前实际每 ' + Math.round(partnerActionIntervalMs() / 1000) + ' 秒一次）。') +
+      '低于 30 它会喊饿；<b>20 及以下会每 30 秒偷吃一个棋盘上的低级食材</b>（优先 1-3 级），不用喂满，喂一点把饥饿值抬回 20 以上就不偷吃、速度也变快。</div></div>' +
       '<div class="partner-energy" id="partnerPanelEnergy">' +
       '<div class="ph-head"><span>🔋 精力值</span><span id="partnerPanelEnergyText">' +
       Math.round(partnerEnergy()) + ' / ' + PARTNER_ENERGY_MAX + '</span></div>' +
       '<div class="ph-track"><div class="ph-fill" id="partnerPanelEnergyFill" style="transform:scaleX(' +
       (partnerEnergy() / PARTNER_ENERGY_MAX).toFixed(3) + ')"></div></div>' +
-      '<div class="ph-note">精力慢慢掉（每分钟约 -' + (60 / (partnerEnergyDecayMs(activePartnerId()) / 1000)).toFixed(1) +
-      '，等级越高掉越慢，盘子下面也能看到），<b>没精力就干不动活啦</b>。盘子左边有浴缸、右边有小床：<b>随时拖' + PARTNER.name +
+      '<div class="ph-note">精力只在游戏开着时慢慢掉（每分钟约 -' + (60 / (partnerEnergyDecayMs(activePartnerId()) / 1000)).toFixed(1) +
+      '，等级越高掉越慢，盘子下面也能看到），<b>离线不掉</b>，关掉游戏回来还是原来的精力；<b>没精力就干不动活啦</b>。盘子左边有浴缸、右边有小床：<b>随时拖' + PARTNER.name +
       '去浴缸洗澡 2 分钟</b>补精力（+' + PARTNER_BATH_ENERGY + '，洗完饥饿掉得慢一点），<b>拖去床上睡觉 5 分钟</b>补更多精力（+' +
       PARTNER_SLEEP_ENERGY + '，睡醒精力掉得慢一点）。洗澡/睡觉时它不干活，拖走就中断，已补的精力保留。</div></div>' +
       '<div class="feed-title">🍽️ 放进盘子喂食</div>' +
@@ -8492,10 +8572,10 @@
       '<div class="guide-step"><div class="g-emoji">🔪</div><div class="g-text"><b>点下方生成器产食材</b><br>盘子下面一排生成器，每点一次固定花 1 点体力产食材（不管第几天都是 1 点；天数越高越容易直接掉高等级食材），食材会飞进棋盘。备菜台第 1 天就能用，冰箱第 5 天、烤箱第 10 天、灶台第 15 天、海鲜池第 20 天陆续解锁，订单也只会要已解锁的食材。</div></div>' +
       '<div class="guide-step"><div class="g-emoji">🥬➕🥬</div><div class="g-text"><b>两个一样合成升级</b><br>把相同物品拖到一起，或先后点选两个，就能合成更高级的菜品。每条链最高 15 级封顶，等级越高光效越华丽！</div></div>' +
       '<div class="guide-step"><div class="g-emoji">🐰</div><div class="g-text"><b>拖动提交订单</b><br>把做好的菜品从棋盘拖到上方订单卡上松手提交，拖对了订单会收走并打勾变亮，拖错会弹回来；多件订单一样一样拖上去，全部提交完就发钻石奖励。天数越高小动物一次要的样数越多（后面最多 6 样）、等级越高、奖励越丰厚；交满当天订单数（进度条 x/所需，第 1 天 3 单、之后越来越多）进入下一天领随机奖励，大胃王大单也算 1 单；点左上角「天数」做每日任务，第 10、20、30…天还有大礼包！</div></div>' +
-      '<div class="guide-step"><div class="g-emoji">💎📦</div><div class="g-text"><b>泡泡和木箱</b><br>钻石泡泡点一下领 1 颗钻石，自己合成和伙伴自动合成都有 5% 概率随机掉钻石或体力（最低给 10，掉的时候有大号飘字提示）；木箱多点几次能开出奖励。不想要的物品拖到上方红色小垃圾桶🗑️，松手就能卖钻石（等级×2钻，1级2钻、5级10钻、15级30钻）；先点选物品再点垃圾桶也可以卖。</div></div>' +
+      '<div class="guide-step"><div class="g-emoji">💎📦</div><div class="g-text"><b>泡泡和木箱</b><br>钻石泡泡点一下领 1 颗钻石，自己合成和伙伴自动合成都有 5% 概率随机掉钻石或体力（带 Hello Kitty 时翻倍到 10%，她升级每级再 +1%、满级 19%；最低给 10，掉的时候有大号飘字提示）；木箱多点几次能开出奖励。不想要的物品拖到上方红色小垃圾桶🗑️，松手就能卖钻石（等级×2钻，1级2钻、5级10钻、15级30钻）；先点选物品再点垃圾桶也可以卖。</div></div>' +
       '<div class="guide-step"><div class="g-emoji">🔓❤️</div><div class="g-text"><b>棋盘解锁与好感</b><br>棋盘一开始只有上面 3 行能用，之后第 3、5、8、11、15 天各解锁一行，第 20 天 9 行全开，不用花钻石买格子。常给同一只小动物交单会涨好感，在「图鉴」的「好感」页签里看。合成还有 5% 概率暴击跳 2 级！</div></div>' +
       '<div class="guide-step"><div class="g-emoji">🍖🎉</div><div class="g-text"><b>盲盒与活动</b><br>订单奖励固定，卡上写多少钻交完就给多少，不会因为交得慢变少。大胃王限时大单常驻顶栏不会动：刷新时原地亮起、不用点开接单，15 分钟内直接把食材拖到限时单横条上交齐拿奖励；做完或超时后它会变灰锁住并倒计时，2-5 分钟后刷新新单。商店分体力、皮肤盲盒、伙伴盲盒三栏：<b>皮肤盲盒</b>只出皮肤（布丁狗皮肤不在盲盒里，去游戏邮箱免费领），抽到重复皮肤自动换成 💎+50；<b>伙伴盲盒</b>只出伙伴，抽到任何重复伙伴给 🧩+20 通用碎片，能升任何伙伴。两种盲盒都是六个盒子，点哪个开哪个，开 1 个 100 钻、开 6 个 600 钻（六个全开并展示汇总）。皮肤在设置「皮肤」里装备/卸下，十二款互斥、卸下恢复四季主题，换皮肤存档互通进度不变；棋盘两边的花带会跟着设置里的四季主题变样；每天点顶栏「活动」签到、转每日抽奖大转盘和做季节活动，每日任务里有 1 个高奖励挑战任务，图鉴里还有成就和称号可以领！顶栏左边小格子里是体力和钻石，体力旁边的 + 号去商店体力页。</div></div>' +
-      '<div class="guide-step"><div class="g-emoji">🐾</div><div class="g-text"><b>十二只伙伴</b><br>商店「伙伴盲盒」：猪猪侠（备菜台）、嘟嘟（冰箱）、大黄（烤箱）、牛来（灶台）、小咪（海鲜池）各负责一条链自动合成，合低于该链最高已解锁等级 3 级及以下的同级对；小白自动跑到订单面前提交订单；小鳄鱼？？？；绵绵自动按备菜台、图图自动按烤箱、跳跳自动按冰箱、蹦蹦自动按灶台、章鱼哥自动按海鲜池，照常花体力产食材，棋盘满或体力不足时会乖乖等待。抽中永久解锁，抽到任何重复伙伴给 🧩+20 通用碎片，能升任何伙伴。<b>宠物只能带一个</b>，点顶部「伙伴」入口进伙伴页面切换、看等级技能、碎片和升级；点棋盘上的伙伴只互动，不会进页面。它可以拖动换位置，位置会保存。⭐ <b>通用碎片升级（不用钻石）</b> 1-10 级，1 升 2 要 20 碎片、2 升 3 要 40 碎片，每升一级多要 20：间隔 12 秒（小鳄鱼 9 秒），升一级间隔 -1 秒，10 级间隔 3 秒（小鳄鱼 1 秒）并满级发光。它有饥饿值（100，盘子下面显示），饿了动作变慢，棋盘下方空地中间有个盘子（跟着主题/皮肤变样），只有把食材拖到盘子里它才会吃，直接拖到伙伴身上不吃，只吃 1-4 级物品、5 级以上太高了不能放进盘子；盘子里有吃的时它会停下手上的活跑到盘子旁边吃饭，吃完按等级恢复饥饿再回去干活；低于 30 会喊饿，20 及以下会每 30 秒偷吃一个低级食材，喂一点抬回 20 以上就不偷、速度也变快。它还有精力值（100，慢慢掉，盘子下面显示），没精力就干不动活；盘子左边有浴缸、右边有小床，随时拖它去浴缸洗澡 2 分钟补精力（洗完饥饿掉得慢一点）、拖去床上睡觉 5 分钟补更多精力（睡醒精力掉得慢一点），洗澡睡觉时不干活、拖走就中断。</div></div>' +
+      '<div class="guide-step"><div class="g-emoji">🐾</div><div class="g-text"><b>十三只伙伴</b><br>商店「伙伴盲盒」：猪猪侠（备菜台）、嘟嘟（冰箱）、大黄（烤箱）、牛来（灶台）、小咪（海鲜池）各负责一条链自动合成，合低于该链最高已解锁等级 3 级及以下的同级对；小白自动跑到订单面前提交订单；小鳄鱼？？？；绵绵自动按备菜台、图图自动按烤箱、跳跳自动按冰箱、蹦蹦自动按灶台、章鱼哥自动按海鲜池，照常花体力产食材，棋盘满或体力不足时会乖乖等待；Hello Kitty 是幸运伙伴（盲盒 0.5%），带她时合成奖励概率翻倍到 10%、通用碎片升级每级 +1%、满级 19%。抽中永久解锁，抽到任何重复伙伴给 🧩+20 通用碎片，能升任何伙伴。<b>宠物只能带一个</b>，点顶部「伙伴」入口进伙伴页面切换、看等级技能、碎片和升级；点棋盘上的伙伴只互动，不会进页面。它可以拖动换位置，位置会保存。⭐ <b>通用碎片升级（不用钻石）</b> 1-10 级，1 升 2 要 20 碎片、2 升 3 要 40 碎片，每升一级多要 20：间隔 12 秒（小鳄鱼 9 秒），升一级间隔 -1 秒，10 级间隔 3 秒（小鳄鱼 1 秒）并满级发光。它有饥饿值（100，盘子下面显示），饿了动作变慢，棋盘下方空地中间有个盘子（跟着主题/皮肤变样），只有把食材拖到盘子里它才会吃，直接拖到伙伴身上不吃，只吃 1-4 级物品、5 级以上太高了不能放进盘子；盘子里有吃的时它会停下手上的活跑到盘子旁边吃饭，吃完按等级恢复饥饿再回去干活；低于 30 会喊饿，20 及以下会每 30 秒偷吃一个低级食材，喂一点抬回 20 以上就不偷、速度也变快。它还有精力值（100，游戏开着时慢慢掉、离线不掉，盘子下面显示），没精力就干不动活；盘子左边有浴缸、右边有小床，随时拖它去浴缸洗澡 2 分钟补精力（洗完饥饿掉得慢一点）、拖去床上睡觉 5 分钟补更多精力（睡醒精力掉得慢一点），洗澡睡觉时不干活、拖走就中断。</div></div>' +
       '<div class="close-row" style="position:sticky;bottom:-14px;padding:10px 0 14px;margin-top:8px"><button class="big-btn green" id="guideStart">开始做菜！</button></div>'
     );
     $("guideStart").addEventListener("click", function () {
@@ -10554,7 +10634,7 @@
       partnerOwned: partnerOwned, anyPartnerUnlocked: anyPartnerUnlocked,
       activePartnerId: activePartnerId, findPartnerOrderTarget: findPartnerOrderTarget,
       partnerLevel: partnerLevel, partnerUpgradeCost: partnerUpgradeCost, partnerShards: partnerShards,
-      upgradePartner: upgradePartner, critChance: critChance,
+      upgradePartner: upgradePartner, critChance: critChance, mergeBonusChance: mergeBonusChance, ensureFeatures: ensureFeatures, partnerSVGFor: partnerSVGFor,
       staminaRegenMs: staminaRegenMs, orderGemMultiplier: orderGemMultiplier,
       bigOrderPaidGems: bigOrderPaidGems, partnerMergeIntervalMs: partnerMergeIntervalMs,
       PARTNER_IDS: PARTNER_IDS, PARTNER_GACHA_IDS: PARTNER_GACHA_IDS,
