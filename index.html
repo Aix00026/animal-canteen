@@ -1125,16 +1125,19 @@
 
   /* 5.1: feeding plate fixed in the empty strip below the board,
      centred. Colours and rim decor follow the season / skin. */
-  #partnerPlate{position:fixed;left:50%;top:88%;width:66px;height:52px;transform:translate(-50%,-50%);z-index:44;text-align:center;pointer-events:none;user-select:none;-webkit-user-select:none;
+  /* 5.4.0: flex column + align-items:center keeps the dish and the
+     (wider than the 66px box) hunger pill on the same centre line;
+     text-align alone left the overflowing pill shifted right */
+  #partnerPlate{position:fixed;left:50%;top:88%;width:66px;height:52px;transform:translate(-50%,-50%);z-index:44;display:flex;flex-direction:column;align-items:center;text-align:center;pointer-events:none;user-select:none;-webkit-user-select:none;
     --plate-a:#fffdf4;--plate-b:#ffe3ae;--plate-rim:#f0bd76;--plate-inner:#fff6df;--plate-tag:#8a5520;--plate-glow:rgba(240,189,118,.75)}
-  #partnerPlate .plate-dish{position:relative;width:62px;height:34px;margin:8px auto 0;border-radius:50%;background:radial-gradient(ellipse at 50% 42%,var(--plate-inner) 0 42%,var(--plate-a) 43% 68%,var(--plate-b) 69% 100%);border:3px solid var(--plate-rim);box-shadow:0 6px 10px rgba(90,50,10,.32),inset 0 -5px 8px rgba(90,50,10,.16),inset 0 3px 4px rgba(255,255,255,.95)}
+  #partnerPlate .plate-dish{position:relative;flex:0 0 auto;width:62px;height:34px;margin:8px auto 0;border-radius:50%;background:radial-gradient(ellipse at 50% 42%,var(--plate-inner) 0 42%,var(--plate-a) 43% 68%,var(--plate-b) 69% 100%);border:3px solid var(--plate-rim);box-shadow:0 6px 10px rgba(90,50,10,.32),inset 0 -5px 8px rgba(90,50,10,.16),inset 0 3px 4px rgba(255,255,255,.95)}
   #partnerPlate .plate-dish:before{content:"";position:absolute;inset:5px 9px;border-radius:50%;border:2px dashed var(--plate-rim);opacity:.65}
   #partnerPlate .plate-food{position:absolute;left:50%;top:46%;transform:translate(-50%,-58%);font-size:25px;line-height:1;filter:drop-shadow(0 3px 3px rgba(90,50,10,.35))}
   #partnerPlate .plate-decor{position:absolute;top:-7px;font-size:13px;line-height:1;filter:drop-shadow(0 2px 2px rgba(90,50,10,.35))}
   #partnerPlate .plate-decor.left{left:-3px;transform:rotate(-14deg)}
   #partnerPlate .plate-decor.right{right:-3px;transform:rotate(14deg)}
   #partnerPlate .plate-count{position:absolute;right:-5px;top:-9px;min-width:17px;height:17px;border-radius:999px;background:linear-gradient(180deg,#ffb254,#f5821f);color:#fff;border:1.5px solid #fff;font-size:10px;font-weight:900;line-height:15px;padding:0 3px}
-  #partnerPlate .plate-tag{display:inline-flex;align-items:center;gap:3px;margin-top:1px;font-size:9px;font-weight:900;color:var(--plate-tag);background:rgba(255,255,255,.92);border:1.5px solid var(--plate-rim);border-radius:999px;padding:1px 7px;line-height:1.45;white-space:nowrap;box-shadow:0 2px 5px rgba(90,50,10,.25)}
+  #partnerPlate .plate-tag{display:inline-flex;flex:0 0 auto;align-self:center;align-items:center;gap:3px;margin-top:1px;font-size:9px;font-weight:900;color:var(--plate-tag);background:rgba(255,255,255,.92);border:1.5px solid var(--plate-rim);border-radius:999px;padding:1px 7px;line-height:1.45;white-space:nowrap;box-shadow:0 2px 5px rgba(90,50,10,.25)}
   #partnerPlate .plate-hunger-track{display:inline-block;width:34px;height:7px;border-radius:999px;background:rgba(90,50,10,.28);overflow:hidden;vertical-align:middle}
   #partnerPlate .plate-hunger-fill{display:block;height:100%;width:100%;border-radius:999px;background:linear-gradient(90deg,#69db7c,#94d82d);transform-origin:left center;transition:transform .4s ease}
   #partnerPlate .plate-tag.low .plate-hunger-fill{background:linear-gradient(90deg,#ffa94d,#f5821f)}
@@ -2312,9 +2315,9 @@
   var SAVE_KEY = "merge-kitchen-public-v1";
   // bump GAME_VERSION + UPDATE_NOTES on every release: the settings page
   // shows it and entering the game pops the announcement once per version
-  var GAME_VERSION = "5.3.9";
+  var GAME_VERSION = "5.4.0";
   var UPDATE_NOTES = [
-    "🗑️ 垃圾桶卖物品改成等级×2钻：1级2钻、2级4钻、3级6钻、4级8钻、5级10钻，15级30钻"
+    "🍖 盘子下面的饥饿度往左挪了，和盘子居中对齐在同一条中心线上"
   ];
   var STAMINA_CAP = 120;
 
