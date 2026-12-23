@@ -2454,10 +2454,10 @@
   var SAVE_KEY = "merge-kitchen-public-v1";
   // bump GAME_VERSION + UPDATE_NOTES on every release: the settings page
   // shows it and entering the game pops the announcement once per version
-  var GAME_VERSION = "5.5.8";
+  var GAME_VERSION = "5.5.9";
   var UPDATE_NOTES = [
-    "🍖 伙伴饥饿值和精力一个口径：只在游戏开着时慢慢掉，离线、关游戏、切后台都不扣，回来还是原来的饥饿值，不会一打开就饿坏偷吃",
-    "🛁 洗澡睡觉离线照常结算：离线期间洗完、睡完补的精力照样到账，其他数值都没变"
+    "🛁 修复盘子、浴缸和小床有时候会跑到棋盘上方：现在固定在棋盘下方、生成器行上方，浴缸在左、盘子在中间、小床在右，不再乱跑",
+    "🍖 饥饿值和精力还是在盘子下面显示，伙伴站哪、刷新页面都不会把它们带跑，其他数值都没变"
   ];
   var STAMINA_CAP = 120;
 
@@ -5284,32 +5284,34 @@
   }
 
   var partnerPlateKey = "";
-  // 5.1: the plate is FIXED in the empty strip below the board
-  // (under the locked row, above the bottom scene band), centred
-  // horizontally. It no longer follows the partner's home spot.
-  // 5.4.1: the board reserves ~58px under itself for the plate,
-  // and the enlarged generator row sits below the frame, so
-  // board.bottom + 26 centres the plate in that strip without
-  // covering the locked row or the generators.
+  // 5.1: the plate is FIXED in the empty strip below the board,
+  // centred horizontally. It never follows the partner's spot.
+  // 5.5.9: anchor to the generator row, NOT board.bottom. The
+  // board is sized via container queries + aspect-ratio, and on
+  // iOS a render can land mid-layout (splash/login/modal/resize)
+  // while the board rect is still collapsed to its top edge;
+  // board.bottom + 26 then parked plate/tub/bed on the board's
+  // top row until some later render happened to re-measure.
+  // The generator row is a fixed-height flex item pinned at the
+  // bottom of the 100dvh column, so its top is stable: the strip
+  // centre sits ~32px above it (3px gap + half the ~58px strip
+  // the board frame reserves under the board). Any implausible
+  // measurement falls back to the same spot computed from the
+  // viewport height alone, so the trio can never jump up-board.
   function partnerPlatePos() {
     var x = innerWidth / 2;
-    var y = innerHeight * 0.84;
-    var board = $("board");
-    if (board && board.getBoundingClientRect) {
-      var r = board.getBoundingClientRect();
-      if (r && r.bottom > 0) {
-        y = r.bottom + 26;
-        // width-capped boards leave a taller strip: centre the
-        // plate between the board and the generator row instead
-        // of leaving a big empty gap above the generators
-        var gen = $("genRow");
-        if (gen && gen.getBoundingClientRect) {
-          var gr = gen.getBoundingClientRect();
-          if (gr && gr.top > r.bottom + 58) y = (r.bottom + gr.top) / 2;
-        }
+    var y = innerHeight - 122;
+    var gen = $("genRow");
+    if (gen && gen.getBoundingClientRect) {
+      var gr = gen.getBoundingClientRect();
+      // gen row: 62px tall + 20px margin + ~5px bottom padding,
+      // so a sane top is within ~220px of the viewport bottom
+      // (safe-area bottom padding included)
+      if (gr && gr.top > innerHeight - 220 && gr.top < innerHeight) {
+        y = gr.top - 32;
       }
     }
-    y = Math.max(42, Math.min(innerHeight - 112, y));
+    y = Math.max(innerHeight * 0.5, Math.min(innerHeight - 90, y));
     return { x: x, y: y, side: 1 };
   }
   function partnerPlateDecor() {
@@ -8417,7 +8419,7 @@
     }
     el.addEventListener("pointerup", function (e) { endPartnerDrag(e, false); });
     el.addEventListener("pointercancel", function (e) { endPartnerDrag(e, true); });
-    window.addEventListener("resize", function () {
+    function repinPartnerStrip() {
       if (!partnerBusy && !partnerDragging && !state.partner.restKind) positionPartner(false);
       renderPartnerPlate();
       if (state.partner.restKind && !partnerDragging) {
@@ -8425,6 +8427,14 @@
         el.style.left = rp2.x + "px";
         el.style.top = (rp2.y - (state.partner.restKind === "sleep" ? 7 : 9)) + "px";
       }
+    }
+    window.addEventListener("resize", repinPartnerStrip);
+    window.addEventListener("orientationchange", repinPartnerStrip);
+    if (window.visualViewport) window.visualViewport.addEventListener("resize", repinPartnerStrip);
+    // 5.5.9: returning from background can restore a stale layout;
+    // re-pin plate/tub/bed to the strip below the board
+    document.addEventListener("visibilitychange", function () {
+      if (document.visibilityState === "visible") repinPartnerStrip();
     });
     document.addEventListener("visibilitychange", function () {
       if (document.visibilityState !== "hidden" || !dragState) return;
