@@ -2204,6 +2204,42 @@
   body[data-theme="autumn"] .modal .shop-item,body[data-theme="autumn"] .modal .task-row,body[data-theme="autumn"] .modal .guide-step{background:rgba(255,255,255,.65);border-color:#eec27f}
   body[data-theme="winter"] .modal .shop-item,body[data-theme="winter"] .modal .task-row,body[data-theme="winter"] .modal .guide-step{background:rgba(255,255,255,.78);border-color:#bcdffb}
 
+  /* ===== 5.4.5: big-order (timed) bar follows skin / season palette.
+     The 4.2 theme rules above sit after the skin rules at equal
+     specificity, so e.g. winter blue painted over the pink kitty skin.
+     One variable set per theme, skins re-define the same variables
+     later (skin wins), and every part of the bar reads the variables:
+     background, border, name, chips, level badge, reward, lock note. */
+  body{--bo-bg1:#fff3d6;--bo-bg2:#ffd9a8;--bo-border:#f76707;--bo-text:#7a3c05;--bo-name:#b23a6d;--bo-chip:#eebd7f;--bo-accent:#f5821f;--bo-shadow:rgba(200,100,0,.55)}
+  body[data-theme="spring"]{--bo-bg1:#fdfff4;--bo-bg2:#e2f7c9;--bo-border:#9bd97c;--bo-text:#3d6b1e;--bo-name:#3d6b1e;--bo-chip:#b5e39a;--bo-accent:#57a83e;--bo-shadow:rgba(90,160,60,.5)}
+  body[data-theme="summer"]{--bo-bg1:#f4feff;--bo-bg2:#dcf5f2;--bo-border:#7fc9c9;--bo-text:#14505c;--bo-name:#14505c;--bo-chip:#a9dfe8;--bo-accent:#1f8a7a;--bo-shadow:rgba(31,138,122,.5)}
+  body[data-theme="autumn"]{--bo-bg1:#fffaf0;--bo-bg2:#ffe3ba;--bo-border:#e0a44e;--bo-text:#7a3c10;--bo-name:#7a3c10;--bo-chip:#eec27f;--bo-accent:#d98a3d;--bo-shadow:rgba(200,120,40,.55)}
+  body[data-theme="winter"]{--bo-bg1:#ffffff;--bo-bg2:#e6f4ff;--bo-border:#a9d4f2;--bo-text:#2c5a7a;--bo-name:#2c5a7a;--bo-chip:#bcdffb;--bo-accent:#3d8bc2;--bo-shadow:rgba(45,110,165,.5)}
+  body.skin-kitty{--bo-bg1:#fff0f6;--bo-bg2:#ffd9e8;--bo-border:#ff8fab;--bo-text:#b23a6d;--bo-name:#b23a6d;--bo-chip:#ffb7cd;--bo-accent:#e0459b;--bo-shadow:rgba(224,69,155,.5)}
+  body.skin-kuromi{--bo-bg1:#fff0f6;--bo-bg2:#e9d5ff;--bo-border:#c084fc;--bo-text:#5b21b6;--bo-name:#7c3aed;--bo-chip:#d8b4fe;--bo-accent:#7c3aed;--bo-shadow:rgba(90,40,160,.55)}
+  body.skin-cinnamoroll{--bo-bg1:#f2faff;--bo-bg2:#bfe7ff;--bo-border:#38a8e8;--bo-text:#14679e;--bo-name:#14679e;--bo-chip:#a8dcff;--bo-accent:#1b7fc1;--bo-shadow:rgba(27,127,193,.5)}
+  body.skin-pompompurin{--bo-bg1:#fff8dc;--bo-bg2:#ffe89a;--bo-border:#f2b705;--bo-text:#8a5a00;--bo-name:#8a5a00;--bo-chip:#f2d06b;--bo-accent:#d99a00;--bo-shadow:rgba(217,154,0,.5)}
+  body.skin-pochacco{--bo-bg1:#f2fff6;--bo-bg2:#d9f7e3;--bo-border:#35b558;--bo-text:#146b36;--bo-name:#146b36;--bo-chip:#8fe3ae;--bo-accent:#1e8a43;--bo-shadow:rgba(46,160,90,.5)}
+  body.skin-mymelody{--bo-bg1:#fff5f8;--bo-bg2:#ffe0ec;--bo-border:#ff8fb5;--bo-text:#a83a67;--bo-name:#a83a67;--bo-chip:#ffc2d6;--bo-accent:#e7548c;--bo-shadow:rgba(231,84,140,.5)}
+  body.skin-linabell{--bo-bg1:#fff7f2;--bo-bg2:#ffe6d9;--bo-border:#ff9e7d;--bo-text:#9c4468;--bo-name:#9c4468;--bo-chip:#ffc4a8;--bo-accent:#e86a92;--bo-shadow:rgba(232,106,146,.5)}
+  body.skin-mintchoco{--bo-bg1:#f4fff9;--bo-bg2:#e2f7ee;--bo-border:#5fd3b3;--bo-text:#5a3a22;--bo-name:#5a3a22;--bo-chip:#b8ecd9;--bo-accent:#2a9d8f;--bo-shadow:rgba(42,157,143,.5)}
+  body.skin-lavender{--bo-bg1:#faf7ff;--bo-bg2:#efe9ff;--bo-border:#b79ced;--bo-text:#5b3a8a;--bo-name:#5b3a8a;--bo-chip:#ddd0ff;--bo-accent:#8b5cf6;--bo-shadow:rgba(139,92,246,.5)}
+  body.skin-seasalt{--bo-bg1:#f2ffff;--bo-bg2:#dcf7f7;--bo-border:#38c6c0;--bo-text:#146b7a;--bo-name:#146b7a;--bo-chip:#a8ecec;--bo-accent:#1b8fb5;--bo-shadow:rgba(27,143,181,.5)}
+  body.skin-caramel{--bo-bg1:#fffaf2;--bo-bg2:#fbeed9;--bo-border:#e0a458;--bo-text:#7a4a1e;--bo-name:#7a4a1e;--bo-chip:#f2d3a8;--bo-accent:#b06a2c;--bo-shadow:rgba(176,106,44,.5)}
+  body.skin-galaxy{--bo-bg1:#f4f6ff;--bo-bg2:#dde2ff;--bo-border:#5a6ee0;--bo-text:#2e3570;--bo-name:#2e3570;--bo-chip:#a8b4f0;--bo-accent:#5a6ee0;--bo-shadow:rgba(90,80,220,.5)}
+  body .big-order.show{background:linear-gradient(180deg,var(--bo-bg1),var(--bo-bg2));border-color:var(--bo-border);color:var(--bo-text);box-shadow:0 3px 0 var(--bo-shadow),inset 0 2px 3px #fff}
+  body .big-order.show:active{box-shadow:0 1px 0 var(--bo-shadow)}
+  body .big-order.show.locked{background:linear-gradient(180deg,var(--bo-bg1),var(--bo-bg2));border-color:var(--bo-border);color:var(--bo-text);box-shadow:0 3px 0 var(--bo-shadow),inset 0 2px 3px rgba(255,255,255,.7)}
+  body .big-order.show .bo-name,body .big-order.show.locked .bo-name{color:var(--bo-name)}
+  body .big-order.show .bo-lock-note{color:var(--bo-text)}
+  body .big-order.show .bo-chip{border-color:var(--bo-chip)}
+  body .big-order.show .bo-chip .w-lv{background:linear-gradient(180deg,var(--bo-border),var(--bo-accent))}
+  body .big-order.show .bo-reward,body .big-order.show.locked .bo-reward{color:var(--bo-text);border-color:var(--bo-chip)}
+  body .big-order.show .bo-avatar{box-shadow:0 2px 5px var(--bo-shadow)}
+  body .big-order.show .bo-avatar.lock-ava{background:linear-gradient(180deg,var(--bo-bg1),var(--bo-bg2))}
+  body .big-order.show.offer{border-color:var(--bo-accent);background:linear-gradient(180deg,var(--bo-bg1),var(--bo-bg2));box-shadow:0 3px 0 var(--bo-shadow),0 0 0 3px var(--bo-border),inset 0 2px 3px #fff}
+  @keyframes boOfferPulse{0%,100%{box-shadow:0 3px 0 var(--bo-shadow),0 0 0 2px var(--bo-border),inset 0 2px 3px #fff}50%{box-shadow:0 3px 0 var(--bo-shadow),0 0 0 5px var(--bo-accent),inset 0 2px 3px #fff}}
+
 </style>
 <style>html,body{touch-action:manipulation;-webkit-text-size-adjust:100%}</style><script>document.addEventListener("dblclick",e=>e.preventDefault(),{passive:false});/* 5.4.2: no touchend preventDefault guard — it suppressed click on taps <300ms apart and ate rapid generator taps; touch-action:manipulation already prevents double-tap zoom */</script></head>
 <body>
@@ -2296,11 +2332,10 @@
   var SAVE_KEY = "merge-kitchen-public-v1";
   // bump GAME_VERSION + UPDATE_NOTES on every release: the settings page
   // shows it and entering the game pops the announcement once per version
-  var GAME_VERSION = "5.4.4";
+  var GAME_VERSION = "5.4.5";
   var UPDATE_NOTES = [
-    "⚙️ 顶栏不挤啦：同步状态和游戏邮箱都搬进设置里",
-    "📬 有未读/待领取邮件时，设置按钮上会亮红点提醒",
-    "🎉 腾出的位置把活动和商店按钮放大了，更好点"
+    "🍖 修复限时任务栏和皮肤不匹配：大胃王横条全配色跟随当前皮肤",
+    "🎨 没装皮肤时跟随四季主题，十二款皮肤和四季都对得上啦"
   ];
   var STAMINA_CAP = 120;
 
