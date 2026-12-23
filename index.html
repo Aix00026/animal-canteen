@@ -2321,6 +2321,43 @@
   .bank-box .big-btn{width:100%}
   @media (prefers-reduced-motion:reduce){.bank-cell.today{animation:none}}
 
+  /* ===== 5.5.7: level numbers coloured by chain, everywhere.
+     veg/prep green, fruit/fridge blue, bake/oven orange,
+     meat/stove red, sea teal. Board items, generator cost badge,
+     order chips, timed-order chips and atlas all read the same
+     chain colour; these rules sit after season/skin/tier rules
+     with body-prefixed specificity so a skin or a high tier can
+     no longer repaint every number one colour. ===== */
+  body .item.veg .lv,body .order .want-item.veg .w-lv,body .big-order .bo-chip.veg .w-lv,body .bo-wants .want-item.veg .w-lv,body .gen-btn.prep .g-cost,body .gen.prep .gen-cost{background:linear-gradient(180deg,#69db7c,#2f9e44);color:#fff;border-color:#fff}
+  body .item.fruit .lv,body .order .want-item.fruit .w-lv,body .big-order .bo-chip.fruit .w-lv,body .bo-wants .want-item.fruit .w-lv,body .gen-btn.fridge .g-cost,body .gen.fridge .gen-cost{background:linear-gradient(180deg,#74c0fc,#1971c2);color:#fff;border-color:#fff}
+  body .item.bake .lv,body .order .want-item.bake .w-lv,body .big-order .bo-chip.bake .w-lv,body .bo-wants .want-item.bake .w-lv,body .gen-btn.oven .g-cost,body .gen.oven .gen-cost{background:linear-gradient(180deg,#ffa94d,#e8590c);color:#fff;border-color:#fff}
+  body .item.meat .lv,body .order .want-item.meat .w-lv,body .big-order .bo-chip.meat .w-lv,body .bo-wants .want-item.meat .w-lv,body .gen-btn.stove .g-cost,body .gen.stove .gen-cost{background:linear-gradient(180deg,#ff8787,#e03131);color:#fff;border-color:#fff}
+  body .item.sea .lv,body .order .want-item.sea .w-lv,body .big-order .bo-chip.sea .w-lv,body .bo-wants .want-item.sea .w-lv,body .gen-btn.sea .g-cost,body .gen.sea .gen-cost{background:linear-gradient(180deg,#3bc9db,#0b7285);color:#fff;border-color:#fff}
+  body .atlas-cell.veg .a-lv{color:#2f9e44}
+  body .atlas-cell.fruit .a-lv{color:#1971c2}
+  body .atlas-cell.bake .a-lv{color:#e8590c}
+  body .atlas-cell.meat .a-lv{color:#e03131}
+  body .atlas-cell.sea .a-lv{color:#0b7285}
+  /* 5.5.7: submitted order items keep their slot (fixed grid
+     columns per item count, submitted chip stays in place) and
+     the green check sits at the chip's bottom-right corner. */
+  .order .want.count-2,.order .want.count-3{display:grid;justify-content:center}
+  .order .want.count-2{grid-template-columns:repeat(2,minmax(0,54px))}
+  .order .want.count-3{grid-template-columns:repeat(3,minmax(0,54px))}
+  .order .want.count-4,.order .want.count-5,.order .want.count-6{display:grid}
+  .order .want.count-4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .order .want.count-5,.order .want.count-6{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .order .want-item .w-check{top:auto;bottom:-6px;right:-5px}
+  .big-order .bo-wants-bar{display:grid;justify-content:center}
+  .big-order .bo-wants-bar.count-1{grid-template-columns:minmax(0,64px)}
+  .big-order .bo-wants-bar.count-2{grid-template-columns:repeat(2,minmax(0,64px))}
+  .big-order .bo-wants-bar.count-3{grid-template-columns:repeat(3,minmax(0,64px))}
+  .big-order .bo-wants-bar.count-4{grid-template-columns:repeat(4,minmax(0,64px))}
+  .big-order .bo-wants-bar.count-5{grid-template-columns:repeat(5,minmax(0,64px))}
+  .big-order .bo-wants-bar.count-6{grid-template-columns:repeat(6,minmax(0,64px))}
+  .big-order .bo-chip .w-check{top:auto;bottom:-6px;right:-4px}
+  .bo-wants .w-check{top:auto;bottom:-7px;right:-5px}
+
 </style>
 <style>html,body{touch-action:manipulation;-webkit-text-size-adjust:100%}</style><script>document.addEventListener("dblclick",e=>e.preventDefault(),{passive:false});/* 5.4.2: no touchend preventDefault guard — it suppressed click on taps <300ms apart and ate rapid generator taps; touch-action:manipulation already prevents double-tap zoom */</script></head>
 <body>
@@ -2417,11 +2454,10 @@
   var SAVE_KEY = "merge-kitchen-public-v1";
   // bump GAME_VERSION + UPDATE_NOTES on every release: the settings page
   // shows it and entering the game pops the announcement once per version
-  var GAME_VERSION = "5.5.6";
+  var GAME_VERSION = "5.5.7";
   var UPDATE_NOTES = [
-    "🔋 省电优化：背景飘落动画改成 30 帧、弹窗打开和没登录时不画，伙伴和云同步的无谓检查、存档、上传都减少了，玩久了没那么费电发热",
-    "⚡ 流畅优化：棋盘、订单、生成器和限时单只重画真正变了的部分，连点合成和拖动更跟手",
-    "🐛 小修复：后台不再偷偷查邮箱费流量，邮箱没新邮件时不重复刷新界面；玩法和数值都没变"
+    "🎨 数字按链分色：备菜台蔬菜绿、冰箱果饮蓝、烤箱烘焙橙、灶台肉食红、海鲜池青，棋盘物品、生成器和订单里的等级数字都同色，一眼分清是哪条链",
+    "📌 订单位置固定：提交完最左边的订单，新单就在原位补上，后面两张不往前挪；订单里已提交的物品也留在原格，右下角带绿色对号"
   ];
   var STAMINA_CAP = 120;
 
@@ -5439,11 +5475,11 @@
         var info = chainItem(it.chain, it.lv);
         var got = m.submitted[ii];
         if (m.items.length === 1) {
-          return '<div class="want-item ' + (got ? "got" : "missing") + '"><span class="w-check">✓</span>' +
+          return '<div class="want-item ' + it.chain + " " + (got ? "got" : "missing") + '"><span class="w-check">✓</span>' +
             '<div class="w-emoji">' + info[0] + '</div>' +
             '<div class="w-info"><div class="w-name">' + info[1] + '</div><div class="w-lv">' + it.lv + '</div></div></div>';
         }
-        return '<div class="want-item ' + (got ? "got" : "missing") + '" title="' + info[1] + ' ' + it.lv + '级">' +
+        return '<div class="want-item ' + it.chain + " " + (got ? "got" : "missing") + '" title="' + info[1] + ' ' + it.lv + '级">' +
           '<span class="w-check">✓</span><div class="w-emoji">' + info[0] + '</div>' +
           '<div class="w-lv">' + it.lv + '</div></div>';
       }).join("");
@@ -5602,9 +5638,9 @@
 
   function bigBarWantsHTML(order) {
     var m = matchOrder(order);
-    return '<span class="bo-wants-bar">' + m.items.map(function (it, ii) {
+    return '<span class="bo-wants-bar count-' + m.items.length + '">' + m.items.map(function (it, ii) {
       var info = chainItem(it.chain, it.lv);
-      return '<span class="bo-chip ' + (m.submitted[ii] ? "got" : "missing") + '">' +
+      return '<span class="bo-chip ' + it.chain + " " + (m.submitted[ii] ? "got" : "missing") + '">' +
         '<span class="w-lv">' + it.lv + '</span><span class="w-check">✓</span>' +
         '<span class="w-emoji">' + info[0] + '</span></span>';
     }).join("") + '</span>';
@@ -5992,7 +6028,9 @@
     gainAffection(order.customer, r);
     sfx("gem"); vibrate([25, 40, 25]);
     state.orders.splice(oi, 1);
-    state.orders.push(makeOrder(order.customer));
+    // 5.5.7: the fresh order refills this same slot, so completing
+    // the left card no longer shuffles the other two forward
+    state.orders.splice(oi, 0, makeOrder(order.customer));
     // sometimes the customer leaves a bonus mid-level ingredient
     if (Math.random() < 0.15) {
       var bonusCells = emptyCells();
@@ -9137,7 +9175,7 @@
         for (var lv = tier.from; lv <= tier.to; lv++) {
           var info = chainItem(key, lv);
           var unlocked = lv <= max;
-          html += '<div class="atlas-cell' + (unlocked ? "" : " locked") + '">' +
+          html += '<div class="atlas-cell ' + key + (unlocked ? "" : " locked") + '">' +
             '<div class="a-emoji item ' + chain.cls + " t" + tierOf(lv) + '" style="position:relative;width:100%;height:auto;aspect-ratio:1">' +
             (lv >= MAX_LV ? '<span class="crown">👑</span>' : "") + info[0] + '</div>' +
             '<div class="a-name">' + (unlocked ? info[1] : "???") + '</div>' +
