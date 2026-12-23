@@ -2405,10 +2405,11 @@
   var SAVE_KEY = "merge-kitchen-public-v1";
   // bump GAME_VERSION + UPDATE_NOTES on every release: the settings page
   // shows it and entering the game pops the announcement once per version
-  var GAME_VERSION = "5.5.4";
+  var GAME_VERSION = "5.5.5";
   var UPDATE_NOTES = [
-    "🐾 修复伙伴按钮：点上面「伙伴」直接打开伙伴页面，顶部就能切换带哪只伙伴，不再跳到盲盒页面",
-    "🔒 没解锁的伙伴点它只会提示未解锁、留在伙伴页面；想抽新伙伴点页面里的「去开伙伴盲盒」按钮"
+    "🐮 牛来改名啦：原来的牛来现在叫「牛来妈妈」，是黄色的母牛，等级、解锁和存档都不变",
+    "🐂 新伙伴「牛来」来啦：黄色的小公牛，设定跟妈妈一样，自动合成灶台（肉食链），间隔 12 秒、升一级 -1 秒，通用碎片升级",
+    "🎁 牛来不进盲盒：在设置「兑换码」里输入「牛来」就能领取解锁它啦"
   ];
   var STAMINA_CAP = 120;
 
@@ -2683,8 +2684,10 @@
      fractions. Tapping it on the board only interacts — the
      partner page opens from the top partner entry only. */
   var PARTNER_SYSTEM_VERSION = 2; // 4.4 roster; older saves reset partners
-  var PARTNER_IDS = ["xiaozhu", "xiaoqie", "xiaogou", "xiaoniu", "xiaomi", "xiaoxueren", "xiaoeyu", "mianmian", "gugu", "tiaotiao", "pipi", "zhangzhang", "hellokitty"];
-  var PARTNER_GACHA_IDS = PARTNER_IDS.slice(); // all thirteen are in the box
+  var PARTNER_IDS = ["xiaozhu", "xiaoqie", "xiaogou", "xiaoniu", "niulai", "xiaomi", "xiaoxueren", "xiaoeyu", "mianmian", "gugu", "tiaotiao", "pipi", "zhangzhang", "hellokitty"];
+  // 5.5.5: niulai （牛来） is redeem-code only, never in the blind box;
+  // the other thirteen partners are in the box as before
+  var PARTNER_GACHA_IDS = PARTNER_IDS.filter(function (id) { return id !== "niulai"; });
   function partnerVisibleInPanel(id) { return PARTNER_IDS.indexOf(id) >= 0; }
   var PARTNER_DEFS = {
     xiaozhu: { id: "xiaozhu", name: "猪猪侠", species: "备菜台", emoji: "🐷", chance: 0.01,
@@ -2699,10 +2702,19 @@
       chain: "bake", baseInterval: 12, canSubmit: false,
       skill: "自动合成烤箱（烘焙链）：合低于烘焙链最高已解锁等级 3 级及以下的同级对。",
       desc: "摇着尾巴的大黄，守着烤箱，面包蛋糕帮你合好。" },
-    xiaoniu: { id: "xiaoniu", name: "牛来", species: "灶台", emoji: "🐮", chance: 0.01,
+    // 5.5.5: renamed from 牛来 to 牛来妈妈 (yellow mother cow);
+    // same id, so level / unlock / save data carry over untouched
+    xiaoniu: { id: "xiaoniu", name: "牛来妈妈", species: "灶台", emoji: "🐮", chance: 0.01,
       chain: "meat", baseInterval: 12, canSubmit: false,
       skill: "自动合成灶台（肉食链）：合低于肉食链最高已解锁等级 3 级及以下的同级对。",
-      desc: "憨憨的牛来，守着灶台，肉食一对一对帮你合好。" },
+      desc: "黄色的母牛牛来妈妈，温温柔柔守着灶台，肉食一对一对帮你合好。" },
+    // 5.5.5: her son — yellow young bull, same job as mum;
+    // chance 0 + excluded from PARTNER_GACHA_IDS, unlocks only
+    // via the 「牛来」 redeem code in settings
+    niulai: { id: "niulai", name: "牛来", species: "灶台", emoji: "🐂", chance: 0,
+      chain: "meat", baseInterval: 12, canSubmit: false,
+      skill: "自动合成灶台（肉食链）：合低于肉食链最高已解锁等级 3 级及以下的同级对，跟妈妈一样。",
+      desc: "黄色的小公牛牛来，牛来妈妈的儿子，跟着妈妈守灶台，肉食一对一对帮你合好。" },
     xiaomi: { id: "xiaomi", name: "小咪", species: "海鲜池", emoji: "🐱", chance: 0.01,
       chain: "sea", baseInterval: 12, canSubmit: false,
       skill: "自动合成海鲜池（海鲜链）：合低于海鲜链最高已解锁等级 3 级及以下的同级对。",
@@ -2919,7 +2931,8 @@
       xiaozhu: { bg: "#ffe3ec", halo: "#fff0f5", label: "猪猪侠" },
       xiaoqie: { bg: "#dff3ff", halo: "#f2faff", label: "嘟嘟" },
       xiaogou: { bg: "#fff0d6", halo: "#fff8ea", label: "大黄" },
-      xiaoniu: { bg: "#e9f5dc", halo: "#f6fbef", label: "牛来" },
+      xiaoniu: { bg: "#fff3d6", halo: "#fffaf0", label: "牛来妈妈" },
+      niulai: { bg: "#fff3d6", halo: "#fffaf0", label: "牛来" },
       xiaoxueren: { bg: "#e6f4ff", halo: "#ffffff", label: "小白" },
       xiaoeyu: { bg: "#e3f7e3", halo: "#f2fff2", label: "小鳄鱼" },
       mianmian: { bg: "#eef7e6", halo: "#ffffff", label: "小羊绵绵" },
@@ -2985,26 +2998,42 @@
         '<path d="M36 38.7 Q36 41.5 33.2 41.8 M36 38.7 Q36 41.5 38.8 41.8" fill="none" stroke="#4a2a1a" stroke-width="1.5" stroke-linecap="round"/>' +
         '<ellipse cx="36" cy="44.5" rx="3.4" ry="4" fill="#ff9eb8"/>' + blush;
       extra = '<circle cx="57" cy="64" r="6.5" fill="#ffd93d"/><path d="M51.5 60 Q57 64 62.5 60" fill="none" stroke="#e8a13a" stroke-width="1.8"/>';
-    } else if (id === "xiaoniu") {
-      body = '<path d="M53 56 Q63 62 60 72" fill="none" stroke="#8a6a4a" stroke-width="3.4" stroke-linecap="round"/>' +
-        '<ellipse cx="60" cy="73" rx="3.4" ry="4.4" fill="#5a3a2a"/>' + feet("#8a6a4a") +
-        '<ellipse cx="36" cy="58" rx="17" ry="14.5" fill="#ffffff"/>' +
-        '<ellipse cx="28" cy="55" rx="6.5" ry="5" fill="#5a4632" opacity=".85"/>' +
-        '<ellipse cx="36" cy="63" rx="9.5" ry="8" fill="#ffe3ec"/>' +
-        '<ellipse cx="20.5" cy="56" rx="4.4" ry="8" fill="#f2e8dc" transform="rotate(18 20.5 56)"/>' +
-        '<ellipse cx="51.5" cy="56" rx="4.4" ry="8" fill="#f2e8dc" transform="rotate(-18 51.5 56)"/>';
-      head = '<path d="M20 16 Q10 12 12 4 Q20 5 24 12Z" fill="#e8d5b5"/>' +
-        '<path d="M52 16 Q62 12 60 4 Q52 5 48 12Z" fill="#e8d5b5"/>' +
-        '<ellipse cx="15" cy="26" rx="6.5" ry="4.6" fill="#ffc2d4" transform="rotate(-24 15 26)"/>' +
-        '<ellipse cx="57" cy="26" rx="6.5" ry="4.6" fill="#ffc2d4" transform="rotate(24 57 26)"/>' +
-        '<circle cx="36" cy="30" r="19" fill="#ffffff"/>' +
-        '<ellipse cx="25" cy="22" rx="6" ry="5" fill="#5a4632" opacity=".9"/>' + eyes() +
-        '<ellipse cx="36" cy="39.5" rx="10" ry="7" fill="#ffc2d4"/>' +
-        '<ellipse cx="32.6" cy="39.5" rx="1.8" ry="2.5" fill="#c96a8a"/>' +
-        '<ellipse cx="39.4" cy="39.5" rx="1.8" ry="2.5" fill="#c96a8a"/>' +
-        '<path d="M32 44.5 Q36 46.5 40 44.5" fill="none" stroke="#c96a8a" stroke-width="1.5" stroke-linecap="round"/>';
-      extra = '<path d="M26 48 Q36 52 46 48" fill="none" stroke="#e0455a" stroke-width="3.4" stroke-linecap="round"/>' +
-        '<circle cx="36" cy="52.5" r="4.2" fill="#ffd93d" stroke="#d9a40f" stroke-width="1.4"/>';
+    } else if (id === "xiaoniu" || id === "niulai") {
+      // 5.5.5: both yellow cattle. Mum （牛来妈妈）: bigger horns,
+      // eyelashes, pink bow + bell collar. Son （牛来）: small
+      // horns, head tuft, nose ring, no bow.
+      var isMum = id === "xiaoniu";
+      body = '<path d="M53 56 Q63 62 60 72" fill="none" stroke="#c98a3d" stroke-width="3.4" stroke-linecap="round"/>' +
+        '<ellipse cx="60" cy="73" rx="3.4" ry="4.4" fill="#8a5a1e"/>' + feet("#c98a3d") +
+        '<ellipse cx="36" cy="58" rx="17" ry="14.5" fill="#f6c453"/>' +
+        '<ellipse cx="28" cy="55" rx="6.5" ry="5" fill="#e09a2b" opacity=".85"/>' +
+        '<ellipse cx="36" cy="63" rx="9.5" ry="8" fill="#ffe9b8"/>' +
+        '<ellipse cx="20.5" cy="56" rx="4.4" ry="8" fill="#edb84a" transform="rotate(18 20.5 56)"/>' +
+        '<ellipse cx="51.5" cy="56" rx="4.4" ry="8" fill="#edb84a" transform="rotate(-18 51.5 56)"/>';
+      head = (isMum
+        ? '<path d="M20 16 Q10 12 12 4 Q20 5 24 12Z" fill="#f2d5a0"/>' +
+          '<path d="M52 16 Q62 12 60 4 Q52 5 48 12Z" fill="#f2d5a0"/>'
+        : '<path d="M21 17 Q14 14 15 7 Q21 8 24 13Z" fill="#f2d5a0"/>' +
+          '<path d="M51 17 Q58 14 57 7 Q51 8 48 13Z" fill="#f2d5a0"/>') +
+        '<ellipse cx="15" cy="26" rx="6.5" ry="4.6" fill="#f2a65a" transform="rotate(-24 15 26)"/>' +
+        '<ellipse cx="57" cy="26" rx="6.5" ry="4.6" fill="#f2a65a" transform="rotate(24 57 26)"/>' +
+        '<circle cx="36" cy="30" r="19" fill="#f9cf6b"/>' +
+        '<ellipse cx="25" cy="22" rx="6" ry="5" fill="#e09a2b" opacity=".9"/>' + eyes() +
+        (isMum
+          ? '<path d="M23.5 25.5 L21 23.5 M48.5 25.5 L51 23.5" stroke="#8a5a1e" stroke-width="1.8" stroke-linecap="round"/>'
+          : '<path d="M29 13 Q33 7 36 12 Q39 7 43 13 Q38 15 36 14 Q34 15 29 13Z" fill="#8a5a1e"/>') +
+        '<ellipse cx="36" cy="39.5" rx="10" ry="7" fill="#ffc9a3"/>' +
+        '<ellipse cx="32.6" cy="39.5" rx="1.8" ry="2.5" fill="#b56a3a"/>' +
+        '<ellipse cx="39.4" cy="39.5" rx="1.8" ry="2.5" fill="#b56a3a"/>' +
+        '<path d="M32 44.5 Q36 46.5 40 44.5" fill="none" stroke="#b56a3a" stroke-width="1.5" stroke-linecap="round"/>' + blush;
+      extra = isMum
+        ? '<path d="M26 48 Q36 52 46 48" fill="none" stroke="#e0455a" stroke-width="3.4" stroke-linecap="round"/>' +
+          '<circle cx="36" cy="52.5" r="4.2" fill="#ffd93d" stroke="#d9a40f" stroke-width="1.4"/>' +
+          '<g transform="rotate(16 54 15)"><ellipse cx="47" cy="15" rx="6" ry="4" fill="#ff6b9d" transform="rotate(-24 47 15)"/>' +
+          '<ellipse cx="61" cy="15" rx="6" ry="4" fill="#ff6b9d" transform="rotate(24 61 15)"/>' +
+          '<circle cx="54" cy="15" r="3.2" fill="#e0457a"/></g>'
+        : '<circle cx="36" cy="46.5" r="3.6" fill="none" stroke="#d9a40f" stroke-width="2"/>' +
+          '<path d="M26 48 Q36 52 46 48" fill="none" stroke="#4dabf7" stroke-width="3.4" stroke-linecap="round"/>';
     } else if (id === "xiaoxueren") {
       body = '<ellipse cx="36" cy="60" rx="17" ry="14" fill="#ffffff"/>' +
         '<ellipse cx="36" cy="60" rx="17" ry="14" fill="none" stroke="#cfe6f7" stroke-width="2"/>' +
@@ -3557,6 +3586,7 @@
         xiaoqie: { unlocked: false, fx: 0.84, fy: 0.85, fed: 0, stolen: 0, hunger: 100, hungerAt: Date.now(), energy: 100, energyAt: Date.now(), restKind: "", restEndsAt: 0, hungerBuffUntil: 0, energyBuffUntil: 0, stealAt: 0, level: 1 },
         xiaogou: { unlocked: false, fx: 0.84, fy: 0.85, fed: 0, stolen: 0, hunger: 100, hungerAt: Date.now(), energy: 100, energyAt: Date.now(), restKind: "", restEndsAt: 0, hungerBuffUntil: 0, energyBuffUntil: 0, stealAt: 0, level: 1 },
         xiaoniu: { unlocked: false, fx: 0.84, fy: 0.85, fed: 0, stolen: 0, hunger: 100, hungerAt: Date.now(), energy: 100, energyAt: Date.now(), restKind: "", restEndsAt: 0, hungerBuffUntil: 0, energyBuffUntil: 0, stealAt: 0, level: 1 },
+        niulai: { unlocked: false, fx: 0.84, fy: 0.85, fed: 0, stolen: 0, hunger: 100, hungerAt: Date.now(), energy: 100, energyAt: Date.now(), restKind: "", restEndsAt: 0, hungerBuffUntil: 0, energyBuffUntil: 0, stealAt: 0, level: 1 },
         xiaomi: { unlocked: false, fx: 0.84, fy: 0.85, fed: 0, stolen: 0, hunger: 100, hungerAt: Date.now(), energy: 100, energyAt: Date.now(), restKind: "", restEndsAt: 0, hungerBuffUntil: 0, energyBuffUntil: 0, stealAt: 0, level: 1 },
         xiaoxueren: { unlocked: false, fx: 0.84, fy: 0.85, fed: 0, stolen: 0, hunger: 100, hungerAt: Date.now(), energy: 100, energyAt: Date.now(), restKind: "", restEndsAt: 0, hungerBuffUntil: 0, energyBuffUntil: 0, stealAt: 0, level: 1 },
         xiaoeyu: { unlocked: false, fx: 0.84, fy: 0.85, fed: 0, stolen: 0, hunger: 100, hungerAt: Date.now(), energy: 100, energyAt: Date.now(), restKind: "", restEndsAt: 0, hungerBuffUntil: 0, energyBuffUntil: 0, stealAt: 0, level: 1 },
@@ -8437,7 +8467,7 @@
         // the explicit 「去开伙伴盲盒」 button is the way there
         if (!partnerOwned(id)) {
           sfx("error");
-          toast("🔒 " + partnerDef(id).name + "还没解锁，去商店「伙伴盲盒」抽中就能带它啦");
+          toast(id === "niulai" ? "🔒 牛来还没解锁，去设置「兑换码」输入「牛来」就能领取它啦" : "🔒 " + partnerDef(id).name + "还没解锁，去商店「伙伴盲盒」抽中就能带它啦");
           return;
         }
         if (activePartnerId() !== id && switchPartner(id)) openPartner(true);
@@ -8466,7 +8496,7 @@
       }).join("");
       openModal('<h2>🐾 伙伴</h2>' + partnerSwitchHTML() + lockedHeroes +
         '<div class="partner-status">🎁 <b>解锁方式</b>：去商店「伙伴盲盒」开盒，抽中永久解锁；抽到已拥有的伙伴，给 🧩+20 通用碎片（能升任何伙伴）。<br>' +
-        '🔀 解锁后它会站在棋盘外（可以拖动换位置、会动；点它只互动，进伙伴页面点顶部「伙伴」入口）。前五只各负责一条链自动合成，小白自动提交订单，小鳄鱼？？？；绵绵、图图、跳跳、蹦蹦、章鱼哥分别自动按备菜台、烤箱、冰箱、灶台、海鲜池（照常花体力，棋盘满/体力不足会等待）；Hello Kitty 是幸运伙伴，带她时合成奖励概率翻倍（5%→10%，升级每级 +1%，满级 19%）。<br>' +
+        '🔀 解锁后它会站在棋盘外（可以拖动换位置、会动；点它只互动，进伙伴页面点顶部「伙伴」入口）。前五只各负责一条链自动合成，小白自动提交订单，小鳄鱼？？？；绵绵、图图、跳跳、蹦蹦、章鱼哥分别自动按备菜台、烤箱、冰箱、灶台、海鲜池（照常花体力，棋盘满/体力不足会等待）；Hello Kitty 是幸运伙伴，带她时合成奖励概率翻倍（5%→10%，升级每级 +1%，满级 19%）；牛来不进盲盒，去设置「兑换码」输入「牛来」领取解锁，设定跟牛来妈妈一样。<br>' +
         '⭐ <b>通用碎片升级（不用钻石）</b>：1 升 2 要 20 碎片、2 升 3 要 40 碎片，每升一级多要 20，最高 10 级；间隔 12 秒（小鳄鱼 9 秒），升一级间隔 -1 秒，10 级间隔 3 秒（小鳄鱼 1 秒）并满级发光。<br>' +
         '🍖 它们有饥饿值（100，每分钟约 -5，等级越高掉越慢），饿了动作变慢，把食材拖到棋盘下方中间的盘子里恢复饥饿（直接拖到伙伴身上不吃；只吃 1-4 级物品，5 级以上太高了、不能放进盘子）；20 及以下会偷吃棋盘上的低级食材，喂一点抬回 20 以上就不偷啦。<br>' +
         '🔋 它们还有精力值（100，游戏开着时慢慢掉、离线不掉），没精力就干不动活；盘子左边有浴缸、右边有小床，随时拖它去浴缸洗澡 2 分钟补精力、拖去床上睡觉 5 分钟补更多精力，洗澡睡觉时不干活、拖走就中断。<br>' +
@@ -8597,7 +8627,7 @@
       '<div class="guide-step"><div class="g-emoji">💎📦</div><div class="g-text"><b>泡泡和木箱</b><br>钻石泡泡点一下领 1 颗钻石，自己合成和伙伴自动合成都有 5% 概率随机掉钻石或体力（带 Hello Kitty 时翻倍到 10%，她升级每级再 +1%、满级 19%；最低给 10，掉的时候有大号飘字提示）；木箱多点几次能开出奖励。不想要的物品拖到上方红色小垃圾桶🗑️，松手就能卖钻石（等级×2钻，1级2钻、5级10钻、15级30钻）；先点选物品再点垃圾桶也可以卖。</div></div>' +
       '<div class="guide-step"><div class="g-emoji">🔓❤️</div><div class="g-text"><b>棋盘解锁与好感</b><br>棋盘一开始只有上面 3 行能用，之后第 3、5、8、11、15 天各解锁一行，第 20 天 9 行全开，不用花钻石买格子。常给同一只小动物交单会涨好感，在「图鉴」的「好感」页签里看。合成还有 5% 概率暴击跳 2 级！</div></div>' +
       '<div class="guide-step"><div class="g-emoji">🍖🎉</div><div class="g-text"><b>盲盒与活动</b><br>订单奖励固定，卡上写多少钻交完就给多少，不会因为交得慢变少。大胃王限时大单常驻顶栏不会动：刷新时原地亮起、不用点开接单，15 分钟内直接把食材拖到限时单横条上交齐拿奖励；做完或超时后它会变灰锁住并倒计时，2-5 分钟后刷新新单。商店分体力、皮肤盲盒、伙伴盲盒三栏：<b>皮肤盲盒</b>只出皮肤（布丁狗皮肤不在盲盒里，去游戏邮箱免费领），抽到重复皮肤自动换成 💎+50；<b>伙伴盲盒</b>只出伙伴，抽到任何重复伙伴给 🧩+20 通用碎片，能升任何伙伴。两种盲盒都是六个盒子，点哪个开哪个，开 1 个 100 钻、开 6 个 600 钻（六个全开并展示汇总）。皮肤在设置「皮肤」里装备/卸下，十二款互斥、卸下恢复四季主题，换皮肤存档互通进度不变；棋盘两边的花带会跟着设置里的四季主题变样；每天点顶栏「活动」签到、转每日抽奖大转盘和做季节活动，每日任务里有 1 个高奖励挑战任务，图鉴里还有成就和称号可以领！顶栏左边小格子里是体力和钻石，体力旁边的 + 号去商店体力页。</div></div>' +
-      '<div class="guide-step"><div class="g-emoji">🐾</div><div class="g-text"><b>十三只伙伴</b><br>商店「伙伴盲盒」：猪猪侠（备菜台）、嘟嘟（冰箱）、大黄（烤箱）、牛来（灶台）、小咪（海鲜池）各负责一条链自动合成，合低于该链最高已解锁等级 3 级及以下的同级对；小白自动跑到订单面前提交订单；小鳄鱼？？？；绵绵自动按备菜台、图图自动按烤箱、跳跳自动按冰箱、蹦蹦自动按灶台、章鱼哥自动按海鲜池，照常花体力产食材，棋盘满或体力不足时会乖乖等待；Hello Kitty 是幸运伙伴（盲盒 0.5%），带她时合成奖励概率翻倍到 10%、通用碎片升级每级 +1%、满级 19%。抽中永久解锁，抽到任何重复伙伴给 🧩+20 通用碎片，能升任何伙伴。<b>宠物只能带一个</b>，点顶部「伙伴」入口进伙伴页面切换、看等级技能、碎片和升级；点棋盘上的伙伴只互动，不会进页面。它可以拖动换位置，位置会保存。⭐ <b>通用碎片升级（不用钻石）</b> 1-10 级，1 升 2 要 20 碎片、2 升 3 要 40 碎片，每升一级多要 20：间隔 12 秒（小鳄鱼 9 秒），升一级间隔 -1 秒，10 级间隔 3 秒（小鳄鱼 1 秒）并满级发光。它有饥饿值（100，盘子下面显示），饿了动作变慢，棋盘下方空地中间有个盘子（跟着主题/皮肤变样），只有把食材拖到盘子里它才会吃，直接拖到伙伴身上不吃，只吃 1-4 级物品、5 级以上太高了不能放进盘子；盘子里有吃的时它会停下手上的活跑到盘子旁边吃饭，吃完按等级恢复饥饿再回去干活；低于 30 会喊饿，20 及以下会每 30 秒偷吃一个低级食材，喂一点抬回 20 以上就不偷、速度也变快。它还有精力值（100，游戏开着时慢慢掉、离线不掉，盘子下面显示），没精力就干不动活；盘子左边有浴缸、右边有小床，随时拖它去浴缸洗澡 2 分钟补精力（洗完饥饿掉得慢一点）、拖去床上睡觉 5 分钟补更多精力（睡醒精力掉得慢一点），洗澡睡觉时不干活、拖走就中断。</div></div>' +
+      '<div class="guide-step"><div class="g-emoji">🐾</div><div class="g-text"><b>十四只伙伴</b><br>商店「伙伴盲盒」：猪猪侠（备菜台）、嘟嘟（冰箱）、大黄（烤箱）、牛来妈妈（灶台）、小咪（海鲜池）各负责一条链自动合成，合低于该链最高已解锁等级 3 级及以下的同级对；小白自动跑到订单面前提交订单；小鳄鱼？？？；绵绵自动按备菜台、图图自动按烤箱、跳跳自动按冰箱、蹦蹦自动按灶台、章鱼哥自动按海鲜池，照常花体力产食材，棋盘满或体力不足时会乖乖等待；Hello Kitty 是幸运伙伴（盲盒 0.5%），带她时合成奖励概率翻倍到 10%、通用碎片升级每级 +1%、满级 19%；牛来（黄色小公牛，设定跟牛来妈妈一样）不进盲盒，在设置「兑换码」输入「牛来」领取解锁。抽中永久解锁，抽到任何重复伙伴给 🧩+20 通用碎片，能升任何伙伴。<b>宠物只能带一个</b>，点顶部「伙伴」入口进伙伴页面切换、看等级技能、碎片和升级；点棋盘上的伙伴只互动，不会进页面。它可以拖动换位置，位置会保存。⭐ <b>通用碎片升级（不用钻石）</b> 1-10 级，1 升 2 要 20 碎片、2 升 3 要 40 碎片，每升一级多要 20：间隔 12 秒（小鳄鱼 9 秒），升一级间隔 -1 秒，10 级间隔 3 秒（小鳄鱼 1 秒）并满级发光。它有饥饿值（100，盘子下面显示），饿了动作变慢，棋盘下方空地中间有个盘子（跟着主题/皮肤变样），只有把食材拖到盘子里它才会吃，直接拖到伙伴身上不吃，只吃 1-4 级物品、5 级以上太高了不能放进盘子；盘子里有吃的时它会停下手上的活跑到盘子旁边吃饭，吃完按等级恢复饥饿再回去干活；低于 30 会喊饿，20 及以下会每 30 秒偷吃一个低级食材，喂一点抬回 20 以上就不偷、速度也变快。它还有精力值（100，游戏开着时慢慢掉、离线不掉，盘子下面显示），没精力就干不动活；盘子左边有浴缸、右边有小床，随时拖它去浴缸洗澡 2 分钟补精力（洗完饥饿掉得慢一点）、拖去床上睡觉 5 分钟补更多精力（睡醒精力掉得慢一点），洗澡睡觉时不干活、拖走就中断。</div></div>' +
       '<div class="close-row" style="position:sticky;bottom:-14px;padding:10px 0 14px;margin-top:8px"><button class="big-btn green" id="guideStart">开始做菜！</button></div>'
     );
     $("guideStart").addEventListener("click", function () {
@@ -9374,7 +9404,9 @@
                 (no record -> stamina 100, gems 10); 667799 can re-enable
      我爱孟恒 : +100 stamina +100 gems, once per account, works while
                 unlimited too (credited to the saved finite values)
-     (partners unlock only via the partner blind box) */
+     牛来     : unlock partner 牛来 (yellow young bull, same job
+                as 牛来妈妈）; not in the blind box, once per account
+                (already unlocked -> already claimed) */
   function applyRedeemCode(code) {
     code = (code || "").trim();
     if (code === "667799") {
@@ -9404,6 +9436,15 @@
         state.preUnlimited.gems += 100;
       }
       return { ok: true, msg: "🎉 兑换成功！⚡ 体力 +100　💎 钻石 +100" };
+    }
+    if (code === "牛来") {
+      ensureFeatures(state);
+      if (state.partners.niulai.unlocked)
+        return { ok: false, msg: "🐂 牛来已经领取过啦，它就在伙伴页面里" };
+      // unlockPartner brings him out, saves and re-renders; the
+      // settings redeem handler then toasts + reopens settings
+      unlockPartner("niulai");
+      return { ok: true, msg: "🎉 领取成功！🐂 牛来成为你的伙伴啦，跟妈妈一样自动合成灶台" };
     }
     return { ok: false, msg: "兑换码不对，再检查一下吧" };
   }
@@ -10658,7 +10699,7 @@
       partnerOwned: partnerOwned, anyPartnerUnlocked: anyPartnerUnlocked,
       activePartnerId: activePartnerId, findPartnerOrderTarget: findPartnerOrderTarget,
       partnerLevel: partnerLevel, partnerUpgradeCost: partnerUpgradeCost, partnerShards: partnerShards,
-      upgradePartner: upgradePartner, critChance: critChance, mergeBonusChance: mergeBonusChance, ensureFeatures: ensureFeatures, partnerSVGFor: partnerSVGFor,
+      upgradePartner: upgradePartner, critChance: critChance, mergeBonusChance: mergeBonusChance, ensureFeatures: ensureFeatures, partnerSVGFor: partnerSVGFor, applyRedeemCode: applyRedeemCode,
       staminaRegenMs: staminaRegenMs, orderGemMultiplier: orderGemMultiplier,
       bigOrderPaidGems: bigOrderPaidGems, partnerMergeIntervalMs: partnerMergeIntervalMs,
       PARTNER_IDS: PARTNER_IDS, PARTNER_GACHA_IDS: PARTNER_GACHA_IDS,
