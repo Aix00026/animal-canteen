@@ -2349,11 +2349,11 @@
   var SAVE_KEY = "merge-kitchen-public-v1";
   // bump GAME_VERSION + UPDATE_NOTES on every release: the settings page
   // shows it and entering the game pops the announcement once per version
-  var GAME_VERSION = "5.4.7";
+  var GAME_VERSION = "5.4.8";
   var UPDATE_NOTES = [
-    "🐾 伙伴干完活不再返回原位，停在哪就在哪等间隔",
-    "💗 点击棋盘上的伙伴就是摸摸互动，它会开心地跳一跳",
-    "🍖 点击伙伴不再显示饥饿度文字，饥饿度看盘子下面"
+    "🧩 伙伴升级不用钻石啦，改用该伙伴自己的碎片升级",
+    "🎁 伙伴盲盒抽到重复伙伴，给该伙伴 20 碎片（不再给 50 钻）",
+    "⭐ 1 升 2 要 20 碎片、2 升 3 要 40 碎片，每升一级多要 20，最高 10 级；伙伴页能看碎片"
   ];
   var STAMINA_CAP = 120;
 
@@ -2682,8 +2682,10 @@
       desc: "粉粉的小章鱼章鱼哥，触手多、动作快，海鲜池交给它准没错。" }
   };
   var PARTNER_MAX_LV = 10;
-  // gems to go from Lv.n to Lv.n+1 (index n-1); later levels cost more
-  var PARTNER_UPGRADE_COSTS = [100, 150, 220, 320, 450, 620, 850, 1150, 1550];
+  // 5.4.8: partner shards to go from Lv.n to Lv.n+1 (index n-1):
+  // 20, 40, 60 ... 180 (+20 each level), max Lv.10. No gems.
+  var PARTNER_UPGRADE_COSTS = [20, 40, 60, 80, 100, 120, 140, 160, 180];
+  var PARTNER_DUPLICATE_SHARDS = 20;
   // PARTNER always mirrors the one pet currently brought out （只能带一个）;
   // every partner system (drag / hunger / steal / action) therefore
   // works unchanged for whichever pet is active.
@@ -2716,6 +2718,12 @@
   function partnerUpgradeCost(id) {
     var lv = partnerLevel(id);
     return lv >= PARTNER_MAX_LV ? null : PARTNER_UPGRADE_COSTS[lv - 1];
+  }
+  function partnerShards(id) {
+    id = id || activePartnerId();
+    var rec = (typeof state !== "undefined" && state && state.partners) ? state.partners[id] : null;
+    var n = rec && typeof rec.shards === "number" && isFinite(rec.shards) ? Math.floor(rec.shards) : 0;
+    return Math.max(0, n);
   }
   function partnerChanceText(id) {
     var pct = partnerDef(id).chance * 100;
@@ -3234,6 +3242,7 @@
         hunger: hunger,
         hungerAt: hungerAt,
         level: pLevel,
+        shards: Math.max(0, Math.floor(src.shards) || 0),
         stealAt: (typeof src.stealAt === "number" && src.stealAt > 0) ? src.stealAt : 0
       };
     });
@@ -7867,20 +7876,22 @@
     sfx("pop"); vibrate(20);
     return true;
   }
-  // spend gems to level a pet up (1-10, later levels cost more):
-  // action interval -1s per level, slower hunger drain, glow at 10
+  // spend that partner's own shards to level up (1-10, +20 shards
+  // each level, no gems): interval -1s per level, glow at 10
   function upgradePartner(id) {
     id = id || activePartnerId();
     ensureFeatures(state);
     if (!PARTNER_DEFS[id] || !state.partners[id].unlocked) return false;
     var lv = partnerLevel(id), cost = partnerUpgradeCost(id);
     if (cost === null) { toast("⭐ " + partnerDef(id).name + "已经满级 Lv.10 啦！"); return false; }
-    if (!state.unlimited && state.gems < cost) {
-      toast("💎 钻石不够啦，升到 Lv." + (lv + 1) + " 要 " + cost + " 钻");
+    if (partnerShards(id) < cost) {
+      toast("🧩 " + partnerDef(id).name + "碎片不够啦，升到 Lv." + (lv + 1) +
+        " 要 " + cost + " 碎片（现在 " + partnerShards(id) + "，还差 " +
+        (cost - partnerShards(id)) + "），去开伙伴盲盒抽重复伙伴得碎片吧");
       sfx("error"); vibrate(40);
       return false;
     }
-    if (!state.unlimited) state.gems -= cost;
+    state.partners[id].shards = partnerShards(id) - cost;
     state.partners[id].level = lv + 1;
     state.partners[id].hunger = Math.min(PARTNER_HUNGER_MAX, state.partners[id].hunger + 20);
     state.partners[id].hungerAt = Date.now();
@@ -7913,7 +7924,7 @@
       '<div class="pc-title">' + (title || ("🎉 抽中" + def.name + "啦！")) + '</div>' +
       '<div class="pc-sub">' + (subText || ("「" + def.name + "」成为你的伙伴<br>" +
       def.skill + "<br>间隔 " + partnerBaseIntervalSec(id, 1) + " 秒一次，记得喂它吃东西，别让它饿到偷吃<br>" +
-      "花钻石可以升级（1-10 级，升一级间隔 -1 秒），宠物只能带一个，可在顶部伙伴入口的伙伴页面切换")) + '</div>' +
+      "伙伴升级不用钻石：抽到重复伙伴给该伙伴 20 碎片，用碎片升级（1-10 级，升一级间隔 -1 秒），宠物只能带一个，可在顶部伙伴入口的伙伴页面切换")) + '</div>' +
       '<button class="pc-btn" id="partnerCelebrationBtn">太好啦！</button></div>';
     el.classList.add("show");
     heartBurst(innerWidth / 2, innerHeight * 0.4);
@@ -7936,7 +7947,7 @@
       return '<button type="button" data-switch-partner="' + id + '" class="' +
         (active ? "active" : owned ? "" : "locked") + '">' +
         (active ? "✅ " : owned ? "" : "🔒 ") + d.emoji + " " + d.name +
-        (owned ? " Lv." + partnerLevel(id) : " · 未解锁") + '</button>';
+        (owned ? " Lv." + partnerLevel(id) + " · 🧩" + partnerShards(id) : " · 未解锁") + '</button>';
     }).join("") + '</div>';
   }
   function bindPartnerSwitch() {
@@ -7960,9 +7971,9 @@
           '<div class="p-xp">' + d.desc + '<br>' + d.skill + '</div></div></div>';
       }).join("");
       openModal('<h2>🐾 伙伴</h2>' + lockedHeroes +
-        '<div class="partner-status">🎁 <b>解锁方式</b>：去商店「伙伴盲盒」开盒，抽中永久解锁；抽到已拥有的伙伴自动换成 💎+50。<br>' +
+        '<div class="partner-status">🎁 <b>解锁方式</b>：去商店「伙伴盲盒」开盒，抽中永久解锁；抽到已拥有的伙伴，给该伙伴 🧩+20 碎片。<br>' +
         '🔀 解锁后它会站在棋盘外（可以拖动换位置、会动；点它只互动，进伙伴页面点顶部「伙伴」入口）。前五只各负责一条链自动合成，小白自动提交订单，小鳄鱼？？？；绵绵、图图、跳跳、蹦蹦、章鱼哥分别自动按备菜台、烤箱、冰箱、灶台、海鲜池（照常花体力，棋盘满/体力不足会等待）。<br>' +
-        '⭐ <b>花钻石升级</b>：1-10 级，越往后越贵；间隔 12 秒（小鳄鱼 9 秒），升一级间隔 -1 秒，10 级间隔 3 秒（小鳄鱼 1 秒）并满级发光。<br>' +
+        '⭐ <b>碎片升级（不用钻石）</b>：1 升 2 要 20 碎片、2 升 3 要 40 碎片，每升一级多要 20，最高 10 级；间隔 12 秒（小鳄鱼 9 秒），升一级间隔 -1 秒，10 级间隔 3 秒（小鳄鱼 1 秒）并满级发光。<br>' +
         '🍖 它们有饥饿值（100，每分钟约 -5，等级越高掉越慢），饿了动作变慢，把食材拖到棋盘下方中间的盘子里恢复饥饿（直接拖到伙伴身上不吃；只吃 1-4 级物品，5 级以上太高了、不能放进盘子）；20 及以下会偷吃棋盘上的低级食材，喂一点抬回 20 以上就不偷啦。<br>' +
         '🐾 <b>宠物只能带一个</b>，解锁多只后在伙伴页面里切换带哪只。</div>' +
         '<div class="close-row"><button class="big-btn green" id="partnerGoGacha">🎁 去开伙伴盲盒</button></div>');
@@ -8003,13 +8014,15 @@
       '<div class="p-xp">' + PARTNER.desc + '<br>⭐ ' + partnerSkillText(activePartnerId()) + '</div></div></div>' +
       partnerSwitchHTML() +
       (partnerUpgradeCost() === null
-        ? '<div class="partner-upgrade"><div class="pu-info">⭐ 已满级 Lv.10，外观发光，间隔 ' + partnerBaseIntervalSec(activePartnerId(), 10) + ' 秒最快啦！</div>' +
+        ? '<div class="partner-upgrade"><div class="pu-info">⭐ 已满级 Lv.10，外观发光，间隔 ' + partnerBaseIntervalSec(activePartnerId(), 10) + ' 秒最快啦！<br>🧩 ' + PARTNER.name + '碎片：' + partnerShards() + '</div>' +
           '<button type="button" class="pu-btn" disabled>满级 ✨</button></div>'
-        : '<div class="partner-upgrade"><div class="pu-info">⭐ <b>花钻升级</b> Lv.' + partnerLevel() + ' → Lv.' + (partnerLevel() + 1) +
+        : '<div class="partner-upgrade"><div class="pu-info">⭐ <b>碎片升级（不用钻石）</b> Lv.' + partnerLevel() + ' → Lv.' + (partnerLevel() + 1) +
           '：间隔 ' + partnerBaseIntervalSec(activePartnerId()) + ' 秒 → ' + partnerBaseIntervalSec(activePartnerId(), partnerLevel() + 1) + ' 秒、饥饿掉更慢' + (partnerLevel() + 1 === 10 ? '、<b>满级发光</b>' : '') +
-          '<br>下一级费用 💎' + partnerUpgradeCost() + '（越往后越贵，满级共 ' +
-          PARTNER_UPGRADE_COSTS.reduce(function (a, b) { return a + b; }, 0) + ' 钻）</div>' +
-          '<button type="button" class="pu-btn" id="partnerUpgradeBtn">⬆️ 升级 💎' + partnerUpgradeCost() + '</button></div>') +
+          '<br>🧩 ' + PARTNER.name + '碎片：<b>' + partnerShards() + '</b> / 下一级要 ' + partnerUpgradeCost() +
+          ' 碎片' + (partnerShards() >= partnerUpgradeCost() ? '，够啦！' : '（还差 ' + (partnerUpgradeCost() - partnerShards()) + '，抽到重复' + PARTNER.name + '给 20 碎片）') +
+          '<br>每升一级多要 20 碎片（20→40→60…→180），满级共 ' +
+          PARTNER_UPGRADE_COSTS.reduce(function (a, b) { return a + b; }, 0) + ' 碎片</div>' +
+          '<button type="button" class="pu-btn" id="partnerUpgradeBtn"' + (partnerShards() >= partnerUpgradeCost() ? '' : ' disabled') + '>⬆️ 升级 🧩' + partnerUpgradeCost() + '</button></div>') +
       '<div class="partner-status">🐾 <b>宠物只能带一个</b>，点上面按钮切换带哪只（没解锁的点它去开伙伴盲盒）。<br>' +
       PARTNER.emoji + ' <b>' + PARTNER.name + '专属</b>：' + partnerSkillText(activePartnerId()) + '<br>' +
       '⏱️ <b>行动间隔</b>：基础每 ' + partnerBaseIntervalSec(activePartnerId()) + ' 秒一次' +
@@ -8069,8 +8082,8 @@
       '<div class="guide-step"><div class="g-emoji">🐰</div><div class="g-text"><b>拖动提交订单</b><br>把做好的菜品从棋盘拖到上方订单卡上松手提交，拖对了订单会收走并打勾变亮，拖错会弹回来；多件订单一样一样拖上去，全部提交完就发钻石奖励。天数越高小动物一次要的样数越多（后面最多 6 样）、等级越高、奖励越丰厚；交满当天订单数（进度条 x/所需，第 1 天 3 单、之后越来越多）进入下一天领随机奖励，大胃王大单也算 1 单；点左上角「天数」做每日任务，第 10、20、30…天还有大礼包！</div></div>' +
       '<div class="guide-step"><div class="g-emoji">💎📦</div><div class="g-text"><b>泡泡和木箱</b><br>钻石泡泡点一下领 1 颗钻石，自己合成和伙伴自动合成都有 5% 概率随机掉钻石或体力（最低给 10，掉的时候有大号飘字提示）；木箱多点几次能开出奖励。不想要的物品拖到上方红色小垃圾桶🗑️，松手就能卖钻石（等级×2钻，1级2钻、5级10钻、15级30钻）；先点选物品再点垃圾桶也可以卖。</div></div>' +
       '<div class="guide-step"><div class="g-emoji">🔓❤️</div><div class="g-text"><b>棋盘解锁与好感</b><br>棋盘一开始只有上面 3 行能用，之后第 3、5、8、11、15 天各解锁一行，第 20 天 9 行全开，不用花钻石买格子。常给同一只小动物交单会涨好感，在「图鉴」的「好感」页签里看。合成还有 5% 概率暴击跳 2 级！</div></div>' +
-      '<div class="guide-step"><div class="g-emoji">🍖🎉</div><div class="g-text"><b>盲盒与活动</b><br>订单奖励固定，卡上写多少钻交完就给多少，不会因为交得慢变少。大胃王限时大单常驻顶栏不会动：刷新时原地亮起、不用点开接单，10 分钟内直接把食材拖到限时单横条上交齐拿奖励；做完或超时后它会变灰锁住并倒计时，2-5 分钟后刷新新单。商店分体力、皮肤盲盒、伙伴盲盒三栏：<b>皮肤盲盒</b>只出皮肤（布丁狗皮肤不在盲盒里，去游戏邮箱免费领），<b>伙伴盲盒</b>只出伙伴，抽到重复的自动换成 💎+50。两种盲盒都是六个盒子，点哪个开哪个，开 1 个 100 钻、开 6 个 600 钻（六个全开并展示汇总）。皮肤在设置「皮肤」里装备/卸下，十二款互斥、卸下恢复四季主题，换皮肤存档互通进度不变；棋盘两边的花带会跟着设置里的四季主题变样；每天点顶栏「活动」签到、转每日抽奖大转盘和做季节活动，每日任务里有 1 个高奖励挑战任务，图鉴里还有成就和称号可以领！顶栏左边小格子里是体力和钻石，体力旁边的 + 号去商店体力页。</div></div>' +
-      '<div class="guide-step"><div class="g-emoji">🐾</div><div class="g-text"><b>十二只伙伴</b><br>商店「伙伴盲盒」：猪猪侠（备菜台）、嘟嘟（冰箱）、大黄（烤箱）、牛来（灶台）、小咪（海鲜池）各负责一条链自动合成，合低于该链最高已解锁等级 3 级及以下的同级对；小白自动跑到订单面前提交订单；小鳄鱼？？？；绵绵自动按备菜台、图图自动按烤箱、跳跳自动按冰箱、蹦蹦自动按灶台、章鱼哥自动按海鲜池，照常花体力产食材，棋盘满或体力不足时会乖乖等待。抽中永久解锁，抽到重复的自动换成 💎+50。<b>宠物只能带一个</b>，点顶部「伙伴」入口进伙伴页面切换、看等级技能和花钻升级；点棋盘上的伙伴只互动，不会进页面。它可以拖动换位置，位置会保存。⭐ <b>花钻石升级</b> 1-10 级，越往后越贵：间隔 12 秒（小鳄鱼 9 秒），升一级间隔 -1 秒，10 级间隔 3 秒（小鳄鱼 1 秒）并满级发光。它有饥饿值（100，盘子下面显示），饿了动作变慢，棋盘下方空地中间有个盘子（跟着主题/皮肤变样），只有把食材拖到盘子里它才会吃，直接拖到伙伴身上不吃，只吃 1-4 级物品、5 级以上太高了不能放进盘子；盘子里有吃的时它会停下手上的活跑到盘子旁边吃饭，吃完按等级恢复饥饿再回去干活；低于 30 会喊饿，20 及以下会每 30 秒偷吃一个低级食材，喂一点抬回 20 以上就不偷、速度也变快。</div></div>' +
+      '<div class="guide-step"><div class="g-emoji">🍖🎉</div><div class="g-text"><b>盲盒与活动</b><br>订单奖励固定，卡上写多少钻交完就给多少，不会因为交得慢变少。大胃王限时大单常驻顶栏不会动：刷新时原地亮起、不用点开接单，10 分钟内直接把食材拖到限时单横条上交齐拿奖励；做完或超时后它会变灰锁住并倒计时，2-5 分钟后刷新新单。商店分体力、皮肤盲盒、伙伴盲盒三栏：<b>皮肤盲盒</b>只出皮肤（布丁狗皮肤不在盲盒里，去游戏邮箱免费领），抽到重复皮肤自动换成 💎+50；<b>伙伴盲盒</b>只出伙伴，抽到重复伙伴给该伙伴 🧩+20 碎片。两种盲盒都是六个盒子，点哪个开哪个，开 1 个 100 钻、开 6 个 600 钻（六个全开并展示汇总）。皮肤在设置「皮肤」里装备/卸下，十二款互斥、卸下恢复四季主题，换皮肤存档互通进度不变；棋盘两边的花带会跟着设置里的四季主题变样；每天点顶栏「活动」签到、转每日抽奖大转盘和做季节活动，每日任务里有 1 个高奖励挑战任务，图鉴里还有成就和称号可以领！顶栏左边小格子里是体力和钻石，体力旁边的 + 号去商店体力页。</div></div>' +
+      '<div class="guide-step"><div class="g-emoji">🐾</div><div class="g-text"><b>十二只伙伴</b><br>商店「伙伴盲盒」：猪猪侠（备菜台）、嘟嘟（冰箱）、大黄（烤箱）、牛来（灶台）、小咪（海鲜池）各负责一条链自动合成，合低于该链最高已解锁等级 3 级及以下的同级对；小白自动跑到订单面前提交订单；小鳄鱼？？？；绵绵自动按备菜台、图图自动按烤箱、跳跳自动按冰箱、蹦蹦自动按灶台、章鱼哥自动按海鲜池，照常花体力产食材，棋盘满或体力不足时会乖乖等待。抽中永久解锁，抽到重复伙伴给该伙伴 🧩+20 碎片。<b>宠物只能带一个</b>，点顶部「伙伴」入口进伙伴页面切换、看等级技能、碎片和升级；点棋盘上的伙伴只互动，不会进页面。它可以拖动换位置，位置会保存。⭐ <b>碎片升级（不用钻石）</b> 1-10 级，1 升 2 要 20 碎片、2 升 3 要 40 碎片，每升一级多要 20：间隔 12 秒（小鳄鱼 9 秒），升一级间隔 -1 秒，10 级间隔 3 秒（小鳄鱼 1 秒）并满级发光。它有饥饿值（100，盘子下面显示），饿了动作变慢，棋盘下方空地中间有个盘子（跟着主题/皮肤变样），只有把食材拖到盘子里它才会吃，直接拖到伙伴身上不吃，只吃 1-4 级物品、5 级以上太高了不能放进盘子；盘子里有吃的时它会停下手上的活跑到盘子旁边吃饭，吃完按等级恢复饥饿再回去干活；低于 30 会喊饿，20 及以下会每 30 秒偷吃一个低级食材，喂一点抬回 20 以上就不偷、速度也变快。</div></div>' +
       '<div class="close-row" style="position:sticky;bottom:-14px;padding:10px 0 14px;margin-top:8px"><button class="big-btn green" id="guideStart">开始做菜！</button></div>'
     );
     $("guideStart").addEventListener("click", function () {
@@ -8162,19 +8175,31 @@
   // roll + apply one gacha prize from the skin or partner pool.
   // Each skin is 1% (eleven skins); partners are 1% each (eleven
   // of them) except the crocodile at
-  // 0.1%. Duplicates can drop: an already-owned skin/partner
-  // converts to 50 gems, including within the same 6-pull
-  // because unlocks apply immediately.
+  // 0.1%. Duplicates can drop, including within the same 6-pull
+  // because unlocks apply immediately: an already-owned skin
+  // converts to 50 gems; an already-owned partner gives that
+  // partner 20 shards (5.4.8, no longer 50 gems).
   function rollGachaPrize(kind) {
     kind = kind === "skin" ? "skin" : "partner";
     ensureFeatures(state);
     state.stats.gacha++;
     var r = Math.random();
     function duplicatePrize(emoji, name) {
+      // skin duplicates only: still 50 gems
       state.gems += 50; state.stats.gemsEarned += 50;
       return { emoji: emoji, idx: -1, kind: "gems", amt: 50, duplicate: true,
         short: emoji + " " + name + " 重复→💎+50",
         text: "抽到重复的" + name + "，自动换成 💎 钻石 +50 到账" };
+    }
+    function duplicatePartnerPrize(pid) {
+      var d = partnerDef(pid);
+      ensureFeatures(state);
+      state.partners[pid].shards = partnerShards(pid) + PARTNER_DUPLICATE_SHARDS;
+      return { emoji: d.emoji, idx: -1, kind: "shards", amt: PARTNER_DUPLICATE_SHARDS,
+        duplicate: true, partnerId: pid,
+        short: d.emoji + " " + d.name + " 重复→🧩+" + PARTNER_DUPLICATE_SHARDS + "碎片",
+        text: "抽到重复伙伴" + d.name + "，" + d.name + "碎片 +" + PARTNER_DUPLICATE_SHARDS +
+          "（现在 " + state.partners[pid].shards + " 碎片，去伙伴页升级）" };
     }
     // 5.3.7: every blind-box gem prize is 20-60, no more +1
     function gemsPrize(prefix) {
@@ -8196,7 +8221,7 @@
               short: d.emoji + " " + d.name + "！",
               text: "开出伙伴" + d.name + "！永久解锁啦" };
           }
-          return duplicatePrize(d.emoji, "伙伴" + d.name);
+          return duplicatePartnerPrize(pid);
         }
       }
     } else {
@@ -10114,7 +10139,7 @@
       partnerUnlocked: partnerUnlocked, switchPartner: switchPartner,
       partnerOwned: partnerOwned, anyPartnerUnlocked: anyPartnerUnlocked,
       activePartnerId: activePartnerId, findPartnerOrderTarget: findPartnerOrderTarget,
-      partnerLevel: partnerLevel, partnerUpgradeCost: partnerUpgradeCost,
+      partnerLevel: partnerLevel, partnerUpgradeCost: partnerUpgradeCost, partnerShards: partnerShards,
       upgradePartner: upgradePartner, critChance: critChance,
       staminaRegenMs: staminaRegenMs, orderGemMultiplier: orderGemMultiplier,
       bigOrderPaidGems: bigOrderPaidGems, partnerMergeIntervalMs: partnerMergeIntervalMs,
