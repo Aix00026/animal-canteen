@@ -2454,10 +2454,10 @@
   var SAVE_KEY = "merge-kitchen-public-v1";
   // bump GAME_VERSION + UPDATE_NOTES on every release: the settings page
   // shows it and entering the game pops the announcement once per version
-  var GAME_VERSION = "5.5.7";
+  var GAME_VERSION = "5.5.8";
   var UPDATE_NOTES = [
-    "🎨 数字按链分色：备菜台蔬菜绿、冰箱果饮蓝、烤箱烘焙橙、灶台肉食红、海鲜池青，棋盘物品、生成器和订单里的等级数字都同色，一眼分清是哪条链",
-    "📌 订单位置固定：提交完最左边的订单，新单就在原位补上，后面两张不往前挪；订单里已提交的物品也留在原格，右下角带绿色对号"
+    "🍖 伙伴饥饿值和精力一个口径：只在游戏开着时慢慢掉，离线、关游戏、切后台都不扣，回来还是原来的饥饿值，不会一打开就饿坏偷吃",
+    "🛁 洗澡睡觉离线照常结算：离线期间洗完、睡完补的精力照样到账，其他数值都没变"
   ];
   var STAMINA_CAP = 120;
 
@@ -2922,12 +2922,14 @@
   var PARTNER_SLEEP_ENERGY = 100; // over the whole sleep (more)
   var PARTNER_BATH_BUFF_MS = 10 * 60 * 1000;  // hunger half-rate
   var PARTNER_SLEEP_BUFF_MS = 15 * 60 * 1000; // energy half-rate
-  // 5.5.3: energy only drains while the game is open. The
-  // partner tick calls ensureFeatures every 300ms while the
-  // page is visible, so a gap over 10s between calls means
-  // the game was closed / backgrounded / asleep: that stretch
-  // drains nothing. Bath/sleep gains still settle offline.
-  var partnerEnergySeenAt = 0; // last ensureFeatures time, this session
+  // 5.5.3 energy / 5.5.8 hunger: both only drain while the
+  // game is open. The partner tick calls ensureFeatures
+  // every 300ms while the page is visible, so a gap over
+  // 10s between calls means the game was closed /
+  // backgrounded / asleep: that stretch drains nothing and
+  // is never back-charged on return. Bath/sleep gains still
+  // settle offline.
+  var partnerOpenSeenAt = 0; // last ensureFeatures time, this session
   function partnerEnergyDecayMs(id) {
     return PARTNER_ENERGY_DECAY_MS * (1 + (partnerLevel(id) - 1) * 0.08);
   }
@@ -3432,8 +3434,13 @@
     }
     var wantActive = PARTNER_DEFS[s.activePartner] ? s.activePartner : "xiaozhu";
     var pNow = Date.now();
-    var energySeenPrev = partnerEnergySeenAt;
-    partnerEnergySeenAt = pNow;
+    var openSeenPrev = partnerOpenSeenAt;
+    partnerOpenSeenAt = pNow;
+    // the stretch the game was open since the last call;
+    // a gap over 10s (closed / backgrounded / asleep) or the
+    // first call of a session counts as offline: no drain
+    var openFrom = (openSeenPrev && pNow - openSeenPrev <= 10000)
+      ? openSeenPrev : pNow;
     var cleanPartners = {};
     var legacyShards = 0;
     PARTNER_IDS.forEach(function (pid) {
@@ -3454,11 +3461,11 @@
       var hungerBuffUntil = (typeof src.hungerBuffUntil === "number" && src.hungerBuffUntil > 0) ? src.hungerBuffUntil : 0;
       var energyBuffUntil = (typeof src.energyBuffUntil === "number" && src.energyBuffUntil > 0) ? src.energyBuffUntil : 0;
       if (src.unlocked === true && pid === wantActive) {
-        // only the brought-out pet gets hungry over time (incl.
-        // offline) and tired while the game is open (5.5.3:
-        // offline energy does not drain); higher level drains
-        // slower. Bathing halves hunger drain; the post-bath
-        // buff does too.
+        // only the brought-out pet gets hungry / tired, and
+        // only while the game is open (5.5.3 energy, 5.5.8
+        // hunger: offline drains neither); higher level
+        // drains slower. Bathing halves hunger drain; the
+        // post-bath buff does too.
         var restDur = restKind === "bath" ? PARTNER_BATH_MS
           : restKind === "sleep" ? PARTNER_SLEEP_MS : 0;
         var restStart = restEndsAt ? restEndsAt - restDur : 0;
@@ -3466,12 +3473,18 @@
           return Math.max(0, Math.min(a1, b1) - Math.max(a0, b0));
         };
         if (pNow > hungerAt) {
-          var hElapsed = pNow - hungerAt;
+          // drain only the open stretch (never before the
+          // last settled point, so no stretch is charged
+          // twice), then rebase hungerAt to now: the offline
+          // stretch before it is discarded, not back-charged
+          // on the next call / reopen
+          var hFrom = Math.max(hungerAt, openFrom);
+          var hElapsed = Math.max(0, pNow - hFrom);
           if (restKind === "bath")
-            hElapsed -= 0.5 * overlap(hungerAt, pNow, restStart, restEndsAt);
-          if (hungerBuffUntil > hungerAt)
-            hElapsed -= 0.5 * overlap(hungerAt, pNow,
-              Math.max(hungerAt, hungerBuffUntil - PARTNER_BATH_BUFF_MS), hungerBuffUntil);
+            hElapsed -= 0.5 * overlap(hFrom, pNow, restStart, restEndsAt);
+          if (hungerBuffUntil > hFrom)
+            hElapsed -= 0.5 * overlap(hFrom, pNow,
+              Math.max(hFrom, hungerBuffUntil - PARTNER_BATH_BUFF_MS), hungerBuffUntil);
           var decayMs = PARTNER_HUNGER_DECAY_MS * (1 + (pLevel - 1) * 0.08);
           hunger = Math.max(0, hunger - Math.max(0, hElapsed) / decayMs);
           hungerAt = pNow;
@@ -3486,13 +3499,9 @@
             energy = Math.min(PARTNER_ENERGY_MAX,
               energy + gainTotal * gainMs / restDur);
           }
-          // 5.5.3: drain only the stretch the game was open —
-          // from the previous ensureFeatures call in this
-          // session, and only if that was moments ago (the
-          // 300ms partner tick); a longer gap was offline /
-          // background time and drains nothing
-          var drainFrom = (energySeenPrev && pNow - energySeenPrev <= 10000)
-            ? Math.max(energyAt, energySeenPrev) : pNow;
+          // drain only the open stretch (see openFrom
+          // above), never before the last settled point
+          var drainFrom = Math.max(energyAt, openFrom);
           var drainMs = Math.max(0, pNow - drainFrom);
           if (restKind) drainMs -= overlap(drainFrom, pNow, restStart, restEndsAt);
           if (energyBuffUntil > drainFrom)
@@ -8599,7 +8608,7 @@
         '<div class="partner-status">🎁 <b>解锁方式</b>：去商店「伙伴盲盒」开盒，抽中永久解锁；抽到已拥有的伙伴，给 🧩+20 通用碎片（能升任何伙伴）。<br>' +
         '🔀 解锁后它会站在棋盘外（可以拖动换位置、会动；点它只互动，进伙伴页面点顶部「伙伴」入口）。前五只各负责一条链自动合成，小白自动提交订单，小鳄鱼？？？；绵绵、图图、跳跳、蹦蹦、章鱼哥分别自动按备菜台、烤箱、冰箱、灶台、海鲜池（照常花体力，棋盘满/体力不足会等待）；Hello Kitty 是幸运伙伴，带她时合成奖励概率翻倍（5%→10%，升级每级 +1%，满级 19%）；牛来不进盲盒，去设置「兑换码」输入「牛来」领取解锁，设定跟牛来妈妈一样。<br>' +
         '⭐ <b>通用碎片升级（不用钻石）</b>：1 升 2 要 20 碎片、2 升 3 要 40 碎片，每升一级多要 20，最高 10 级；间隔 12 秒（小鳄鱼 9 秒），升一级间隔 -1 秒，10 级间隔 3 秒（小鳄鱼 1 秒）并满级发光。<br>' +
-        '🍖 它们有饥饿值（100，每分钟约 -5，等级越高掉越慢），饿了动作变慢，把食材拖到棋盘下方中间的盘子里恢复饥饿（直接拖到伙伴身上不吃；只吃 1-4 级物品，5 级以上太高了、不能放进盘子）；20 及以下会偷吃棋盘上的低级食材，喂一点抬回 20 以上就不偷啦。<br>' +
+        '🍖 它们有饥饿值（100，只在游戏开着时掉、离线不掉，每分钟约 -5，等级越高掉越慢），饿了动作变慢，把食材拖到棋盘下方中间的盘子里恢复饥饿（直接拖到伙伴身上不吃；只吃 1-4 级物品，5 级以上太高了、不能放进盘子）；20 及以下会偷吃棋盘上的低级食材，喂一点抬回 20 以上就不偷啦。<br>' +
         '🔋 它们还有精力值（100，游戏开着时慢慢掉、离线不掉），没精力就干不动活；盘子左边有浴缸、右边有小床，随时拖它去浴缸洗澡 2 分钟补精力、拖去床上睡觉 5 分钟补更多精力，洗澡睡觉时不干活、拖走就中断。<br>' +
         '🐾 <b>宠物只能带一个</b>，解锁多只后在伙伴页面里切换带哪只。</div>' +
         '<div class="close-row"><button class="big-btn green" id="partnerGoGacha">🎁 去开伙伴盲盒</button></div>');
@@ -8668,7 +8677,7 @@
       Math.round(state.partner.hunger) + ' / ' + PARTNER_HUNGER_MAX + '</span></div>' +
       '<div class="ph-track"><div class="ph-fill" id="partnerPanelHungerFill" style="transform:scaleX(' +
       (state.partner.hunger / PARTNER_HUNGER_MAX).toFixed(3) + ')"></div></div>' +
-      '<div class="ph-note">每分钟约 -' + (60 / (partnerHungerDecayMs(activePartnerId()) / 1000)).toFixed(1) + '（等级越高掉越慢），盘子下面也能看到。' +
+      '<div class="ph-note">饥饿只在游戏开着时慢慢掉（每分钟约 -' + (60 / (partnerHungerDecayMs(activePartnerId()) / 1000)).toFixed(1) + '，等级越高掉越慢，盘子下面也能看到），<b>离线不掉</b>，关掉游戏回来还是原来的饥饿值。' +
       (kittyActive ? '' : '<b>行动间隔随饥饿值变</b>（当前实际每 ' + Math.round(partnerActionIntervalMs() / 1000) + ' 秒一次）。') +
       '低于 30 它会喊饿；<b>20 及以下会每 30 秒偷吃一个棋盘上的低级食材</b>（优先 1-3 级），不用喂满，喂一点把饥饿值抬回 20 以上就不偷吃、速度也变快。</div></div>' +
       '<div class="partner-energy" id="partnerPanelEnergy">' +
@@ -8728,7 +8737,7 @@
       '<div class="guide-step"><div class="g-emoji">💎📦</div><div class="g-text"><b>泡泡和木箱</b><br>钻石泡泡点一下领 1 颗钻石，自己合成和伙伴自动合成都有 5% 概率随机掉钻石或体力（带 Hello Kitty 时翻倍到 10%，她升级每级再 +1%、满级 19%；最低给 10，掉的时候有大号飘字提示）；木箱多点几次能开出奖励。不想要的物品拖到上方红色小垃圾桶🗑️，松手就能卖钻石（等级×2钻，1级2钻、5级10钻、15级30钻）；先点选物品再点垃圾桶也可以卖。</div></div>' +
       '<div class="guide-step"><div class="g-emoji">🔓❤️</div><div class="g-text"><b>棋盘解锁与好感</b><br>棋盘一开始只有上面 3 行能用，之后第 3、5、8、11、15 天各解锁一行，第 20 天 9 行全开，不用花钻石买格子。常给同一只小动物交单会涨好感，在「图鉴」的「好感」页签里看。合成还有 5% 概率暴击跳 2 级！</div></div>' +
       '<div class="guide-step"><div class="g-emoji">🍖🎉</div><div class="g-text"><b>盲盒与活动</b><br>订单奖励固定，卡上写多少钻交完就给多少，不会因为交得慢变少。大胃王限时大单常驻顶栏不会动：刷新时原地亮起、不用点开接单，15 分钟内直接把食材拖到限时单横条上交齐拿奖励；做完或超时后它会变灰锁住并倒计时，2-5 分钟后刷新新单。商店分体力、皮肤盲盒、伙伴盲盒三栏：<b>皮肤盲盒</b>只出皮肤（布丁狗皮肤不在盲盒里，去游戏邮箱免费领），抽到重复皮肤自动换成 💎+50；<b>伙伴盲盒</b>只出伙伴，抽到任何重复伙伴给 🧩+20 通用碎片，能升任何伙伴。两种盲盒都是六个盒子，点哪个开哪个，开 1 个 100 钻、开 6 个 600 钻（六个全开并展示汇总）。皮肤在设置「皮肤」里装备/卸下，十二款互斥、卸下恢复四季主题，换皮肤存档互通进度不变；棋盘两边的花带会跟着设置里的四季主题变样；每天点顶栏「活动」签到、转每日抽奖大转盘和做季节活动，每日任务里有 1 个高奖励挑战任务，图鉴里还有成就和称号可以领！顶栏左边小格子里是体力和钻石，体力旁边的 + 号去商店体力页。</div></div>' +
-      '<div class="guide-step"><div class="g-emoji">🐾</div><div class="g-text"><b>十四只伙伴</b><br>商店「伙伴盲盒」：猪猪侠（备菜台）、嘟嘟（冰箱）、大黄（烤箱）、牛来妈妈（灶台）、小咪（海鲜池）各负责一条链自动合成，合低于该链最高已解锁等级 3 级及以下的同级对；小白自动跑到订单面前提交订单；小鳄鱼？？？；绵绵自动按备菜台、图图自动按烤箱、跳跳自动按冰箱、蹦蹦自动按灶台、章鱼哥自动按海鲜池，照常花体力产食材，棋盘满或体力不足时会乖乖等待；Hello Kitty 是幸运伙伴（盲盒 0.5%），带她时合成奖励概率翻倍到 10%、通用碎片升级每级 +1%、满级 19%；牛来（黄色小公牛，设定跟牛来妈妈一样）不进盲盒，在设置「兑换码」输入「牛来」领取解锁。抽中永久解锁，抽到任何重复伙伴给 🧩+20 通用碎片，能升任何伙伴。<b>宠物只能带一个</b>，点顶部「伙伴」入口进伙伴页面切换、看等级技能、碎片和升级；点棋盘上的伙伴只互动，不会进页面。它可以拖动换位置，位置会保存。⭐ <b>通用碎片升级（不用钻石）</b> 1-10 级，1 升 2 要 20 碎片、2 升 3 要 40 碎片，每升一级多要 20：间隔 12 秒（小鳄鱼 9 秒），升一级间隔 -1 秒，10 级间隔 3 秒（小鳄鱼 1 秒）并满级发光。它有饥饿值（100，盘子下面显示），饿了动作变慢，棋盘下方空地中间有个盘子（跟着主题/皮肤变样），只有把食材拖到盘子里它才会吃，直接拖到伙伴身上不吃，只吃 1-4 级物品、5 级以上太高了不能放进盘子；盘子里有吃的时它会停下手上的活跑到盘子旁边吃饭，吃完按等级恢复饥饿再回去干活；低于 30 会喊饿，20 及以下会每 30 秒偷吃一个低级食材，喂一点抬回 20 以上就不偷、速度也变快。它还有精力值（100，游戏开着时慢慢掉、离线不掉，盘子下面显示），没精力就干不动活；盘子左边有浴缸、右边有小床，随时拖它去浴缸洗澡 2 分钟补精力（洗完饥饿掉得慢一点）、拖去床上睡觉 5 分钟补更多精力（睡醒精力掉得慢一点），洗澡睡觉时不干活、拖走就中断。</div></div>' +
+      '<div class="guide-step"><div class="g-emoji">🐾</div><div class="g-text"><b>十四只伙伴</b><br>商店「伙伴盲盒」：猪猪侠（备菜台）、嘟嘟（冰箱）、大黄（烤箱）、牛来妈妈（灶台）、小咪（海鲜池）各负责一条链自动合成，合低于该链最高已解锁等级 3 级及以下的同级对；小白自动跑到订单面前提交订单；小鳄鱼？？？；绵绵自动按备菜台、图图自动按烤箱、跳跳自动按冰箱、蹦蹦自动按灶台、章鱼哥自动按海鲜池，照常花体力产食材，棋盘满或体力不足时会乖乖等待；Hello Kitty 是幸运伙伴（盲盒 0.5%），带她时合成奖励概率翻倍到 10%、通用碎片升级每级 +1%、满级 19%；牛来（黄色小公牛，设定跟牛来妈妈一样）不进盲盒，在设置「兑换码」输入「牛来」领取解锁。抽中永久解锁，抽到任何重复伙伴给 🧩+20 通用碎片，能升任何伙伴。<b>宠物只能带一个</b>，点顶部「伙伴」入口进伙伴页面切换、看等级技能、碎片和升级；点棋盘上的伙伴只互动，不会进页面。它可以拖动换位置，位置会保存。⭐ <b>通用碎片升级（不用钻石）</b> 1-10 级，1 升 2 要 20 碎片、2 升 3 要 40 碎片，每升一级多要 20：间隔 12 秒（小鳄鱼 9 秒），升一级间隔 -1 秒，10 级间隔 3 秒（小鳄鱼 1 秒）并满级发光。它有饥饿值（100，只在游戏开着时掉、离线不掉，盘子下面显示），饿了动作变慢，棋盘下方空地中间有个盘子（跟着主题/皮肤变样），只有把食材拖到盘子里它才会吃，直接拖到伙伴身上不吃，只吃 1-4 级物品、5 级以上太高了不能放进盘子；盘子里有吃的时它会停下手上的活跑到盘子旁边吃饭，吃完按等级恢复饥饿再回去干活；低于 30 会喊饿，20 及以下会每 30 秒偷吃一个低级食材，喂一点抬回 20 以上就不偷、速度也变快。它还有精力值（100，游戏开着时慢慢掉、离线不掉，盘子下面显示），没精力就干不动活；盘子左边有浴缸、右边有小床，随时拖它去浴缸洗澡 2 分钟补精力（洗完饥饿掉得慢一点）、拖去床上睡觉 5 分钟补更多精力（睡醒精力掉得慢一点），洗澡睡觉时不干活、拖走就中断。</div></div>' +
       '<div class="close-row" style="position:sticky;bottom:-14px;padding:10px 0 14px;margin-top:8px"><button class="big-btn green" id="guideStart">开始做菜！</button></div>'
     );
     $("guideStart").addEventListener("click", function () {
