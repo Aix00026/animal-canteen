@@ -2405,13 +2405,11 @@
   var SAVE_KEY = "merge-kitchen-public-v1";
   // bump GAME_VERSION + UPDATE_NOTES on every release: the settings page
   // shows it and entering the game pops the announcement once per version
-  var GAME_VERSION = "5.5.0";
+  var GAME_VERSION = "5.5.1";
   var UPDATE_NOTES = [
-    "🛁 盘子左边多了浴缸、右边多了小床！",
-    "🔋 伙伴新增精力值：慢慢掉，没精力就干不动活啦（盘子下面和伙伴页都能看）",
-    "🫧 随时拖伙伴去浴缸洗澡 2 分钟补精力，洗完饥饿掉得慢一点",
-    "🛏️ 拖伙伴去床上睡觉 5 分钟补更多精力，睡醒精力掉得慢一点；洗澡睡觉时不干活，拖走就中断",
-    "⏰ 大胃王限时大单时间延长：10 分钟 → 15 分钟"
+    "📬 游戏邮箱改啦：奖励邮件领完之后会自动删除，不用自己清理",
+    "🗑️ 以前已经领过的奖励邮件也会自动消失，邮箱只留没领的和公告",
+    "🛁 浴缸小床和伙伴精力都在：拖伙伴洗澡睡觉补精力"
   ];
   var STAMINA_CAP = 120;
 
@@ -3125,6 +3123,11 @@
     if (typeof s.seenVersion !== "string") s.seenVersion = "";
     if (!s.mailRead || typeof s.mailRead !== "object" || Array.isArray(s.mailRead)) s.mailRead = {};
     if (!s.mailClaimed || typeof s.mailClaimed !== "object" || Array.isArray(s.mailClaimed)) s.mailClaimed = {};
+    // 5.5.1: claimed reward mail auto-deletes (locally hidden forever;
+    // server rows are filtered out on every fetch, never reappear).
+    // mailClaimed stays as the anti-double-claim record.
+    if (!s.mailDeleted || typeof s.mailDeleted !== "object" || Array.isArray(s.mailDeleted)) s.mailDeleted = {};
+    Object.keys(s.mailClaimed).forEach(function (id) { if (s.mailClaimed[id]) s.mailDeleted[id] = true; });
     // board rows unlock by day now (ROW_UNLOCK_DAY); unlockedCells only
     // remembers cells bought under the old shop system, which stay open
     // forever (never taken back). An occupied cell is never locked.
@@ -3476,7 +3479,7 @@
       discovered: { veg: 2, bake: 0, fruit: 0, meat: 0, sea: 0 },
       tasks: makeDailyTasks(1), pendingRewards: [],
       sound: true, volume: 80, theme: "spring", kittySkin: { owned: false, equipped: false }, kuromiSkin: { owned: false, equipped: false }, cinnamorollSkin: { owned: false, equipped: false }, pompompurinSkin: { owned: false, equipped: false }, pochaccoSkin: { owned: false, equipped: false }, mymelodySkin: { owned: false, equipped: false }, linabellSkin: { owned: false, equipped: false }, mintchocoSkin: { owned: false, equipped: false }, lavenderSkin: { owned: false, equipped: false }, seasaltSkin: { owned: false, equipped: false }, caramelSkin: { owned: false, equipped: false }, galaxySkin: { owned: false, equipped: false }, seenGuide: false, seenVersion: "", unlimited: false, animalBank: { active: false, claimed: 0, depositDate: "", lastClaimDate: "", maxSeenDate: "" },
-      redeemedLove: false, preUnlimited: null, mailRead: {}, mailClaimed: {}, lastRegen: Date.now(),
+      redeemedLove: false, preUnlimited: null, mailRead: {}, mailClaimed: {}, mailDeleted: {}, lastRegen: Date.now(),
       affection: {}, affectionGifted: {},
       warehouse: [],
       atlasClaimed: {}, signin: { lastDate: "", streak: 0 },
@@ -3692,13 +3695,22 @@
     });
     return mails;
   }
+  function mailIsDeleted(m) {
+    // 5.5.1: a claimed reward mail is deleted from the mailbox for good
+    if (!m) return true;
+    if (typeof state !== "undefined" && state) {
+      if (state.mailDeleted && state.mailDeleted[m.id]) return true;
+      if (m.reward && state.mailClaimed && state.mailClaimed[m.id]) return true;
+    }
+    return false;
+  }
   function withLocalMails(rows) {
     var localIds = {};
     localGiftMails().forEach(function (m) { localIds[m.id] = true; });
     // also drop any stale copy of the targeted mail for other accounts
     localIds[KITTY_GIFT_MAIL_ID] = true;
-    var rest = (rows || []).filter(function (m) { return !localIds[m.id]; });
-    return localGiftMails().concat(rest);
+    var rest = (rows || []).filter(function (m) { return !localIds[m.id] && !mailIsDeleted(m); });
+    return localGiftMails().filter(function (m) { return !mailIsDeleted(m); }).concat(rest);
   }
   function cloudStatusText() {
     if (cloudStatus === "synced")
@@ -9359,11 +9371,11 @@
   }
   function mailUnreadCount() {
     if (!currentUser) return 0;
-    var n = mailCache.filter(mailNeedsAttention).length;
+    var n = mailCache.filter(function (m) { return !mailIsDeleted(m) && mailNeedsAttention(m); }).length;
     var cachedIds = {};
     mailCache.forEach(function (m) { cachedIds[m.id] = true; });
     localGiftMails().forEach(function (m) {
-      if (!cachedIds[m.id] && mailNeedsAttention(m)) n++;
+      if (!cachedIds[m.id] && !mailIsDeleted(m) && mailNeedsAttention(m)) n++;
     });
     return n;
   }
@@ -9387,6 +9399,8 @@
     ensureFeatures(state);
     state.mailClaimed[m.id] = true; // recorded before crediting: never twice
     state.mailRead[m.id] = true;
+    state.mailDeleted[m.id] = true; // 5.5.1: auto-delete after claiming
+    mailCache = mailCache.filter(function (x) { return x.id !== m.id; });
     if (m.skin === "pompompurin") {
       if (!state.pompompurinSkin.owned) state.pompompurinSkin.owned = true;
       else m.gems += 30; // already owned: 30 gems instead
@@ -9500,7 +9514,7 @@
         toast("这封邮件的奖励已经领取过啦");
         sfx("error");
       }
-      openMailDetail(m);
+      openMailbox(); // 5.5.1: claimed mail is deleted, back to the list
     });
   }
 
