@@ -2318,10 +2318,10 @@
   var SAVE_KEY = "merge-kitchen-public-v1";
   // bump GAME_VERSION + UPDATE_NOTES on every release: the settings page
   // shows it and entering the game pops the announcement once per version
-  var GAME_VERSION = "5.4.2";
+  var GAME_VERSION = "5.4.3";
   var UPDATE_NOTES = [
-    "⚡ 修复生成器连点不流畅：快速连点不再丢点，按下立刻出食材",
-    "🍽️ 生成器连点更跟手，动画和存档不再拖慢连点"
+    "🐾 修复点顶部伙伴按钮进不去：选中食材时点伙伴也会正常打开伙伴页面",
+    "🍽️ 喂食提示只在把食材拖到伙伴身上时出现，不再误弹"
   ];
   var STAMINA_CAP = 120;
 
@@ -8617,15 +8617,11 @@
     produce(btn.dataset.gen);
   });
   $("activityBtn").addEventListener("click", function () { sfx("click"); openActivity(false); });
+  // 5.4.3: the top partner entry always opens the partner page,
+  // even with a board item selected; the feed prompt only fires
+  // when food is actually dragged onto the partner (endDrag).
   $("partnerBtn").addEventListener("click", function () {
     lastInteract = Date.now();
-    var c = selected >= 0 ? state.board[selected] : null;
-    if (c && c.t === "item" && partnerUnlocked()) {
-      toast("🍽️ 把吃的拖到棋盘下方中间的盘子里，它才会吃哦");
-      showPartnerBubble("🍽️ 放棋盘下面的盘子里！");
-      sfx("error"); vibrate(30);
-      return;
-    }
     sfx("click"); openPartner();
   });
   $("shopBtn").addEventListener("click", function () { sfx("click"); openShop("stamina"); });
