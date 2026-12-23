@@ -90,6 +90,18 @@
      and season decor (z2) so leaves/snow can never cover it. */
   .topbar, .topbar *, .orders, .orders *, .big-order, .big-order * { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
   .topbar *, .big-order, .big-order * { filter: none !important; }
+  /* 5.5.6 battery: while a panel is open the board behind it is
+     covered, so its looping glow/breathe animations pause instead
+     of repainting under the modal; the modal itself keeps animating */
+  body.modal-open .board *, body.modal-open .orders *,
+  body.modal-open .big-order, body.modal-open .big-order *,
+  body.modal-open .gen-row *, body.modal-open #partnerScene *,
+  body.modal-open #partnerPlate *, body.modal-open #seasonDecor *,
+  body.modal-open #flowerBands * { animation-play-state: paused !important; }
+  @media (prefers-reduced-motion: reduce) {
+    .board *, .orders *, .big-order *, .gen-row *,
+    #partnerScene *, #seasonDecor * { animation: none !important; }
+  }
   .day-plaque {
     position: relative; cursor: pointer; font-family: inherit;
     flex: 0 0 auto; width: 34px; border-radius: 12px; text-align: center;
@@ -2405,11 +2417,11 @@
   var SAVE_KEY = "merge-kitchen-public-v1";
   // bump GAME_VERSION + UPDATE_NOTES on every release: the settings page
   // shows it and entering the game pops the announcement once per version
-  var GAME_VERSION = "5.5.5";
+  var GAME_VERSION = "5.5.6";
   var UPDATE_NOTES = [
-    "🐮 牛来改名啦：原来的牛来现在叫「牛来妈妈」，是黄色的母牛，等级、解锁和存档都不变",
-    "🐂 新伙伴「牛来」来啦：黄色的小公牛，设定跟妈妈一样，自动合成灶台（肉食链），间隔 12 秒、升一级 -1 秒，通用碎片升级",
-    "🎁 牛来不进盲盒：在设置「兑换码」里输入「牛来」就能领取解锁它啦"
+    "🔋 省电优化：背景飘落动画改成 30 帧、弹窗打开和没登录时不画，伙伴和云同步的无谓检查、存档、上传都减少了，玩久了没那么费电发热",
+    "⚡ 流畅优化：棋盘、订单、生成器和限时单只重画真正变了的部分，连点合成和拖动更跟手",
+    "🐛 小修复：后台不再偷偷查邮箱费流量，邮箱没新邮件时不重复刷新界面；玩法和数值都没变"
   ];
   var STAMINA_CAP = 120;
 
@@ -4325,8 +4337,8 @@
         setCloudStatus("unbound");
     });
   }
-  setInterval(function () { cloudCheckNow(false); }, 20000);
-  setInterval(function () { if (currentUser) fetchMails(false); }, 60000);
+  setInterval(function () { cloudCheckNow(false); }, 30000); // 5.5.6: was 20s
+  setInterval(function () { if (currentUser && document.visibilityState !== "hidden") fetchMails(false); }, 60000);
   window.addEventListener("online", function () { cloudCheckNow(true); });
   window.addEventListener("offline", function () {
     if (cloudSession) setCloudStatus("offline");
@@ -5146,7 +5158,8 @@
       }
       var sec = Math.ceil(left / 1000);
       var el = $("bigOrderTime");
-      if (el) el.textContent = fmtBigTime(sec);
+      var timeText = fmtBigTime(sec);
+      if (el && el.textContent !== timeText) el.textContent = timeText;
       return;
     }
     if (state.bigOffer) { ensureFeatures(state); renderAll(); return; } // legacy offer -> active order
@@ -5154,7 +5167,8 @@
     var leftNext = (state.bigNextAt || 0) - Date.now();
     if (leftNext <= 0) { maybeSpawnBigOrder(false); return; }
     var lockEl = $("bigOrderTime");
-    if (lockEl) lockEl.textContent = fmtBigTime(Math.ceil(leftNext / 1000)) + "后刷新";
+    var lockText = fmtBigTime(Math.ceil(leftNext / 1000)) + "后刷新";
+    if (lockEl && lockEl.textContent !== lockText) lockEl.textContent = lockText;
   }, 1000);
 
   /* ---------- render ---------- */
@@ -5165,6 +5179,7 @@
     if (lastShownNums[id] !== undefined && lastShownNums[id] !== text) {
       el.classList.remove("num-pop"); void el.offsetWidth; el.classList.add("num-pop");
     }
+    if (lastShownNums[id] === text) return;
     lastShownNums[id] = text;
     el.textContent = text;
   }
@@ -5362,7 +5377,8 @@
   function renderPartnerScene() {
     var el = $("partnerScene");
     if (!el) return;
-    ensureFeatures(state);
+    // renderAll already ran ensureFeatures; doing the full
+    // 300-line rebuild again here doubled every render's cost
     if (!partnerUnlocked()) {
       // locked: no partner outside the board at all
       if (partnerSceneKey !== "locked") {
@@ -5388,7 +5404,19 @@
     syncPartnerRestVisual();
     if (!partnerBusy && !partnerDragging) positionPartner(false);
   }
+  var lastOrdersSig = "";
   function renderOrders() {
+    // 5.5.6: rebuilding the cards (customer SVGs included) on every
+    // renderAll was pure waste when nothing about the orders changed
+    var sig = state.orders.map(function (o) {
+      var m0 = matchOrder(o);
+      return customerOf(o).id + ":" + affectionOf(customerOf(o).id) + ":" +
+        m0.items.map(function (it) { return it.chain + it.lv; }).join(",") + ":" +
+        m0.submitted.join("") + ":" + orderPaidGems(o) + ":" +
+        (boardHasWant(o) ? 1 : 0);
+    }).join("|");
+    if (sig === lastOrdersSig && ordersEl.children.length === state.orders.length) return;
+    lastOrdersSig = sig;
     ordersEl.innerHTML = "";
     var maxItems = 1;
     state.orders.forEach(function (o) { maxItems = Math.max(maxItems, orderItems(o).length); });
@@ -5483,19 +5511,30 @@
     if (c.t === "crate") return state.day < c.unlockDay ? "木箱 第" + c.unlockDay + "天解锁" : "木箱 点" + c.hp + "次打开";
     return "";
   }
+  var lastCellHTML = [];
   function renderBoard(popIdx) {
-    var html = "";
+    // 5.5.6: only touch cells whose HTML actually changed, instead
+    // of rebuilding all 63 (which also killed running animations)
+    var cells = [];
     for (var i = 0; i < N; i++) {
       if (!cellUnlocked(i)) {
         var unlockDay = rowUnlockDay(i);
-        html += '<div class="cell locked-cell" data-idx="' + i +
+        cells.push('<div class="cell locked-cell" data-idx="' + i +
           '" role="button" aria-label="锁定格子，第 ' + unlockDay + ' 天解锁这一行">' +
-          '<span class="lock-price">第' + unlockDay + '天</span></div>';
+          '<span class="lock-price">第' + unlockDay + '天</span></div>');
         continue;
       }
-      html += '<div class="cell' + (i === selected ? " selected" : "") + '" data-idx="' + i + '" role="button" aria-label="' + cellLabel(state.board[i]) + '">' + cellHTML(state.board[i]) + "</div>";
+      cells.push('<div class="cell' + (i === selected ? " selected" : "") + '" data-idx="' + i + '" role="button" aria-label="' + cellLabel(state.board[i]) + '">' + cellHTML(state.board[i]) + "</div>");
     }
-    boardEl.innerHTML = html;
+    if (boardEl.children.length !== N) {
+      boardEl.innerHTML = cells.join("");
+    } else {
+      for (var j = 0; j < N; j++) {
+        if (lastCellHTML[j] !== cells[j] && boardEl.children[j])
+          boardEl.children[j].outerHTML = cells[j];
+      }
+    }
+    lastCellHTML = cells;
     if (typeof popIdx === "number" && popIdx >= 0) {
       var inner = boardEl.children[popIdx] && boardEl.children[popIdx].firstElementChild;
       if (inner) inner.classList.add("pop");
@@ -5557,8 +5596,9 @@
           : '<span class="g-lock">🔒第' + GEN_UNLOCK_DAY[id] + '天</span>') +
         '<span class="g-emoji">' + g.emoji + '</span><span class="g-name">' + g.name + '</span></button>';
     });
-    $("genRow").innerHTML = html;
+    if (html !== lastGenHTML) { lastGenHTML = html; $("genRow").innerHTML = html; }
   }
+  var lastGenHTML = "";
 
   function bigBarWantsHTML(order) {
     var m = matchOrder(order);
@@ -5569,12 +5609,20 @@
         '<span class="w-emoji">' + info[0] + '</span></span>';
     }).join("") + '</span>';
   }
+  var lastBigSig = "";
   function renderBigOrder() {
     var el = $("bigOrder");
     if (!el) return;
     var bo = state.bigOrder;
     if (bo) {
       var cust = customerOf(bo);
+      // 5.5.6: skip the rebuild when only the countdown changed;
+      // the 1s interval updates #bigOrderTime in place
+      var boSig = "bo:" + cust.id + ":" + bo.items.map(function (it) {
+        return it.chain + it.lv;
+      }).join(",") + ":" + (bo.submitted || []).join("") + ":" + bigOrderPaidGems(bo);
+      if (boSig === lastBigSig && $("bigOrderTime")) return;
+      lastBigSig = boSig;
       var m = matchOrder(bo);
       var sec = Math.ceil(Math.max(0, bo.expiresAt - Date.now()) / 1000);
       el.className = "big-order show";
@@ -5590,6 +5638,8 @@
     }
     // grey-locked until the next refresh (2-5 min after the last order);
     // the bar itself never disappears
+    if (lastBigSig === "locked" && $("bigOrderTime")) return;
+    lastBigSig = "locked";
     var leftNext = Math.max(0, (state.bigNextAt || 0) - Date.now());
     var lockSec = Math.ceil(leftNext / 1000);
     el.className = "big-order show locked";
@@ -5643,9 +5693,14 @@
     caramel: ["☕", "🍯", "⭐", "🍪", "☕", "🍯", "🤎", "⭐", "☕"],
     galaxy: ["🌌", "⭐", "🌙", "✨", "🌌", "⭐", "💜", "✨", "🌌"]
   };
+  var lastFlowerMeasureAt = 0;
   function renderFlowerBands() {
     var el = $("flowerBands");
     if (!el || !boardEl) return;
+    // 5.5.6: measuring forces layout; the bands only move on
+    // resize/theme change, so re-measure at most ~3x a second
+    if (el.dataset.key && Date.now() - lastFlowerMeasureAt < 350) return;
+    lastFlowerMeasureAt = Date.now();
     var frame = boardEl.parentElement;
     if (!frame || !frame.getBoundingClientRect) return;
     var fr = frame.getBoundingClientRect(), br = boardEl.getBoundingClientRect();
@@ -5991,7 +6046,9 @@
       cellEl.className = "cell" + (idx === selected ? " selected" : "");
       cellEl.setAttribute("aria-label", cellLabel(state.board[idx]));
       cellEl.innerHTML = cellHTML(state.board[idx]);
+      lastCellHTML[idx] = null; // 5.5.6: direct DOM write, force next renderBoard to refresh this cell
     });
+    lastGenHTML = ""; // ditto for the generator classes toggled below
     document.querySelectorAll("[data-gen]").forEach(function (b) {
       b.classList.toggle("selected", b.dataset.gen === selectedGen);
       if (b.dataset.gen === genId) b.classList.add("cooling");
@@ -6652,12 +6709,12 @@
           var inner = boardEl.children[idx] && boardEl.children[idx].firstElementChild;
           if (inner) { inner.classList.remove("wiggle"); void inner.offsetWidth; inner.classList.add("wiggle"); }
         });
-        lastInteract = Date.now() - 2500; // hint again in ~3.5s if still idle
+        lastInteract = Date.now() - 2500; // hint again soon if still idle
         return;
       }
       seen[key] = i;
     }
-  }, 1000);
+  }, 2000); // 5.5.6: was 1s
 
   /* ---------- stamina regen ---------- */
   setInterval(function () {
@@ -7608,8 +7665,7 @@
   // reload, finish one whose time is up (buff already granted
   // by ensureFeatures), keep the energy pill painted
   function tickPartnerRest() {
-    ensureFeatures(state);
-    paintPartnerEnergy();
+    paintPartnerEnergy(); // ensureFeatures already ran in tickPartnerHunger
     var kind = state.partner.restKind || "";
     if (kind !== partnerResting) {
       syncPartnerRestVisual();
@@ -7861,7 +7917,7 @@
     var hunger = state.partner.hunger;
     paintPartnerHunger();
     var now = Date.now();
-    if (now - partnerHungerSaveAt > 15000) { partnerHungerSaveAt = now; save(); }
+    if (now - partnerHungerSaveAt > 60000) { partnerHungerSaveAt = now; save(); } // 5.5.6: was 15s, each save uploads
     if (partnerPrevHunger === null) partnerPrevHunger = hunger;
     if (hunger < 30 && hunger > 20) {
       if (partnerPrevHunger >= 30) {
@@ -8120,11 +8176,18 @@
       setTimeout(function () { partnerNextAction(token); }, 340);
     });
   }
+  var partnerSlowTickAt = 0;
   setInterval(function () {
     if (!currentUser || !partnerUnlocked()) return;
     if (document.visibilityState === "hidden") return;
-    tickPartnerHunger();
-    if (tickPartnerRest()) return; // 5.5.0: bathing/sleeping, no work
+    // 5.5.6: hunger/energy/rest only need a 1s check (the numbers
+    // move by the minute); the 300ms loop stays for action timing.
+    // ensureFeatures is a full state rebuild, so this cuts it ~3x.
+    if (Date.now() - partnerSlowTickAt >= 1000) {
+      partnerSlowTickAt = Date.now();
+      tickPartnerHunger();
+      if (tickPartnerRest()) return; // 5.5.0: bathing/sleeping, no work
+    } else if (state.partner && state.partner.restKind) return;
     if (partnerEnergy() <= 0) {
       // no energy: cannot work; plate food can still be eaten
       if (!partnerTiredSaid && !partnerEating && !partnerDragging &&
@@ -9470,6 +9533,7 @@
       at: row.created_at ? Date.parse(row.created_at) || 0 : 0
     };
   }
+  var lastMailSig = "";
   function fetchMails(force) {
     if (mailFetching) return Promise.resolve(mailCache);
     if (!force && Date.now() - mailFetchedAt < 45000) return Promise.resolve(mailCache);
@@ -9497,7 +9561,9 @@
       mailCache = withLocalMails((res.ok && Array.isArray(res.data))
         ? res.data.map(normalizeMail).filter(Boolean) : []);
       mailLoaded = true;
-      renderResources();
+      var mailSig = mailCache.map(function (m) { return m.id; }).join(",") +
+        ":" + mailUnreadCount();
+      if (mailSig !== lastMailSig) { lastMailSig = mailSig; renderResources(); }
       return mailCache;
     }).catch(function () {
       mailFetching = false;
@@ -10154,11 +10220,19 @@
   function seasonTick(now) {
     if (document.visibilityState === "hidden") { season.raf = 0; season.last = now; return; }
     season.raf = requestAnimationFrame(seasonTick);
+    // 5.5.6 battery: soft background particles do not need the
+    // full 120Hz refresh — draw at ~30fps, and not at all while
+    // a panel covers the board or before login (auth screen)
+    if (!currentUser || document.body.classList.contains("modal-open")) {
+      season.last = now; return;
+    }
+    if (now - (season.lastDraw || 0) < 32) return;
+    season.lastDraw = now;
     var ctx = season.ctx;
     if (!ctx) { seasonResize(); ctx = season.ctx; if (!ctx) return; }
     var dt = Math.min(0.05, (now - (season.last || now)) / 1000 || 0.016);
     season.last = now;
-    ctx.clearRect(0, 0, season.w, season.h);
+    ctx.clearRect(0, season.clipTop, season.w, Math.max(0, season.h - season.clipTop));
     // 3.9: hard-clip every frame to the board area so a stale clip can
     // never let particles drift over the topbar/orders; re-measure 1x/s
     if (now - season.clipCheck > 1000) {
