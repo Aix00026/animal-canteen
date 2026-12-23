@@ -1077,6 +1077,10 @@
   #partnerScene .ps-figure{width:52px;margin:0 auto;line-height:0;filter:drop-shadow(0 5px 7px rgba(90,50,10,.4));animation:partnerBob 2.4s ease-in-out infinite;transition:transform .15s}
   #partnerScene .ps-figure svg{width:100%;height:auto;display:block}
   #partnerScene.running .ps-figure{animation:partnerRun .32s ease-in-out infinite}
+  /* 5.4.7: tap = pet it: happy jump + wiggle */
+  #partnerScene.petting .ps-figure{animation:partnerPet .68s ease-in-out}
+  @keyframes partnerPet{0%{transform:translateY(0) rotate(0) scale(1)}25%{transform:translateY(-14px) rotate(-7deg) scale(1.08)}50%{transform:translateY(0) rotate(6deg) scale(.96,1.04)}75%{transform:translateY(-9px) rotate(-4deg) scale(1.05)}100%{transform:translateY(0) rotate(0) scale(1)}}
+  @media (prefers-reduced-motion:reduce){#partnerScene.petting .ps-figure{animation:none}}
   #partnerScene.drag-feed .ps-figure{filter:drop-shadow(0 0 10px rgba(81,207,102,.95)) drop-shadow(0 5px 7px rgba(90,50,10,.4))}
   #partnerScene.drag-over-feed .ps-figure{transform:scale(1.18);filter:drop-shadow(0 0 14px rgba(47,158,68,1)) drop-shadow(0 5px 7px rgba(90,50,10,.4))}
   /* 5.3.8: hunger bar lives under the plate, not over the partner head */
@@ -2288,7 +2292,7 @@
   <div class="gen-row" id="genRow" aria-label="生成器"></div>
   <div id="seasonDecor" aria-hidden="true"></div>
   <div id="partnerPlate" aria-hidden="true"></div>
-  <div id="partnerScene" role="button" aria-label="伙伴，可以拖动它站到任意位置，点它互动；进伙伴页面点顶部伙伴入口"></div>
+  <div id="partnerScene" role="button" aria-label="伙伴，可以拖动它站到任意位置，点它摸摸互动；进伙伴页面点顶部伙伴入口"></div>
   <canvas id="seasonCanvas" aria-hidden="true"></canvas>
 </main>
 
@@ -2345,11 +2349,11 @@
   var SAVE_KEY = "merge-kitchen-public-v1";
   // bump GAME_VERSION + UPDATE_NOTES on every release: the settings page
   // shows it and entering the game pops the announcement once per version
-  var GAME_VERSION = "5.4.6";
+  var GAME_VERSION = "5.4.7";
   var UPDATE_NOTES = [
-    "🏦 新增活动「动物银行」：在活动页存入 1000 钻石",
-    "💎 每天可以领 500 钻石，一共领 10 天，总共 5000 钻石",
-    "🎨 动物银行界面跟随当前皮肤和四季主题"
+    "🐾 伙伴干完活不再返回原位，停在哪就在哪等间隔",
+    "💗 点击棋盘上的伙伴就是摸摸互动，它会开心地跳一跳",
+    "🍖 点击伙伴不再显示饥饿度文字，饥饿度看盘子下面"
   ];
   var STAMINA_CAP = 120;
 
@@ -5050,7 +5054,7 @@
     partnerSceneKey = key;
     el.style.display = "";
     el.classList.toggle("partner-max", partnerLevel() >= PARTNER_MAX_LV); // Lv.10 glow
-    el.setAttribute("aria-label", "伙伴" + PARTNER.name + "，可以拖动它站到任意位置，点它互动；喂食把食材拖到棋盘下方中间的盘子里；进伙伴页面点顶部伙伴入口");
+    el.setAttribute("aria-label", "伙伴" + PARTNER.name + "，可以拖动它站到任意位置，点它摸摸互动；喂食把食材拖到棋盘下方中间的盘子里；进伙伴页面点顶部伙伴入口");
     el.innerHTML = '<div class="ps-figure">' + partnerSVG(false) + '</div>';
     lastPaintedHunger = -1;
     paintPartnerHunger();
@@ -7120,6 +7124,8 @@
   var partnerTripToken = 0;     // invalidates pending trip callbacks
   var partnerNextMergeAt = 0;   // next auto-merge time
   var partnerEating = false;    // eating from the plate (work paused)
+  var partnerPetUntil = 0;      // 5.4.7: petting animation, work waits
+  var partnerPetToken = 0;      // invalidates stale petting timeouts
   function renderPartnerDragHint() {
     var active = !!(drag && drag.active && partnerUnlocked());
     var btn = $("partnerBtn"), scene = $("partnerScene"), plate = $("partnerPlate");
@@ -7345,7 +7351,7 @@
     if (plate) plate.classList.remove("eating");
     partnerEating = false;
     partnerNextMergeAt = Date.now() + 900; // back to work right after
-    partnerReturnHome(token);
+    partnerStayHere(token); // 5.4.7: stays beside the plate, no trip home
   }
   function cancelPartnerPlateEat() {
     if (!partnerEating) return;
@@ -7441,7 +7447,7 @@
       return;
     }
     if (partnerPlateEdible() || partnerEating) return; // edible plate food first
-    if (now >= state.partner.stealAt && !partnerBusy && !partnerDragging &&
+    if (now >= state.partner.stealAt && now >= partnerPetUntil && !partnerBusy && !partnerDragging &&
         !overlay.classList.contains("show") && !(drag && drag.active) && !busy) {
       runPartnerSteal();
     }
@@ -7501,20 +7507,41 @@
     el.style.top = y + "px";
     setTimeout(done, 300);
   }
-  function partnerReturnHome(token) {
-    var pos = partnerHomePos();
-    movePartnerTo(pos.x, pos.y, function () {
-      if (token !== partnerTripToken) return;
-      partnerBusy = false;
-      var el = $("partnerScene");
-      if (el) el.classList.remove("running");
-    });
+  // 5.4.7: after any trip (merge / submit / steal / generator /
+  // eating) the partner does NOT return to its old spot — it stays
+  // exactly where the work stopped for the whole interval. The
+  // stopping point becomes its saved spot (fx/fy), so re-renders,
+  // resize and reload keep it there instead of snapping back.
+  function partnerStayHere(token) {
+    if (typeof token === "number" && token !== partnerTripToken) return;
+    var el = $("partnerScene");
+    if (el && partnerUnlocked()) {
+      var r = el.getBoundingClientRect();
+      if (r && r.width > 0) {
+        var x = Math.max(26, Math.min(innerWidth - 26, r.left + r.width / 2));
+        var y = Math.max(34, Math.min(innerHeight - 30, r.top + r.height / 2));
+        el.style.transition = "none";
+        el.style.transform = "";
+        el.style.left = x + "px";
+        el.style.top = y + "px";
+        ensureFeatures(state);
+        state.partner.fx = Math.max(0.03, Math.min(0.97, x / innerWidth));
+        state.partner.fy = Math.max(0.04, Math.min(0.98, y / innerHeight));
+        // keep the scene key in sync so the next renderAll does not
+        // rebuild the figure (which would restart its animation)
+        partnerSceneKey = activePartnerId() + ":" + partnerLevel() + ":" +
+          state.partner.fx.toFixed(3) + ":" + state.partner.fy.toFixed(3);
+        saveSoon();
+      }
+      el.classList.remove("running");
+    }
+    partnerBusy = false;
   }
-  // after any trip (merge / submit / steal) it just goes home; the
-  // next action waits for the interval scheduled in the tick
+  // after any trip it stays where it stopped; the next action
+  // waits for the interval scheduled in the tick
   function partnerNextAction(token) {
     if (token !== partnerTripToken) return;
-    partnerReturnHome(token);
+    partnerStayHere(token);
   }
   function runPartnerTrip() {
     var pair = findPartnerPair();
@@ -7651,6 +7678,7 @@
     if (!currentUser || !partnerUnlocked()) return;
     if (document.visibilityState === "hidden") return;
     tickPartnerHunger();
+    if (Date.now() < partnerPetUntil) return; // being petted, work waits
     if (partnerPlateEdible() && !partnerEating && !partnerDragging &&
         !overlay.classList.contains("show") && !(drag && drag.active) && !busy) {
       maybeStartPartnerPlateEat(true); // stop work, go eat first
@@ -7678,10 +7706,11 @@
     else if (pair) runPartnerTrip();
     else runPartnerGenTrip(genToPress);
   }, 300);
-  /* drag the partner anywhere; a tap only interacts (bubble +
-     hearts) and never opens the partner page — that opens from
-     the top partner entry only. Position is saved as viewport
-     fractions so it survives rotation/resize. */
+  /* drag the partner anywhere; a tap pets it (happy jump +
+     hearts + happy bubble, no hunger text) and never opens the
+     partner page — that opens from the top partner entry only.
+     Position is saved as viewport fractions so it survives
+     rotation/resize; after work it stays where it stopped. */
   (function bindPartnerDrag() {
     var el = $("partnerScene");
     if (!el) return;
@@ -7693,8 +7722,10 @@
       partnerTripToken++;
       partnerBusy = false;
       cancelPartnerPlateEat();
-      el.classList.remove("running");
-      el.style.transition = "none";
+      el.classList.remove("running", "petting");
+      // 5.4.7: freeze where it visually is right now (mid-trip too)
+      // instead of snapping to the trip destination / old spot
+      partnerStayHere();
       var left = parseFloat(el.style.left) || partnerHomePos().x;
       var top = parseFloat(el.style.top) || partnerHomePos().y;
       dragState = { id: e.pointerId, startX: e.clientX, startY: e.clientY,
@@ -7747,11 +7778,23 @@
       el.style.transform = "";
       if (cancelled) { positionPartner(true); return; }
       if (!wasMoved) {
-        sfx("pop"); vibrate(15);
+        // 5.4.7: tap = pet it. Happy jump + hearts + a happy line;
+        // no hunger text (hunger lives under the plate / in panel)
+        sfx("pop"); vibrate([15, 30, 15]);
+        partnerPetUntil = Date.now() + 900;
+        partnerNextMergeAt = Math.max(partnerNextMergeAt, partnerPetUntil);
+        var petToken = ++partnerPetToken;
+        el.classList.remove("petting");
+        void el.offsetWidth; // restart the animation on repeat taps
+        el.classList.add("petting");
+        setTimeout(function () {
+          if (petToken === partnerPetToken) el.classList.remove("petting");
+        }, 700);
         var tr = el.getBoundingClientRect();
         heartBurst(tr.left + tr.width / 2, tr.top + tr.height / 2);
-        showPartnerBubble(PARTNER.emoji + " " + PARTNER.name +
-          " · 饥饿值 " + Math.round(state.partner.hunger || 0));
+        var lines = ["嘿嘿，好舒服～", "摸摸头，开心！", "蹭蹭你～", "好喜欢你摸我！"];
+        showPartnerBubble(PARTNER.emoji + " " +
+          lines[Math.floor(Math.random() * lines.length)]);
         return;
       }
       el.style.transition = "none";
