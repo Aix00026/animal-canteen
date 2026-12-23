@@ -2324,17 +2324,55 @@
   .capsule-box{border:2.5px solid var(--bo-border);background:linear-gradient(160deg,var(--bo-bg1),var(--bo-bg2));border-radius:17px;padding:11px 12px;margin:12px 0 4px;color:var(--bo-text);box-shadow:0 3px 0 var(--bo-shadow),inset 0 2px 3px #fff}
   .capsule-box .capsule-title{font-size:16px;font-weight:900;color:var(--bo-name)}
   .capsule-box .capsule-desc{font-size:12px;font-weight:700;color:var(--bo-text);line-height:1.55;margin:2px 0 8px}
-  .capsule-stage{position:relative;height:74px;border-radius:14px;border:2px solid var(--bo-chip);background:rgba(255,255,255,.55);margin:0 0 8px;overflow:hidden}
-  .capsule-ball{position:absolute;width:34px;height:34px;border-radius:50%;border:2.5px solid #fff;box-shadow:inset 0 -9px 0 rgba(0,0,0,.12),0 3px 6px rgba(90,50,10,.25)}
-  .capsule-ball.b1{left:12%;bottom:8px;background:linear-gradient(180deg,#ff8fab 50%,#fff0f3 50%)}
-  .capsule-ball.b2{left:30%;bottom:22px;background:linear-gradient(180deg,#74c0fc 50%,#e7f5ff 50%)}
-  .capsule-ball.b3{left:47%;bottom:6px;background:linear-gradient(180deg,#ffd43b 50%,#fff9db 50%)}
-  .capsule-ball.b4{left:64%;bottom:24px;background:linear-gradient(180deg,#69db7c 50%,#ebfbee 50%)}
-  .capsule-ball.b5{left:80%;bottom:9px;background:linear-gradient(180deg,#b197fc 50%,#f3f0ff 50%)}
-  .capsule-knob{position:absolute;right:8px;top:6px;font-size:22px;line-height:1}
-  .capsule-stage.twisting .capsule-ball{animation:capsuleBounce .45s ease-in-out infinite alternate}
-  .capsule-stage.twisting .capsule-ball.b2,.capsule-stage.twisting .capsule-ball.b4{animation-delay:.15s}
-  @keyframes capsuleBounce{from{transform:translateY(0)}to{transform:translateY(-14px)}}
+  /* 5.6.1: a proper gashapon machine — glass dome full of balls,
+     a knob that turns, an outlet flap the prize ball drops into,
+     then the ball itself opens to show the prize. Body colours read
+     --bo-* so the machine follows skin/season like the rest. */
+  .capsule-machine{width:196px;margin:2px auto 8px;filter:drop-shadow(0 8px 10px var(--bo-shadow))}
+  .cm-dome{position:relative;height:112px;border:3px solid var(--bo-border);border-bottom:none;border-radius:98px 98px 16px 16px;background:linear-gradient(165deg,rgba(255,255,255,.85),rgba(255,255,255,.28) 55%,rgba(255,255,255,.5));overflow:hidden;box-shadow:inset 0 0 0 3px rgba(255,255,255,.65)}
+  .cm-dome::after{content:"";position:absolute;left:16px;top:10px;width:34px;height:62px;border-radius:50%;background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(255,255,255,0));transform:rotate(18deg);pointer-events:none}
+  .capsule-ball{position:absolute;width:36px;height:36px;border-radius:50%;border:2.5px solid #fff;box-shadow:inset 0 -9px 0 rgba(0,0,0,.12),0 3px 6px rgba(90,50,10,.25)}
+  .capsule-ball.b1{left:8px;bottom:4px;background:linear-gradient(180deg,#ff8fab 50%,#fff0f3 50%)}
+  .capsule-ball.b2{left:38px;bottom:26px;background:linear-gradient(180deg,#74c0fc 50%,#e7f5ff 50%)}
+  .capsule-ball.b3{left:66px;bottom:2px;background:linear-gradient(180deg,#ffd43b 50%,#fff9db 50%)}
+  .capsule-ball.b4{left:96px;bottom:28px;background:linear-gradient(180deg,#69db7c 50%,#ebfbee 50%)}
+  .capsule-ball.b5{left:126px;bottom:6px;background:linear-gradient(180deg,#b197fc 50%,#f3f0ff 50%)}
+  .capsule-ball.b6{left:52px;bottom:52px;background:linear-gradient(180deg,#ffa94d 50%,#fff4e6 50%)}
+  .capsule-ball.b7{left:104px;bottom:56px;background:linear-gradient(180deg,#63e6be 50%,#e6fcf5 50%)}
+  .capsule-ball.b8{left:152px;bottom:30px;background:linear-gradient(180deg,#f783ac 50%,#fff0f6 50%)}
+  .cm-body{position:relative;display:flex;align-items:center;gap:10px;padding:10px 14px 12px;border:3px solid var(--bo-border);border-radius:14px;background:linear-gradient(180deg,var(--bo-bg1),var(--bo-bg2));box-shadow:inset 0 2px 3px #fff}
+  .cm-knob-wrap{flex:0 0 auto;text-align:center}
+  .cm-knob{position:relative;width:54px;height:54px;border-radius:50%;border:3px solid #fff;background:radial-gradient(circle at 35% 30%,#fff,var(--bo-chip) 55%,var(--bo-accent));box-shadow:0 4px 8px var(--bo-shadow),inset 0 -5px 0 rgba(0,0,0,.14)}
+  .cm-knob::before,.cm-knob::after{content:"";position:absolute;left:50%;top:50%;background:var(--bo-name);border-radius:99px;transform:translate(-50%,-50%)}
+  .cm-knob::before{width:34px;height:9px}
+  .cm-knob::after{width:9px;height:34px}
+  .cm-coin{font-size:13px;line-height:1.25}
+  .cm-outlet{position:relative;flex:1;height:66px;border-radius:12px;border:2.5px solid var(--bo-chip);background:linear-gradient(180deg,rgba(60,30,10,.34),rgba(60,30,10,.18));box-shadow:inset 0 6px 10px rgba(0,0,0,.28);overflow:visible}
+  .cm-flap{position:absolute;left:8px;right:8px;top:5px;height:16px;border-radius:8px;background:linear-gradient(180deg,rgba(255,255,255,.75),rgba(255,255,255,.35));border:2px solid rgba(255,255,255,.8);transform-origin:top center;z-index:3}
+  .cm-base{height:10px;margin:0 12px;border-radius:0 0 10px 10px;background:var(--bo-accent);border:3px solid var(--bo-border);border-top:none}
+  .cm-prize-ball{position:absolute;left:50%;bottom:3px;width:54px;height:54px;margin-left:-27px;opacity:0;transform:translateY(-46px) scale(.6);z-index:2;pointer-events:none}
+  .cpb-top,.cpb-bottom{position:absolute;left:0;width:54px;height:27px;border:2.5px solid #fff;box-sizing:border-box}
+  .cpb-top{top:0;border-radius:27px 27px 4px 4px;background:linear-gradient(180deg,#ff8fab,#f06595);transform-origin:8px 100%}
+  .cpb-bottom{bottom:0;border-radius:4px 4px 27px 27px;background:linear-gradient(180deg,#fff0f3,#ffd6e0)}
+  .cm-prize-ball.c2 .cpb-top{background:linear-gradient(180deg,#74c0fc,#339af0)}
+  .cm-prize-ball.c3 .cpb-top{background:linear-gradient(180deg,#ffd43b,#fab005)}
+  .cm-prize-ball.c4 .cpb-top{background:linear-gradient(180deg,#69db7c,#37b24d)}
+  .cm-prize-ball.c5 .cpb-top{background:linear-gradient(180deg,#b197fc,#845ef7)}
+  .cpb-prize{position:absolute;left:50%;top:50%;font-size:30px;line-height:1;opacity:0;transform:translate(-50%,-50%) scale(.3);z-index:4;filter:drop-shadow(0 4px 5px rgba(90,50,10,.4))}
+  .capsule-machine.twisting .capsule-ball{animation:capsuleBounce .32s ease-in-out infinite alternate}
+  .capsule-machine.twisting .capsule-ball.b2,.capsule-machine.twisting .capsule-ball.b4,.capsule-machine.twisting .capsule-ball.b6{animation-delay:.12s}
+  .capsule-machine.twisting .cm-knob{animation:capsuleKnob .9s ease-in-out}
+  @keyframes capsuleBounce{from{transform:translateY(0) rotate(-6deg)}to{transform:translateY(-15px) rotate(7deg)}}
+  @keyframes capsuleKnob{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+  .capsule-machine.dropped .cm-flap{animation:capsuleFlap .55s ease-out}
+  .capsule-machine.dropped .cm-prize-ball{opacity:1;animation:capsuleDrop .6s cubic-bezier(.34,1.4,.64,1) forwards}
+  @keyframes capsuleFlap{0%{transform:rotateX(0)}45%{transform:rotateX(-72deg)}100%{transform:rotateX(0)}}
+  @keyframes capsuleDrop{0%{transform:translateY(-52px) scale(.6);opacity:0}35%{opacity:1}70%{transform:translateY(3px) scale(1.04)}100%{transform:translateY(0) scale(1);opacity:1}}
+  .capsule-machine.opened .cpb-top{animation:capsuleOpenTop .55s ease-out forwards}
+  .capsule-machine.opened .cpb-prize{animation:capsulePrizePop .6s cubic-bezier(.34,1.56,.64,1) forwards}
+  @keyframes capsuleOpenTop{to{transform:translate(-16px,-20px) rotate(-52deg)}}
+  @keyframes capsulePrizePop{0%{opacity:0;transform:translate(-50%,-42%) scale(.3)}55%{opacity:1}100%{opacity:1;transform:translate(-50%,-118%) scale(1.25)}}
+  .capsule-cooldown{font-size:12.5px;font-weight:900;color:var(--bo-name);text-align:center;background:rgba(255,255,255,.66);border:2px solid var(--bo-chip);border-radius:13px;padding:7px 10px;margin-top:7px}
   .capsule-result{min-height:18px;font-size:13px;font-weight:900;color:var(--bo-name);text-align:center;margin:0 0 6px}
   .capsule-box .big-btn{width:100%}
   .capsule-task{display:flex;gap:9px;align-items:center;background:rgba(255,255,255,.66);border:2px solid var(--bo-chip);border-radius:13px;padding:7px 10px;margin-top:7px}
@@ -2343,7 +2381,7 @@
   .capsule-task .ct-info{flex:1;min-width:0}
   .capsule-task .ct-name{font-size:13px;font-weight:900;color:var(--bo-name)}
   .capsule-task .ct-prog{font-size:11px;font-weight:800;color:var(--bo-text)}
-  @media (prefers-reduced-motion:reduce){.capsule-stage.twisting .capsule-ball{animation:none}}
+  @media (prefers-reduced-motion:reduce){.capsule-machine.twisting .capsule-ball,.capsule-machine.twisting .cm-knob,.capsule-machine.dropped .cm-flap{animation:none}}
 
   /* ===== 5.5.7: level numbers coloured by chain, everywhere.
      veg/prep green, fruit/fridge blue, bake/oven orange,
@@ -2478,11 +2516,11 @@
   var SAVE_KEY = "merge-kitchen-public-v1";
   // bump GAME_VERSION + UPDATE_NOTES on every release: the settings page
   // shows it and entering the game pops the announcement once per version
-  var GAME_VERSION = "5.6.0";
+  var GAME_VERSION = "5.6.1";
   var UPDATE_NOTES = [
-    "🎰 新增扭蛋活动（活动页动物银行上面）：完成下面三个小任务就能扭，有机会扭到高阶好物、30 颗起的钻石或 30 点起的体力",
-    "🎡 每日抽奖大转盘奖励翻 10 倍，钻石和体力都比以前多得多",
-    "✨ 活动页更清爽啦，旧活动已经下线"
+    "🎰 扭蛋机换新样子啦：转一转旋钮，扭蛋球会滚到出口，再打开给你看扭到了什么",
+    "🔁 扭蛋任务不再每天刷新：三个任务都做完，5 分钟后就刷新新任务，可以一直循环做、循环扭",
+    "🎁 奖品不变：有机会扭到高阶好物、30 颗起的钻石或 30 点起的体力"
   ];
   var STAMINA_CAP = 120;
 
@@ -3266,7 +3304,9 @@
     { type: "gems", amt: 5000, weight: 4, label: "💎5000" },
     { type: "stamina", amt: 4000, weight: 6, label: "⚡4000" }
   ];
-  // 5.6.0 capsule （扭蛋） mini-tasks: simple, same-day, one twist each
+  // 5.6.1 capsule （扭蛋） mini-tasks: simple, one twist each; all
+  // three done -> 5-minute cooldown -> fresh round, looping forever
+  var CAPSULE_REFRESH_MS = 5 * 60 * 1000;
   var CAPSULE_TASKS = [
     { id: "merge", icon: "🔀", text: "合成 10 次", target: 10 },
     { id: "produce", icon: "🍳", text: "生成食材 20 次", target: 20 },
@@ -3392,18 +3432,20 @@
     });
     bk.active = !!bk.active && bk.claimed < 10;
     if (bk.lastClaimDate > bk.maxSeenDate) bk.maxSeenDate = bk.maxSeenDate;
-    // 5.6.0 capsule （扭蛋）: daily mini-tasks each grant one twist.
-    // date + maxSeenDate (high-water mark) + per-task claimed flags +
-    // twists all live in the save: a task can pay out once per day,
-    // winding the clock back never resets the day, and a twist is
-    // spent in the same save that grants its prize.
+    // 5.6.1 capsule （扭蛋）: three mini-tasks each grant one twist;
+    // when all three are done a 5-minute cooldown starts, then a
+    // fresh round refreshes — looping, no daily reset. progress /
+    // claimed / twists / refreshAt / maxSeenAt all live in the save
+    // (cloud-synced), so a task pays once per round on any device.
+    // Effective time is a high-water mark: winding the clock back
+    // never shortens the cooldown, and one forward jump can refresh
+    // at most one round (the next cooldown is set from the jumped
+    // time, so rolling back afterwards just pauses it).
     if (!s.capsule || typeof s.capsule !== "object" || Array.isArray(s.capsule)) {
-      s.capsule = { date: "", maxSeenDate: "", progress: {}, claimed: {}, twists: 0, total: 0 };
+      s.capsule = { progress: {}, claimed: {}, twists: 0, total: 0, refreshAt: 0, maxSeenAt: 0, round: 1 };
     }
     var cp = s.capsule;
-    ["date", "maxSeenDate"].forEach(function (k) {
-      if (typeof cp[k] !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(cp[k])) cp[k] = "";
-    });
+    delete cp.date; delete cp.maxSeenDate; // pre-5.6.1 daily fields
     if (!cp.progress || typeof cp.progress !== "object" || Array.isArray(cp.progress)) cp.progress = {};
     if (!cp.claimed || typeof cp.claimed !== "object" || Array.isArray(cp.claimed)) cp.claimed = {};
     CAPSULE_TASKS.forEach(function (t) {
@@ -3412,13 +3454,25 @@
     });
     cp.twists = Math.max(0, Math.min(99, Math.floor(+cp.twists || 0)));
     cp.total = Math.max(0, Math.floor(+cp.total || 0));
-    var cpToday = dateStr(new Date());
-    if (cpToday > cp.maxSeenDate) cp.maxSeenDate = cpToday;
-    var cpDay = cpToday > cp.maxSeenDate ? cpToday : cp.maxSeenDate;
-    if (cp.date !== cpDay) {
-      // a genuinely new day (never a wound-back clock): fresh tasks,
-      // unspent twists are kept
-      cp.date = cpDay; cp.progress = {}; cp.claimed = {};
+    cp.round = Math.max(1, Math.floor(+cp.round || 1));
+    cp.refreshAt = Math.max(0, Math.floor(+cp.refreshAt || 0));
+    cp.maxSeenAt = Math.max(0, Math.floor(+cp.maxSeenAt || 0));
+    var cpNowReal = Date.now();
+    if (cpNowReal > cp.maxSeenAt) cp.maxSeenAt = cpNowReal;
+    var cpNow = cp.maxSeenAt;
+    var cpAllDone = CAPSULE_TASKS.every(function (t) { return cp.claimed[t.id]; });
+    if (cpAllDone && !cp.refreshAt) {
+      // round just finished (or a pre-5.6.1 save with all three done
+      // today): start the 5-minute cooldown from effective now
+      cp.refreshAt = cpNow + CAPSULE_REFRESH_MS;
+    }
+    if (!cpAllDone) cp.refreshAt = 0;
+    if (cp.refreshAt > cpNow + CAPSULE_REFRESH_MS) {
+      cp.refreshAt = cpNow + CAPSULE_REFRESH_MS; // tampered / far-future clamp
+    }
+    if (cp.refreshAt && cpNow >= cp.refreshAt) {
+      // cooldown over (offline time counts): fresh round, twists kept
+      cp.refreshAt = 0; cp.round += 1; cp.progress = {}; cp.claimed = {};
       CAPSULE_TASKS.forEach(function (t) { cp.progress[t.id] = 0; cp.claimed[t.id] = false; });
     }
     var bkToday = dateStr(new Date());
@@ -7468,15 +7522,29 @@
       sfx("gem"); vibrate([30, 50, 30]);
     }, 4350);
   }
-  /* ---- capsule （扭蛋）5.6.0, in 活动 above the bank ----
-     Three simple daily mini-tasks under the machine; finishing one
-     grants one twist (once per task per day, claimed flag saved).
-     Prizes: a high-level item (lv.5+ from an unlocked chain), gems
-     (30+) or stamina (30+); the UI never names the specific item. */
+  /* ---- capsule （扭蛋）5.6.1, in 活动 above the bank ----
+     Gashapon machine: knob turns, balls bounce in the dome, a prize
+     ball drops into the outlet and opens to show the prize. Three
+     mini-tasks under the machine each grant one twist; all three
+     done -> 5-minute cooldown -> fresh round, looping (no daily
+     reset). Prizes: a high-level item (lv.5+ from an unlocked
+     chain), gems (30+) or stamina (30+); the UI never names the
+     specific item before the ball opens. */
   function capsuleTwists() { ensureFeatures(state); return state.capsule.twists; }
+  function capsuleCooldownLeftMs() {
+    ensureFeatures(state);
+    var cp = state.capsule;
+    if (!cp.refreshAt) return 0;
+    return Math.max(0, cp.refreshAt - cp.maxSeenAt);
+  }
+  function fmtCapsuleWait(ms) {
+    var sec = Math.max(0, Math.ceil(ms / 1000));
+    return Math.floor(sec / 60) + " 分 " + ("0" + (sec % 60)).slice(-2) + " 秒";
+  }
   function bumpCapsule(type) {
     ensureFeatures(state);
     var cp = state.capsule, granted = false;
+    if (cp.refreshAt) return; // cooling down: progress waits for the new round
     CAPSULE_TASKS.forEach(function (t) {
       if (t.id !== type || cp.claimed[t.id]) return;
       cp.progress[t.id] = Math.min(t.target, (cp.progress[t.id] || 0) + 1);
@@ -7487,15 +7555,32 @@
       }
     });
     if (granted) {
+      var allDone = CAPSULE_TASKS.every(function (t) { return cp.claimed[t.id]; });
+      if (allDone) ensureFeatures(state); // starts the 5-min cooldown
       save();
       setTimeout(function () {
-        toast("🎰 扭蛋任务完成！多了一次扭蛋机会，点「活动」去扭");
+        toast(allDone
+          ? "🎰 三个扭蛋任务都完成啦！新任务 5 分钟后刷新，点「活动」去扭"
+          : "🎰 扭蛋任务完成！多了一次扭蛋机会，点「活动」去扭");
       }, 1000);
     }
+  }
+  function capsuleMachineHTML() {
+    var balls = "";
+    for (var i = 1; i <= 8; i++) balls += '<span class="capsule-ball b' + i + '"></span>';
+    return '<div class="capsule-machine" id="capsuleMachine" aria-hidden="true">' +
+      '<div class="cm-dome">' + balls + '</div>' +
+      '<div class="cm-body"><div class="cm-knob-wrap"><div class="cm-knob"></div>' +
+      '<div class="cm-coin">🪙 扭一扭</div></div>' +
+      '<div class="cm-outlet"><div class="cm-flap"></div>' +
+      '<div class="cm-prize-ball" id="capsulePrizeBall"><div class="cpb-top"></div>' +
+      '<div class="cpb-prize" id="capsulePrizeIcon"></div><div class="cpb-bottom"></div></div>' +
+      '</div></div><div class="cm-base"></div></div>';
   }
   function capsuleSectionHTML() {
     ensureFeatures(state);
     var cp = state.capsule;
+    var left = capsuleCooldownLeftMs();
     var rows = CAPSULE_TASKS.map(function (t) {
       var prog = Math.min(cp.progress[t.id] || 0, t.target);
       var pct = Math.round(prog / t.target * 100);
@@ -7507,12 +7592,16 @@
         (cp.claimed[t.id] ? " · 已得 1 次扭蛋机会" : " · 完成得 1 次扭蛋机会") + '</div></div></div>';
     }).join("");
     return '<div class="capsule-box"><div class="capsule-title">🎰 扭蛋机</div>' +
-      '<div class="capsule-desc">完成下面的小任务就能扭蛋，有机会扭到高阶好物、💎30 颗起的钻石或 ⚡30 点起的体力。任务每天刷新，每个任务每天给 1 次机会。</div>' +
-      '<div class="capsule-stage" aria-hidden="true"><span class="capsule-ball b1"></span><span class="capsule-ball b2"></span><span class="capsule-ball b3"></span><span class="capsule-ball b4"></span><span class="capsule-ball b5"></span><div class="capsule-knob">🎰</div></div>' +
+      '<div class="capsule-desc">完成下面的三个小任务就能扭蛋，有机会扭到高阶好物、💎30 颗起的钻石或 ⚡30 点起的体力。三个任务都做完后，5 分钟刷新新任务，可以一直循环做。</div>' +
+      capsuleMachineHTML() +
       '<div class="capsule-result" id="capsuleResult"></div>' +
       (cp.twists > 0
         ? '<button class="big-btn green" id="capsuleTwist">🎰 扭一次（还有 ' + cp.twists + ' 次机会）</button>'
         : '<button class="big-btn" disabled>完成任务得扭蛋机会</button>') +
+      (left > 0
+        ? '<div class="capsule-cooldown" id="capsuleCooldown">⏳ 三个任务都完成啦，新任务 ' +
+          fmtCapsuleWait(left) + ' 后刷新</div>'
+        : '') +
       rows + '</div>';
   }
   var capsuleTwisting = false;
@@ -7524,7 +7613,7 @@
     // or refreshing mid-animation can neither lose nor re-roll it
     state.capsule.twists -= 1;
     state.capsule.total += 1;
-    var roll = Math.random(), msg, placedIdx = -1, gotGems = false;
+    var roll = Math.random(), msg, prizeIcon, placedIdx = -1, gotGems = false;
     if (roll < 0.4) {
       var pool = unlockedChains(state.day);
       var chain = pool[Math.floor(Math.random() * pool.length)];
@@ -7536,40 +7625,96 @@
         state.board[placedIdx] = item(chain, lv);
         noteDiscovered(chain, lv);
         var info = chainItem(chain, lv);
+        prizeIcon = info[0];
         msg = info[0] + " " + info[1] + "（" + lv + " 级）放进棋盘啦";
       } else {
         var conv = 30 + lv * 5;
         state.gems += conv; gotGems = true;
         if (state.stats) state.stats.gemsEarned += conv;
+        prizeIcon = "💎";
         msg = "棋盘已满，好物转成 💎" + conv;
       }
     } else if (roll < 0.7) {
       var gems = 30 + Math.floor(Math.random() * 8) * 10; // 30-100
       state.gems += gems; gotGems = true;
       if (state.stats) state.stats.gemsEarned += gems;
+      prizeIcon = "💎";
       msg = "💎 钻石 +" + gems;
     } else {
       var stamina = 30 + Math.floor(Math.random() * 8) * 10; // 30-100
       state.stamina += stamina;
+      prizeIcon = "⚡";
       msg = "⚡ 体力 +" + stamina;
     }
     save(); renderAll(placedIdx >= 0 ? placedIdx : undefined);
     sfx("click"); vibrate(20);
-    var stage = modal.querySelector(".capsule-stage");
-    if (stage) stage.classList.add("twisting");
+    var machine = $("capsuleMachine");
+    var ball = $("capsulePrizeBall");
+    var icon = $("capsulePrizeIcon");
+    if (ball) ball.className = "cm-prize-ball c" + (1 + Math.floor(Math.random() * 5));
+    if (icon) icon.textContent = prizeIcon;
+    if (machine) { machine.classList.remove("dropped", "opened"); void machine.offsetWidth; machine.classList.add("twisting"); }
     var btn = $("capsuleTwist");
-    if (btn) { btn.disabled = true; btn.textContent = "🎰 扭蛋滚出来啦…"; }
+    if (btn) { btn.disabled = true; btn.textContent = "🎰 扭一扭…"; }
+    var result = $("capsuleResult");
+    if (result) result.textContent = "";
+    // 1) knob turns + balls bounce, 2) prize ball drops into the
+    // outlet, 3) the ball opens and the prize pops out
+    setTimeout(function () {
+      var m1 = $("capsuleMachine");
+      if (m1) { m1.classList.remove("twisting"); m1.classList.add("dropped"); }
+      var b1 = $("capsuleTwist");
+      if (b1) b1.textContent = "🎰 扭蛋滚出来啦…";
+      sfx("pop"); vibrate(30);
+    }, 900);
     setTimeout(function () {
       capsuleTwisting = false;
+      var m2 = $("capsuleMachine");
+      if (m2) m2.classList.add("opened");
       particles(innerWidth / 2, innerHeight * 0.35);
       if (gotGems) flyGems(innerWidth / 2, innerHeight * 0.4);
       toast("🎰 扭蛋开出啦：" + msg);
       sfx("gem"); vibrate([30, 50, 30]);
-      openActivity(false);
-      var result = $("capsuleResult");
-      if (result) result.textContent = "🎉 刚刚扭到：" + msg;
-    }, 900);
+      var r2 = $("capsuleResult");
+      if (r2) r2.textContent = "🎉 刚刚扭到：" + msg;
+      // update the button in place so the opened ball stays on show
+      var b2 = $("capsuleTwist");
+      if (b2) {
+        if (state.capsule.twists > 0) {
+          b2.disabled = false;
+          b2.textContent = "🎰 再扭一次（还有 " + state.capsule.twists + " 次机会）";
+        } else {
+          b2.disabled = true;
+          b2.textContent = "完成任务得扭蛋机会";
+        }
+      }
+    }, 1650);
   }
+  // 5.6.1: live cooldown countdown in the activity panel + refresh
+  // toast. Cheap guard first (no ensureFeatures unless due / shown).
+  setInterval(function () {
+    if (document.visibilityState === "hidden" || !currentUser || !state.capsule) return;
+    var cp = state.capsule;
+    if (!cp.refreshAt) return;
+    if (Date.now() >= cp.refreshAt) {
+      ensureFeatures(state); // resets the round if truly due
+      if (!state.capsule.refreshAt) {
+        save(); renderAll();
+        toast("🎰 扭蛋新任务刷新啦，完成任务就能再扭");
+        sfx("gem");
+        if (!capsuleTwisting && overlay.classList.contains("show") && $("capsuleCooldown")) {
+          openActivity(false);
+        }
+      }
+      return;
+    }
+    var el = $("capsuleCooldown");
+    if (el) {
+      var text = "⏳ 三个任务都完成啦，新任务 " +
+        fmtCapsuleWait(cp.refreshAt - Math.max(Date.now(), cp.maxSeenAt || 0)) + " 后刷新";
+      if (el.textContent !== text) el.textContent = text;
+    }
+  }, 1000);
   function bankSectionHTML() {
     ensureFeatures(state);
     var b = state.animalBank;
@@ -8908,7 +9053,7 @@
       '<div class="guide-step"><div class="g-emoji">🐰</div><div class="g-text"><b>拖动提交订单</b><br>把做好的菜品从棋盘拖到上方订单卡上松手提交，拖对了订单会收走并打勾变亮，拖错会弹回来；多件订单一样一样拖上去，全部提交完就发钻石奖励。天数越高小动物一次要的样数越多（后面最多 6 样）、等级越高、奖励越丰厚；交满当天订单数（进度条 x/所需，第 1 天 3 单、之后越来越多）进入下一天领随机奖励，大胃王大单也算 1 单；点左上角「天数」做每日任务，第 10、20、30…天还有大礼包！</div></div>' +
       '<div class="guide-step"><div class="g-emoji">💎📦</div><div class="g-text"><b>泡泡和木箱</b><br>钻石泡泡点一下领 1 颗钻石，自己合成和伙伴自动合成都有 5% 概率随机掉钻石或体力（带 Hello Kitty 时翻倍到 10%，她升级每级再 +1%、满级 19%；最低给 10，掉的时候有大号飘字提示）；木箱多点几次能开出奖励。不想要的物品拖到上方红色小垃圾桶🗑️，松手就能卖钻石（等级×2钻，1级2钻、5级10钻、15级30钻）；先点选物品再点垃圾桶也可以卖。</div></div>' +
       '<div class="guide-step"><div class="g-emoji">🔓❤️</div><div class="g-text"><b>棋盘解锁与好感</b><br>棋盘一开始只有上面 3 行能用，之后第 3、5、8、11、15 天各解锁一行，第 20 天 9 行全开，不用花钻石买格子。常给同一只小动物交单会涨好感，在「图鉴」的「好感」页签里看。合成还有 5% 概率暴击跳 2 级！</div></div>' +
-      '<div class="guide-step"><div class="g-emoji">🍖🎉</div><div class="g-text"><b>盲盒与活动</b><br>订单奖励固定，卡上写多少钻交完就给多少，不会因为交得慢变少。大胃王限时大单常驻顶栏不会动：刷新时原地亮起、不用点开接单，15 分钟内直接把食材拖到限时单横条上交齐拿奖励；做完或超时后它会变灰锁住并倒计时，2-5 分钟后刷新新单。商店分体力、皮肤盲盒、伙伴盲盒三栏：<b>皮肤盲盒</b>只出皮肤（布丁狗皮肤不在盲盒里，去游戏邮箱免费领），抽到重复皮肤自动换成 💎+50；<b>伙伴盲盒</b>只出伙伴，抽到任何重复伙伴给 🧩+20 通用碎片，能升任何伙伴。两种盲盒都是六个盒子，点哪个开哪个，开 1 个 100 钻、开 6 个 600 钻（六个全开并展示汇总）。皮肤在设置「皮肤」里装备/卸下，十二款互斥、卸下恢复四季主题，换皮肤存档互通进度不变；棋盘两边的花带会跟着设置里的四季主题变样；每天点顶栏「活动」签到、做扭蛋小任务扭蛋、转每日抽奖大转盘，每日任务里有 1 个高奖励挑战任务，图鉴里还有成就和称号可以领！顶栏左边小格子里是体力和钻石，体力旁边的 + 号去商店体力页。</div></div>' +
+      '<div class="guide-step"><div class="g-emoji">🍖🎉</div><div class="g-text"><b>盲盒与活动</b><br>订单奖励固定，卡上写多少钻交完就给多少，不会因为交得慢变少。大胃王限时大单常驻顶栏不会动：刷新时原地亮起、不用点开接单，15 分钟内直接把食材拖到限时单横条上交齐拿奖励；做完或超时后它会变灰锁住并倒计时，2-5 分钟后刷新新单。商店分体力、皮肤盲盒、伙伴盲盒三栏：<b>皮肤盲盒</b>只出皮肤（布丁狗皮肤不在盲盒里，去游戏邮箱免费领），抽到重复皮肤自动换成 💎+50；<b>伙伴盲盒</b>只出伙伴，抽到任何重复伙伴给 🧩+20 通用碎片，能升任何伙伴。两种盲盒都是六个盒子，点哪个开哪个，开 1 个 100 钻、开 6 个 600 钻（六个全开并展示汇总）。皮肤在设置「皮肤」里装备/卸下，十二款互斥、卸下恢复四季主题，换皮肤存档互通进度不变；棋盘两边的花带会跟着设置里的四季主题变样；每天点顶栏「活动」签到、转每日抽奖大转盘；扭蛋小任务三个都做完后 5 分钟刷新新任务、可以循环扭，每日任务里有 1 个高奖励挑战任务，图鉴里还有成就和称号可以领！顶栏左边小格子里是体力和钻石，体力旁边的 + 号去商店体力页。</div></div>' +
       '<div class="guide-step"><div class="g-emoji">🐾</div><div class="g-text"><b>十四只伙伴</b><br>商店「伙伴盲盒」：猪猪侠（备菜台）、嘟嘟（冰箱）、大黄（烤箱）、牛来妈妈（灶台）、小咪（海鲜池）各负责一条链自动合成，合低于该链最高已解锁等级 3 级及以下的同级对；小白自动跑到订单面前提交订单；小鳄鱼？？？；绵绵自动按备菜台、图图自动按烤箱、跳跳自动按冰箱、蹦蹦自动按灶台、章鱼哥自动按海鲜池，照常花体力产食材，棋盘满或体力不足时会乖乖等待；Hello Kitty 是幸运伙伴（盲盒 0.5%），带她时合成奖励概率翻倍到 10%、通用碎片升级每级 +1%、满级 19%；牛来（黄色小公牛，设定跟牛来妈妈一样）不进盲盒，在设置「兑换码」输入「牛来」领取解锁。抽中永久解锁，抽到任何重复伙伴给 🧩+20 通用碎片，能升任何伙伴。<b>宠物只能带一个</b>，点顶部「伙伴」入口进伙伴页面切换、看等级技能、碎片和升级；点棋盘上的伙伴只互动，不会进页面。它可以拖动换位置，位置会保存。⭐ <b>通用碎片升级（不用钻石）</b> 1-10 级，1 升 2 要 20 碎片、2 升 3 要 40 碎片，每升一级多要 20：间隔 12 秒（小鳄鱼 9 秒），升一级间隔 -1 秒，10 级间隔 3 秒（小鳄鱼 1 秒）并满级发光。它有饥饿值（100，只在游戏开着时掉、离线不掉，盘子下面显示），饿了动作变慢，棋盘下方空地中间有个盘子（跟着主题/皮肤变样），只有把食材拖到盘子里它才会吃，直接拖到伙伴身上不吃，只吃 1-4 级物品、5 级以上太高了不能放进盘子；盘子里有吃的时它会停下手上的活跑到盘子旁边吃饭，吃完按等级恢复饥饿再回去干活；低于 30 会喊饿，20 及以下会每 30 秒偷吃一个低级食材，喂一点抬回 20 以上就不偷、速度也变快。它还有精力值（100，游戏开着时慢慢掉、离线不掉，盘子下面显示），没精力就干不动活；盘子左边有浴缸、右边有小床，随时拖它去浴缸洗澡 2 分钟补精力（洗完饥饿掉得慢一点）、拖去床上睡觉 5 分钟补更多精力（睡醒精力掉得慢一点），洗澡睡觉时不干活、拖走就中断。</div></div>' +
       '<div class="close-row" style="position:sticky;bottom:-14px;padding:10px 0 14px;margin-top:8px"><button class="big-btn green" id="guideStart">开始做菜！</button></div>'
     );
@@ -10973,7 +11118,7 @@
       spawnBigOrder: function () { return maybeSpawnBigOrder(true); },
       bigRefreshWaitMs: bigRefreshWaitMs, lockBigOrder: lockBigOrder,
       renderBigOrder: renderBigOrder,
-      openSignin: openSignin, openActivity: openActivity, lotteryPending: lotteryPending, bankClaimable: bankClaimable, bankCanDeposit: bankCanDeposit, depositBank: depositBank, claimBank: claimBank, bankSectionHTML: bankSectionHTML, capsuleSectionHTML: capsuleSectionHTML, twistCapsule: twistCapsule, bumpCapsule: bumpCapsule, capsuleTwists: capsuleTwists, CAPSULE_TASKS: CAPSULE_TASKS, pickLotteryPrize: pickLotteryPrize, LOTTERY_PRIZES: LOTTERY_PRIZES, spinLottery: spinLottery, openAffection: openAffection,
+      openSignin: openSignin, openActivity: openActivity, lotteryPending: lotteryPending, bankClaimable: bankClaimable, bankCanDeposit: bankCanDeposit, depositBank: depositBank, claimBank: claimBank, bankSectionHTML: bankSectionHTML, capsuleSectionHTML: capsuleSectionHTML, twistCapsule: twistCapsule, bumpCapsule: bumpCapsule, capsuleTwists: capsuleTwists, capsuleCooldownLeftMs: capsuleCooldownLeftMs, CAPSULE_TASKS: CAPSULE_TASKS, CAPSULE_REFRESH_MS: CAPSULE_REFRESH_MS, pickLotteryPrize: pickLotteryPrize, LOTTERY_PRIZES: LOTTERY_PRIZES, spinLottery: spinLottery, openAffection: openAffection,
       openShop: openShop, openSkins: openSkins, openAtlas: openAtlas, openTasks: openTasks,
       cellUnlocked: cellUnlocked, rowUnlockDay: rowUnlockDay, nextRowUnlockDay: nextRowUnlockDay,
       unlockedCellCount: unlockedCellCount, emptyCells: emptyCells,
