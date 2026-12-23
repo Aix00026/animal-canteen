@@ -139,9 +139,11 @@
     display: flex; align-items: center; justify-content: center;
   }
   .res-plus:active { transform: translateY(1px); box-shadow: none; }
+  /* 5.4.4: sync + mailbox moved to settings, freed topbar width
+     goes to bigger 活动 / 商店 pills (42px -> 64px, one line) */
   .activity-pill {
-    position: relative; flex: 0 0 auto; width: 42px; border-radius: 999px; cursor: pointer; padding: 0;
-    border: 2px solid #ffd93d; font-family: inherit; font-size: 11px; font-weight: 900; color: #8a4d08;
+    position: relative; flex: 0 0 auto; width: 64px; border-radius: 999px; cursor: pointer; padding: 0;
+    border: 2px solid #ffd93d; font-family: inherit; font-size: 13.5px; font-weight: 900; color: #8a4d08;
     background: linear-gradient(180deg, #fff8d6, #ffe08a);
     box-shadow: 0 3px 0 rgba(200,140,20,.55), inset 0 2px 3px #fff; white-space: nowrap;
   }
@@ -160,35 +162,12 @@
   }
   .icon-btn:active { transform: translateY(2px); box-shadow: none; }
   .shop-pill {
-    flex: 0 0 auto; width: 42px; border-radius: 999px; cursor: pointer; padding: 0;
-    border: 2px solid #ffc7d9; font-family: inherit; font-size: 11px; font-weight: 900; color: #b23a6d;
+    flex: 0 0 auto; width: 64px; border-radius: 999px; cursor: pointer; padding: 0;
+    border: 2px solid #ffc7d9; font-family: inherit; font-size: 13.5px; font-weight: 900; color: #b23a6d;
     background: linear-gradient(180deg, #fff5f8, #ffd9e8);
     box-shadow: 0 3px 0 rgba(220,120,160,.55), inset 0 2px 3px #fff; white-space: nowrap;
   }
   .shop-pill:active { transform: translateY(2px); box-shadow: none; }
-  /* cloud sync status pill: icon + tiny label, tap to sync now */
-  .cloud-pill {
-    flex: 0 0 auto; width: 30px; border-radius: 12px; cursor: pointer; padding: 1px 0;
-    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0;
-    border: 2px solid #bfe3c8; font-family: inherit; line-height: 1.05;
-    background: linear-gradient(180deg, #f2fff5, #d8f5df);
-    box-shadow: 0 3px 0 rgba(60,160,90,.45), inset 0 2px 3px #fff;
-  }
-  .cloud-pill .cloud-ico { font-size: 13px; line-height: 1; }
-  .cloud-pill .cloud-label { font-size: 8.5px; font-weight: 900; color: #2e7d46; white-space: nowrap; }
-  .cloud-pill.cloud-syncing { border-color: #ffd93d; background: linear-gradient(180deg, #fffbe8, #ffefb0); box-shadow: 0 3px 0 rgba(200,160,20,.5), inset 0 2px 3px #fff; }
-  .cloud-pill.cloud-syncing .cloud-label { color: #9a6b08; }
-  .cloud-pill.cloud-syncing .cloud-ico { animation: cloudPulse 1s ease-in-out infinite; }
-  .cloud-pill.cloud-offline, .cloud-pill.cloud-idle, .cloud-pill.cloud-unbound {
-    border-color: #d8d2c4; background: linear-gradient(180deg, #faf7ef, #ece5d4);
-    box-shadow: 0 3px 0 rgba(150,135,105,.45), inset 0 2px 3px #fff;
-  }
-  .cloud-pill.cloud-offline .cloud-label, .cloud-pill.cloud-idle .cloud-label,
-  .cloud-pill.cloud-unbound .cloud-label { color: #8a7a5c; }
-  .cloud-pill.cloud-conflict { border-color: #ffb3b3; background: linear-gradient(180deg, #fff5f5, #ffd9d9); box-shadow: 0 3px 0 rgba(200,80,80,.5), inset 0 2px 3px #fff; }
-  .cloud-pill.cloud-conflict .cloud-label { color: #b23a3a; }
-  .cloud-pill:active { transform: translateY(2px); box-shadow: none; }
-  @keyframes cloudPulse { 0%,100% { opacity: 1; } 50% { opacity: .35; } }
   .auth-note { margin-top: 10px; font-size: 11.5px; font-weight: 700; color: #b98a4e; text-align: center; line-height: 1.5; }
   .auth-submit:disabled { opacity: .65; }
   /* ---- orders ---- */
@@ -2153,8 +2132,9 @@
     background:linear-gradient(180deg,#8be06e,#43b02a);color:#fff;font-size:13px;font-weight:900;line-height:21px;
     border:2px solid #fff;box-shadow:0 2px 5px rgba(40,110,20,.5);display:none}
   .theme-card.selected .th-check{display:block}
-  .mail-btn{position:relative}
-  .mail-btn .db-dot{top:-5px;right:-5px}
+  /* 5.4.4: mailbox + sync live in settings; mail red dot sits on the settings button */
+  .settings-btn{position:relative}
+  .settings-btn .db-dot{top:-5px;right:-5px}
   .mail-entry{display:flex;align-items:center;gap:11px;width:100%;cursor:pointer;text-align:left;
     border-radius:17px;padding:11px 13px;border:2.5px solid #f3d9ab;background:rgba(255,255,255,.7);
     font-family:inherit;box-shadow:inset 0 2px 3px #fff}
@@ -2234,11 +2214,9 @@
       <div class="res-row stamina"><span class="res-ico">⚡</span><span class="res-val num" id="staminaVal">100</span><button class="res-plus" id="staminaPlus" aria-label="补充体力，去商店体力页">+</button></div>
       <div class="res-row gems" id="gemPill"><span class="res-ico">💎</span><span class="res-val num" id="gemVal">0</span><span class="res-spacer" aria-hidden="true"></span></div>
     </div>
-    <button type="button" class="cloud-pill cloud-idle" id="cloudPill" aria-label="云同步：未登录" title="云同步（点一下立即同步）"><span class="cloud-ico">☁️</span><span class="cloud-label">未登录</span></button>
     <button class="activity-pill" id="activityBtn" aria-label="活动，每日签到在这里">🎉 活动<span class="db-dot"></span></button>
     <button class="shop-pill" id="shopBtn" aria-label="打开商店">🏪 商店</button>
-    <button class="icon-btn mail-btn" id="mailBtn" aria-label="打开游戏邮箱">📬<span class="db-dot"></span></button>
-    <button class="icon-btn" id="settingsBtn" aria-label="打开设置">⚙️</button>
+    <button class="icon-btn settings-btn" id="settingsBtn" aria-label="打开设置">⚙️<span class="db-dot"></span></button>
   </header>
 
   <section class="orders" id="orders" aria-label="顾客订单"></section>
@@ -2318,10 +2296,11 @@
   var SAVE_KEY = "merge-kitchen-public-v1";
   // bump GAME_VERSION + UPDATE_NOTES on every release: the settings page
   // shows it and entering the game pops the announcement once per version
-  var GAME_VERSION = "5.4.3";
+  var GAME_VERSION = "5.4.4";
   var UPDATE_NOTES = [
-    "🐾 修复点顶部伙伴按钮进不去：选中食材时点伙伴也会正常打开伙伴页面",
-    "🍽️ 喂食提示只在把食材拖到伙伴身上时出现，不再误弹"
+    "⚙️ 顶栏不挤啦：同步状态和游戏邮箱都搬进设置里",
+    "📬 有未读/待领取邮件时，设置按钮上会亮红点提醒",
+    "🎉 腾出的位置把活动和商店按钮放大了，更好点"
   ];
   var STAMINA_CAP = 120;
 
@@ -3507,18 +3486,8 @@
   }
   function setCloudStatus(s) {
     cloudStatus = s;
-    var pill = document.getElementById("cloudPill");
-    if (pill) {
-      var label = s === "synced" ? "已同步" : s === "syncing" ? "同步中" :
-        s === "conflict" ? "冲突" : s === "offline" ? "离线" :
-        s === "unbound" ? "待登录" : "未登录";
-      var html = '<span class="cloud-ico">' + (s === "offline" ? "📴" : "☁️") +
-        '</span><span class="cloud-label">' + label + "</span>";
-      if (pill.innerHTML !== html) pill.innerHTML = html;
-      pill.className = "cloud-pill cloud-" + s;
-      pill.title = cloudStatusText() + "（点一下立即同步）";
-      pill.setAttribute("aria-label", cloudStatusText());
-    }
+    // 5.4.4: sync status lives in settings (no topbar pill);
+    // update the settings line live while the modal is open
     var line = document.getElementById("cloudStatusLine");
     if (line) line.textContent = cloudStatusText();
   }
@@ -4859,12 +4828,14 @@
     var activityBtn = $("activityBtn");
     if (activityBtn) activityBtn.classList.toggle("has-claim",
       signinPending() || lotteryPending() || seasonClaimableTiers().length > 0);
-    var mailBtn = $("mailBtn");
-    if (mailBtn) {
+    // 5.4.4: mailbox moved into settings, so its red dot
+    // (unread / unclaimed mail) shows on the settings button
+    var settingsBtn = $("settingsBtn");
+    if (settingsBtn) {
       var unread = mailUnreadCount();
-      mailBtn.classList.toggle("has-claim", unread > 0);
-      mailBtn.setAttribute("aria-label", unread > 0
-        ? "游戏邮箱，有 " + unread + " 封未读或待领取邮件" : "打开游戏邮箱");
+      settingsBtn.classList.toggle("has-claim", unread > 0);
+      settingsBtn.setAttribute("aria-label", unread > 0
+        ? "打开设置，游戏邮箱有 " + unread + " 封未读或待领取邮件" : "打开设置");
     }
     var partnerBtn = $("partnerBtn");
     if (partnerBtn) {
@@ -8629,8 +8600,8 @@
   $("atlasBtn").addEventListener("click", function () { sfx("click"); openAtlas(); });
   $("dayPlaque").addEventListener("click", function () { sfx("click"); openTasks(); });
   $("settingsBtn").addEventListener("click", function () { sfx("click"); openSettings(); });
-  $("mailBtn").addEventListener("click", function () { sfx("click"); openMailbox(); });
-  $("cloudPill").addEventListener("click", function () {
+  // 5.4.4: tap-to-sync now lives on the settings sync entry
+  function requestCloudSync() {
     sfx("click");
     if (!cloudSession || cloudSession.conflict || !cloudSession.registered ||
         (!cloudSession.accessToken && !cloudSession.refreshToken) ||
@@ -8642,7 +8613,7 @@
     cloudSyncNow().then(function (ok) {
       toast(ok ? "☁️ 已同步最新存档" : "📴 还没连上服务器，进度先存本机");
     });
-  });
+  }
 
 
   /* ---------- redeem codes (settings) ----------
@@ -8918,13 +8889,22 @@
         '<span class="th-name">' + t.name + '</span><span class="th-desc">' + t.desc + '</span></button>';
     }).join("");
     openModal(
-      '<h2>⚙️ 设置</h2><div class="sub">音量、皮肤、主题、账号都在这里</div>' +
+      '<h2>⚙️ 设置</h2><div class="sub">邮箱、同步、音量、皮肤、主题、账号都在这里</div>' +
       '<div class="set-section"><div class="set-title">👤 账号信息</div>' +
         '<div class="account-card"><div class="ac-avatar">' + customerSVG(avatarForName(acct.name)) + '</div>' +
         '<div class="ac-info"><div class="ac-name">' + escHtml(acct.name) + '</div>' +
         '<div class="ac-meta">注册于 ' + createdText + '<br>厨房进度：第 ' + state.day + ' 天 · 已交付 ' + state.ordersTotal + ' 单' + (state.unlimited ? ' · ⚡💎 无限' : '') +
-        '<br><span id="cloudStatusLine">' + escHtml(cloudStatusText()) + '</span></div></div>' +
+        '</div></div>' +
         '<button type="button" class="logout-btn" id="logoutBtn">退出登录</button></div></div>' +
+      '<div class="set-section"><button type="button" class="mail-entry" id="settingsMail" aria-label="打开游戏邮箱">' +
+        '<span class="me-ico">📬</span><span class="me-text">游戏邮箱' +
+        '<span class="me-sub">公告和奖励邮件都在这里，奖励记得领取</span></span>' +
+        (mailUnreadCount() > 0 ? '<span class="me-badge">' + mailUnreadCount() + '</span>' : '') +
+        '<span class="me-arrow">›</span></button></div>' +
+      '<div class="set-section"><button type="button" class="mail-entry" id="settingsSync" aria-label="云同步状态，点一下立即同步">' +
+        '<span class="me-ico">☁️</span><span class="me-text">云同步' +
+        '<span class="me-sub" id="cloudStatusLine">' + escHtml(cloudStatusText()) + '</span></span>' +
+        '<span class="me-arrow">›</span></button></div>' +
       '<div class="set-section"><div class="set-title">🔊 音量</div>' +
         '<div class="volume-row"><span class="v-ico" id="volumeIco">' + (state.volume === 0 ? "🔇" : state.volume < 50 ? "🔉" : "🔊") + '</span>' +
         '<input type="range" id="volumeSlider" min="0" max="100" step="1" value="' + state.volume + '" aria-label="音量" />' +
@@ -8955,6 +8935,8 @@
     });
     slider.addEventListener("change", function () { if (state.volume > 0) sfx("pop"); });
     $("settingsSkin").addEventListener("click", function () { sfx("click"); openSkins(); });
+    $("settingsMail").addEventListener("click", function () { sfx("click"); openMailbox(); });
+    $("settingsSync").addEventListener("click", requestCloudSync);
     var redeemInput = $("redeemInput");
     var submitRedeem = function () {
       var res = applyRedeemCode(redeemInput.value || "");
