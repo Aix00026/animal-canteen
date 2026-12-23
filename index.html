@@ -2320,6 +2320,30 @@
   .bank-cell.done::after{content:"✓";position:absolute;top:-7px;right:-4px;width:18px;height:18px;border-radius:50%;background:linear-gradient(180deg,#69db7c,#2f9e44);color:#fff;border:2px solid #fff;font-size:11px;font-weight:900;line-height:15px}
   .bank-box .big-btn{width:100%}
   @media (prefers-reduced-motion:reduce){.bank-cell.today{animation:none}}
+  /* 5.6.0 capsule: same --bo-* palette, follows skin/season */
+  .capsule-box{border:2.5px solid var(--bo-border);background:linear-gradient(160deg,var(--bo-bg1),var(--bo-bg2));border-radius:17px;padding:11px 12px;margin:12px 0 4px;color:var(--bo-text);box-shadow:0 3px 0 var(--bo-shadow),inset 0 2px 3px #fff}
+  .capsule-box .capsule-title{font-size:16px;font-weight:900;color:var(--bo-name)}
+  .capsule-box .capsule-desc{font-size:12px;font-weight:700;color:var(--bo-text);line-height:1.55;margin:2px 0 8px}
+  .capsule-stage{position:relative;height:74px;border-radius:14px;border:2px solid var(--bo-chip);background:rgba(255,255,255,.55);margin:0 0 8px;overflow:hidden}
+  .capsule-ball{position:absolute;width:34px;height:34px;border-radius:50%;border:2.5px solid #fff;box-shadow:inset 0 -9px 0 rgba(0,0,0,.12),0 3px 6px rgba(90,50,10,.25)}
+  .capsule-ball.b1{left:12%;bottom:8px;background:linear-gradient(180deg,#ff8fab 50%,#fff0f3 50%)}
+  .capsule-ball.b2{left:30%;bottom:22px;background:linear-gradient(180deg,#74c0fc 50%,#e7f5ff 50%)}
+  .capsule-ball.b3{left:47%;bottom:6px;background:linear-gradient(180deg,#ffd43b 50%,#fff9db 50%)}
+  .capsule-ball.b4{left:64%;bottom:24px;background:linear-gradient(180deg,#69db7c 50%,#ebfbee 50%)}
+  .capsule-ball.b5{left:80%;bottom:9px;background:linear-gradient(180deg,#b197fc 50%,#f3f0ff 50%)}
+  .capsule-knob{position:absolute;right:8px;top:6px;font-size:22px;line-height:1}
+  .capsule-stage.twisting .capsule-ball{animation:capsuleBounce .45s ease-in-out infinite alternate}
+  .capsule-stage.twisting .capsule-ball.b2,.capsule-stage.twisting .capsule-ball.b4{animation-delay:.15s}
+  @keyframes capsuleBounce{from{transform:translateY(0)}to{transform:translateY(-14px)}}
+  .capsule-result{min-height:18px;font-size:13px;font-weight:900;color:var(--bo-name);text-align:center;margin:0 0 6px}
+  .capsule-box .big-btn{width:100%}
+  .capsule-task{display:flex;gap:9px;align-items:center;background:rgba(255,255,255,.66);border:2px solid var(--bo-chip);border-radius:13px;padding:7px 10px;margin-top:7px}
+  .capsule-task.done{opacity:.78}
+  .capsule-task .ct-ico{font-size:20px;flex:0 0 auto}
+  .capsule-task .ct-info{flex:1;min-width:0}
+  .capsule-task .ct-name{font-size:13px;font-weight:900;color:var(--bo-name)}
+  .capsule-task .ct-prog{font-size:11px;font-weight:800;color:var(--bo-text)}
+  @media (prefers-reduced-motion:reduce){.capsule-stage.twisting .capsule-ball{animation:none}}
 
   /* ===== 5.5.7: level numbers coloured by chain, everywhere.
      veg/prep green, fruit/fridge blue, bake/oven orange,
@@ -2454,10 +2478,11 @@
   var SAVE_KEY = "merge-kitchen-public-v1";
   // bump GAME_VERSION + UPDATE_NOTES on every release: the settings page
   // shows it and entering the game pops the announcement once per version
-  var GAME_VERSION = "5.5.9";
+  var GAME_VERSION = "5.6.0";
   var UPDATE_NOTES = [
-    "🛁 修复盘子、浴缸和小床有时候会跑到棋盘上方：现在固定在棋盘下方、生成器行上方，浴缸在左、盘子在中间、小床在右，不再乱跑",
-    "🍖 饥饿值和精力还是在盘子下面显示，伙伴站哪、刷新页面都不会把它们带跑，其他数值都没变"
+    "🎰 新增扭蛋活动（活动页动物银行上面）：完成下面三个小任务就能扭，有机会扭到高阶好物、30 颗起的钻石或 30 点起的体力",
+    "🎡 每日抽奖大转盘奖励翻 10 倍，钻石和体力都比以前多得多",
+    "✨ 活动页更清爽啦，旧活动已经下线"
   ];
   var STAMINA_CAP = 120;
 
@@ -2687,8 +2712,7 @@
   var SEASON_EVENTS = {
     spring: { name: "春日花开活动", emoji: "🌸", desc: "春天来啦！交付订单集花瓣，集满领钻石奖励" },
     summer: { name: "夏日荷花活动", emoji: "🪷", desc: "夏天到啦！交付订单集荷叶，集满领钻石奖励" },
-    autumn: { name: "秋日丰收活动", emoji: "🍁", desc: "秋天丰收啦！交付订单集枫叶，集满领钻石奖励" },
-    winter: { name: "冬日雪人活动", emoji: "⛄", desc: "冬天来啦！交付订单堆雪人，集满领钻石奖励" }
+    autumn: { name: "秋日丰收活动", emoji: "🍁", desc: "秋天丰收啦！交付订单集枫叶，集满领钻石奖励" }
   };
   var SEASON_TIERS = [ // 4.1: old stamina part pays 1 gem instead
     { need: 5, gems: 20 },
@@ -3232,15 +3256,21 @@
     [{ type: "gems", amt: 6000 }, { type: "stamina", amt: 600 }],
     [{ type: "gems", amt: 7000 }, { type: "stamina", amt: 700 }]
   ];
-  var LOTTERY_PRIZES = [ // 5.2.6 daily wheel x10, gems/stamina only, weights sum to 100
-    { type: "gems", amt: 50, weight: 22, label: "💎50" },
-    { type: "stamina", amt: 200, weight: 18, label: "⚡200" },
-    { type: "gems", amt: 100, weight: 18, label: "💎100" },
-    { type: "stamina", amt: 150, weight: 10, label: "⚡150" },
-    { type: "stamina", amt: 300, weight: 12, label: "⚡300" },
-    { type: "gems", amt: 200, weight: 10, label: "💎200" },
-    { type: "gems", amt: 500, weight: 4, label: "💎500" },
-    { type: "stamina", amt: 400, weight: 6, label: "⚡400" }
+  var LOTTERY_PRIZES = [ // 5.6.0 daily wheel x10 again (was 50/200/100/150/300/200/500/400), weights sum to 100
+    { type: "gems", amt: 500, weight: 22, label: "💎500" },
+    { type: "stamina", amt: 2000, weight: 18, label: "⚡2000" },
+    { type: "gems", amt: 1000, weight: 18, label: "💎1000" },
+    { type: "stamina", amt: 1500, weight: 10, label: "⚡1500" },
+    { type: "stamina", amt: 3000, weight: 12, label: "⚡3000" },
+    { type: "gems", amt: 2000, weight: 10, label: "💎2000" },
+    { type: "gems", amt: 5000, weight: 4, label: "💎5000" },
+    { type: "stamina", amt: 4000, weight: 6, label: "⚡4000" }
+  ];
+  // 5.6.0 capsule （扭蛋） mini-tasks: simple, same-day, one twist each
+  var CAPSULE_TASKS = [
+    { id: "merge", icon: "🔀", text: "合成 10 次", target: 10 },
+    { id: "produce", icon: "🍳", text: "生成食材 20 次", target: 20 },
+    { id: "deliver", icon: "🐰", text: "交付 3 单订单", target: 3 }
   ];
   var CRIT_CHANCE = 0.05;
   var critForce = false; // test hook only (?test=1)
@@ -3361,7 +3391,36 @@
       if (typeof bk[k] !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(bk[k])) bk[k] = "";
     });
     bk.active = !!bk.active && bk.claimed < 10;
-    if (bk.lastClaimDate > bk.maxSeenDate) bk.maxSeenDate = bk.lastClaimDate;
+    if (bk.lastClaimDate > bk.maxSeenDate) bk.maxSeenDate = bk.maxSeenDate;
+    // 5.6.0 capsule （扭蛋）: daily mini-tasks each grant one twist.
+    // date + maxSeenDate (high-water mark) + per-task claimed flags +
+    // twists all live in the save: a task can pay out once per day,
+    // winding the clock back never resets the day, and a twist is
+    // spent in the same save that grants its prize.
+    if (!s.capsule || typeof s.capsule !== "object" || Array.isArray(s.capsule)) {
+      s.capsule = { date: "", maxSeenDate: "", progress: {}, claimed: {}, twists: 0, total: 0 };
+    }
+    var cp = s.capsule;
+    ["date", "maxSeenDate"].forEach(function (k) {
+      if (typeof cp[k] !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(cp[k])) cp[k] = "";
+    });
+    if (!cp.progress || typeof cp.progress !== "object" || Array.isArray(cp.progress)) cp.progress = {};
+    if (!cp.claimed || typeof cp.claimed !== "object" || Array.isArray(cp.claimed)) cp.claimed = {};
+    CAPSULE_TASKS.forEach(function (t) {
+      cp.progress[t.id] = Math.max(0, Math.min(t.target, Math.floor(+cp.progress[t.id] || 0)));
+      cp.claimed[t.id] = !!cp.claimed[t.id];
+    });
+    cp.twists = Math.max(0, Math.min(99, Math.floor(+cp.twists || 0)));
+    cp.total = Math.max(0, Math.floor(+cp.total || 0));
+    var cpToday = dateStr(new Date());
+    if (cpToday > cp.maxSeenDate) cp.maxSeenDate = cpToday;
+    var cpDay = cpToday > cp.maxSeenDate ? cpToday : cp.maxSeenDate;
+    if (cp.date !== cpDay) {
+      // a genuinely new day (never a wound-back clock): fresh tasks,
+      // unspent twists are kept
+      cp.date = cpDay; cp.progress = {}; cp.claimed = {};
+      CAPSULE_TASKS.forEach(function (t) { cp.progress[t.id] = 0; cp.claimed[t.id] = false; });
+    }
     var bkToday = dateStr(new Date());
     if (bkToday > bk.maxSeenDate) bk.maxSeenDate = bkToday;
     if (typeof s.bigOrderDay !== "number") s.bigOrderDay = 0;
@@ -5003,12 +5062,14 @@
   function seasonClaimableTiers() {
     ensureFeatures(state);
     var ev = state.seasonEvent;
+    if (!SEASON_EVENTS[ev.id]) return []; // 5.6.0: winter event retired, no red dot
     return SEASON_TIERS.map(function (t, i) { return i; }).filter(function (i) {
       return ev.progress >= SEASON_TIERS[i].need && ev.claimed.indexOf(i) < 0;
     });
   }
   function seasonEventProgress(n) {
     ensureFeatures(state);
+    if (!SEASON_EVENTS[state.seasonEvent.id]) return; // retired season: no progress, no toast
     var before = seasonClaimableTiers().length;
     state.seasonEvent.progress += n;
     if (seasonClaimableTiers().length > before) {
@@ -5246,7 +5307,7 @@
       achievementClaimable().length > 0);
     var activityBtn = $("activityBtn");
     if (activityBtn) activityBtn.classList.toggle("has-claim",
-      signinPending() || lotteryPending() || bankClaimable() || seasonClaimableTiers().length > 0);
+      signinPending() || lotteryPending() || bankClaimable() || capsuleTwists() > 0 || seasonClaimableTiers().length > 0);
     // 5.4.4: mailbox moved into settings, so its red dot
     // (unread / unclaimed mail) shows on the settings button
     var settingsBtn = $("settingsBtn");
@@ -7407,6 +7468,108 @@
       sfx("gem"); vibrate([30, 50, 30]);
     }, 4350);
   }
+  /* ---- capsule （扭蛋）5.6.0, in 活动 above the bank ----
+     Three simple daily mini-tasks under the machine; finishing one
+     grants one twist (once per task per day, claimed flag saved).
+     Prizes: a high-level item (lv.5+ from an unlocked chain), gems
+     (30+) or stamina (30+); the UI never names the specific item. */
+  function capsuleTwists() { ensureFeatures(state); return state.capsule.twists; }
+  function bumpCapsule(type) {
+    ensureFeatures(state);
+    var cp = state.capsule, granted = false;
+    CAPSULE_TASKS.forEach(function (t) {
+      if (t.id !== type || cp.claimed[t.id]) return;
+      cp.progress[t.id] = Math.min(t.target, (cp.progress[t.id] || 0) + 1);
+      if (cp.progress[t.id] >= t.target) {
+        cp.claimed[t.id] = true;
+        cp.twists = Math.min(99, cp.twists + 1);
+        granted = true;
+      }
+    });
+    if (granted) {
+      save();
+      setTimeout(function () {
+        toast("🎰 扭蛋任务完成！多了一次扭蛋机会，点「活动」去扭");
+      }, 1000);
+    }
+  }
+  function capsuleSectionHTML() {
+    ensureFeatures(state);
+    var cp = state.capsule;
+    var rows = CAPSULE_TASKS.map(function (t) {
+      var prog = Math.min(cp.progress[t.id] || 0, t.target);
+      var pct = Math.round(prog / t.target * 100);
+      return '<div class="capsule-task' + (cp.claimed[t.id] ? " done" : "") + '">' +
+        '<div class="ct-ico">' + t.icon + '</div><div class="ct-info">' +
+        '<div class="ct-name">' + t.text + (cp.claimed[t.id] ? " ✅" : "") + '</div>' +
+        '<div class="task-track"><div class="task-fill" style="width:' + pct + '%"></div></div>' +
+        '<div class="ct-prog">进度 ' + prog + '/' + t.target +
+        (cp.claimed[t.id] ? " · 已得 1 次扭蛋机会" : " · 完成得 1 次扭蛋机会") + '</div></div></div>';
+    }).join("");
+    return '<div class="capsule-box"><div class="capsule-title">🎰 扭蛋机</div>' +
+      '<div class="capsule-desc">完成下面的小任务就能扭蛋，有机会扭到高阶好物、💎30 颗起的钻石或 ⚡30 点起的体力。任务每天刷新，每个任务每天给 1 次机会。</div>' +
+      '<div class="capsule-stage" aria-hidden="true"><span class="capsule-ball b1"></span><span class="capsule-ball b2"></span><span class="capsule-ball b3"></span><span class="capsule-ball b4"></span><span class="capsule-ball b5"></span><div class="capsule-knob">🎰</div></div>' +
+      '<div class="capsule-result" id="capsuleResult"></div>' +
+      (cp.twists > 0
+        ? '<button class="big-btn green" id="capsuleTwist">🎰 扭一次（还有 ' + cp.twists + ' 次机会）</button>'
+        : '<button class="big-btn" disabled>完成任务得扭蛋机会</button>') +
+      rows + '</div>';
+  }
+  var capsuleTwisting = false;
+  function twistCapsule() {
+    ensureFeatures(state);
+    if (capsuleTwisting || state.capsule.twists <= 0) return;
+    capsuleTwisting = true;
+    // spend the twist and grant the prize in one save, so closing
+    // or refreshing mid-animation can neither lose nor re-roll it
+    state.capsule.twists -= 1;
+    state.capsule.total += 1;
+    var roll = Math.random(), msg, placedIdx = -1, gotGems = false;
+    if (roll < 0.4) {
+      var pool = unlockedChains(state.day);
+      var chain = pool[Math.floor(Math.random() * pool.length)];
+      var lvRoll = Math.random();
+      var lv = lvRoll < 0.5 ? 5 : lvRoll < 0.75 ? 6 : lvRoll < 0.9 ? 7 : 8;
+      var empties = emptyCells();
+      if (empties.length) {
+        placedIdx = empties[Math.floor(Math.random() * empties.length)];
+        state.board[placedIdx] = item(chain, lv);
+        noteDiscovered(chain, lv);
+        var info = chainItem(chain, lv);
+        msg = info[0] + " " + info[1] + "（" + lv + " 级）放进棋盘啦";
+      } else {
+        var conv = 30 + lv * 5;
+        state.gems += conv; gotGems = true;
+        if (state.stats) state.stats.gemsEarned += conv;
+        msg = "棋盘已满，好物转成 💎" + conv;
+      }
+    } else if (roll < 0.7) {
+      var gems = 30 + Math.floor(Math.random() * 8) * 10; // 30-100
+      state.gems += gems; gotGems = true;
+      if (state.stats) state.stats.gemsEarned += gems;
+      msg = "💎 钻石 +" + gems;
+    } else {
+      var stamina = 30 + Math.floor(Math.random() * 8) * 10; // 30-100
+      state.stamina += stamina;
+      msg = "⚡ 体力 +" + stamina;
+    }
+    save(); renderAll(placedIdx >= 0 ? placedIdx : undefined);
+    sfx("click"); vibrate(20);
+    var stage = modal.querySelector(".capsule-stage");
+    if (stage) stage.classList.add("twisting");
+    var btn = $("capsuleTwist");
+    if (btn) { btn.disabled = true; btn.textContent = "🎰 扭蛋滚出来啦…"; }
+    setTimeout(function () {
+      capsuleTwisting = false;
+      particles(innerWidth / 2, innerHeight * 0.35);
+      if (gotGems) flyGems(innerWidth / 2, innerHeight * 0.4);
+      toast("🎰 扭蛋开出啦：" + msg);
+      sfx("gem"); vibrate([30, 50, 30]);
+      openActivity(false);
+      var result = $("capsuleResult");
+      if (result) result.textContent = "🎉 刚刚扭到：" + msg;
+    }, 900);
+  }
   function bankSectionHTML() {
     ensureFeatures(state);
     var b = state.animalBank;
@@ -7487,6 +7650,7 @@
     ensureFeatures(state);
     var ev = state.seasonEvent;
     var def = SEASON_EVENTS[ev.id];
+    if (!def) return ""; // 5.6.0: winter snowman event removed
     var nextTier = SEASON_TIERS.filter(function (t, i) { return ev.claimed.indexOf(i) < 0; })[0];
     var pct = nextTier ? Math.min(100, Math.round(ev.progress / nextTier.need * 100)) : 100;
     var rows = SEASON_TIERS.map(function (t, i) {
@@ -7510,6 +7674,7 @@
   function claimSeasonTier(i) {
     ensureFeatures(state);
     var ev = state.seasonEvent, t = SEASON_TIERS[i];
+    if (!SEASON_EVENTS[ev.id]) return;
     if (!t || ev.claimed.indexOf(i) >= 0 || ev.progress < t.need) return;
     ev.claimed.push(i);
     state.gems += t.gems;
@@ -7528,15 +7693,12 @@
     var todayIdx = signinNextDay() - 1;
     var locked = !!(auto && pending);
     openModal(
-      '<h2>🎉 活动</h2><div class="sub">每日签到、动物银行、每日抽奖、季节活动、每日任务都在这里</div>' +
+      '<h2>🎉 活动</h2><div class="sub">每日签到、扭蛋、动物银行、每日抽奖都在这里</div>' +
       signinSectionHTML() +
+      (locked ? "" : capsuleSectionHTML()) +
       (locked ? "" : bankSectionHTML()) +
       (locked ? "" : lotterySectionHTML()) +
       (locked ? "" : seasonSectionHTML()) +
-      (locked ? "" :
-        '<div class="shop-item" style="margin-top:12px"><div class="s-emoji">📋</div><div class="s-info">' +
-        '<div class="s-name">每日任务</div><div class="s-desc">完成任务领钻石，点左上角天数也能看</div></div>' +
-        '<button class="buy-btn" id="activityTasks">去看看</button></div>') +
       (pending
         ? '<div class="close-row"><button class="big-btn green" id="signinClaim">🎁 领取第 ' + (todayIdx + 1) + ' 天奖励</button></div>'
         : '')
@@ -7545,10 +7707,10 @@
     if (pending) {
       $("signinClaim").addEventListener("click", function () { claimSignin(auto); });
     }
+    if ($("capsuleTwist")) $("capsuleTwist").addEventListener("click", twistCapsule);
     if ($("bankDeposit")) $("bankDeposit").addEventListener("click", depositBank);
     if ($("bankClaim")) $("bankClaim").addEventListener("click", claimBank);
     if ($("lotterySpin")) $("lotterySpin").addEventListener("click", spinLottery);
-    if ($("activityTasks")) $("activityTasks").addEventListener("click", function () { sfx("click"); openTasks(); });
     modal.querySelectorAll("[data-season-claim]").forEach(function (btn) {
       btn.addEventListener("click", function () { claimSeasonTier(+btn.dataset.seasonClaim); });
     });
@@ -8746,7 +8908,7 @@
       '<div class="guide-step"><div class="g-emoji">🐰</div><div class="g-text"><b>拖动提交订单</b><br>把做好的菜品从棋盘拖到上方订单卡上松手提交，拖对了订单会收走并打勾变亮，拖错会弹回来；多件订单一样一样拖上去，全部提交完就发钻石奖励。天数越高小动物一次要的样数越多（后面最多 6 样）、等级越高、奖励越丰厚；交满当天订单数（进度条 x/所需，第 1 天 3 单、之后越来越多）进入下一天领随机奖励，大胃王大单也算 1 单；点左上角「天数」做每日任务，第 10、20、30…天还有大礼包！</div></div>' +
       '<div class="guide-step"><div class="g-emoji">💎📦</div><div class="g-text"><b>泡泡和木箱</b><br>钻石泡泡点一下领 1 颗钻石，自己合成和伙伴自动合成都有 5% 概率随机掉钻石或体力（带 Hello Kitty 时翻倍到 10%，她升级每级再 +1%、满级 19%；最低给 10，掉的时候有大号飘字提示）；木箱多点几次能开出奖励。不想要的物品拖到上方红色小垃圾桶🗑️，松手就能卖钻石（等级×2钻，1级2钻、5级10钻、15级30钻）；先点选物品再点垃圾桶也可以卖。</div></div>' +
       '<div class="guide-step"><div class="g-emoji">🔓❤️</div><div class="g-text"><b>棋盘解锁与好感</b><br>棋盘一开始只有上面 3 行能用，之后第 3、5、8、11、15 天各解锁一行，第 20 天 9 行全开，不用花钻石买格子。常给同一只小动物交单会涨好感，在「图鉴」的「好感」页签里看。合成还有 5% 概率暴击跳 2 级！</div></div>' +
-      '<div class="guide-step"><div class="g-emoji">🍖🎉</div><div class="g-text"><b>盲盒与活动</b><br>订单奖励固定，卡上写多少钻交完就给多少，不会因为交得慢变少。大胃王限时大单常驻顶栏不会动：刷新时原地亮起、不用点开接单，15 分钟内直接把食材拖到限时单横条上交齐拿奖励；做完或超时后它会变灰锁住并倒计时，2-5 分钟后刷新新单。商店分体力、皮肤盲盒、伙伴盲盒三栏：<b>皮肤盲盒</b>只出皮肤（布丁狗皮肤不在盲盒里，去游戏邮箱免费领），抽到重复皮肤自动换成 💎+50；<b>伙伴盲盒</b>只出伙伴，抽到任何重复伙伴给 🧩+20 通用碎片，能升任何伙伴。两种盲盒都是六个盒子，点哪个开哪个，开 1 个 100 钻、开 6 个 600 钻（六个全开并展示汇总）。皮肤在设置「皮肤」里装备/卸下，十二款互斥、卸下恢复四季主题，换皮肤存档互通进度不变；棋盘两边的花带会跟着设置里的四季主题变样；每天点顶栏「活动」签到、转每日抽奖大转盘和做季节活动，每日任务里有 1 个高奖励挑战任务，图鉴里还有成就和称号可以领！顶栏左边小格子里是体力和钻石，体力旁边的 + 号去商店体力页。</div></div>' +
+      '<div class="guide-step"><div class="g-emoji">🍖🎉</div><div class="g-text"><b>盲盒与活动</b><br>订单奖励固定，卡上写多少钻交完就给多少，不会因为交得慢变少。大胃王限时大单常驻顶栏不会动：刷新时原地亮起、不用点开接单，15 分钟内直接把食材拖到限时单横条上交齐拿奖励；做完或超时后它会变灰锁住并倒计时，2-5 分钟后刷新新单。商店分体力、皮肤盲盒、伙伴盲盒三栏：<b>皮肤盲盒</b>只出皮肤（布丁狗皮肤不在盲盒里，去游戏邮箱免费领），抽到重复皮肤自动换成 💎+50；<b>伙伴盲盒</b>只出伙伴，抽到任何重复伙伴给 🧩+20 通用碎片，能升任何伙伴。两种盲盒都是六个盒子，点哪个开哪个，开 1 个 100 钻、开 6 个 600 钻（六个全开并展示汇总）。皮肤在设置「皮肤」里装备/卸下，十二款互斥、卸下恢复四季主题，换皮肤存档互通进度不变；棋盘两边的花带会跟着设置里的四季主题变样；每天点顶栏「活动」签到、做扭蛋小任务扭蛋、转每日抽奖大转盘，每日任务里有 1 个高奖励挑战任务，图鉴里还有成就和称号可以领！顶栏左边小格子里是体力和钻石，体力旁边的 + 号去商店体力页。</div></div>' +
       '<div class="guide-step"><div class="g-emoji">🐾</div><div class="g-text"><b>十四只伙伴</b><br>商店「伙伴盲盒」：猪猪侠（备菜台）、嘟嘟（冰箱）、大黄（烤箱）、牛来妈妈（灶台）、小咪（海鲜池）各负责一条链自动合成，合低于该链最高已解锁等级 3 级及以下的同级对；小白自动跑到订单面前提交订单；小鳄鱼？？？；绵绵自动按备菜台、图图自动按烤箱、跳跳自动按冰箱、蹦蹦自动按灶台、章鱼哥自动按海鲜池，照常花体力产食材，棋盘满或体力不足时会乖乖等待；Hello Kitty 是幸运伙伴（盲盒 0.5%），带她时合成奖励概率翻倍到 10%、通用碎片升级每级 +1%、满级 19%；牛来（黄色小公牛，设定跟牛来妈妈一样）不进盲盒，在设置「兑换码」输入「牛来」领取解锁。抽中永久解锁，抽到任何重复伙伴给 🧩+20 通用碎片，能升任何伙伴。<b>宠物只能带一个</b>，点顶部「伙伴」入口进伙伴页面切换、看等级技能、碎片和升级；点棋盘上的伙伴只互动，不会进页面。它可以拖动换位置，位置会保存。⭐ <b>通用碎片升级（不用钻石）</b> 1-10 级，1 升 2 要 20 碎片、2 升 3 要 40 碎片，每升一级多要 20：间隔 12 秒（小鳄鱼 9 秒），升一级间隔 -1 秒，10 级间隔 3 秒（小鳄鱼 1 秒）并满级发光。它有饥饿值（100，只在游戏开着时掉、离线不掉，盘子下面显示），饿了动作变慢，棋盘下方空地中间有个盘子（跟着主题/皮肤变样），只有把食材拖到盘子里它才会吃，直接拖到伙伴身上不吃，只吃 1-4 级物品、5 级以上太高了不能放进盘子；盘子里有吃的时它会停下手上的活跑到盘子旁边吃饭，吃完按等级恢复饥饿再回去干活；低于 30 会喊饿，20 及以下会每 30 秒偷吃一个低级食材，喂一点抬回 20 以上就不偷、速度也变快。它还有精力值（100，游戏开着时慢慢掉、离线不掉，盘子下面显示），没精力就干不动活；盘子左边有浴缸、右边有小床，随时拖它去浴缸洗澡 2 分钟补精力（洗完饥饿掉得慢一点）、拖去床上睡觉 5 分钟补更多精力（睡醒精力掉得慢一点），洗澡睡觉时不干活、拖走就中断。</div></div>' +
       '<div class="close-row" style="position:sticky;bottom:-14px;padding:10px 0 14px;margin-top:8px"><button class="big-btn green" id="guideStart">开始做菜！</button></div>'
     );
@@ -9283,6 +9445,7 @@
     return "合成出 1 个 " + t.param + " 级以上物品";
   }
   function bumpTask(type, arg, order) {
+    bumpCapsule(type === "bigdeliver" ? "deliver" : type); // 5.6.0 扭蛋小任务
     if (!state.tasks || !Array.isArray(state.tasks.list)) return;
     var completed = null;
     state.tasks.list.forEach(function (t) {
@@ -10810,7 +10973,7 @@
       spawnBigOrder: function () { return maybeSpawnBigOrder(true); },
       bigRefreshWaitMs: bigRefreshWaitMs, lockBigOrder: lockBigOrder,
       renderBigOrder: renderBigOrder,
-      openSignin: openSignin, openActivity: openActivity, lotteryPending: lotteryPending, bankClaimable: bankClaimable, bankCanDeposit: bankCanDeposit, depositBank: depositBank, claimBank: claimBank, bankSectionHTML: bankSectionHTML, pickLotteryPrize: pickLotteryPrize, LOTTERY_PRIZES: LOTTERY_PRIZES, spinLottery: spinLottery, openAffection: openAffection,
+      openSignin: openSignin, openActivity: openActivity, lotteryPending: lotteryPending, bankClaimable: bankClaimable, bankCanDeposit: bankCanDeposit, depositBank: depositBank, claimBank: claimBank, bankSectionHTML: bankSectionHTML, capsuleSectionHTML: capsuleSectionHTML, twistCapsule: twistCapsule, bumpCapsule: bumpCapsule, capsuleTwists: capsuleTwists, CAPSULE_TASKS: CAPSULE_TASKS, pickLotteryPrize: pickLotteryPrize, LOTTERY_PRIZES: LOTTERY_PRIZES, spinLottery: spinLottery, openAffection: openAffection,
       openShop: openShop, openSkins: openSkins, openAtlas: openAtlas, openTasks: openTasks,
       cellUnlocked: cellUnlocked, rowUnlockDay: rowUnlockDay, nextRowUnlockDay: nextRowUnlockDay,
       unlockedCellCount: unlockedCellCount, emptyCells: emptyCells,
