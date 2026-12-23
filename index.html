@@ -2405,11 +2405,10 @@
   var SAVE_KEY = "merge-kitchen-public-v1";
   // bump GAME_VERSION + UPDATE_NOTES on every release: the settings page
   // shows it and entering the game pops the announcement once per version
-  var GAME_VERSION = "5.5.3";
+  var GAME_VERSION = "5.5.4";
   var UPDATE_NOTES = [
-    "🎀 新伙伴 Hello Kitty 来啦：伙伴盲盒 0.5% 开出，粉色蝴蝶结小猫，穿着厨师围裙",
-    "🍀 带 Hello Kitty 时合成奖励概率翻倍：5% 变 10%（自己合成和伙伴自动合成都算），通用碎片升级每升一级再 +1%，满级 10 级有 19%",
-    "🔋 精力离线不掉啦：只在游戏开着的时候慢慢掉，关掉游戏回来还是原来的精力；洗澡睡觉离线照常结算补精力"
+    "🐾 修复伙伴按钮：点上面「伙伴」直接打开伙伴页面，顶部就能切换带哪只伙伴，不再跳到盲盒页面",
+    "🔒 没解锁的伙伴点它只会提示未解锁、留在伙伴页面；想抽新伙伴点页面里的「去开伙伴盲盒」按钮"
   ];
   var STAMINA_CAP = 120;
 
@@ -8424,18 +8423,39 @@
         (owned ? " Lv." + partnerLevel(id) : " · 未解锁") + '</button>';
     }).join("") + '</div>';
   }
+  // 5.5.4: when the partner page was (re)opened, so a ghost /
+  // synthetic click from the tap that opened it cannot land on
+  // a switch button underneath and bounce to the blind box
+  var partnerPageOpenedAt = 0;
   function bindPartnerSwitch() {
     modal.querySelectorAll("[data-switch-partner]").forEach(function (btn) {
       btn.addEventListener("click", function () {
+        if (Date.now() - partnerPageOpenedAt < 400) return;
         var id = btn.dataset.switchPartner;
-        if (!partnerOwned(id)) { sfx("click"); openShop("partnerGacha"); return; }
-        if (activePartnerId() !== id && switchPartner(id)) openPartner();
+        // 5.5.4: a locked partner stays on the partner page with
+        // a hint — it no longer jumps to the blind-box page;
+        // the explicit 「去开伙伴盲盒」 button is the way there
+        if (!partnerOwned(id)) {
+          sfx("error");
+          toast("🔒 " + partnerDef(id).name + "还没解锁，去商店「伙伴盲盒」抽中就能带它啦");
+          return;
+        }
+        if (activePartnerId() !== id && switchPartner(id)) openPartner(true);
       });
     });
+    var goGacha = $("partnerGoGacha");
+    if (goGacha) goGacha.addEventListener("click", function () {
+      if (Date.now() - partnerPageOpenedAt < 400) return;
+      sfx("click"); openShop("partnerGacha");
+    });
   }
-  function openPartner() {
+  function openPartner(keepScroll) {
     ensureFeatures(state);
-    var scroll = modal.scrollTop || 0;
+    partnerPageOpenedAt = Date.now();
+    // 5.5.4: opening from the top partner entry starts at the
+    // top so the switch buttons are right there; only re-opens
+    // after switching / upgrading keep the scroll position
+    var scroll = keepScroll ? (modal.scrollTop || 0) : 0;
     if (!anyPartnerUnlocked()) {
       var lockedHeroes = PARTNER_GACHA_IDS.map(function (id) {
         var d = partnerDef(id);
@@ -8444,7 +8464,7 @@
           '<span class="p-lv">🔒 ' + d.species + '</span></div>' +
           '<div class="p-xp">' + d.desc + '<br>' + d.skill + '</div></div></div>';
       }).join("");
-      openModal('<h2>🐾 伙伴</h2>' + lockedHeroes +
+      openModal('<h2>🐾 伙伴</h2>' + partnerSwitchHTML() + lockedHeroes +
         '<div class="partner-status">🎁 <b>解锁方式</b>：去商店「伙伴盲盒」开盒，抽中永久解锁；抽到已拥有的伙伴，给 🧩+20 通用碎片（能升任何伙伴）。<br>' +
         '🔀 解锁后它会站在棋盘外（可以拖动换位置、会动；点它只互动，进伙伴页面点顶部「伙伴」入口）。前五只各负责一条链自动合成，小白自动提交订单，小鳄鱼？？？；绵绵、图图、跳跳、蹦蹦、章鱼哥分别自动按备菜台、烤箱、冰箱、灶台、海鲜池（照常花体力，棋盘满/体力不足会等待）；Hello Kitty 是幸运伙伴，带她时合成奖励概率翻倍（5%→10%，升级每级 +1%，满级 19%）。<br>' +
         '⭐ <b>通用碎片升级（不用钻石）</b>：1 升 2 要 20 碎片、2 升 3 要 40 碎片，每升一级多要 20，最高 10 级；间隔 12 秒（小鳄鱼 9 秒），升一级间隔 -1 秒，10 级间隔 3 秒（小鳄鱼 1 秒）并满级发光。<br>' +
@@ -8452,7 +8472,8 @@
         '🔋 它们还有精力值（100，游戏开着时慢慢掉、离线不掉），没精力就干不动活；盘子左边有浴缸、右边有小床，随时拖它去浴缸洗澡 2 分钟补精力、拖去床上睡觉 5 分钟补更多精力，洗澡睡觉时不干活、拖走就中断。<br>' +
         '🐾 <b>宠物只能带一个</b>，解锁多只后在伙伴页面里切换带哪只。</div>' +
         '<div class="close-row"><button class="big-btn green" id="partnerGoGacha">🎁 去开伙伴盲盒</button></div>');
-      $("partnerGoGacha").addEventListener("click", function () { sfx("click"); openShop("partnerGacha"); });
+      modal.scrollTop = 0;
+      bindPartnerSwitch();
       return;
     }
     // per-chain auto-merge caps, for a transparent status line
@@ -8501,7 +8522,7 @@
           '<br>每升一级多要 20 碎片（20→40→60…→180），满级共 ' +
           PARTNER_UPGRADE_COSTS.reduce(function (a, b) { return a + b; }, 0) + ' 碎片</div>' +
           '<button type="button" class="pu-btn" id="partnerUpgradeBtn"' + (partnerShards() >= partnerUpgradeCost() ? '' : ' disabled') + '>⬆️ 升级 🧩' + partnerUpgradeCost() + '</button></div>') +
-      '<div class="partner-status">🐾 <b>宠物只能带一个</b>，点上面按钮切换带哪只（没解锁的点它去开伙伴盲盒）。<br>' +
+      '<div class="partner-status">🐾 <b>宠物只能带一个</b>，点上面按钮切换带哪只（没解锁的点它只提示、不会跳走；抽新伙伴点页面最下面的「去开伙伴盲盒」）。<br>' +
       PARTNER.emoji + ' <b>' + PARTNER.name + '专属</b>：' + partnerSkillText(activePartnerId()) + '<br>' +
       (kittyActive
         ? '🎀 <b>幸运被动</b>：她不自动合成/提交/按生成器，带她时合成奖励概率 ' + (9 + partnerLevel()) + '%（自己合成和伙伴自动合成都算），通用碎片升级每升一级 +1%，满级 10 级有 19%。<br>'
@@ -8540,7 +8561,8 @@
       '<span class="sk-lv">' + state.partner.fed + ' 次</span></div>' +
       '<div class="skill-row"><div class="sk-ico">😋</div><div class="sk-info">' +
       '<div class="sk-name">累计偷吃</div><div class="sk-desc">饿坏时偷吃掉的棋盘食材，喂饱就不偷啦</div></div>' +
-      '<span class="sk-lv">' + state.partner.stolen + ' 次</span></div>');
+      '<span class="sk-lv">' + state.partner.stolen + ' 次</span></div>' +
+      '<div class="close-row"><button class="big-btn green" id="partnerGoGacha">🎁 去开伙伴盲盒</button></div>');
     modal.scrollTop = scroll;
     lastPaintedHunger = -1;
     paintPartnerHunger();
@@ -8549,7 +8571,7 @@
     bindPartnerSwitch();
     var upBtn = $("partnerUpgradeBtn");
     if (upBtn) upBtn.addEventListener("click", function () {
-      if (upgradePartner(activePartnerId())) openPartner();
+      if (upgradePartner(activePartnerId())) openPartner(true);
     });
     modal.querySelectorAll("[data-feed-idx]").forEach(function (btn) {
       btn.addEventListener("click", function () {
@@ -9319,6 +9341,8 @@
   // 5.4.3: the top partner entry always opens the partner page,
   // even with a board item selected; the feed prompt only fires
   // when food is actually dragged onto the partner (endDrag).
+  // 5.5.4: it never goes to the blind box — switching partners
+  // happens on the partner page it opens (from the top).
   $("partnerBtn").addEventListener("click", function () {
     lastInteract = Date.now();
     sfx("click"); openPartner();
