@@ -392,6 +392,7 @@
     display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
     box-shadow: 0 4px 0 rgba(190,120,50,.45), inset 0 -6px 9px rgba(0,0,0,.10), inset 0 4px 6px rgba(255,255,255,.8);
     transition: transform .1s;
+    touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
   }
   .gen-btn:active { transform: scale(.93); }
   .gen-btn.prep  { background: linear-gradient(180deg, #ffe9c2, #f7c07c); }
@@ -2224,7 +2225,7 @@
   body[data-theme="winter"] .modal .shop-item,body[data-theme="winter"] .modal .task-row,body[data-theme="winter"] .modal .guide-step{background:rgba(255,255,255,.78);border-color:#bcdffb}
 
 </style>
-<style>html,body{touch-action:manipulation;-webkit-text-size-adjust:100%}</style><script>document.addEventListener("dblclick",e=>e.preventDefault(),{passive:false});let lt=0;document.addEventListener("touchend",e=>{let n=Date.now();if(n-lt<300)e.preventDefault();lt=n},{passive:false});</script></head>
+<style>html,body{touch-action:manipulation;-webkit-text-size-adjust:100%}</style><script>document.addEventListener("dblclick",e=>e.preventDefault(),{passive:false});/* 5.4.2: no touchend preventDefault guard — it suppressed click on taps <300ms apart and ate rapid generator taps; touch-action:manipulation already prevents double-tap zoom */</script></head>
 <body>
 <main class="app">
   <header class="topbar">
@@ -2317,10 +2318,10 @@
   var SAVE_KEY = "merge-kitchen-public-v1";
   // bump GAME_VERSION + UPDATE_NOTES on every release: the settings page
   // shows it and entering the game pops the announcement once per version
-  var GAME_VERSION = "5.4.1";
+  var GAME_VERSION = "5.4.2";
   var UPDATE_NOTES = [
-    "🔪 备菜台、冰箱、烤箱、灶台、海鲜池移到盘子下面，五个放大铺满整行",
-    "🍽️ 棋盘往上移，一个盘子，饥饿度缩小居中"
+    "⚡ 修复生成器连点不流畅：快速连点不再丢点，按下立刻出食材",
+    "🍽️ 生成器连点更跟手，动画和存档不再拖慢连点"
   ];
   var STAMINA_CAP = 120;
 
@@ -4120,7 +4121,16 @@
       return s;
     } catch (e) { return freshState(); }
   }
+  var saveSoonTimer = null;
+  // 5.4.2: rapid generator taps coalesce localStorage writes into one
+  // write ~200ms after the burst; pagehide/beforeunload/visibility
+  // handlers call save() directly, so nothing is lost on exit.
+  function saveSoon() {
+    if (saveSoonTimer) return;
+    saveSoonTimer = setTimeout(function () { saveSoonTimer = null; save(); }, 200);
+  }
   function save() {
+    if (saveSoonTimer) { clearTimeout(saveSoonTimer); saveSoonTimer = null; }
     if (!currentUser) return; // nothing is written before login
     state.lastSeen = state._ts = Date.now();
     saveCounter++;
@@ -5568,8 +5578,38 @@
       : "棋盘已满！先合成或出售腾出格子吧");
     sfx("error"); vibrate(60);
   }
+  // 5.4.2: lightweight refresh after a successful produce — only the
+  // new cell, resources and (when the item could complete a want)
+  // the order bars. renderAll() rebuilt the whole board + generator
+  // row innerHTML every tap, destroying the button under the finger
+  // and janking rapid taps.
+  function renderProduce(target, prevSelected, genId, chain, lv) {
+    renderResources();
+    var touchesOrder = state.orders.some(function (o) {
+      return orderItems(o).some(function (it) { return it.chain === chain && it.lv === lv; });
+    });
+    if (touchesOrder) renderOrders();
+    if (state.bigOrder && orderItems(state.bigOrder).some(function (it) {
+      return it.chain === chain && it.lv === lv;
+    })) renderBigOrder();
+    [prevSelected, target].forEach(function (idx) {
+      if (typeof idx !== "number" || idx < 0) return;
+      var cellEl = boardEl.children[idx];
+      if (!cellEl || !cellUnlocked(idx)) return;
+      cellEl.className = "cell" + (idx === selected ? " selected" : "");
+      cellEl.setAttribute("aria-label", cellLabel(state.board[idx]));
+      cellEl.innerHTML = cellHTML(state.board[idx]);
+    });
+    document.querySelectorAll("[data-gen]").forEach(function (b) {
+      b.classList.toggle("selected", b.dataset.gen === selectedGen);
+      if (b.dataset.gen === genId) b.classList.add("cooling");
+    });
+    renderTrash();
+  }
+  var genCoolTimers = {};
   function produce(genId) {
     var g = GENS[genId];
+    var prevSelected = selected;
     selectedGen = genId; selected = -1;
     if (!genUnlocked(genId)) {
       renderAll();
@@ -5605,7 +5645,7 @@
     state.board[target] = item(g.chain, lv);
     noteDiscovered(g.chain, lv);
     bumpTask("produce");
-    save(); renderAll();
+    saveSoon(); renderProduce(target, prevSelected, genId, g.chain, lv);
     // fly from the generator button into the target cell
     var btn = document.querySelector('[data-gen="' + genId + '"]');
     var br = btn ? btn.getBoundingClientRect() : null;
@@ -5617,13 +5657,21 @@
         { transform: "translate(" + (from.x - to.x) + "px," + (from.y - to.y) + "px) scale(.55) rotate(-14deg)", opacity: 0.7 },
         { transform: "translate(0,-8px) scale(1.18) rotate(4deg)", opacity: 1, offset: 0.72 },
         { transform: "translate(0,0) scale(1) rotate(0deg)", opacity: 1 }
-      ], { duration: 380, easing: "cubic-bezier(.3,1.4,.5,1)" });
+      ], { duration: 240, easing: "cubic-bezier(.3,1.4,.5,1)" });
     }
-    if (btn) btn.animate([
-      { transform: "scale(.9)" }, { transform: "scale(1.06)" }, { transform: "scale(1)" }
-    ], { duration: 300, easing: "ease-out" });
+    if (btn) {
+      if (btn.getAnimations) btn.getAnimations().forEach(function (a) { a.cancel(); });
+      btn.animate([
+        { transform: "scale(.9)" }, { transform: "scale(1.06)" }, { transform: "scale(1)" }
+      ], { duration: 180, easing: "ease-out" });
+    }
     sfx("produce");
-    setTimeout(renderGens, 180); // clear cooling tint
+    // clear cooling tint in place (no innerHTML rebuild mid-press)
+    clearTimeout(genCoolTimers[genId]);
+    genCoolTimers[genId] = setTimeout(function () {
+      var b = document.querySelector('[data-gen="' + genId + '"]');
+      if (b) b.classList.remove("cooling");
+    }, 170);
   }
   function doMerge(fromIdx, toIdx) {
     var a = state.board[fromIdx], b = state.board[toIdx];
@@ -8547,7 +8595,22 @@
     toast("🗑️ 先点选一个物品，或把物品拖到垃圾桶出售");
     sfx("click");
   });
+  // 5.4.2: generators fire on pointerdown (press), not click
+  // (release), so rapid taps / multi-touch never queue behind the
+  // finger lifting; the click listener remains only as a keyboard
+  // fallback and ignores the synthetic click after a real press.
+  var lastGenPointerAt = 0;
+  $("genRow").addEventListener("pointerdown", function (e) {
+    var btn = e.target.closest("[data-gen]");
+    if (!btn || busy) return;
+    if (e.button !== undefined && e.button > 0) return;
+    e.preventDefault();
+    lastGenPointerAt = Date.now();
+    lastInteract = Date.now();
+    produce(btn.dataset.gen);
+  });
   $("genRow").addEventListener("click", function (e) {
+    if (Date.now() - lastGenPointerAt < 700) return; // already fired on press
     var btn = e.target.closest("[data-gen]");
     if (!btn || busy) return;
     lastInteract = Date.now();
