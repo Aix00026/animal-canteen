@@ -383,10 +383,11 @@
   }
   .redeem-submit:active { transform: translateY(3px); box-shadow: 0 1px 0 rgba(40,110,20,.6); }
   .redeem-done { text-align: center; font-size: 14px; font-weight: 900; color: #2f9e44; padding: 4px 0 2px; }
-  /* ---- generators row (above board) ---- */
-  .gen-row { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; flex: 0 0 46px; height: 46px; align-items: end; }
+  /* ---- generators row (5.4.1: below the plate, enlarged, full width;
+     margin-bottom leaves the bottom scene band visible underneath) ---- */
+  .gen-row { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; flex: 0 0 62px; height: 62px; width: 100%; align-items: stretch; position: relative; z-index: 6; margin-bottom: 20px; }
   .gen-btn {
-    position: relative; height: 46px; border-radius: 14px; cursor: pointer; padding: 0;
+    position: relative; height: 62px; border-radius: 16px; cursor: pointer; padding: 0;
     border: 2.5px solid #fff8ec; font-family: inherit;
     display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
     box-shadow: 0 4px 0 rgba(190,120,50,.45), inset 0 -6px 9px rgba(0,0,0,.10), inset 0 4px 6px rgba(255,255,255,.8);
@@ -398,10 +399,10 @@
   .gen-btn.oven  { background: linear-gradient(180deg, #ffe2d4, #ffab8c); }
   .gen-btn.stove { background: linear-gradient(180deg, #fff0b8, #ffc63d); }
   .gen-btn.sea   { background: linear-gradient(180deg, #d9f6f0, #7fd8cf); }
-  .gen-btn .g-emoji { font-size: 20px; line-height: 1.05; filter: drop-shadow(0 2px 2px rgba(120,70,20,.35)); }
+  .gen-btn .g-emoji { font-size: 27px; line-height: 1.05; filter: drop-shadow(0 2px 2px rgba(120,70,20,.35)); }
   .gen-btn .g-name {
     background: linear-gradient(180deg, #fffaf0, #ffe9c4); border: 1.5px solid #e8a94e; color: #8a4d08;
-    font-size: 10px; font-weight: 900; padding: 0 5px; border-radius: 999px; line-height: 15px;
+    font-size: 11.5px; font-weight: 900; padding: 0 7px; border-radius: 999px; line-height: 17px;
     box-shadow: 0 2px 3px rgba(140,80,10,.3); white-space: nowrap;
   }
   .gen-btn .g-lv {
@@ -427,22 +428,23 @@
   }
   /* ---- board ---- */
   .board-frame {
-    /* full-bleed: from under the generators to the very bottom (safe area only), edge to edge */
-    flex: 1 1 auto; min-height: 0; border-radius: 16px 16px 0 0; padding: 3px 2px calc(5px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
-    margin: 0 -5px calc(-5px - max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+    /* 5.4.1: board moved up; frame ends above the generator row,
+       with a slim strip under the board for the single plate */
+    flex: 1 1 auto; min-height: 0; border-radius: 16px; padding: 3px 2px;
+    margin: 0 -5px;
     background: linear-gradient(180deg, #ffe7bd, #ffd3a1);
-    border: 2px solid #fff6e3; border-bottom: none;
+    border: 2px solid #fff6e3;
     box-shadow: 0 -4px 18px rgba(190,120,50,.28), inset 0 2px 4px rgba(255,255,255,.9), inset 0 -6px 12px rgba(200,130,55,.35);
     container-type: size;
   }
   /* The board is ALWAYS sized from the height actually available
      (7 cols x 9 rows, square cells) so it fills the width without
-     ever going flat; only a slim strip is reserved at the bottom
-     for the seasonal scene band. This must not be gated on aspect
+     ever going flat; only a slim strip is reserved under the board
+     for the plate + small hunger pill. This must not be gated on aspect
      ratio: in the public link the muse.ai header shortens the
      viewport and an aspect gate would let the board stretch. */
   .board {
-    width: min(calc(100% - 68px), calc(max(0px, 100cqh - 96px) * 7 / 9));
+    width: min(calc(100% - 68px), calc(max(0px, 100cqh - 58px) * 7 / 9));
     height: auto; aspect-ratio: 7 / 9; margin: 0 auto;
     display: grid; gap: 2px;
     grid-template-columns: repeat(7, minmax(0, 1fr)); grid-template-rows: repeat(9, minmax(0, 1fr));
@@ -1128,17 +1130,17 @@
   /* 5.4.0: flex column + align-items:center keeps the dish and the
      (wider than the 66px box) hunger pill on the same centre line;
      text-align alone left the overflowing pill shifted right */
-  #partnerPlate{position:fixed;left:50%;top:88%;width:66px;height:52px;transform:translate(-50%,-50%);z-index:44;display:flex;flex-direction:column;align-items:center;text-align:center;pointer-events:none;user-select:none;-webkit-user-select:none;
+  #partnerPlate{position:fixed;left:50%;top:84%;width:66px;height:46px;transform:translate(-50%,-50%);z-index:44;display:flex;flex-direction:column;align-items:center;text-align:center;pointer-events:none;user-select:none;-webkit-user-select:none;
     --plate-a:#fffdf4;--plate-b:#ffe3ae;--plate-rim:#f0bd76;--plate-inner:#fff6df;--plate-tag:#8a5520;--plate-glow:rgba(240,189,118,.75)}
-  #partnerPlate .plate-dish{position:relative;flex:0 0 auto;width:62px;height:34px;margin:8px auto 0;border-radius:50%;background:radial-gradient(ellipse at 50% 42%,var(--plate-inner) 0 42%,var(--plate-a) 43% 68%,var(--plate-b) 69% 100%);border:3px solid var(--plate-rim);box-shadow:0 6px 10px rgba(90,50,10,.32),inset 0 -5px 8px rgba(90,50,10,.16),inset 0 3px 4px rgba(255,255,255,.95)}
+  #partnerPlate .plate-dish{position:relative;flex:0 0 auto;width:58px;height:30px;margin:4px auto 0;border-radius:50%;background:radial-gradient(ellipse at 50% 42%,var(--plate-inner) 0 42%,var(--plate-a) 43% 68%,var(--plate-b) 69% 100%);border:3px solid var(--plate-rim);box-shadow:0 6px 10px rgba(90,50,10,.32),inset 0 -5px 8px rgba(90,50,10,.16),inset 0 3px 4px rgba(255,255,255,.95)}
   #partnerPlate .plate-dish:before{content:"";position:absolute;inset:5px 9px;border-radius:50%;border:2px dashed var(--plate-rim);opacity:.65}
   #partnerPlate .plate-food{position:absolute;left:50%;top:46%;transform:translate(-50%,-58%);font-size:25px;line-height:1;filter:drop-shadow(0 3px 3px rgba(90,50,10,.35))}
   #partnerPlate .plate-decor{position:absolute;top:-7px;font-size:13px;line-height:1;filter:drop-shadow(0 2px 2px rgba(90,50,10,.35))}
   #partnerPlate .plate-decor.left{left:-3px;transform:rotate(-14deg)}
   #partnerPlate .plate-decor.right{right:-3px;transform:rotate(14deg)}
   #partnerPlate .plate-count{position:absolute;right:-5px;top:-9px;min-width:17px;height:17px;border-radius:999px;background:linear-gradient(180deg,#ffb254,#f5821f);color:#fff;border:1.5px solid #fff;font-size:10px;font-weight:900;line-height:15px;padding:0 3px}
-  #partnerPlate .plate-tag{display:inline-flex;flex:0 0 auto;align-self:center;align-items:center;gap:3px;margin-top:1px;font-size:9px;font-weight:900;color:var(--plate-tag);background:rgba(255,255,255,.92);border:1.5px solid var(--plate-rim);border-radius:999px;padding:1px 7px;line-height:1.45;white-space:nowrap;box-shadow:0 2px 5px rgba(90,50,10,.25)}
-  #partnerPlate .plate-hunger-track{display:inline-block;width:34px;height:7px;border-radius:999px;background:rgba(90,50,10,.28);overflow:hidden;vertical-align:middle}
+  #partnerPlate .plate-tag{display:inline-flex;flex:0 0 auto;align-self:center;align-items:center;gap:2px;margin-top:1px;font-size:8px;font-weight:900;color:var(--plate-tag);background:rgba(255,255,255,.92);border:1.5px solid var(--plate-rim);border-radius:999px;padding:0 5px;line-height:1.35;white-space:nowrap;box-shadow:0 2px 5px rgba(90,50,10,.25)}
+  #partnerPlate .plate-hunger-track{display:inline-block;width:24px;height:5px;border-radius:999px;background:rgba(90,50,10,.28);overflow:hidden;vertical-align:middle}
   #partnerPlate .plate-hunger-fill{display:block;height:100%;width:100%;border-radius:999px;background:linear-gradient(90deg,#69db7c,#94d82d);transform-origin:left center;transition:transform .4s ease}
   #partnerPlate .plate-tag.low .plate-hunger-fill{background:linear-gradient(90deg,#ffa94d,#f5821f)}
   #partnerPlate .plate-tag.empty .plate-hunger-fill{background:linear-gradient(90deg,#ff8787,#e03131)}
@@ -1378,9 +1380,9 @@
     .progress-row { flex-basis: 26px; height: 26px; }
     .progress-wrap { height: 26px; }
     .tool-btn, .tool-btn.entry { height: 25px; }
-    .gen-row { flex-basis: 44px; height: 44px; }
-    .gen-btn { height: 42px; }
-    .gen-btn .g-emoji { font-size: 18px; }
+    .gen-row { flex-basis: 54px; height: 54px; margin-bottom: 14px; }
+    .gen-btn { height: 54px; }
+    .gen-btn .g-emoji { font-size: 23px; }
     .day-plaque .d-num { font-size: 16px; }
     .res-val { font-size: 12px; }
     .res-row, .res-ico, .res-val { height: 15px; }
@@ -2253,9 +2255,9 @@
     <span class="trash-wrap"><button class="tool-btn entry trash-entry" id="trashBtn" aria-label="垃圾桶出售，拖动物品到这里出售，或选中物品后点这里出售"><span class="trash-ico">🗑️</span><span class="trash-label" id="trashLabel"></span><span class="trash-price" id="trashPrice"></span></button></span>
   </div>
 
-  <div class="gen-row" id="genRow" aria-label="生成器"></div>
-
   <div class="board-frame"><div id="flowerBands" aria-hidden="true"></div><div class="board" id="board" aria-label="合成棋盘"></div></div>
+
+  <div class="gen-row" id="genRow" aria-label="生成器"></div>
   <div id="seasonDecor" aria-hidden="true"></div>
   <div id="partnerPlate" aria-hidden="true"></div>
   <div id="partnerScene" role="button" aria-label="伙伴，可以拖动它站到任意位置，点它互动；进伙伴页面点顶部伙伴入口"></div>
@@ -2315,9 +2317,10 @@
   var SAVE_KEY = "merge-kitchen-public-v1";
   // bump GAME_VERSION + UPDATE_NOTES on every release: the settings page
   // shows it and entering the game pops the announcement once per version
-  var GAME_VERSION = "5.4.0";
+  var GAME_VERSION = "5.4.1";
   var UPDATE_NOTES = [
-    "🍖 盘子下面的饥饿度往左挪了，和盘子居中对齐在同一条中心线上"
+    "🔪 备菜台、冰箱、烤箱、灶台、海鲜池移到盘子下面，五个放大铺满整行",
+    "🍽️ 棋盘往上移，一个盘子，饥饿度缩小居中"
   ];
   var STAMINA_CAP = 120;
 
@@ -3174,8 +3177,8 @@
       }
       cleanPartners[pid] = {
         unlocked: src.unlocked === true,
-        fx: (typeof src.fx === "number") ? Math.max(0.03, Math.min(0.97, src.fx)) : 0.5,
-        fy: (typeof src.fy === "number") ? Math.max(0.04, Math.min(0.98, src.fy)) : 0.95,
+        fx: (typeof src.fx === "number") ? Math.max(0.03, Math.min(0.97, src.fx)) : 0.84,
+        fy: (typeof src.fy === "number") ? Math.max(0.04, Math.min(0.98, src.fy)) : 0.85,
         fed: Math.max(0, Math.floor(src.fed) || 0),
         stolen: Math.max(0, Math.floor(src.stolen) || 0),
         staminaGiven: Math.max(0, Math.floor(src.staminaGiven) || 0),
@@ -3275,20 +3278,20 @@
       bigOfferDate: "", bigOfferCount: 0, unlockedCells: unlockedCells,
       stats: { merges: 0, gemsEarned: 0, gacha: 0, bigOrders: 0 },
       achievementsClaimed: [], achToasted: [],
-      partner: { unlocked: false, fx: 0.5, fy: 0.95, fed: 0, stolen: 0, hunger: 100, hungerAt: Date.now(), stealAt: 0 },
+      partner: { unlocked: false, fx: 0.84, fy: 0.85, fed: 0, stolen: 0, hunger: 100, hungerAt: Date.now(), stealAt: 0 },
       partners: {
-        xiaozhu: { unlocked: false, fx: 0.5, fy: 0.95, fed: 0, stolen: 0, hunger: 100, hungerAt: Date.now(), stealAt: 0, level: 1 },
-        xiaoqie: { unlocked: false, fx: 0.5, fy: 0.95, fed: 0, stolen: 0, hunger: 100, hungerAt: Date.now(), stealAt: 0, level: 1 },
-        xiaogou: { unlocked: false, fx: 0.5, fy: 0.95, fed: 0, stolen: 0, hunger: 100, hungerAt: Date.now(), stealAt: 0, level: 1 },
-        xiaoniu: { unlocked: false, fx: 0.5, fy: 0.95, fed: 0, stolen: 0, hunger: 100, hungerAt: Date.now(), stealAt: 0, level: 1 },
-        xiaomi: { unlocked: false, fx: 0.5, fy: 0.95, fed: 0, stolen: 0, hunger: 100, hungerAt: Date.now(), stealAt: 0, level: 1 },
-        xiaoxueren: { unlocked: false, fx: 0.5, fy: 0.95, fed: 0, stolen: 0, hunger: 100, hungerAt: Date.now(), stealAt: 0, level: 1 },
-        xiaoeyu: { unlocked: false, fx: 0.5, fy: 0.95, fed: 0, stolen: 0, hunger: 100, hungerAt: Date.now(), stealAt: 0, level: 1 },
-        mianmian: { unlocked: false, fx: 0.5, fy: 0.95, fed: 0, stolen: 0, hunger: 100, hungerAt: Date.now(), stealAt: 0, level: 1 },
-        gugu: { unlocked: false, fx: 0.5, fy: 0.95, fed: 0, stolen: 0, hunger: 100, hungerAt: Date.now(), stealAt: 0, level: 1 },
-        tiaotiao: { unlocked: false, fx: 0.5, fy: 0.95, fed: 0, stolen: 0, hunger: 100, hungerAt: Date.now(), stealAt: 0, level: 1 },
-        pipi: { unlocked: false, fx: 0.5, fy: 0.95, fed: 0, stolen: 0, hunger: 100, hungerAt: Date.now(), stealAt: 0, level: 1 },
-        zhangzhang: { unlocked: false, fx: 0.5, fy: 0.95, fed: 0, stolen: 0, hunger: 100, hungerAt: Date.now(), stealAt: 0, level: 1 }
+        xiaozhu: { unlocked: false, fx: 0.84, fy: 0.85, fed: 0, stolen: 0, hunger: 100, hungerAt: Date.now(), stealAt: 0, level: 1 },
+        xiaoqie: { unlocked: false, fx: 0.84, fy: 0.85, fed: 0, stolen: 0, hunger: 100, hungerAt: Date.now(), stealAt: 0, level: 1 },
+        xiaogou: { unlocked: false, fx: 0.84, fy: 0.85, fed: 0, stolen: 0, hunger: 100, hungerAt: Date.now(), stealAt: 0, level: 1 },
+        xiaoniu: { unlocked: false, fx: 0.84, fy: 0.85, fed: 0, stolen: 0, hunger: 100, hungerAt: Date.now(), stealAt: 0, level: 1 },
+        xiaomi: { unlocked: false, fx: 0.84, fy: 0.85, fed: 0, stolen: 0, hunger: 100, hungerAt: Date.now(), stealAt: 0, level: 1 },
+        xiaoxueren: { unlocked: false, fx: 0.84, fy: 0.85, fed: 0, stolen: 0, hunger: 100, hungerAt: Date.now(), stealAt: 0, level: 1 },
+        xiaoeyu: { unlocked: false, fx: 0.84, fy: 0.85, fed: 0, stolen: 0, hunger: 100, hungerAt: Date.now(), stealAt: 0, level: 1 },
+        mianmian: { unlocked: false, fx: 0.84, fy: 0.85, fed: 0, stolen: 0, hunger: 100, hungerAt: Date.now(), stealAt: 0, level: 1 },
+        gugu: { unlocked: false, fx: 0.84, fy: 0.85, fed: 0, stolen: 0, hunger: 100, hungerAt: Date.now(), stealAt: 0, level: 1 },
+        tiaotiao: { unlocked: false, fx: 0.84, fy: 0.85, fed: 0, stolen: 0, hunger: 100, hungerAt: Date.now(), stealAt: 0, level: 1 },
+        pipi: { unlocked: false, fx: 0.84, fy: 0.85, fed: 0, stolen: 0, hunger: 100, hungerAt: Date.now(), stealAt: 0, level: 1 },
+        zhangzhang: { unlocked: false, fx: 0.84, fy: 0.85, fed: 0, stolen: 0, hunger: 100, hungerAt: Date.now(), stealAt: 0, level: 1 }
       },
       partnerSystemVersion: PARTNER_SYSTEM_VERSION,
       activePartner: "xiaozhu", partnerMet: false, partnerPlate: [],
@@ -4884,18 +4887,29 @@
   // 5.1: the plate is FIXED in the empty strip below the board
   // (under the locked row, above the bottom scene band), centred
   // horizontally. It no longer follows the partner's home spot.
-  // The board reserves ~96px under itself and the scene band is
-  // ~50px tall, so board.bottom + 30 sits in the middle of the
-  // strip without covering the locked row or the scene.
+  // 5.4.1: the board reserves ~58px under itself for the plate,
+  // and the enlarged generator row sits below the frame, so
+  // board.bottom + 26 centres the plate in that strip without
+  // covering the locked row or the generators.
   function partnerPlatePos() {
     var x = innerWidth / 2;
-    var y = innerHeight * 0.88;
+    var y = innerHeight * 0.84;
     var board = $("board");
     if (board && board.getBoundingClientRect) {
       var r = board.getBoundingClientRect();
-      if (r && r.bottom > 0) y = r.bottom + 30;
+      if (r && r.bottom > 0) {
+        y = r.bottom + 26;
+        // width-capped boards leave a taller strip: centre the
+        // plate between the board and the generator row instead
+        // of leaving a big empty gap above the generators
+        var gen = $("genRow");
+        if (gen && gen.getBoundingClientRect) {
+          var gr = gen.getBoundingClientRect();
+          if (gr && gr.top > r.bottom + 58) y = (r.bottom + gr.top) / 2;
+        }
+      }
     }
-    y = Math.max(42, Math.min(innerHeight - 76, y));
+    y = Math.max(42, Math.min(innerHeight - 112, y));
     return { x: x, y: y, side: 1 };
   }
   function partnerPlateDecor() {
@@ -7820,7 +7834,7 @@
   function openGuide() {
     openModal(
       '<h2>🍳 动物食堂</h2><div class="sub">点一点、合一合，把小厨房做大做强！</div>' +
-      '<div class="guide-step"><div class="g-emoji">🔪</div><div class="g-text"><b>点上方生成器产食材</b><br>棋盘上方一排生成器，每点一次固定花 1 点体力产食材（不管第几天都是 1 点；天数越高越容易直接掉高等级食材），食材会飞进棋盘。备菜台第 1 天就能用，冰箱第 5 天、烤箱第 10 天、灶台第 15 天、海鲜池第 20 天陆续解锁，订单也只会要已解锁的食材。</div></div>' +
+      '<div class="guide-step"><div class="g-emoji">🔪</div><div class="g-text"><b>点下方生成器产食材</b><br>盘子下面一排生成器，每点一次固定花 1 点体力产食材（不管第几天都是 1 点；天数越高越容易直接掉高等级食材），食材会飞进棋盘。备菜台第 1 天就能用，冰箱第 5 天、烤箱第 10 天、灶台第 15 天、海鲜池第 20 天陆续解锁，订单也只会要已解锁的食材。</div></div>' +
       '<div class="guide-step"><div class="g-emoji">🥬➕🥬</div><div class="g-text"><b>两个一样合成升级</b><br>把相同物品拖到一起，或先后点选两个，就能合成更高级的菜品。每条链最高 15 级封顶，等级越高光效越华丽！</div></div>' +
       '<div class="guide-step"><div class="g-emoji">🐰</div><div class="g-text"><b>拖动提交订单</b><br>把做好的菜品从棋盘拖到上方订单卡上松手提交，拖对了订单会收走并打勾变亮，拖错会弹回来；多件订单一样一样拖上去，全部提交完就发钻石奖励。天数越高小动物一次要的样数越多（后面最多 6 样）、等级越高、奖励越丰厚；交满当天订单数（进度条 x/所需，第 1 天 3 单、之后越来越多）进入下一天领随机奖励，大胃王大单也算 1 单；点左上角「天数」做每日任务，第 10、20、30…天还有大礼包！</div></div>' +
       '<div class="guide-step"><div class="g-emoji">💎📦</div><div class="g-text"><b>泡泡和木箱</b><br>钻石泡泡点一下领 1 颗钻石，自己合成和伙伴自动合成都有 5% 概率随机掉钻石或体力（最低给 10，掉的时候有大号飘字提示）；木箱多点几次能开出奖励。不想要的物品拖到上方红色小垃圾桶🗑️，松手就能卖钻石（等级×2钻，1级2钻、5级10钻、15级30钻）；先点选物品再点垃圾桶也可以卖。</div></div>' +
