@@ -1138,22 +1138,74 @@
   #partnerScene.eating .ps-figure{animation:partnerEat .34s ease-in-out infinite}
   @keyframes partnerEat{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(4px) rotate(4deg) scale(.97)}}
   #partnerScene.drag-wrong .ps-figure{filter:drop-shadow(0 0 10px rgba(224,49,49,.85)) drop-shadow(0 5px 7px rgba(90,50,10,.4))}
-  body[data-theme="spring"] #partnerPlate{--plate-a:#fbfff2;--plate-b:#cdeeae;--plate-rim:#7cc95e;--plate-inner:#f0f9d8;--plate-tag:#3d6b1e}
-  body[data-theme="summer"] #partnerPlate{--plate-a:#f2feff;--plate-b:#a5e3f5;--plate-rim:#38a8c8;--plate-inner:#dcf7f7;--plate-tag:#146b7a}
-  body[data-theme="autumn"] #partnerPlate{--plate-a:#fff8ea;--plate-b:#ffcf8f;--plate-rim:#d98a3d;--plate-inner:#ffe9c4;--plate-tag:#7a4512}
-  body[data-theme="winter"] #partnerPlate{--plate-a:#ffffff;--plate-b:#cfe9fb;--plate-rim:#7fb6e0;--plate-inner:#eaf6ff;--plate-tag:#2c5a7a}
-  body.skin-kitty #partnerPlate{--plate-a:#fff5f8;--plate-b:#ffb7cd;--plate-rim:#ff8fab;--plate-inner:#ffe3ec;--plate-tag:#b23a6d}
-  body.skin-kuromi #partnerPlate{--plate-a:#f3e8ff;--plate-b:#7c3aed;--plate-rim:#c084fc;--plate-inner:#2a1638;--plate-tag:#5b21b6}
-  body.skin-cinnamoroll #partnerPlate{--plate-a:#f2faff;--plate-b:#bfe7ff;--plate-rim:#5db9f5;--plate-inner:#e3f4ff;--plate-tag:#14679e}
-  body.skin-pompompurin #partnerPlate{--plate-a:#fffdf2;--plate-b:#ffd95e;--plate-rim:#f2b705;--plate-inner:#fff3c4;--plate-tag:#8a5a00}
-  body.skin-pochacco #partnerPlate{--plate-a:#f2fff6;--plate-b:#8fe3ae;--plate-rim:#35b558;--plate-inner:#dcf7e4;--plate-tag:#146b36}
-  body.skin-mymelody #partnerPlate{--plate-a:#fff5f8;--plate-b:#ffc2d6;--plate-rim:#ff8fb5;--plate-inner:#ffe0ec;--plate-tag:#a83a67}
-  body.skin-linabell #partnerPlate{--plate-a:#fff7f2;--plate-b:#ffc4a8;--plate-rim:#ff9e7d;--plate-inner:#ffe6d9;--plate-tag:#9c4468}
-  body.skin-mintchoco #partnerPlate{--plate-a:#f4fff9;--plate-b:#8fe3c8;--plate-rim:#2a9d8f;--plate-inner:#e2f7ee;--plate-tag:#5a3a22}
-  body.skin-lavender #partnerPlate{--plate-a:#faf7ff;--plate-b:#c4aef5;--plate-rim:#8b5cf6;--plate-inner:#efe9ff;--plate-tag:#5b3a8a}
-  body.skin-seasalt #partnerPlate{--plate-a:#f2ffff;--plate-b:#7adcd8;--plate-rim:#1b8fb5;--plate-inner:#dcf7f7;--plate-tag:#146b7a}
-  body.skin-caramel #partnerPlate{--plate-a:#fffaf2;--plate-b:#eec088;--plate-rim:#b06a2c;--plate-inner:#fbeed9;--plate-tag:#7a4a1e}
-  body.skin-galaxy #partnerPlate{--plate-a:#f4f6ff;--plate-b:#8a97e8;--plate-rim:#5a6ee0;--plate-inner:#dde2ff;--plate-tag:#2e3570}
+  body[data-theme="spring"] #partnerPlate,#partnerTub,#partnerBed,#partnerTubFront,#partnerBedFront{--plate-a:#fbfff2;--plate-b:#cdeeae;--plate-rim:#7cc95e;--plate-inner:#f0f9d8;--plate-tag:#3d6b1e}
+  body[data-theme="summer"] #partnerPlate,#partnerTub,#partnerBed,#partnerTubFront,#partnerBedFront{--plate-a:#f2feff;--plate-b:#a5e3f5;--plate-rim:#38a8c8;--plate-inner:#dcf7f7;--plate-tag:#146b7a}
+  body[data-theme="autumn"] #partnerPlate,#partnerTub,#partnerBed,#partnerTubFront,#partnerBedFront{--plate-a:#fff8ea;--plate-b:#ffcf8f;--plate-rim:#d98a3d;--plate-inner:#ffe9c4;--plate-tag:#7a4512}
+  body[data-theme="winter"] #partnerPlate,#partnerTub,#partnerBed,#partnerTubFront,#partnerBedFront{--plate-a:#ffffff;--plate-b:#cfe9fb;--plate-rim:#7fb6e0;--plate-inner:#eaf6ff;--plate-tag:#2c5a7a}
+  body.skin-kitty #partnerPlate,#partnerTub,#partnerBed,#partnerTubFront,#partnerBedFront{--plate-a:#fff5f8;--plate-b:#ffb7cd;--plate-rim:#ff8fab;--plate-inner:#ffe3ec;--plate-tag:#b23a6d}
+  body.skin-kuromi #partnerPlate,#partnerTub,#partnerBed,#partnerTubFront,#partnerBedFront{--plate-a:#f3e8ff;--plate-b:#7c3aed;--plate-rim:#c084fc;--plate-inner:#2a1638;--plate-tag:#5b21b6}
+  body.skin-cinnamoroll #partnerPlate,#partnerTub,#partnerBed,#partnerTubFront,#partnerBedFront{--plate-a:#f2faff;--plate-b:#bfe7ff;--plate-rim:#5db9f5;--plate-inner:#e3f4ff;--plate-tag:#14679e}
+  body.skin-pompompurin #partnerPlate,#partnerTub,#partnerBed,#partnerTubFront,#partnerBedFront{--plate-a:#fffdf2;--plate-b:#ffd95e;--plate-rim:#f2b705;--plate-inner:#fff3c4;--plate-tag:#8a5a00}
+  body.skin-pochacco #partnerPlate,#partnerTub,#partnerBed,#partnerTubFront,#partnerBedFront{--plate-a:#f2fff6;--plate-b:#8fe3ae;--plate-rim:#35b558;--plate-inner:#dcf7e4;--plate-tag:#146b36}
+  body.skin-mymelody #partnerPlate,#partnerTub,#partnerBed,#partnerTubFront,#partnerBedFront{--plate-a:#fff5f8;--plate-b:#ffc2d6;--plate-rim:#ff8fb5;--plate-inner:#ffe0ec;--plate-tag:#a83a67}
+  body.skin-linabell #partnerPlate,#partnerTub,#partnerBed,#partnerTubFront,#partnerBedFront{--plate-a:#fff7f2;--plate-b:#ffc4a8;--plate-rim:#ff9e7d;--plate-inner:#ffe6d9;--plate-tag:#9c4468}
+  body.skin-mintchoco #partnerPlate,#partnerTub,#partnerBed,#partnerTubFront,#partnerBedFront{--plate-a:#f4fff9;--plate-b:#8fe3c8;--plate-rim:#2a9d8f;--plate-inner:#e2f7ee;--plate-tag:#5a3a22}
+  body.skin-lavender #partnerPlate,#partnerTub,#partnerBed,#partnerTubFront,#partnerBedFront{--plate-a:#faf7ff;--plate-b:#c4aef5;--plate-rim:#8b5cf6;--plate-inner:#efe9ff;--plate-tag:#5b3a8a}
+  body.skin-seasalt #partnerPlate,#partnerTub,#partnerBed,#partnerTubFront,#partnerBedFront{--plate-a:#f2ffff;--plate-b:#7adcd8;--plate-rim:#1b8fb5;--plate-inner:#dcf7f7;--plate-tag:#146b7a}
+  body.skin-caramel #partnerPlate,#partnerTub,#partnerBed,#partnerTubFront,#partnerBedFront{--plate-a:#fffaf2;--plate-b:#eec088;--plate-rim:#b06a2c;--plate-inner:#fbeed9;--plate-tag:#7a4a1e}
+  body.skin-galaxy #partnerPlate,#partnerTub,#partnerBed,#partnerTubFront,#partnerBedFront{--plate-a:#f4f6ff;--plate-b:#8a97e8;--plate-rim:#5a6ee0;--plate-inner:#dde2ff;--plate-tag:#2e3570}
+
+  /* 5.5.0: bathtub left of the plate, bed right of it. Back layer
+     (z43) under the partner (z45), front layer (z46) over it, so
+     the partner sits IN the tub / lies UNDER the blanket. Colours
+     ride the same --plate-* skin/theme vars as the plate. */
+  #partnerTub,#partnerBed,#partnerTubFront,#partnerBedFront{position:fixed;left:50%;top:84%;width:98px;height:54px;transform:translate(-50%,-50%);pointer-events:none;user-select:none;-webkit-user-select:none;
+    --plate-a:#fffdf4;--plate-b:#ffe3ae;--plate-rim:#f0bd76;--plate-inner:#fff6df;--plate-tag:#8a5520}
+  #partnerTub,#partnerBed{z-index:43}
+  #partnerTubFront,#partnerBedFront{z-index:46}
+  .tub-rim{position:absolute;left:2px;right:2px;top:2px;height:24px;border-radius:50%;background:radial-gradient(ellipse at 50% 45%,#eaf7ff 0 52%,#bfe6fb 53% 78%,var(--plate-a) 79% 100%);border:3px solid var(--plate-rim);box-shadow:inset 0 3px 6px rgba(255,255,255,.95),0 4px 8px rgba(90,50,10,.22)}
+  .tub-body{position:absolute;left:6px;right:6px;top:16px;bottom:5px;border-radius:8px 8px 26px 26px/8px 8px 34px 34px;background:linear-gradient(180deg,var(--plate-a),var(--plate-b));border:3px solid var(--plate-rim);border-top:none;box-shadow:0 7px 10px rgba(90,50,10,.3),inset 0 -7px 9px rgba(90,50,10,.14)}
+  .tub-foot{position:absolute;bottom:0;width:11px;height:7px;border-radius:3px;background:var(--plate-rim)}
+  .tub-foot.l{left:17px}.tub-foot.r{right:17px}
+  .tub-faucet{position:absolute;left:-3px;top:-9px;font-size:17px;filter:drop-shadow(0 2px 2px rgba(90,50,10,.35))}
+  .tub-decor{position:absolute;right:3px;top:-7px;font-size:12px;filter:drop-shadow(0 2px 2px rgba(90,50,10,.35))}
+  .tub-frontwall{position:absolute;left:6px;right:6px;top:29px;bottom:5px;border-radius:6px 6px 26px 26px/6px 6px 34px 34px;background:linear-gradient(180deg,rgba(255,255,255,.34),transparent 34%),linear-gradient(180deg,var(--plate-a),var(--plate-b));border:3px solid var(--plate-rim);border-top:2px dashed var(--plate-rim);box-shadow:inset 0 -7px 9px rgba(90,50,10,.14);opacity:0}
+  #partnerTubFront.active .tub-frontwall{opacity:1}
+  .tub-bubble{position:absolute;border-radius:50%;background:radial-gradient(circle at 32% 30%,rgba(255,255,255,.98),rgba(190,230,255,.55) 62%,rgba(140,200,245,.35));border:1.5px solid rgba(255,255,255,.9);opacity:0}
+  #partnerTubFront.active .tub-bubble{animation:tubBubble 1.7s ease-in infinite}
+  @keyframes tubBubble{0%{transform:translateY(9px) scale(.65);opacity:0}28%{opacity:.95}100%{transform:translateY(-24px) scale(1.12);opacity:0}}
+  .bed-head{position:absolute;left:0;top:0;width:17px;height:40px;border-radius:9px 9px 5px 5px;background:linear-gradient(180deg,var(--plate-b),var(--plate-rim));border:3px solid var(--plate-rim);box-shadow:0 5px 8px rgba(90,50,10,.28)}
+  .bed-head:after{content:"";position:absolute;left:50%;top:4px;width:6px;height:6px;border-radius:50%;background:var(--plate-inner);transform:translateX(-50%)}
+  .bed-mattress{position:absolute;left:8px;right:2px;top:23px;height:19px;border-radius:9px;background:linear-gradient(180deg,#ffffff,var(--plate-inner));border:3px solid var(--plate-rim);box-shadow:0 7px 10px rgba(90,50,10,.3)}
+  .bed-pillow{position:absolute;left:13px;top:14px;width:29px;height:16px;border-radius:9px;background:#fff;border:2.5px solid var(--plate-rim);box-shadow:inset 0 -3px 5px rgba(90,50,10,.12);transform:rotate(-4deg)}
+  .bed-leg{position:absolute;bottom:1px;width:8px;height:9px;border-radius:3px;background:var(--plate-rim)}
+  .bed-leg.l{left:14px}.bed-leg.r{right:8px}
+  .bed-decor{position:absolute;right:1px;top:-8px;font-size:12px;filter:drop-shadow(0 2px 2px rgba(90,50,10,.35))}
+  .bed-blanket{position:absolute;left:38px;right:2px;top:19px;height:25px;border-radius:11px 10px 10px 7px;background:repeating-linear-gradient(45deg,rgba(255,255,255,.34) 0 7px,transparent 7px 14px),linear-gradient(180deg,var(--plate-b),var(--plate-rim));border:3px solid var(--plate-rim);box-shadow:0 6px 9px rgba(90,50,10,.28),inset 0 3px 5px rgba(255,255,255,.65);opacity:0}
+  #partnerBedFront.active .bed-blanket{opacity:1;animation:blanketBreath 2.6s ease-in-out infinite}
+  @keyframes blanketBreath{0%,100%{transform:translateY(0)}50%{transform:translateY(-2.5px)}}
+  .bed-zzz{position:absolute;left:30px;top:-4px;font-weight:900;color:var(--plate-tag);opacity:0;text-shadow:0 2px 3px rgba(255,255,255,.9)}
+  #partnerBedFront.active .bed-zzz{animation:zzzFloat 2.4s ease-in-out infinite}
+  @keyframes zzzFloat{0%{transform:translate(0,7px) scale(.72) rotate(-7deg);opacity:0}30%{opacity:1}100%{transform:translate(13px,-19px) scale(1.22) rotate(7deg);opacity:0}}
+  #partnerTub.drag-over-rest .tub-rim,#partnerBed.drag-over-rest .bed-mattress{box-shadow:0 0 0 3px rgba(81,207,102,.8),0 0 20px 6px rgba(81,207,102,.65)}
+  #partnerScene.bathing .ps-figure{animation:partnerBath .82s ease-in-out infinite}
+  @keyframes partnerBath{0%,100%{transform:translateY(9px) rotate(-4deg) scale(.94)}50%{transform:translateY(3px) rotate(4deg) scale(.97)}}
+  #partnerScene.sleeping .ps-figure{animation:partnerSleep 2.6s ease-in-out infinite}
+  @keyframes partnerSleep{0%,100%{transform:rotate(-82deg) translateY(0) scale(.95)}50%{transform:rotate(-82deg) translateY(-2.5px) scale(.97)}}
+  @media (prefers-reduced-motion:reduce){#partnerScene.bathing .ps-figure,#partnerScene.sleeping .ps-figure{animation:none}#partnerScene.sleeping .ps-figure{transform:rotate(-82deg)}#partnerTubFront.active .tub-bubble,#partnerBedFront.active .bed-zzz,#partnerBedFront.active .bed-blanket{animation:none}}
+  /* energy pill next to the hunger pill under the plate */
+  #partnerPlate .plate-tags{display:inline-flex;flex:0 0 auto;align-self:center;gap:3px;margin-top:1px}
+  #partnerPlate .plate-tags .plate-tag{margin-top:0}
+  #partnerPlate .plate-energy-fill{background:linear-gradient(90deg,#4dabf7,#9775fa)}
+  #partnerPlate .plate-tag.low .plate-energy-fill{background:linear-gradient(90deg,#ffa94d,#f5821f)}
+  #partnerPlate .plate-tag.empty .plate-energy-fill{background:linear-gradient(90deg,#ff8787,#e03131)}
+  .partner-energy{margin:10px 0 4px;background:rgba(255,255,255,.65);border:2px solid #c5b3f5;border-radius:16px;padding:10px 12px}
+  .partner-energy .ph-head{display:flex;justify-content:space-between;font-size:13.5px;font-weight:900;color:#4a3480;margin-bottom:6px}
+  .partner-energy .ph-track{height:12px;border-radius:999px;background:rgba(60,40,110,.2);overflow:hidden}
+  .partner-energy .ph-fill{height:100%;width:100%;border-radius:999px;background:linear-gradient(90deg,#4dabf7,#9775fa);transform-origin:left center;transition:transform .4s ease}
+  .partner-energy.low .ph-fill{background:linear-gradient(90deg,#ffa94d,#f5821f)}
+  .partner-energy.empty .ph-fill{background:linear-gradient(90deg,#ff8787,#e03131)}
+  .partner-energy .ph-note{font-size:12px;font-weight:700;color:#6a55a8;margin-top:6px;line-height:1.45}
   .partner-hero .p-avatar.partner-max{box-shadow:0 0 0 3px #ffd93d,0 0 22px 6px rgba(255,190,30,.75)}
   /* fullscreen celebration when a partner is won from gacha */
   #partnerCelebration{position:fixed;inset:0;z-index:140;display:none;place-items:center;overflow:hidden;background:radial-gradient(circle at 50% 42%,rgba(255,214,150,.96),rgba(255,150,90,.94) 55%,rgba(214,90,60,.96))}
@@ -2291,7 +2343,11 @@
 
   <div class="gen-row" id="genRow" aria-label="生成器"></div>
   <div id="seasonDecor" aria-hidden="true"></div>
+  <div id="partnerTub" aria-hidden="true"></div>
+  <div id="partnerBed" aria-hidden="true"></div>
   <div id="partnerPlate" aria-hidden="true"></div>
+  <div id="partnerTubFront" aria-hidden="true"></div>
+  <div id="partnerBedFront" aria-hidden="true"></div>
   <div id="partnerScene" role="button" aria-label="伙伴，可以拖动它站到任意位置，点它摸摸互动；进伙伴页面点顶部伙伴入口"></div>
   <canvas id="seasonCanvas" aria-hidden="true"></canvas>
 </main>
@@ -2349,12 +2405,13 @@
   var SAVE_KEY = "merge-kitchen-public-v1";
   // bump GAME_VERSION + UPDATE_NOTES on every release: the settings page
   // shows it and entering the game pops the announcement once per version
-  var GAME_VERSION = "5.4.10";
+  var GAME_VERSION = "5.5.0";
   var UPDATE_NOTES = [
-    "🧩 伙伴碎片改成通用碎片啦！",
-    "🎁 抽到任何重复伙伴都给 20 通用碎片，能升任何伙伴",
-    "⭐ 升级消耗不变：20→40→60…→180，每升一级多要 20，最高 10 级",
-    "🔀 以前各伙伴攒的碎片已自动合并成通用碎片，一片不少"
+    "🛁 盘子左边多了浴缸、右边多了小床！",
+    "🔋 伙伴新增精力值：慢慢掉，没精力就干不动活啦（盘子下面和伙伴页都能看）",
+    "🫧 随时拖伙伴去浴缸洗澡 2 分钟补精力，洗完饥饿掉得慢一点",
+    "🛏️ 拖伙伴去床上睡觉 5 分钟补更多精力，睡醒精力掉得慢一点；洗澡睡觉时不干活，拖走就中断",
+    "⏰ 大胃王限时大单时间延长：10 分钟 → 15 分钟"
   ];
   var STAMINA_CAP = 120;
 
@@ -2772,6 +2829,29 @@
         "，下一级间隔 " + partnerBaseIntervalSec(id, lv + 1) + " 秒") + "）";
   }
   var PARTNER_HUNGER_MAX = 100;
+  // 5.5.0 energy: 100 max, drains slowly (1 per 30s, level slows
+  // it a little); at 0 the partner cannot work. Drag it to the
+  // tub (left of plate) to bathe 2 min (+40 energy, hunger then
+  // drains at half rate for 10 min) or to the bed (right of
+  // plate) to sleep 5 min (+100 energy, energy then drains at
+  // half rate for 15 min). No cleanliness meter, no bath text.
+  var PARTNER_ENERGY_MAX = 100;
+  var PARTNER_ENERGY_DECAY_MS = 30000; // base: 1 point per 30s
+  var PARTNER_BATH_MS = 2 * 60 * 1000;
+  var PARTNER_SLEEP_MS = 5 * 60 * 1000;
+  var PARTNER_BATH_ENERGY = 40;   // over the whole bath
+  var PARTNER_SLEEP_ENERGY = 100; // over the whole sleep (more)
+  var PARTNER_BATH_BUFF_MS = 10 * 60 * 1000;  // hunger half-rate
+  var PARTNER_SLEEP_BUFF_MS = 15 * 60 * 1000; // energy half-rate
+  function partnerEnergyDecayMs(id) {
+    return PARTNER_ENERGY_DECAY_MS * (1 + (partnerLevel(id) - 1) * 0.08);
+  }
+  function partnerEnergy() {
+    return (typeof state !== "undefined" && state && state.partner &&
+      typeof state.partner.energy === "number")
+      ? Math.max(0, Math.min(PARTNER_ENERGY_MAX, state.partner.energy))
+      : PARTNER_ENERGY_MAX;
+  }
   var PARTNER_HUNGER_DECAY_MS = 12000; // base: 1 point per 12s = 5 per minute
   var PARTNER_STEAL_MS = 30000;        // at hunger 0, steal every 30s
   function partnerFeedHunger(itemLv) { return 6 + itemLv * 4; }
@@ -3184,7 +3264,7 @@
         bof.submitted = bof.items.map(function () { return false; });
         if (!CUSTOMER_BY_ID[bof.customer]) bof.customer = pickCustomerId([]);
         bof.gems = calcBigOrderGems(bof.items, s.day || 1); // 5.2.4 cap by day
-        bof.expiresAt = Date.now() + 10 * 60 * 1000;
+        bof.expiresAt = Date.now() + 15 * 60 * 1000; // 5.5.0
         bof.day = s.day;
         s.bigOrder = bof;
       }
@@ -3232,12 +3312,60 @@
       var hungerAt = (typeof src.hungerAt === "number" && src.hungerAt > 0) ? src.hungerAt : pNow;
       var pLevel = (typeof src.level === "number" && isFinite(src.level))
         ? Math.max(1, Math.min(PARTNER_MAX_LV, Math.round(src.level))) : 1;
-      if (src.unlocked === true && pid === wantActive && pNow > hungerAt) {
-        // only the brought-out pet gets hungry over time (incl.
-        // offline); higher level drains slower
-        var decayMs = PARTNER_HUNGER_DECAY_MS * (1 + (pLevel - 1) * 0.08);
-        hunger = Math.max(0, hunger - (pNow - hungerAt) / decayMs);
-        hungerAt = pNow;
+      // 5.5.0 energy + rest (bath/sleep) + post-rest buffs
+      var energy = (typeof src.energy === "number" && isFinite(src.energy))
+        ? Math.max(0, Math.min(PARTNER_ENERGY_MAX, src.energy)) : PARTNER_ENERGY_MAX;
+      var energyAt = (typeof src.energyAt === "number" && src.energyAt > 0) ? src.energyAt : pNow;
+      var restKind = (src.restKind === "bath" || src.restKind === "sleep") ? src.restKind : "";
+      var restEndsAt = (typeof src.restEndsAt === "number" && src.restEndsAt > 0) ? src.restEndsAt : 0;
+      if (!restKind) restEndsAt = 0;
+      var hungerBuffUntil = (typeof src.hungerBuffUntil === "number" && src.hungerBuffUntil > 0) ? src.hungerBuffUntil : 0;
+      var energyBuffUntil = (typeof src.energyBuffUntil === "number" && src.energyBuffUntil > 0) ? src.energyBuffUntil : 0;
+      if (src.unlocked === true && pid === wantActive) {
+        // only the brought-out pet gets hungry / tired over time
+        // (incl. offline); higher level drains slower. Bathing
+        // halves hunger drain; the post-bath buff does too.
+        var restDur = restKind === "bath" ? PARTNER_BATH_MS
+          : restKind === "sleep" ? PARTNER_SLEEP_MS : 0;
+        var restStart = restEndsAt ? restEndsAt - restDur : 0;
+        var overlap = function (a0, a1, b0, b1) {
+          return Math.max(0, Math.min(a1, b1) - Math.max(a0, b0));
+        };
+        if (pNow > hungerAt) {
+          var hElapsed = pNow - hungerAt;
+          if (restKind === "bath")
+            hElapsed -= 0.5 * overlap(hungerAt, pNow, restStart, restEndsAt);
+          if (hungerBuffUntil > hungerAt)
+            hElapsed -= 0.5 * overlap(hungerAt, pNow,
+              Math.max(hungerAt, hungerBuffUntil - PARTNER_BATH_BUFF_MS), hungerBuffUntil);
+          var decayMs = PARTNER_HUNGER_DECAY_MS * (1 + (pLevel - 1) * 0.08);
+          hunger = Math.max(0, hunger - Math.max(0, hElapsed) / decayMs);
+          hungerAt = pNow;
+        }
+        if (pNow > energyAt) {
+          var eDecayMs = PARTNER_ENERGY_DECAY_MS * (1 + (pLevel - 1) * 0.08);
+          var gainMs = restKind ? overlap(energyAt, pNow, restStart, restEndsAt) : 0;
+          if (gainMs > 0) {
+            var gainTotal = restKind === "bath" ? PARTNER_BATH_ENERGY : PARTNER_SLEEP_ENERGY;
+            energy = Math.min(PARTNER_ENERGY_MAX,
+              energy + gainTotal * gainMs / restDur);
+          }
+          var drainMs = (pNow - energyAt) - gainMs;
+          if (energyBuffUntil > energyAt)
+            drainMs -= 0.5 * overlap(energyAt, pNow,
+              Math.max(energyAt, energyBuffUntil - PARTNER_SLEEP_BUFF_MS), energyBuffUntil);
+          energy = Math.max(0, energy - Math.max(0, drainMs) / eDecayMs);
+          energyAt = pNow;
+        }
+        // rest finished (maybe while away): grant its buff from
+        // the moment it ended, then clear the rest state
+        if (restKind && restEndsAt && pNow >= restEndsAt) {
+          if (restKind === "bath")
+            hungerBuffUntil = Math.max(hungerBuffUntil, restEndsAt + PARTNER_BATH_BUFF_MS);
+          else
+            energyBuffUntil = Math.max(energyBuffUntil, restEndsAt + PARTNER_SLEEP_BUFF_MS);
+          restKind = ""; restEndsAt = 0;
+        }
       }
       // 5.4.10: legacy per-partner shards merge into the shared
       // pool below; the field is dropped from the clean record
@@ -3251,6 +3379,12 @@
         staminaGiven: Math.max(0, Math.floor(src.staminaGiven) || 0),
         hunger: hunger,
         hungerAt: hungerAt,
+        energy: energy,
+        energyAt: energyAt,
+        restKind: restKind,
+        restEndsAt: restEndsAt,
+        hungerBuffUntil: hungerBuffUntil,
+        energyBuffUntil: energyBuffUntil,
         level: pLevel,
         stealAt: (typeof src.stealAt === "number" && src.stealAt > 0) ? src.stealAt : 0
       };
@@ -3350,20 +3484,20 @@
       bigOfferDate: "", bigOfferCount: 0, unlockedCells: unlockedCells,
       stats: { merges: 0, gemsEarned: 0, gacha: 0, bigOrders: 0 },
       achievementsClaimed: [], achToasted: [],
-      partner: { unlocked: false, fx: 0.84, fy: 0.85, fed: 0, stolen: 0, hunger: 100, hungerAt: Date.now(), stealAt: 0 },
+      partner: { unlocked: false, fx: 0.84, fy: 0.85, fed: 0, stolen: 0, hunger: 100, hungerAt: Date.now(), energy: 100, energyAt: Date.now(), restKind: "", restEndsAt: 0, hungerBuffUntil: 0, energyBuffUntil: 0, stealAt: 0 },
       partners: {
-        xiaozhu: { unlocked: false, fx: 0.84, fy: 0.85, fed: 0, stolen: 0, hunger: 100, hungerAt: Date.now(), stealAt: 0, level: 1 },
-        xiaoqie: { unlocked: false, fx: 0.84, fy: 0.85, fed: 0, stolen: 0, hunger: 100, hungerAt: Date.now(), stealAt: 0, level: 1 },
-        xiaogou: { unlocked: false, fx: 0.84, fy: 0.85, fed: 0, stolen: 0, hunger: 100, hungerAt: Date.now(), stealAt: 0, level: 1 },
-        xiaoniu: { unlocked: false, fx: 0.84, fy: 0.85, fed: 0, stolen: 0, hunger: 100, hungerAt: Date.now(), stealAt: 0, level: 1 },
-        xiaomi: { unlocked: false, fx: 0.84, fy: 0.85, fed: 0, stolen: 0, hunger: 100, hungerAt: Date.now(), stealAt: 0, level: 1 },
-        xiaoxueren: { unlocked: false, fx: 0.84, fy: 0.85, fed: 0, stolen: 0, hunger: 100, hungerAt: Date.now(), stealAt: 0, level: 1 },
-        xiaoeyu: { unlocked: false, fx: 0.84, fy: 0.85, fed: 0, stolen: 0, hunger: 100, hungerAt: Date.now(), stealAt: 0, level: 1 },
-        mianmian: { unlocked: false, fx: 0.84, fy: 0.85, fed: 0, stolen: 0, hunger: 100, hungerAt: Date.now(), stealAt: 0, level: 1 },
-        gugu: { unlocked: false, fx: 0.84, fy: 0.85, fed: 0, stolen: 0, hunger: 100, hungerAt: Date.now(), stealAt: 0, level: 1 },
-        tiaotiao: { unlocked: false, fx: 0.84, fy: 0.85, fed: 0, stolen: 0, hunger: 100, hungerAt: Date.now(), stealAt: 0, level: 1 },
-        pipi: { unlocked: false, fx: 0.84, fy: 0.85, fed: 0, stolen: 0, hunger: 100, hungerAt: Date.now(), stealAt: 0, level: 1 },
-        zhangzhang: { unlocked: false, fx: 0.84, fy: 0.85, fed: 0, stolen: 0, hunger: 100, hungerAt: Date.now(), stealAt: 0, level: 1 }
+        xiaozhu: { unlocked: false, fx: 0.84, fy: 0.85, fed: 0, stolen: 0, hunger: 100, hungerAt: Date.now(), energy: 100, energyAt: Date.now(), restKind: "", restEndsAt: 0, hungerBuffUntil: 0, energyBuffUntil: 0, stealAt: 0, level: 1 },
+        xiaoqie: { unlocked: false, fx: 0.84, fy: 0.85, fed: 0, stolen: 0, hunger: 100, hungerAt: Date.now(), energy: 100, energyAt: Date.now(), restKind: "", restEndsAt: 0, hungerBuffUntil: 0, energyBuffUntil: 0, stealAt: 0, level: 1 },
+        xiaogou: { unlocked: false, fx: 0.84, fy: 0.85, fed: 0, stolen: 0, hunger: 100, hungerAt: Date.now(), energy: 100, energyAt: Date.now(), restKind: "", restEndsAt: 0, hungerBuffUntil: 0, energyBuffUntil: 0, stealAt: 0, level: 1 },
+        xiaoniu: { unlocked: false, fx: 0.84, fy: 0.85, fed: 0, stolen: 0, hunger: 100, hungerAt: Date.now(), energy: 100, energyAt: Date.now(), restKind: "", restEndsAt: 0, hungerBuffUntil: 0, energyBuffUntil: 0, stealAt: 0, level: 1 },
+        xiaomi: { unlocked: false, fx: 0.84, fy: 0.85, fed: 0, stolen: 0, hunger: 100, hungerAt: Date.now(), energy: 100, energyAt: Date.now(), restKind: "", restEndsAt: 0, hungerBuffUntil: 0, energyBuffUntil: 0, stealAt: 0, level: 1 },
+        xiaoxueren: { unlocked: false, fx: 0.84, fy: 0.85, fed: 0, stolen: 0, hunger: 100, hungerAt: Date.now(), energy: 100, energyAt: Date.now(), restKind: "", restEndsAt: 0, hungerBuffUntil: 0, energyBuffUntil: 0, stealAt: 0, level: 1 },
+        xiaoeyu: { unlocked: false, fx: 0.84, fy: 0.85, fed: 0, stolen: 0, hunger: 100, hungerAt: Date.now(), energy: 100, energyAt: Date.now(), restKind: "", restEndsAt: 0, hungerBuffUntil: 0, energyBuffUntil: 0, stealAt: 0, level: 1 },
+        mianmian: { unlocked: false, fx: 0.84, fy: 0.85, fed: 0, stolen: 0, hunger: 100, hungerAt: Date.now(), energy: 100, energyAt: Date.now(), restKind: "", restEndsAt: 0, hungerBuffUntil: 0, energyBuffUntil: 0, stealAt: 0, level: 1 },
+        gugu: { unlocked: false, fx: 0.84, fy: 0.85, fed: 0, stolen: 0, hunger: 100, hungerAt: Date.now(), energy: 100, energyAt: Date.now(), restKind: "", restEndsAt: 0, hungerBuffUntil: 0, energyBuffUntil: 0, stealAt: 0, level: 1 },
+        tiaotiao: { unlocked: false, fx: 0.84, fy: 0.85, fed: 0, stolen: 0, hunger: 100, hungerAt: Date.now(), energy: 100, energyAt: Date.now(), restKind: "", restEndsAt: 0, hungerBuffUntil: 0, energyBuffUntil: 0, stealAt: 0, level: 1 },
+        pipi: { unlocked: false, fx: 0.84, fy: 0.85, fed: 0, stolen: 0, hunger: 100, hungerAt: Date.now(), energy: 100, energyAt: Date.now(), restKind: "", restEndsAt: 0, hungerBuffUntil: 0, energyBuffUntil: 0, stealAt: 0, level: 1 },
+        zhangzhang: { unlocked: false, fx: 0.84, fy: 0.85, fed: 0, stolen: 0, hunger: 100, hungerAt: Date.now(), energy: 100, energyAt: Date.now(), restKind: "", restEndsAt: 0, hungerBuffUntil: 0, energyBuffUntil: 0, stealAt: 0, level: 1 }
       },
       partnerSystemVersion: PARTNER_SYSTEM_VERSION,
       activePartner: "xiaozhu", partnerMet: false, partnerPlate: [], partnerShards: 0,
@@ -4797,7 +4931,7 @@
       day: day // expiresAt is set when the order spawns (active at once)
     };
   }
-  var BIG_ORDER_MS = 10 * 60 * 1000;          // 10 min to deliver from spawn
+  var BIG_ORDER_MS = 15 * 60 * 1000;          // 5.5.0: 15 min to deliver from spawn
   // 4.2: after an order is finished / timed out, the slot stays
   // grey-locked for a random 2-5 minutes, then a new order lights up
   // in the same place already active. No daily cap, never a popup:
@@ -4960,7 +5094,7 @@
       var unlocked = partnerUnlocked();
       partnerBtn.innerHTML = (unlocked ? PARTNER.emoji : "🔒") + " 伙伴" + '<span class="db-dot"></span>';
       partnerBtn.setAttribute("aria-label", unlocked
-        ? "伙伴" + PARTNER.name + "，饥饿值 " + Math.round(state.partner.hunger || 0) + "，点开伙伴页面；喂食把食材拖到棋盘下方中间的盘子里"
+        ? "伙伴" + PARTNER.name + "，饥饿值 " + Math.round(state.partner.hunger || 0) + "，精力值 " + Math.round(partnerEnergy()) + "，点开伙伴页面；喂食把食材拖到棋盘下方中间的盘子里，拖伙伴去盘子左边浴缸洗澡、右边小床睡觉补精力"
         : "伙伴未解锁，去商店开伙伴盲盒看看");
     }
   }
@@ -5022,14 +5156,66 @@
     };
     return map[skin || state.theme] || map.spring;
   }
+  // 5.5.0: tub left of the plate, bed right of it, same strip
+  function partnerRestPos(kind) {
+    var plate = partnerPlatePos();
+    var off = Math.min(112, innerWidth * 0.29);
+    return { x: plate.x + (kind === "bath" ? -off : off), y: plate.y };
+  }
+  var partnerRestKey = "";
+  function renderPartnerRestSpots() {
+    var tub = $("partnerTub"), bed = $("partnerBed"),
+        tubF = $("partnerTubFront"), bedF = $("partnerBedFront");
+    if (!tub || !bed) return;
+    if (!partnerUnlocked()) {
+      if (partnerRestKey !== "locked") {
+        partnerRestKey = "locked";
+        [tub, bed, tubF, bedF].forEach(function (el) {
+          if (el) { el.innerHTML = ""; el.style.display = "none"; el.classList.remove("active"); }
+        });
+      }
+      return;
+    }
+    var decor = partnerPlateDecor();
+    var key = decor.join("");
+    var tp = partnerRestPos("bath"), bp = partnerRestPos("sleep");
+    [[tub, tp], [tubF, tp], [bed, bp], [bedF, bp]].forEach(function (pair) {
+      if (!pair[0]) return;
+      pair[0].style.display = "";
+      pair[0].style.left = pair[1].x + "px";
+      pair[0].style.top = pair[1].y + "px";
+    });
+    if (key === partnerRestKey) return;
+    partnerRestKey = key;
+    tub.innerHTML = '<span class="tub-faucet">🚿</span>' +
+      '<span class="tub-decor">' + decor[0] + '</span>' +
+      '<div class="tub-body"></div><div class="tub-rim"></div>' +
+      '<span class="tub-foot l"></span><span class="tub-foot r"></span>';
+    var bubbles = "";
+    [[16, 26, 11, 0], [34, 30, 8, .5], [52, 25, 13, .25], [70, 30, 9, .8], [82, 26, 7, 1.15]].forEach(function (b) {
+      bubbles += '<span class="tub-bubble" style="left:' + b[0] + 'px;top:' + b[1] +
+        'px;width:' + b[2] + 'px;height:' + b[2] + 'px;animation-delay:' + b[3] + 's"></span>';
+    });
+    tubF.innerHTML = '<div class="tub-frontwall"></div>' + bubbles;
+    bed.innerHTML = '<span class="bed-decor">' + decor[1] + '</span>' +
+      '<div class="bed-head"></div><div class="bed-mattress"></div>' +
+      '<div class="bed-pillow"></div>' +
+      '<span class="bed-leg l"></span><span class="bed-leg r"></span>';
+    bedF.innerHTML = '<div class="bed-blanket"></div>' +
+      '<span class="bed-zzz" style="font-size:13px">z</span>' +
+      '<span class="bed-zzz" style="font-size:17px;animation-delay:.8s">z</span>' +
+      '<span class="bed-zzz" style="font-size:22px;animation-delay:1.6s">Z</span>';
+  }
   function renderPartnerPlate() {
     var el = $("partnerPlate");
     if (!el) return;
     ensureFeatures(state);
     if (!partnerUnlocked()) {
       if (partnerPlateKey !== "locked") { partnerPlateKey = "locked"; el.innerHTML = ""; el.style.display = "none"; }
+      renderPartnerRestSpots();
       return;
     }
+    renderPartnerRestSpots();
     var pos = partnerPlatePos();
     el.style.display = "";
     el.style.left = pos.x + "px";
@@ -5048,16 +5234,23 @@
       : PARTNER.name + "的盘子，把食材拖到盘子里喂它");
     var hunger = Math.max(0, Math.min(PARTNER_HUNGER_MAX, state.partner.hunger || 0));
     var shownHunger = Math.round(hunger);
+    var energy = partnerEnergy();
+    var shownEnergy = Math.round(energy);
     el.innerHTML = '<div class="plate-dish">' +
       '<span class="plate-decor left">' + decor[0] + '</span>' +
       '<span class="plate-decor right">' + decor[1] + '</span>' +
       (info ? '<span class="plate-food">' + info[0] + '</span>' : "") +
       (queue.length > 1 ? '<span class="plate-count">×' + queue.length + '</span>' : "") +
-      '</div><span class="plate-tag' + (hunger <= 20 ? " empty" : hunger < 30 ? " low" : "") +
+      '</div><span class="plate-tags"><span class="plate-tag' + (hunger <= 20 ? " empty" : hunger < 30 ? " low" : "") +
       '" id="plateHungerBar" title="' + PARTNER.name + '的饥饿值 ' + shownHunger + "/" + PARTNER_HUNGER_MAX + '">🍖' +
       '<span class="plate-hunger-track"><span class="plate-hunger-fill" id="plateHungerFill" style="transform:scaleX(' +
       (hunger / PARTNER_HUNGER_MAX).toFixed(3) + ')"></span></span>' +
-      '<span id="plateHungerText">' + shownHunger + '</span></span>';
+      '<span id="plateHungerText">' + shownHunger + '</span></span>' +
+      '<span class="plate-tag' + (energy <= 0 ? " empty" : energy < 30 ? " low" : "") +
+      '" id="plateEnergyBar" title="' + PARTNER.name + '的精力值 ' + shownEnergy + "/" + PARTNER_ENERGY_MAX + '">🔋' +
+      '<span class="plate-hunger-track"><span class="plate-hunger-fill plate-energy-fill" id="plateEnergyFill" style="transform:scaleX(' +
+      (energy / PARTNER_ENERGY_MAX).toFixed(3) + ')"></span></span>' +
+      '<span id="plateEnergyText">' + shownEnergy + '</span></span></span>';
   }
   function renderPartnerScene() {
     var el = $("partnerScene");
@@ -5083,6 +5276,9 @@
     el.innerHTML = '<div class="ps-figure">' + partnerSVG(false) + '</div>';
     lastPaintedHunger = -1;
     paintPartnerHunger();
+    lastPaintedEnergy = -1;
+    paintPartnerEnergy();
+    syncPartnerRestVisual();
     if (!partnerBusy && !partnerDragging) positionPartner(false);
   }
   function renderOrders() {
@@ -7150,6 +7346,8 @@
   var partnerNextMergeAt = 0;   // next auto-merge time
   var partnerEating = false;    // eating from the plate (work paused)
   var partnerPetUntil = 0;      // 5.4.7: petting animation, work waits
+  var partnerResting = "";      // 5.5.0: "bath" | "sleep" | "" (mirrors saved restKind)
+  var partnerTiredSaid = false; // one bubble when energy hits 0
   var partnerPetToken = 0;      // invalidates stale petting timeouts
   function renderPartnerDragHint() {
     var active = !!(drag && drag.active && partnerUnlocked());
@@ -7215,6 +7413,116 @@
     if (pFill) pFill.style.transform = "scaleX(" + (hunger / PARTNER_HUNGER_MAX).toFixed(3) + ")";
     if (pText) pText.textContent = shown + " / " + PARTNER_HUNGER_MAX;
     if (pWrap) pWrap.className = "partner-hunger" + (hunger <= 20 ? " empty" : hunger < 30 ? " low" : "");
+  }
+  var lastPaintedEnergy = -1;
+  function paintPartnerEnergy() {
+    if (!state.partner) return;
+    var energy = partnerEnergy();
+    var shown = Math.round(energy);
+    if (shown === lastPaintedEnergy) return;
+    lastPaintedEnergy = shown;
+    var bar = $("plateEnergyBar"), fill = $("plateEnergyFill"), eText = $("plateEnergyText");
+    if (bar && fill) {
+      fill.style.transform = "scaleX(" + (energy / PARTNER_ENERGY_MAX).toFixed(3) + ")";
+      if (eText) eText.textContent = shown;
+      bar.className = "plate-tag" + (energy <= 0 ? " empty" : energy < 30 ? " low" : "");
+      bar.title = PARTNER.name + "的精力值 " + shown + "/" + PARTNER_ENERGY_MAX +
+        (energy <= 0 ? "（没精力啦，拖它去浴缸洗澡或去床上睡觉吧）" : "");
+    }
+    var pFill = $("partnerPanelEnergyFill"), pText = $("partnerPanelEnergyText"),
+        pWrap = $("partnerPanelEnergy");
+    if (pFill) pFill.style.transform = "scaleX(" + (energy / PARTNER_ENERGY_MAX).toFixed(3) + ")";
+    if (pText) pText.textContent = shown + " / " + PARTNER_ENERGY_MAX;
+    if (pWrap) pWrap.className = "partner-energy" + (energy <= 0 ? " empty" : energy < 30 ? " low" : "");
+  }
+  /* ---------- 5.5.0 bath / sleep ----------
+     Drag the partner onto the tub (left of plate) to bathe for
+     2 min or onto the bed (right) to sleep for 5 min. While
+     resting it does no work (no merge/submit/gen/steal, plate
+     food waits); dragging it away interrupts, keeping whatever
+     energy it already regained. No cleanliness meter and no
+     text reminder for the bath — bubbles / zzz say it all. */
+  function syncPartnerRestVisual() {
+    var scene = $("partnerScene"), tubF = $("partnerTubFront"), bedF = $("partnerBedFront");
+    var kind = partnerUnlocked() ? (state.partner.restKind || "") : "";
+    partnerResting = kind;
+    if (scene) {
+      scene.classList.toggle("bathing", kind === "bath");
+      scene.classList.toggle("sleeping", kind === "sleep");
+    }
+    if (tubF) tubF.classList.toggle("active", kind === "bath");
+    if (bedF) bedF.classList.toggle("active", kind === "sleep");
+    return kind;
+  }
+  function startPartnerRest(kind) {
+    if (!partnerUnlocked() || (kind !== "bath" && kind !== "sleep")) return false;
+    ensureFeatures(state);
+    partnerTripToken++;
+    partnerBusy = false;
+    cancelPartnerPlateEat();
+    var dur = kind === "bath" ? PARTNER_BATH_MS : PARTNER_SLEEP_MS;
+    state.partner.restKind = kind;
+    state.partner.restEndsAt = Date.now() + dur;
+    state.partner.energyAt = Date.now();
+    state.partner.hungerAt = Date.now();
+    var pos = partnerRestPos(kind);
+    var el = $("partnerScene");
+    if (el) {
+      el.classList.remove("running", "petting", "eating");
+      el.style.transition = "left .3s ease-in-out, top .3s ease-in-out";
+      el.style.transform = "";
+      el.style.left = pos.x + "px";
+      el.style.top = (pos.y - (kind === "sleep" ? 7 : 9)) + "px";
+    }
+    state.partner.fx = Math.max(0.03, Math.min(0.97, pos.x / innerWidth));
+    state.partner.fy = Math.max(0.04, Math.min(0.98,
+      (pos.y - (kind === "sleep" ? 7 : 9)) / innerHeight));
+    partnerSceneKey = activePartnerId() + ":" + partnerLevel() + ":" +
+      state.partner.fx.toFixed(3) + ":" + state.partner.fy.toFixed(3);
+    syncPartnerRestVisual();
+    save(); renderPartnerRestSpots();
+    sfx("pop"); vibrate(15);
+    return true;
+  }
+  function cancelPartnerRest() {
+    ensureFeatures(state); // bank energy regained so far
+    if (!state.partner.restKind) { syncPartnerRestVisual(); return; }
+    state.partner.restKind = "";
+    state.partner.restEndsAt = 0;
+    state.partner.energyAt = Date.now();
+    state.partner.hungerAt = Date.now();
+    syncPartnerRestVisual();
+    save();
+  }
+  // called from the partner tick: resume a saved rest after
+  // reload, finish one whose time is up (buff already granted
+  // by ensureFeatures), keep the energy pill painted
+  function tickPartnerRest() {
+    ensureFeatures(state);
+    paintPartnerEnergy();
+    var kind = state.partner.restKind || "";
+    if (kind !== partnerResting) {
+      syncPartnerRestVisual();
+      if (kind && !partnerDragging) {
+        // resumed after reload: put it back in the tub / bed
+        var pos = partnerRestPos(kind);
+        var el = $("partnerScene");
+        if (el) {
+          el.style.transition = "none";
+          el.style.left = pos.x + "px";
+          el.style.top = (pos.y - (kind === "sleep" ? 7 : 9)) + "px";
+        }
+      } else if (!kind && partnerResting) {
+        // just finished: sparkle, no text (bath stays wordless)
+        var r = $("partnerScene") ? $("partnerScene").getBoundingClientRect() : null;
+        if (r) heartBurst(r.left + r.width / 2, r.top + r.height / 2);
+        sfx("pop");
+        partnerNextMergeAt = Math.max(partnerNextMergeAt, Date.now() + 1200);
+        save();
+      }
+    }
+    if (partnerEnergy() > 0) partnerTiredSaid = false;
+    return !!kind;
   }
   function showPartnerBubble(text) {
     var old = document.querySelector(".partner-bubble");
@@ -7296,6 +7604,7 @@
   }
   function maybeStartPartnerPlateEat(interrupt) {
     if (!currentUser || !partnerUnlocked() || partnerEating || partnerDragging) return false;
+    if (state.partner.restKind) return false; // 5.5.0: bathing/sleeping, food waits
     if (!partnerPlateHasFood()) return false;
     if (!partnerPlateEdible()) return false; // only too-high food: stays in plate, keep working
     if (overlay.classList.contains("show") || (drag && drag.active) || busy) return false;
@@ -7471,6 +7780,8 @@
       sfx("error"); vibrate([40, 40, 40]);
       return;
     }
+    if (state.partner.restKind) return; // 5.5.0: resting, no stealing
+    if (partnerEnergy() <= 0) return;   // no energy, cannot move
     if (partnerPlateEdible() || partnerEating) return; // edible plate food first
     if (now >= state.partner.stealAt && now >= partnerPetUntil && !partnerBusy && !partnerDragging &&
         !overlay.classList.contains("show") && !(drag && drag.active) && !busy) {
@@ -7703,6 +8014,20 @@
     if (!currentUser || !partnerUnlocked()) return;
     if (document.visibilityState === "hidden") return;
     tickPartnerHunger();
+    if (tickPartnerRest()) return; // 5.5.0: bathing/sleeping, no work
+    if (partnerEnergy() <= 0) {
+      // no energy: cannot work; plate food can still be eaten
+      if (!partnerTiredSaid && !partnerEating && !partnerDragging &&
+          !overlay.classList.contains("show")) {
+        partnerTiredSaid = true;
+        showPartnerBubble("💤 没精力啦…");
+      }
+      if (partnerPlateEdible() && !partnerEating && !partnerDragging &&
+          !overlay.classList.contains("show") && !(drag && drag.active) && !busy) {
+        maybeStartPartnerPlateEat(true);
+      }
+      return;
+    }
     if (Date.now() < partnerPetUntil) return; // being petted, work waits
     if (partnerPlateEdible() && !partnerEating && !partnerDragging &&
         !overlay.classList.contains("show") && !(drag && drag.active) && !busy) {
@@ -7736,6 +8061,16 @@
      partner page — that opens from the top partner entry only.
      Position is saved as viewport fractions so it survives
      rotation/resize; after work it stays where it stopped. */
+  // which rest spot (if any) a point is over: tub left, bed right
+  function partnerRestSpotAt(x, y) {
+    if (!partnerUnlocked()) return "";
+    var kinds = ["bath", "sleep"];
+    for (var i = 0; i < kinds.length; i++) {
+      var pos = partnerRestPos(kinds[i]);
+      if (Math.abs(x - pos.x) <= 56 && Math.abs(y - pos.y) <= 42) return kinds[i];
+    }
+    return "";
+  }
   (function bindPartnerDrag() {
     var el = $("partnerScene");
     if (!el) return;
@@ -7753,7 +8088,8 @@
       partnerStayHere();
       var left = parseFloat(el.style.left) || partnerHomePos().x;
       var top = parseFloat(el.style.top) || partnerHomePos().y;
-      dragState = { id: e.pointerId, startX: e.clientX, startY: e.clientY,
+      dragState = { id: e.pointerId, wasResting: state.partner.restKind || "",
+        startX: e.clientX, startY: e.clientY,
         dx: e.clientX - left, dy: e.clientY - top, moved: false,
         baseX: left, baseY: top, x: left, y: top, raf: 0, pending: null };
       try { el.setPointerCapture(e.pointerId); } catch (err) {}
@@ -7768,6 +8104,11 @@
       var x = Math.max(26, Math.min(innerWidth - 26, pt.x - dragState.dx));
       var y = Math.max(34, Math.min(innerHeight - 30, pt.y - dragState.dy));
       dragState.x = x; dragState.y = y;
+      // 5.5.0: glow the tub / bed when dragged over them
+      var overKind = partnerRestSpotAt(x, y);
+      var tubEl = $("partnerTub"), bedEl = $("partnerBed");
+      if (tubEl) tubEl.classList.toggle("drag-over-rest", overKind === "bath");
+      if (bedEl) bedEl.classList.toggle("drag-over-rest", overKind === "sleep");
       // transform-only while dragging: no left/top layout per move
       el.style.transform = "translate(-50%,-50%) translate3d(" +
         (x - dragState.baseX) + "px," + (y - dragState.baseY) + "px,0)";
@@ -7797,11 +8138,25 @@
       else if (dragState.raf) cancelAnimationFrame(dragState.raf);
       var wasMoved = dragState.moved;
       var finalX = dragState.x, finalY = dragState.y;
+      var wasResting = dragState.wasResting;
       dragState = null;
+      var tubEl2 = $("partnerTub"), bedEl2 = $("partnerBed");
+      if (tubEl2) tubEl2.classList.remove("drag-over-rest");
+      if (bedEl2) bedEl2.classList.remove("drag-over-rest");
       partnerDragging = false;
       lastInteract = Date.now();
       el.style.transform = "";
       if (cancelled) { positionPartner(true); return; }
+      if (!wasMoved && wasResting) {
+        // tap while bathing/sleeping: stay resting (only dragging
+        // it away interrupts); put it back in the tub / bed
+        syncPartnerRestVisual();
+        var rp = partnerRestPos(wasResting);
+        el.style.transition = "left .3s ease-in-out, top .3s ease-in-out";
+        el.style.left = rp.x + "px";
+        el.style.top = (rp.y - (wasResting === "sleep" ? 7 : 9)) + "px";
+        return;
+      }
       if (!wasMoved) {
         // 5.4.7: tap = pet it. Happy jump + hearts + a happy line;
         // no hunger text (hunger lives under the plate / in panel)
@@ -7822,6 +8177,11 @@
           lines[Math.floor(Math.random() * lines.length)]);
         return;
       }
+      // 5.5.0: dropped on the tub -> bathe, on the bed -> sleep;
+      // dropped anywhere else interrupts any rest in progress
+      var dropKind = partnerRestSpotAt(finalX, finalY);
+      if (dropKind) { startPartnerRest(dropKind); return; }
+      if (wasResting) cancelPartnerRest();
       el.style.transition = "none";
       el.style.left = finalX + "px";
       el.style.top = finalY + "px";
@@ -7838,8 +8198,13 @@
     el.addEventListener("pointerup", function (e) { endPartnerDrag(e, false); });
     el.addEventListener("pointercancel", function (e) { endPartnerDrag(e, true); });
     window.addEventListener("resize", function () {
-      if (!partnerBusy && !partnerDragging) positionPartner(false);
+      if (!partnerBusy && !partnerDragging && !state.partner.restKind) positionPartner(false);
       renderPartnerPlate();
+      if (state.partner.restKind && !partnerDragging) {
+        var rp2 = partnerRestPos(state.partner.restKind);
+        el.style.left = rp2.x + "px";
+        el.style.top = (rp2.y - (state.partner.restKind === "sleep" ? 7 : 9)) + "px";
+      }
     });
     document.addEventListener("visibilitychange", function () {
       if (document.visibilityState !== "hidden" || !dragState) return;
@@ -7864,6 +8229,10 @@
     state.partnerMet = true;
     state.partner.hunger = PARTNER_HUNGER_MAX;
     state.partner.hungerAt = Date.now();
+    state.partner.energy = PARTNER_ENERGY_MAX;
+    state.partner.energyAt = Date.now();
+    state.partner.restKind = ""; state.partner.restEndsAt = 0;
+    syncPartnerRestVisual();
     state.partner.stealAt = 0;
     partnerPrevHunger = PARTNER_HUNGER_MAX;
     partnerSceneKey = "";
@@ -7879,10 +8248,14 @@
     partnerTripToken++;
     partnerBusy = false;
     cancelPartnerPlateEat();
+    cancelPartnerRest(); // outgoing pet stops resting
     state.activePartner = id;
     state.partner = state.partners[id];
     syncPartnerDef();
     state.partner.hungerAt = Date.now(); // no hunger decay while resting
+    state.partner.energyAt = Date.now(); // no energy decay while resting
+    state.partner.restKind = ""; state.partner.restEndsAt = 0;
+    syncPartnerRestVisual();
     state.partner.stealAt = 0;
     partnerPrevHunger = state.partner.hunger;
     partnerSceneKey = "";
@@ -7991,6 +8364,7 @@
         '🔀 解锁后它会站在棋盘外（可以拖动换位置、会动；点它只互动，进伙伴页面点顶部「伙伴」入口）。前五只各负责一条链自动合成，小白自动提交订单，小鳄鱼？？？；绵绵、图图、跳跳、蹦蹦、章鱼哥分别自动按备菜台、烤箱、冰箱、灶台、海鲜池（照常花体力，棋盘满/体力不足会等待）。<br>' +
         '⭐ <b>通用碎片升级（不用钻石）</b>：1 升 2 要 20 碎片、2 升 3 要 40 碎片，每升一级多要 20，最高 10 级；间隔 12 秒（小鳄鱼 9 秒），升一级间隔 -1 秒，10 级间隔 3 秒（小鳄鱼 1 秒）并满级发光。<br>' +
         '🍖 它们有饥饿值（100，每分钟约 -5，等级越高掉越慢），饿了动作变慢，把食材拖到棋盘下方中间的盘子里恢复饥饿（直接拖到伙伴身上不吃；只吃 1-4 级物品，5 级以上太高了、不能放进盘子）；20 及以下会偷吃棋盘上的低级食材，喂一点抬回 20 以上就不偷啦。<br>' +
+        '🔋 它们还有精力值（100，慢慢掉），没精力就干不动活；盘子左边有浴缸、右边有小床，随时拖它去浴缸洗澡 2 分钟补精力、拖去床上睡觉 5 分钟补更多精力，洗澡睡觉时不干活、拖走就中断。<br>' +
         '🐾 <b>宠物只能带一个</b>，解锁多只后在伙伴页面里切换带哪只。</div>' +
         '<div class="close-row"><button class="big-btn green" id="partnerGoGacha">🎁 去开伙伴盲盒</button></div>');
       $("partnerGoGacha").addEventListener("click", function () { sfx("click"); openShop("partnerGacha"); });
@@ -8054,6 +8428,15 @@
       (state.partner.hunger / PARTNER_HUNGER_MAX).toFixed(3) + ')"></div></div>' +
       '<div class="ph-note">每分钟约 -' + (60 / (partnerHungerDecayMs(activePartnerId()) / 1000)).toFixed(1) + '（等级越高掉越慢），盘子下面也能看到。<b>行动间隔随饥饿值变</b>（当前实际每 ' +
       Math.round(partnerActionIntervalMs() / 1000) + ' 秒一次）。低于 30 它会喊饿；<b>20 及以下会每 30 秒偷吃一个棋盘上的低级食材</b>（优先 1-3 级），不用喂满，喂一点把饥饿值抬回 20 以上就不偷吃、速度也变快。</div></div>' +
+      '<div class="partner-energy" id="partnerPanelEnergy">' +
+      '<div class="ph-head"><span>🔋 精力值</span><span id="partnerPanelEnergyText">' +
+      Math.round(partnerEnergy()) + ' / ' + PARTNER_ENERGY_MAX + '</span></div>' +
+      '<div class="ph-track"><div class="ph-fill" id="partnerPanelEnergyFill" style="transform:scaleX(' +
+      (partnerEnergy() / PARTNER_ENERGY_MAX).toFixed(3) + ')"></div></div>' +
+      '<div class="ph-note">精力慢慢掉（每分钟约 -' + (60 / (partnerEnergyDecayMs(activePartnerId()) / 1000)).toFixed(1) +
+      '，等级越高掉越慢，盘子下面也能看到），<b>没精力就干不动活啦</b>。盘子左边有浴缸、右边有小床：<b>随时拖' + PARTNER.name +
+      '去浴缸洗澡 2 分钟</b>补精力（+' + PARTNER_BATH_ENERGY + '，洗完饥饿掉得慢一点），<b>拖去床上睡觉 5 分钟</b>补更多精力（+' +
+      PARTNER_SLEEP_ENERGY + '，睡醒精力掉得慢一点）。洗澡/睡觉时它不干活，拖走就中断，已补的精力保留。</div></div>' +
       '<div class="feed-title">🍽️ 放进盘子喂食</div>' +
       '<div class="sub" style="text-align:left;margin-bottom:4px">棋盘下方空地中间有个盘子，<b>只有把食材放进盘子里它才会吃</b>（直接拖到伙伴身上不吃）。盘子里有吃的时，它会停下手上的活跑到盘子旁边吃饭，吃完恢复饥饿再回去干活。<b>只吃 1-4 级物品</b>，5 级以上太高了、不能放进盘子。按等级恢复饥饿：<b>6 + 等级 × 4</b>（1 级 +10、2 级 +14、3 级 +18、4 级 +22），不回体力。点下面的食材放进盘子，或关掉面板把食材拖到盘子里。</div>' +
       (order.length
@@ -8070,6 +8453,8 @@
     modal.scrollTop = scroll;
     lastPaintedHunger = -1;
     paintPartnerHunger();
+    lastPaintedEnergy = -1;
+    paintPartnerEnergy();
     bindPartnerSwitch();
     var upBtn = $("partnerUpgradeBtn");
     if (upBtn) upBtn.addEventListener("click", function () {
@@ -8098,8 +8483,8 @@
       '<div class="guide-step"><div class="g-emoji">🐰</div><div class="g-text"><b>拖动提交订单</b><br>把做好的菜品从棋盘拖到上方订单卡上松手提交，拖对了订单会收走并打勾变亮，拖错会弹回来；多件订单一样一样拖上去，全部提交完就发钻石奖励。天数越高小动物一次要的样数越多（后面最多 6 样）、等级越高、奖励越丰厚；交满当天订单数（进度条 x/所需，第 1 天 3 单、之后越来越多）进入下一天领随机奖励，大胃王大单也算 1 单；点左上角「天数」做每日任务，第 10、20、30…天还有大礼包！</div></div>' +
       '<div class="guide-step"><div class="g-emoji">💎📦</div><div class="g-text"><b>泡泡和木箱</b><br>钻石泡泡点一下领 1 颗钻石，自己合成和伙伴自动合成都有 5% 概率随机掉钻石或体力（最低给 10，掉的时候有大号飘字提示）；木箱多点几次能开出奖励。不想要的物品拖到上方红色小垃圾桶🗑️，松手就能卖钻石（等级×2钻，1级2钻、5级10钻、15级30钻）；先点选物品再点垃圾桶也可以卖。</div></div>' +
       '<div class="guide-step"><div class="g-emoji">🔓❤️</div><div class="g-text"><b>棋盘解锁与好感</b><br>棋盘一开始只有上面 3 行能用，之后第 3、5、8、11、15 天各解锁一行，第 20 天 9 行全开，不用花钻石买格子。常给同一只小动物交单会涨好感，在「图鉴」的「好感」页签里看。合成还有 5% 概率暴击跳 2 级！</div></div>' +
-      '<div class="guide-step"><div class="g-emoji">🍖🎉</div><div class="g-text"><b>盲盒与活动</b><br>订单奖励固定，卡上写多少钻交完就给多少，不会因为交得慢变少。大胃王限时大单常驻顶栏不会动：刷新时原地亮起、不用点开接单，10 分钟内直接把食材拖到限时单横条上交齐拿奖励；做完或超时后它会变灰锁住并倒计时，2-5 分钟后刷新新单。商店分体力、皮肤盲盒、伙伴盲盒三栏：<b>皮肤盲盒</b>只出皮肤（布丁狗皮肤不在盲盒里，去游戏邮箱免费领），抽到重复皮肤自动换成 💎+50；<b>伙伴盲盒</b>只出伙伴，抽到任何重复伙伴给 🧩+20 通用碎片，能升任何伙伴。两种盲盒都是六个盒子，点哪个开哪个，开 1 个 100 钻、开 6 个 600 钻（六个全开并展示汇总）。皮肤在设置「皮肤」里装备/卸下，十二款互斥、卸下恢复四季主题，换皮肤存档互通进度不变；棋盘两边的花带会跟着设置里的四季主题变样；每天点顶栏「活动」签到、转每日抽奖大转盘和做季节活动，每日任务里有 1 个高奖励挑战任务，图鉴里还有成就和称号可以领！顶栏左边小格子里是体力和钻石，体力旁边的 + 号去商店体力页。</div></div>' +
-      '<div class="guide-step"><div class="g-emoji">🐾</div><div class="g-text"><b>十二只伙伴</b><br>商店「伙伴盲盒」：猪猪侠（备菜台）、嘟嘟（冰箱）、大黄（烤箱）、牛来（灶台）、小咪（海鲜池）各负责一条链自动合成，合低于该链最高已解锁等级 3 级及以下的同级对；小白自动跑到订单面前提交订单；小鳄鱼？？？；绵绵自动按备菜台、图图自动按烤箱、跳跳自动按冰箱、蹦蹦自动按灶台、章鱼哥自动按海鲜池，照常花体力产食材，棋盘满或体力不足时会乖乖等待。抽中永久解锁，抽到任何重复伙伴给 🧩+20 通用碎片，能升任何伙伴。<b>宠物只能带一个</b>，点顶部「伙伴」入口进伙伴页面切换、看等级技能、碎片和升级；点棋盘上的伙伴只互动，不会进页面。它可以拖动换位置，位置会保存。⭐ <b>通用碎片升级（不用钻石）</b> 1-10 级，1 升 2 要 20 碎片、2 升 3 要 40 碎片，每升一级多要 20：间隔 12 秒（小鳄鱼 9 秒），升一级间隔 -1 秒，10 级间隔 3 秒（小鳄鱼 1 秒）并满级发光。它有饥饿值（100，盘子下面显示），饿了动作变慢，棋盘下方空地中间有个盘子（跟着主题/皮肤变样），只有把食材拖到盘子里它才会吃，直接拖到伙伴身上不吃，只吃 1-4 级物品、5 级以上太高了不能放进盘子；盘子里有吃的时它会停下手上的活跑到盘子旁边吃饭，吃完按等级恢复饥饿再回去干活；低于 30 会喊饿，20 及以下会每 30 秒偷吃一个低级食材，喂一点抬回 20 以上就不偷、速度也变快。</div></div>' +
+      '<div class="guide-step"><div class="g-emoji">🍖🎉</div><div class="g-text"><b>盲盒与活动</b><br>订单奖励固定，卡上写多少钻交完就给多少，不会因为交得慢变少。大胃王限时大单常驻顶栏不会动：刷新时原地亮起、不用点开接单，15 分钟内直接把食材拖到限时单横条上交齐拿奖励；做完或超时后它会变灰锁住并倒计时，2-5 分钟后刷新新单。商店分体力、皮肤盲盒、伙伴盲盒三栏：<b>皮肤盲盒</b>只出皮肤（布丁狗皮肤不在盲盒里，去游戏邮箱免费领），抽到重复皮肤自动换成 💎+50；<b>伙伴盲盒</b>只出伙伴，抽到任何重复伙伴给 🧩+20 通用碎片，能升任何伙伴。两种盲盒都是六个盒子，点哪个开哪个，开 1 个 100 钻、开 6 个 600 钻（六个全开并展示汇总）。皮肤在设置「皮肤」里装备/卸下，十二款互斥、卸下恢复四季主题，换皮肤存档互通进度不变；棋盘两边的花带会跟着设置里的四季主题变样；每天点顶栏「活动」签到、转每日抽奖大转盘和做季节活动，每日任务里有 1 个高奖励挑战任务，图鉴里还有成就和称号可以领！顶栏左边小格子里是体力和钻石，体力旁边的 + 号去商店体力页。</div></div>' +
+      '<div class="guide-step"><div class="g-emoji">🐾</div><div class="g-text"><b>十二只伙伴</b><br>商店「伙伴盲盒」：猪猪侠（备菜台）、嘟嘟（冰箱）、大黄（烤箱）、牛来（灶台）、小咪（海鲜池）各负责一条链自动合成，合低于该链最高已解锁等级 3 级及以下的同级对；小白自动跑到订单面前提交订单；小鳄鱼？？？；绵绵自动按备菜台、图图自动按烤箱、跳跳自动按冰箱、蹦蹦自动按灶台、章鱼哥自动按海鲜池，照常花体力产食材，棋盘满或体力不足时会乖乖等待。抽中永久解锁，抽到任何重复伙伴给 🧩+20 通用碎片，能升任何伙伴。<b>宠物只能带一个</b>，点顶部「伙伴」入口进伙伴页面切换、看等级技能、碎片和升级；点棋盘上的伙伴只互动，不会进页面。它可以拖动换位置，位置会保存。⭐ <b>通用碎片升级（不用钻石）</b> 1-10 级，1 升 2 要 20 碎片、2 升 3 要 40 碎片，每升一级多要 20：间隔 12 秒（小鳄鱼 9 秒），升一级间隔 -1 秒，10 级间隔 3 秒（小鳄鱼 1 秒）并满级发光。它有饥饿值（100，盘子下面显示），饿了动作变慢，棋盘下方空地中间有个盘子（跟着主题/皮肤变样），只有把食材拖到盘子里它才会吃，直接拖到伙伴身上不吃，只吃 1-4 级物品、5 级以上太高了不能放进盘子；盘子里有吃的时它会停下手上的活跑到盘子旁边吃饭，吃完按等级恢复饥饿再回去干活；低于 30 会喊饿，20 及以下会每 30 秒偷吃一个低级食材，喂一点抬回 20 以上就不偷、速度也变快。它还有精力值（100，慢慢掉，盘子下面显示），没精力就干不动活；盘子左边有浴缸、右边有小床，随时拖它去浴缸洗澡 2 分钟补精力（洗完饥饿掉得慢一点）、拖去床上睡觉 5 分钟补更多精力（睡醒精力掉得慢一点），洗澡睡觉时不干活、拖走就中断。</div></div>' +
       '<div class="close-row" style="position:sticky;bottom:-14px;padding:10px 0 14px;margin-top:8px"><button class="big-btn green" id="guideStart">开始做菜！</button></div>'
     );
     $("guideStart").addEventListener("click", function () {
