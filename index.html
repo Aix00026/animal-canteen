@@ -2312,10 +2312,9 @@
   var SAVE_KEY = "merge-kitchen-public-v1";
   // bump GAME_VERSION + UPDATE_NOTES on every release: the settings page
   // shows it and entering the game pops the announcement once per version
-  var GAME_VERSION = "5.3.8";
+  var GAME_VERSION = "5.3.9";
   var UPDATE_NOTES = [
-    "🍖 盘子下面的「盘子」字去掉了，改成伙伴饥饿度显示在那里",
-    "🐾 伙伴头上的饥饿条去掉，不重复显示了"
+    "🗑️ 垃圾桶卖物品改成等级×2钻：1级2钻、2级4钻、3级6钻、4级8钻、5级10钻，15级30钻"
   ];
   var STAMINA_CAP = 120;
 
@@ -4196,9 +4195,8 @@
     var base = CHAINS[chain].items;
     return base[Math.max(1, Math.min(MAX_LV, Math.round(lv) || 1)) - 1];
   }
-  // economy anchor: shop sells stamina at 100💎=30⚡ / 300💎=100⚡ / 500💎=200⚡, so rewards
-  // stay in single/low-double digits. Sell price 1-3💎, order item ~2+lv*0.4.
-  function gemSellPrice(lv) { return Math.min(3, 1 + Math.floor((Math.max(1, lv) - 1) / 6)); }
+  // 5.3.9: trash sell price = level x 2 gems (lv1=2, lv5=10, lv15=30).
+  function gemSellPrice(lv) { return Math.max(1, Math.min(MAX_LV, Math.round(lv) || 1)) * 2; }
   function orderGemReward(lv) { return Math.max(2, Math.round(2 + Math.max(1, lv) * 0.4)); }
   // 5.2.4: from day 15 normal orders cap at 25 gems and timed orders at
   // 100; before day 15 the old caps (10 / 25) stay.
@@ -7822,7 +7820,7 @@
       '<div class="guide-step"><div class="g-emoji">🔪</div><div class="g-text"><b>点上方生成器产食材</b><br>棋盘上方一排生成器，每点一次固定花 1 点体力产食材（不管第几天都是 1 点；天数越高越容易直接掉高等级食材），食材会飞进棋盘。备菜台第 1 天就能用，冰箱第 5 天、烤箱第 10 天、灶台第 15 天、海鲜池第 20 天陆续解锁，订单也只会要已解锁的食材。</div></div>' +
       '<div class="guide-step"><div class="g-emoji">🥬➕🥬</div><div class="g-text"><b>两个一样合成升级</b><br>把相同物品拖到一起，或先后点选两个，就能合成更高级的菜品。每条链最高 15 级封顶，等级越高光效越华丽！</div></div>' +
       '<div class="guide-step"><div class="g-emoji">🐰</div><div class="g-text"><b>拖动提交订单</b><br>把做好的菜品从棋盘拖到上方订单卡上松手提交，拖对了订单会收走并打勾变亮，拖错会弹回来；多件订单一样一样拖上去，全部提交完就发钻石奖励。天数越高小动物一次要的样数越多（后面最多 6 样）、等级越高、奖励越丰厚；交满当天订单数（进度条 x/所需，第 1 天 3 单、之后越来越多）进入下一天领随机奖励，大胃王大单也算 1 单；点左上角「天数」做每日任务，第 10、20、30…天还有大礼包！</div></div>' +
-      '<div class="guide-step"><div class="g-emoji">💎📦</div><div class="g-text"><b>泡泡和木箱</b><br>钻石泡泡点一下领 1 颗钻石，自己合成和伙伴自动合成都有 5% 概率随机掉钻石或体力（最低给 10，掉的时候有大号飘字提示）；木箱多点几次能开出奖励。不想要的物品拖到上方红色小垃圾桶🗑️，松手就能卖钻石；先点选物品再点垃圾桶也可以卖。</div></div>' +
+      '<div class="guide-step"><div class="g-emoji">💎📦</div><div class="g-text"><b>泡泡和木箱</b><br>钻石泡泡点一下领 1 颗钻石，自己合成和伙伴自动合成都有 5% 概率随机掉钻石或体力（最低给 10，掉的时候有大号飘字提示）；木箱多点几次能开出奖励。不想要的物品拖到上方红色小垃圾桶🗑️，松手就能卖钻石（等级×2钻，1级2钻、5级10钻、15级30钻）；先点选物品再点垃圾桶也可以卖。</div></div>' +
       '<div class="guide-step"><div class="g-emoji">🔓❤️</div><div class="g-text"><b>棋盘解锁与好感</b><br>棋盘一开始只有上面 3 行能用，之后第 3、5、8、11、15 天各解锁一行，第 20 天 9 行全开，不用花钻石买格子。常给同一只小动物交单会涨好感，在「图鉴」的「好感」页签里看。合成还有 5% 概率暴击跳 2 级！</div></div>' +
       '<div class="guide-step"><div class="g-emoji">🍖🎉</div><div class="g-text"><b>盲盒与活动</b><br>订单奖励固定，卡上写多少钻交完就给多少，不会因为交得慢变少。大胃王限时大单常驻顶栏不会动：刷新时原地亮起、不用点开接单，10 分钟内直接把食材拖到限时单横条上交齐拿奖励；做完或超时后它会变灰锁住并倒计时，2-5 分钟后刷新新单。商店分体力、皮肤盲盒、伙伴盲盒三栏：<b>皮肤盲盒</b>只出皮肤（布丁狗皮肤不在盲盒里，去游戏邮箱免费领），<b>伙伴盲盒</b>只出伙伴，抽到重复的自动换成 💎+50。两种盲盒都是六个盒子，点哪个开哪个，开 1 个 100 钻、开 6 个 600 钻（六个全开并展示汇总）。皮肤在设置「皮肤」里装备/卸下，十二款互斥、卸下恢复四季主题，换皮肤存档互通进度不变；棋盘两边的花带会跟着设置里的四季主题变样；每天点顶栏「活动」签到、转每日抽奖大转盘和做季节活动，每日任务里有 1 个高奖励挑战任务，图鉴里还有成就和称号可以领！顶栏左边小格子里是体力和钻石，体力旁边的 + 号去商店体力页。</div></div>' +
       '<div class="guide-step"><div class="g-emoji">🐾</div><div class="g-text"><b>十二只伙伴</b><br>商店「伙伴盲盒」：猪猪侠（备菜台）、嘟嘟（冰箱）、大黄（烤箱）、牛来（灶台）、小咪（海鲜池）各负责一条链自动合成，合低于该链最高已解锁等级 3 级及以下的同级对；小白自动跑到订单面前提交订单；小鳄鱼？？？；绵绵自动按备菜台、图图自动按烤箱、跳跳自动按冰箱、蹦蹦自动按灶台、章鱼哥自动按海鲜池，照常花体力产食材，棋盘满或体力不足时会乖乖等待。抽中永久解锁，抽到重复的自动换成 💎+50。<b>宠物只能带一个</b>，点顶部「伙伴」入口进伙伴页面切换、看等级技能和花钻升级；点棋盘上的伙伴只互动，不会进页面。它可以拖动换位置，位置会保存。⭐ <b>花钻石升级</b> 1-10 级，越往后越贵：间隔 12 秒（小鳄鱼 9 秒），升一级间隔 -1 秒，10 级间隔 3 秒（小鳄鱼 1 秒）并满级发光。它有饥饿值（100，盘子下面显示），饿了动作变慢，棋盘下方空地中间有个盘子（跟着主题/皮肤变样），只有把食材拖到盘子里它才会吃，直接拖到伙伴身上不吃，只吃 1-4 级物品、5 级以上太高了不能放进盘子；盘子里有吃的时它会停下手上的活跑到盘子旁边吃饭，吃完按等级恢复饥饿再回去干活；低于 30 会喊饿，20 及以下会每 30 秒偷吃一个低级食材，喂一点抬回 20 以上就不偷、速度也变快。</div></div>' +
@@ -8421,7 +8419,7 @@
     var empties = emptyCells();
     // item
     if (!empties.length) {
-      var converted = gemSellPrice(r.lv) * 2;
+      var converted = Math.min(3, 1 + Math.floor((Math.max(1, r.lv) - 1) / 6)) * 2; // reward conversion unchanged by 5.3.9 trash price
       state.gems += converted;
       return { idx: -1, msg: "棋盘已满，食材转成 💎" + converted };
     }
