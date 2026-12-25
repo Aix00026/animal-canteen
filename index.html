@@ -267,7 +267,7 @@
     background: linear-gradient(180deg, #b2f2bb, #69db7c); color: #1e6b30;
     font-size: 9.5px; box-shadow: 0 3px 6px rgba(40,160,70,.35);
   }
-  .order.can-submit { border-color: #ffb703; animation: readyBreathe 1.15s ease-in-out infinite; }
+  .order.can-submit { border-color: #ffb703; box-shadow: 0 0 0 2px rgba(255,183,3,.9), 0 0 16px 4px rgba(255,200,40,.8), inset 0 2px 3px #fff; }
   .order.can-submit .ready-tag { opacity: 1; transform: translateX(-50%) scale(1) rotate(-3deg); }
   .order.partial { border-color: #8ce99a; }
   .order.partial:not(.can-submit) .partial-tag { opacity: 1; transform: translateX(-50%) scale(1) rotate(-3deg); }
@@ -340,7 +340,7 @@
   }
   .tool-btn.trash-entry.active {
     background: linear-gradient(180deg, #ff8f8f, #f03e3e);
-    animation: trashGlow .9s ease-in-out infinite;
+    box-shadow: 0 3px 0 rgba(160,25,25,.6), 0 0 0 2px rgba(255,160,160,.85), 0 0 13px 3px rgba(240,60,60,.65), inset 0 2px 3px rgba(255,255,255,.55);
   }
   .tool-btn.trash-entry.active .trash-price { display: block; }
   @keyframes trashGlow {
@@ -454,7 +454,7 @@
     content: ""; position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none;
   }
   .cell.drop-hover { box-shadow: inset 0 0 0 3px #ffb703, inset 0 2px 5px rgba(190,125,55,.3); background: #fff3d4; }
-  .cell.drop-merge { animation: mergeGlow .55s ease-in-out infinite alternate; }
+  .cell.drop-merge { box-shadow: inset 0 0 0 3.5px #2fbf4f, 0 0 11px 3px rgba(81,207,102,.85); background: #dcf9e2; }
   @keyframes mergeGlow {
     from { box-shadow: inset 0 0 0 3px #51cf66, 0 0 6px 2px rgba(81,207,102,.7); background: #e6fbe9; }
     to { box-shadow: inset 0 0 0 4px #2fbf4f, 0 0 16px 5px rgba(81,207,102,.95); background: #d2f7da; }
@@ -548,7 +548,7 @@
   .item.t3 .lv { background: linear-gradient(180deg, #b26bf2, #7c3aed); }
   .item.t4 { border-color: #ffe08a; box-shadow: 0 5px 8px rgba(90,60,30,.3), 0 0 14px 3px rgba(255,190,40,.75), inset 0 -6px 9px rgba(160,100,0,.16), inset 0 5px 7px rgba(255,255,255,.95); }
   .item.t4 .lv { background: linear-gradient(180deg, #ffd93d, #f59e0b); color: #7a3c00; }
-  .item.t5 { border-color: #fff; animation: rainbowGlow 1.6s linear infinite; }
+  .item.t5 { border-color: #fff; box-shadow: 0 5px 8px rgba(90,60,30,.3), 0 0 14px 4px rgba(255,140,180,.8), inset 0 5px 7px rgba(255,255,255,.95); }
   .item.t5 .lv { background: linear-gradient(90deg, #ff6b9d, #ffa53d, #3ecf8e, #4dabf7, #b26bf2); }
   @keyframes rainbowGlow {
     0% { box-shadow: 0 5px 8px rgba(90,60,30,.3), 0 0 14px 4px rgba(255,107,157,.8), inset 0 5px 7px rgba(255,255,255,.95); }
@@ -557,7 +557,7 @@
     75% { box-shadow: 0 5px 8px rgba(90,60,30,.3), 0 0 14px 4px rgba(77,171,247,.85), inset 0 5px 7px rgba(255,255,255,.95); }
     100% { box-shadow: 0 5px 8px rgba(90,60,30,.3), 0 0 14px 4px rgba(178,107,242,.85), inset 0 5px 7px rgba(255,255,255,.95); }
   }
-  .item.t6 { border-color: #ffe9a8; animation: maxGlow 1.3s ease-in-out infinite; }
+  .item.t6 { border-color: #ffe9a8; box-shadow: 0 5px 8px rgba(90,60,30,.3), 0 0 16px 5px rgba(255,200,50,.9), 0 0 0 2px rgba(255,233,168,.9), inset 0 5px 7px rgba(255,255,255,.95); }
   .item.t6 .lv { background: linear-gradient(180deg, #fff3b0, #ffb703); color: #7a3c00; letter-spacing: .04em; }
   @keyframes maxGlow {
     0%, 100% { box-shadow: 0 5px 8px rgba(90,60,30,.3), 0 0 12px 3px rgba(255,205,60,.85), 0 0 0 2px rgba(255,233,168,.9), inset 0 5px 7px rgba(255,255,255,.95); }
@@ -2516,11 +2516,11 @@
   var SAVE_KEY = "merge-kitchen-public-v1";
   // bump GAME_VERSION + UPDATE_NOTES on every release: the settings page
   // shows it and entering the game pops the announcement once per version
-  var GAME_VERSION = "5.6.1";
+  var GAME_VERSION = "5.6.2";
   var UPDATE_NOTES = [
-    "🎰 扭蛋机换新样子啦：转一转旋钮，扭蛋球会滚到出口，再打开给你看扭到了什么",
-    "🔁 扭蛋任务不再每天刷新：三个任务都做完，5 分钟后就刷新新任务，可以一直循环做、循环扭",
-    "🎁 奖品不变：有机会扭到高阶好物、30 颗起的钻石或 30 点起的体力"
+    "🛠️ 修复玩着玩着跳回加载页的问题：减轻画面负担，长时间玩更稳、更省电",
+    "✨ 高阶物品和可提交订单的光晕改成静态柔光，样子还在，不再一直重绘",
+    "🍃 背景飘落粒子减少、帧率降低，合成和伙伴玩法不变"
   ];
   var STAMINA_CAP = 120;
 
@@ -4665,6 +4665,7 @@
       g.gain.setValueAtTime(Math.max(0.0001, vol), t);
       g.gain.exponentialRampToValueAtTime(0.001, t + dur);
       o.connect(g); g.connect(audioCtx.destination);
+      o.onended = function () { try { o.disconnect(); g.disconnect(); } catch (e2) {} };
       o.start(t); o.stop(t + dur + 0.02);
     } catch (e) {}
   }
@@ -4895,9 +4896,11 @@
       { transform: "translate(-50%,-90%) scale(1.15)", opacity: 1, offset: 0.3 },
       { transform: "translate(-50%,-190%) scale(1)", opacity: 0 }
     ], { duration: 950, easing: "ease-out" }).onfinish = function () { el.remove(); };
+    setTimeout(function () { if (el.parentNode) el.remove(); }, 2600);
   }
   // 5.3.2: big, slow, pill-backed floater for merge bonuses only
   function bonusFloater(x, y, text, color) {
+    capFx("floater-bonus", 3);
     var el = document.createElement("div");
     el.className = "floater floater-bonus"; el.textContent = text;
     if (color) el.style.color = color;
@@ -4909,6 +4912,7 @@
       { transform: "translate(-50%,-120%) scale(1.05)", opacity: 1, offset: 0.75 },
       { transform: "translate(-50%,-165%) scale(1)", opacity: 0 }
     ], { duration: 1700, easing: "ease-out" }).onfinish = function () { el.remove(); };
+    setTimeout(function () { if (el.parentNode) el.remove(); }, 2600);
   }
   function particles(x, y) {
     capFx("particle", 36);
@@ -4927,6 +4931,7 @@
           { transform: "translate(-50%,-50%) scale(.5) rotate(0deg)", opacity: 1 },
           { transform: "translate(calc(-50% + " + Math.cos(ang) * dist + "px), calc(-50% + " + (Math.sin(ang) * dist - 22) + "px)) scale(1.15) rotate(" + (Math.random() * 160 - 80) + "deg)", opacity: 0 }
         ], { duration: 620 + Math.random() * 220, easing: "cubic-bezier(.17,.67,.35,1)" }).onfinish = function () { el.remove(); };
+    setTimeout(function () { if (el.parentNode) el.remove(); }, 2600);
       })(i);
     }
   }
@@ -4947,6 +4952,7 @@
           { transform: "translate(calc(-50% + " + (mx - fromX) + "px), calc(-50% + " + (my - fromY) + "px)) scale(1.1)", opacity: 1, offset: 0.45 },
           { transform: "translate(calc(-50% + " + (tx - fromX) + "px), calc(-50% + " + (ty - fromY) + "px)) scale(.55)", opacity: 0.9 }
         ], { duration: 680, delay: i * 65, easing: "cubic-bezier(.3,.7,.4,1)" }).onfinish = function () { el.remove(); };
+    setTimeout(function () { if (el.parentNode) el.remove(); }, 2600);
       })(i);
     }
   }
@@ -4976,6 +4982,7 @@
       { transform: "translate(-50%,0) scale(1)", opacity: 1, offset: 0.82 },
       { transform: "translate(-50%,-8px) scale(.95)", opacity: 0 }
     ], { duration: 3000, easing: "ease-out" }).onfinish = function () { el.remove(); };
+    setTimeout(function () { if (el.parentNode) el.remove(); }, 2600);
     setTimeout(function () { if (el.parentNode) el.remove(); }, 3200);
   }
   // +1 affection per delivered order; crossing 5/15/30 grants a gift once
@@ -8063,6 +8070,7 @@
       { transform: "translate(-50%,-100%) scale(1)", opacity: 1, offset: 0.82 },
       { transform: "translate(-50%,-108%) scale(.95)", opacity: 0 }
     ], { duration: 2800, easing: "ease-out" }).onfinish = function () { el.remove(); };
+    setTimeout(function () { if (el.parentNode) el.remove(); }, 2600);
     setTimeout(function () { if (el.parentNode) el.remove(); }, 3000);
   }
   function partnerPlateHasFood() {
@@ -10558,7 +10566,7 @@
     return p;
   }
   function seedParticles(theme) {
-    var counts = { spring: 20, summer: 52, autumn: 24, winter: 42, kitty: 24, kuromi: 24, cinnamoroll: 24, pompompurin: 24, pochacco: 24, mymelody: 24, linabell: 24, mintchoco: 24, lavender: 24, seasalt: 24, caramel: 24, galaxy: 24 };
+    var counts = { spring: 10, summer: 24, autumn: 12, winter: 20, kitty: 12, kuromi: 12, cinnamoroll: 12, pompompurin: 12, pochacco: 12, mymelody: 12, linabell: 12, mintchoco: 12, lavender: 12, seasalt: 12, caramel: 12, galaxy: 12 };
     season.parts = [];
     season.ripples = [];
     for (var i = 0; i < (counts[theme] || 20); i++) season.parts.push(newParticle(theme, true));
@@ -10591,7 +10599,7 @@
     if (!currentUser || document.body.classList.contains("modal-open")) {
       season.last = now; return;
     }
-    if (now - (season.lastDraw || 0) < 32) return;
+    if (now - (season.lastDraw || 0) < 50) return; // 5.6.2: ~20fps
     season.lastDraw = now;
     var ctx = season.ctx;
     if (!ctx) { seasonResize(); ctx = season.ctx; if (!ctx) return; }
